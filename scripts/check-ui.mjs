@@ -39,6 +39,13 @@ const VIEWS = {
     await page.locator('[data-market-mode="points"]').click();
     await page.waitForTimeout(300);
   },
+  // A first-time visitor (empty squad): the big Import box, then shrunk to one line with its ×
+  "market-empty": async (page) => emptySquad(page),
+  "market-empty-slim": async (page) => {
+    await emptySquad(page);
+    await page.locator("[data-imp-hide]").click();
+    await page.waitForTimeout(300);
+  },
   // Captain picks opened (phones start with them shrunk to one line)
   "market-captains": async (page) => {
     const line = page.locator(".cp-line");
@@ -119,6 +126,16 @@ const VIEWS = {
     await page.waitForTimeout(300);
   },
 };
+
+async function emptySquad(page) {
+  await page.evaluate(() => {
+    const s = window.SCHOOPS.getState();
+    s.squadIds = {};
+    s.dismissedTips.importBox = false;
+    window.SCHOOPS.render();
+  });
+  await page.waitForTimeout(300);
+}
 
 async function openNav(page, key) {
   // phone: the sidebar is a drawer, so open it the way a person would, then tap the item

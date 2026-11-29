@@ -994,6 +994,19 @@
       border-radius: 12px; border: 1px solid rgba(110, 123, 242, 0.45);
       background: linear-gradient(135deg in oklab, rgba(110, 123, 242, 0.2), rgba(110, 123, 242, 0.05) 70%), var(--bg-elevated); }
     .imp-banner[hidden] { display: none; }
+    .imp-banner { position: relative; }
+    /* × on the big box: shrinks it to the one-line version (remembered per device) */
+    .imp-hide { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-tertiary); cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, transform 160ms var(--ease-press); }
+    .imp-hide svg { width: 16px; height: 16px; }
+    .imp-hide:active { transform: scale(0.94); }
+    @media (hover: hover) { .imp-hide:hover { background: rgba(255, 255, 255, 0.07); color: var(--text-primary); } }
+    .imp-hide:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .imp-banner.empty .imp-copy { padding-right: 28px; }
+    .imp-banner.slim { flex-wrap: nowrap; }
+    .imp-banner.slim .imp-copy { flex: 1 1 0; }
+    .imp-banner.slim .imp-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .imp-banner.partial { margin-top: 10px; padding: 6px 8px 6px 12px; gap: 8px 12px; border-color: rgba(110, 123, 242, 0.3); background: linear-gradient(135deg in oklab, rgba(110, 123, 242, 0.12), rgba(110, 123, 242, 0.03) 70%), var(--bg-elevated); }
     .imp-ico { width: 42px; height: 42px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
       background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(110, 123, 242, 0.35); }
@@ -1318,6 +1331,13 @@
       .market-table tbody td.col-sticky { padding-left: 10px; padding-right: 8px; }
       .market-table .p-cell .sc-avatar { display: none; }
       .market-table .p-cell { gap: 8px; }
+      .market-table .p-name-full { display: none; }
+      .market-table .p-name-short { display: inline; }
+      /* Numbers sit closer together, and the + is a small square with a full-size touch area */
+      .market-table tbody td:not(.col-sticky), .market-table thead th:not(.col-sticky) { padding-left: 4px; padding-right: 10px; }
+      .market-table .row-quick-controls .sq-btn { position: relative; width: 22px; min-width: 22px; height: 22px; padding: 0; border-radius: 6px; font-size: 14px; }
+      .market-table .row-quick-controls .sq-btn.is-sq { font-size: 8.5px; letter-spacing: 0.02em; }
+      .market-table .row-quick-controls .sq-btn::after { content: ""; position: absolute; inset: -11px -8px -11px -10px; }
 
       /* Header: title row on top, full-width search + icon buttons underneath */
       .view-header { height: auto; flex-wrap: wrap; row-gap: 8px; padding: 8px 12px; }
@@ -1332,6 +1352,9 @@
       .ctx-tile { padding: 5px 9px 6px; flex-direction: column; align-items: flex-start; gap: 1px; }
       .ctx-v { flex-direction: column; gap: 0; }
       .yr:not([hidden]) + .context-strip .ctx-metrics { display: none; }
+      /* No squad yet: the squad tiles would only say $0, and the top cash cow already heads the table */
+      .imp-banner.empty:not([hidden]) ~ .context-strip .ctx-metrics, .imp-banner.slim:not([hidden]) ~ .context-strip .ctx-metrics { display: none; }
+      .imp-banner.empty:not([hidden]) ~ .context-strip:not(:has(.filter-chip)), .imp-banner.slim:not([hidden]) ~ .context-strip:not(:has(.filter-chip)) { display: none; }
       .yr:not([hidden]) + .context-strip:not(:has(.filter-chip)) { display: none; }
       .ctx-v strong { font-size: 14.5px; max-width: 100%; }
       .ctx-l { font-size: 10.5px; }
@@ -1350,6 +1373,7 @@
     }
 
     /* Player Row Identity + Always-Visible Squad & Watchlist Controls */
+    .p-name-short { display: none; }
     .p-cell {
       display: flex;
       align-items: center;
@@ -3175,13 +3199,18 @@
       }
       // Phone: the decision numbers (BE, projected change) come first so they're visible without scrolling
       if (isPhone()) {
-        const order = ["name", "be", "priceChange", "price", "proj", "form", "games", "owned", "avg3", "avg5", "newPrice"];
+        const order = ["name", "be", "proj", "priceChange", "price", "form", "games", "owned", "avg3", "avg5", "newPrice"];
         cols.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
       }
       return cols;
     }
 
     const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+    // "Brayden Burries" -> "B. Burries" (phones, where the name column is narrow)
+    function shortName(name) {
+      const parts = String(name || "").trim().split(/\s+/);
+      return parts.length > 1 ? `${parts[0][0]}. ${parts.slice(1).join(" ")}` : String(name || "");
+    }
     // What fits next to the Market table, given the screen width (most useful first):
     // briefing panel (your squad's news) and the Form & price column, then each alone, then neither.
     const BRIEFING_W = 380;   // keep in sync with .briefing width in briefing.js
@@ -3347,7 +3376,8 @@
       const saved = Number(state.colWidths[key]);
       if (saved && !Number.isNaN(saved)) return Math.max(MIN_COL_WIDTHS[key] || 64, saved);
       if (isPhone()) {
-        const phoneWidths = { name: 190, be: 96, priceChange: 96, proj: 74, pts3: 96 };
+        // Tight enough that three numbers fit beside the name on a 390px phone, with the fourth peeking out
+        const phoneWidths = { name: 158, be: 70, priceChange: 80, proj: 56, price: 62, pts3: 70, ppgExp: 62, ptsPerM: 64, owned: 62 };
         if (phoneWidths[key]) return phoneWidths[key];
       }
       return DEFAULT_COL_WIDTHS[key] || 90;
@@ -3438,14 +3468,14 @@
     function renderImportBanner(n) {
       const el = document.getElementById("importBanner");
       if (!el) return;
-      const mode = state.isHistorical || n >= 15 ? "none" : n === 0 ? "empty" : "partial";
+      const mode = state.isHistorical || n >= 15 ? "none" : n === 0 ? (state.dismissedTips.importBox ? "slim" : "empty") : "partial";
       if (mode === importBannerShown) {
         if (mode === "partial") { const c = el.querySelector("[data-imp-count]"); if (c) c.textContent = String(n); }
         return;
       }
       importBannerShown = mode;
       el.hidden = mode === "none";
-      el.className = `imp-banner ${mode}`;
+      el.className = `imp-banner ${mode === "slim" ? "partial slim" : mode}`;
       if (mode === "empty") {
         el.innerHTML = `<span class="imp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
           <div class="imp-copy">
@@ -3455,6 +3485,13 @@
           <div class="imp-btns">
             <button type="button" class="imp-main" data-imp-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Import my team</span></button>
             <button type="button" class="ghost-btn" data-imp-add>Add players one by one</button>
+          </div>
+          <button type="button" class="imp-hide" data-imp-hide aria-label="Shrink this box to one line" title="Shrink to one line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+      } else if (mode === "slim") {
+        el.innerHTML = `<span class="imp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <div class="imp-copy"><div class="imp-title">Your squad is empty</div></div>
+          <div class="imp-btns">
+            <button type="button" class="imp-main" data-imp-open><span>Import my team</span></button>
           </div>`;
       } else if (mode === "partial") {
         el.innerHTML = `<span class="imp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -3468,6 +3505,14 @@
     }
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-imp-open]") && window.SchoopsImporter) { window.SchoopsImporter.open(); return; }
+      if (e.target.closest("[data-imp-hide]")) {
+        state.dismissedTips.importBox = true;
+        savePrefs();
+        renderImportBanner(Object.values(state.squadIds || {}).filter(Boolean).length);
+        const b = document.querySelector("#importBanner [data-imp-open]");
+        if (b) b.focus({ preventScroll: true });
+        return;
+      }
       if (e.target.closest("[data-imp-add]")) {
         setActiveNav("court");
         setTimeout(() => { const b = document.getElementById("courtAddPlayerBtn") || document.getElementById("courtEmptyAddBtn"); if (b) b.click(); }, 40);
@@ -3802,7 +3847,7 @@
                       ${renderAvatar(p, avatarSz)}
                       <div class="p-meta-wrap">
                         <div class="p-name-line">
-                          <span class="p-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
+                          <span class="p-name" title="${escapeHtml(p.name)}"><span class="p-name-full">${escapeHtml(p.name)}</span><span class="p-name-short">${escapeHtml(shortName(p.name))}</span></span>
                           <span class="status-dot ${dotCls}"></span>
                           ${tagHtml}
                         </div>
