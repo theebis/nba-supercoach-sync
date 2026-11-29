@@ -4135,7 +4135,47 @@
       }).catch(() => {});
     })();
 
+    // ---------- Round lockout ----------
+    // SuperCoach locks each player at his team's first tip-off of the round: from then on he can't be moved,
+    // captained or traded. The data sync freezes his projection at that moment (p.lock, see attach_locks in
+    // the scraper). "Projected" numbers in My Squad and Live use those frozen numbers, so the live score can be
+    // compared with what we expected before each player played.
+    function firstTipByTeam() {
+      const r = state.round;
+      const fx = (state.fixtures || {})[String(r)] || [];
+      const key = `${r}|${fx.length}`;
+      if (firstTipByTeam.key === key) return firstTipByTeam.map;
+      const map = {};
+      fx.forEach((g) => {
+        const ms = Date.parse(g.t);
+        if (Number.isNaN(ms)) return;
+        [g.home, g.away].forEach((t) => { if (t && (!map[t] || ms < map[t])) map[t] = ms; });
+      });
+      firstTipByTeam.key = key; firstTipByTeam.map = map;
+      return map;
+    }
+    function isGameLocked(p) {
+      if (!p) return false;
+      if (state.isHistorical) return true;
+      const tip = firstTipByTeam()[p.team];
+      return (tip ? Date.now() >= tip : false) || !!p.lock;
+    }
+    // His row as it stood at his first tip-off (projection, games, price change). Unlocked players are unchanged.
+    function frozenRow(p) {
+      if (!p || !p.lock || !isGameLocked(p)) return p;
+      const L = p.lock;
+      const ours = p.projIsOurs && L.proj !== null && L.proj !== undefined;
+      const proj = ours ? Number(L.proj) : Number(L.sc_proj ?? p.scProj ?? p.proj);
+      const out = !!L.injury && String(L.injury).toLowerCase().startsWith("out");
+      const games = ours ? Number(L.exp_games ?? p.games) : ((out || p.isLikelyDnp) ? 0 : p.games);
+      const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
+      const newPrice = p.isInactive ? p.price : projectPrice(p, games ? proj : 0, games, magic);
+      return { ...p, proj: Math.round(proj), projLo: ours ? (L.lo ?? null) : null, projHi: ours ? (L.hi ?? null) : null,
+        expGames: games, newPrice, priceChange: newPrice - p.price, frozen: true, frozenAt: L.at || null, frozenApprox: !!L.approx };
+    }
+
     window.SCHOOPS = {
+      roundLock: { isLocked: isGameLocked, frozen: frozenRow, tips: firstTipByTeam },
       TEAM_COLORS,
       getTeamColor,
       renderAvatar,
@@ -4657,11 +4697,11 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=24"></script>
+  <script src="court.js?v=25"></script>
   <script src="tradelab.js?v=22"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
-  <script src="live.js?v=14"></script>
+  <script src="live.js?v=15"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=1"></script>
   <script src="importer.js?v=2"></script>
