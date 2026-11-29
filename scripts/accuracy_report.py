@@ -94,6 +94,141 @@ def round_stats(snap, rnd=None, hist=None, params=None):
     }
 
 
+def load_advisor(rnd):
+    """Trade Advisor replay results for a round (scripts/advisor_backtest.mjs), kept in the private repo."""
+    d = os.environ.get("SCHOOPS_ADVISOR_DIR") or os.path.join(ROOT, ".private")
+    try:
+        with open(os.path.join(d, f"advisor_backtest_r{rnd}.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def scorecard(rnd, snap, price_stats, adv):
+    """Plain-language round scorecard from the projections frozen at each player's tip-off (p["lock"]):
+    what we got right, what we got wrong, and what to try next. Returns Markdown lines, or [] if no locks."""
+    rows = []
+    for p in snap["players"]:
+        L = p.get("lock")
+        if not isinstance(L, dict) or L.get("proj") is None or not p.get("games"):
+            continue
+        rows.append((p, L))
+    if len(rows) < 50:
+        return []
+    act = lambda p: p.get("actual_points") or 0  # noqa: E731
+    ours = [abs(act(p) - L["proj"]) for p, L in rows]
+    sc_rows = [(p, L) for p, L in rows if L.get("sc_proj") is not None]
+    sc = [abs(act(p) - L["sc_proj"]) for p, L in sc_rows]
+    closer = [abs(act(p) - L["proj"]) < abs(act(p) - L["sc_proj"]) for p, L in sc_rows if abs(act(p) - L["proj"]) != abs(act(p) - L["sc_proj"])]
+    in_range = [L["lo"] <= act(p) <= L["hi"] for p, L in rows if L.get("lo") is not None and L.get("hi") is not None]
+    within10 = [m <= 10 for m in ours]
+    bias = st.mean([act(p) - L["proj"] for p, L in rows])
+    # Where the miss came from: games played vs expected (availability) or points per game
+    avail_err, ppg_err = 0.0, 0.0
+    for p, L in rows:
+        eg, ppg = L.get("exp_games"), L.get("exp_ppg")
+        if eg is None or ppg is None:
+            continue
+        a = abs((p.get("games_played") or 0) - eg) * ppg
+        avail_err += a
+        ppg_err += max(0.0, abs(act(p) - L["proj"]) - a)
+    avail_share = avail_err / (avail_err + ppg_err) if avail_err + ppg_err > 0 else None
+    approx = sum(1 for _, L in rows if L.get("approx"))
+
+    def reason(p, L):
+        g, eg = p.get("games_played") or 0, L.get("exp_games") or 0
+        if g == 0 and eg >= 0.5:
+            return f"didn't play (expected {eg:g} games)"
+        if g < eg - 0.75:
+            return f"played {g} of an expected {eg:g} games"
+        if g > eg + 0.75:
+            return f"played {g} games, we expected {eg:g}"
+        if L.get("hi") is not None and act(p) > L["hi"]:
+            return "scored above his likely range"
+        if L.get("lo") is not None and act(p) < L["lo"]:
+            return "scored below his likely range"
+        return "inside his range, but far from the middle"
+
+    regulars = sorted([(p, L) for p, L in rows if (p.get("owned") or 0) >= 5], key=lambda x: -abs(act(x[0]) - x[1]["proj"]))[:6]
+
+    # Captain picks: our top 3 by frozen projection vs who actually scored most
+    ranked = sorted(rows, key=lambda x: -x[1]["proj"])
+    top3 = ranked[:3]
+    best = max(rows, key=lambda x: act(x[0]))
+    top10_actual = sorted([act(p) for p, _ in ranked[:10]], reverse=True)
+    pick1_rank = 1 + top10_actual.index(act(top3[0][0])) if top3 else None
+
+    L_ = []
+    L_ += [f"## Round {rnd} scorecard", "",
+           f"Judged on each player's projection **frozen at his first tip-off** (the honest pre-game record), {len(rows)} players with games scheduled."
+           + (f" {approx} of these were rebuilt from the earliest saved data because they tipped off before the freeze existed." if approx else ""), ""]
+    L_ += ["### Projections", "",
+           f"- **Got right:** {pct(st.mean(within10))} within 10 points; {pct(st.mean(in_range)) + ' inside our likely range' if in_range else 'no ranges saved'}.",
+           f"- **Typical miss:** {st.mean(ours):.1f} pts (median {st.median(ours):.0f}). SuperCoach's: {st.mean(sc):.1f} (median {st.median(sc):.0f})." if sc else f"- **Typical miss:** {st.mean(ours):.1f} pts.",
+           f"- **Closer than SuperCoach:** {pct(st.mean(closer))} of players." if closer else "",
+           f"- **Lean:** real scores were {abs(bias):.1f} pts {'above' if bias > 0 else 'below'} our projections on average.",
+           f"- **Where the miss came from:** {pct(avail_share)} games played vs expected (injuries, rest, DNPs), {pct(1 - avail_share)} points per game." if avail_share is not None else "",
+           ""]
+    if regulars:
+        L_ += ["Biggest misses among players owned by 5%+:", "", "| Player | Projected | Actual | Why |", "|---|---|---|---|"]
+        L_ += [f"| {p['name']} | {L['proj']} | {act(p)} | {reason(p, L)} |" for p, L in regulars]
+        L_ += [""]
+    if price_stats and price_stats.get("price_dir") is not None:
+        L_ += ["### Breakevens and prices", "",
+               f"- **Price direction right:** {pct(price_stats['price_dir'])} (players who moved $50K+).",
+               f"- **Breakeven right:** {pct(price_stats['be_right'])} — beat his breakeven by 10+ and rose, or missed it by 10+ and fell." if price_stats.get("be_right") is not None else "",
+               f"- **Price miss:** median {money(price_stats['price_median']).lstrip('+')}, {pct(price_stats['price_within50k'])} within $50K.", ""]
+    else:
+        L_ += ["### Breakevens and prices", "", "- Real price changes aren't in yet for this round.", ""]
+    if top3:
+        L_ += ["### Captain picks", "",
+               f"- **Our top 3:** " + ", ".join(f"{p['name']} (proj {L['proj']}, scored {act(p)})" for p, L in top3) + ".",
+               f"- **Top scorer:** {best[0]['name']} with {act(best[0])} (we projected {best[1]['proj']}).",
+               f"- Our #1 pick finished {pick1_rank} of the 10 highest projected." if pick1_rank else "", ""]
+    if adv:
+        L_ += ["### Trade Advisor", "",
+               f"Replayed on the data saved just before lockout ({adv.get('dataAt', '')[:16].replace('T', ' ')} UTC) for {adv.get('squads')} realistic squads, "
+               f"scored with what really happened (lineup picked from projections, best 9 + captain). {adv.get('projection', '')}."
+               + (" **Provisional: round not finished when this ran.**" if not adv.get("final") else ""), "",
+               "| Advice | Helped | Avg points gained | It predicted | Avg cash gained | It predicted | 'Chance it helps' said |",
+               "|---|---|---|---|---|---|---|"]
+        for k, v in adv.get("summary", {}).items():
+            L_.append(f"| {v['label']} | {pct(v['helped'])} | {v['avgGotPts']:+.1f} | {v['avgPredPts']:+.1f} | {money(v['avgGotCash'])} | {money(v['avgPredCash'])} | "
+                      f"{pct(v['avgChance']) if v.get('avgChance') is not None else '—'} |")
+        cal = [c for c in adv.get("calibration", []) if c.get("n")]
+        if cal:
+            L_ += ["", "Is 'chance it helps' honest? " + " · ".join(f"said {c['band']}: helped {pct(c['helped'])} ({c['n']})" for c in cal)]
+        L_ += [""]
+
+    # What to try next, from the numbers above (rules of thumb; each idea gets tested on past rounds before it ships)
+    ideas = []
+    if abs(bias) >= 3:
+        ideas.append(f"Projections leaned {'low' if bias > 0 else 'high'} by {abs(bias):.1f} pts: check whether it's one group (rookies, injured, 4-game teams) before shifting everything.")
+    if avail_share is not None and avail_share >= 0.5:
+        ideas.append("Most of the miss was games played vs expected: better injury and rest information is the biggest lever (game-day injury report, back-to-back rest patterns).")
+    if in_range:
+        cov = st.mean(in_range)
+        if cov < 0.7:
+            ideas.append(f"Likely ranges held only {pct(cov)} (target 80%): widen them.")
+        elif cov > 0.9:
+            ideas.append(f"Likely ranges held {pct(cov)} (target 80%): they're wider than they need to be.")
+    if closer and st.mean(closer) < 0.55:
+        ideas.append("We were closer than SuperCoach for barely half the players: look at where SuperCoach did better.")
+    if price_stats and price_stats.get("price_dir") is not None and price_stats["price_dir"] < 0.9:
+        ideas.append("Price direction dropped below 90%: refit the price model with this round added.")
+    for k, v in (adv or {}).get("summary", {}).items():
+        if v.get("avgChance") is not None and v["avgChance"] - v["helped"] >= 0.15:
+            ideas.append(f"Trade Advisor '{v['label']}' said {pct(v['avgChance'])} chance it helps, but helped {pct(v['helped'])}: its confidence needs to include lineup and captain swings and the 'best of many' effect.")
+            break
+    for k, v in (adv or {}).get("summary", {}).items():
+        if v["avgPredPts"] - v["avgGotPts"] >= 10:
+            ideas.append(f"Trade Advisor over-promises points ({v['label']}: predicted {v['avgPredPts']:+.0f}, got {v['avgGotPts']:+.0f}): shrink predicted gains toward what past advice delivered.")
+            break
+    if ideas:
+        L_ += ["### What to try next", ""] + [f"- {x}" for x in ideas] + [""]
+    return [x for x in L_ if x != ""] and L_
+
+
 def main(out_path):
     rounds = sorted(int(f[6:-5]) for f in os.listdir(HISTORY) if f.startswith("round_") and f.endswith(".json"))
     # The live round is still being played, so only score finished rounds
@@ -102,11 +237,19 @@ def main(out_path):
     hist = pm.load_history() if pm else None
     params = pm.load_params() if pm else None
     rows = []
-    for r in [x for x in rounds if x < live_round]:
+    cards = []
+    preview = "--preview-live" in sys.argv
+    for r in [x for x in rounds if x < live_round or (preview and x == live_round)]:
         with open(os.path.join(HISTORY, f"round_{r}.json"), encoding="utf-8") as f:
-            s = round_stats(json.load(f), r, hist, params)
+            snap = json.load(f)
+        s = round_stats(snap, r, hist, params) if r < live_round else None
         if s:
             rows.append((r, s))
+        card = scorecard(r, snap, s, load_advisor(r))
+        if card:
+            if r == live_round:
+                card[0] += " (round still being played: preview)"
+            cards.append(card)
     try:
         with open(os.path.join(ROOT, "model", "projection_params.json"), encoding="utf-8") as f:
             model_info = json.load(f)
@@ -127,6 +270,9 @@ def main(out_path):
         "- **Breakeven right**: when a player beat (or missed) his breakeven by 10+ points, how often his price moved the way it said.",
         "",
     ]
+    # Newest round's scorecard first: what we got right, what we got wrong, what to try next
+    for card in reversed(cards):
+        lines += card
     if model_info and model_info.get("honest_test"):
         lines += [
             "## SCHOOPS projections vs SuperCoach's (honest test)",
@@ -169,4 +315,5 @@ def main(out_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "ACCURACY.md"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else os.path.join(ROOT, "ACCURACY.md"))

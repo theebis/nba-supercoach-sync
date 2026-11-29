@@ -1,0 +1,182 @@
+// Trade Advisor scorecard: was its advice actually good?
+// Replays the advisor on the data exactly as it stood just before a round locked (from git history), for a
+// set of realistic squads (players picked in proportion to how many real coaches own them), then scores
+// every suggestion with what really happened that round:
+//   points: your best 9 of 10 + captain, lineup picked from the PRE-round projections, scored with ACTUAL points
+//   cash:   real price change of the player in minus the player out
+// Writes advisor_backtest_rN.json to $SCHOOPS_ADVISOR_OUT (default .private/, which git ignores): the results are
+// private until the owner chooses to publish them. The data sync stores them in the private repo, and the
+// private accuracy report reads them from there.
+//   node scripts/advisor_backtest.mjs [round]      (default: the last finished round)
+import { chromium } from "playwright";
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { startServer } from "./serve.mjs";
+
+const ROOT = resolve(import.meta.dirname, "..");
+const SQUADS = 30;
+const PORT = 8796;
+
+const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+const live = JSON.parse(readFileSync(resolve(ROOT, "supercoach_data.json"), "utf8"));
+const round = Number(process.argv[2]) || Number(live.round) - 1;
+const histFile = resolve(ROOT, "history", `round_${round}.json`);
+if (!existsSync(histFile)) { console.error(`No history/round_${round}.json yet`); process.exit(1); }
+const actual = JSON.parse(readFileSync(histFile, "utf8"));
+const provisional = Number(live.round) <= round;
+
+// First tip-off of the round, from whichever saved fixture list has it
+function firstTip(data) {
+  const fx = (data.fixtures || {})[String(round)] || [];
+  const t = fx.map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x));
+  return t.length ? Math.min(...t) : null;
+}
+let lockMs = firstTip(live) || firstTip(actual);
+
+// The last data sync saved before the round locked
+let pre = null, preSha = null; // eslint-disable-line prefer-const
+for (const line of git("log", "--format=%H", "--", "supercoach_data.json").trim().split("\n")) {
+  let d;
+  try { d = JSON.parse(git("show", `${line}:supercoach_data.json`)); } catch { continue; }
+  if (!lockMs) lockMs = firstTip(d);
+  const at = Date.parse(d.lastUpdated || "");
+  if (Number(d.round) === round && lockMs && at < lockMs) { pre = d; preSha = line.slice(0, 7); break; }
+  // (A sync on 24 Nov briefly saved Round 5 again, so older rounds are skipped, not a reason to stop)
+  if (lockMs && at < lockMs - 14 * 864e5) break;
+}
+if (!pre) { console.error(`No data saved before Round ${round} locked`); process.exit(1); }
+// Data saved before 25 Nov has only SuperCoach's projections. Recreate what the SCHOOPS model would have said
+// (form from earlier rounds only), so the replay tests today's advisor, as you'd use it now.
+let projection = "SCHOOPS model (as saved before lockout)";
+if (!pre.players.some((p) => p.proj_v2 !== undefined && p.proj_v2 !== null)) {
+  const endSyd = new Date(lockMs + 6 * 864e5 + 11 * 3600e3).toISOString().slice(0, 10);
+  pre = JSON.parse(execFileSync("python3", [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd],
+    { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));
+  projection = "SCHOOPS model, recreated (the data then only had SuperCoach's projections)";
+}
+console.log(`Round ${round}: advisor replayed on data saved ${pre.lastUpdated} (${preSha}), lockout ${new Date(lockMs).toISOString()}${provisional ? " · round not finished, results provisional" : ""}`);
+
+const act = {};
+actual.players.forEach((p) => {
+  act[String(p.id)] = { pts: Number(p.actual_points) || 0, games: Number(p.games_played) || 0,
+    cash: (p.price_after !== undefined && p.price_after !== null) ? Number(p.price_after) - Number(p.price) : (Number(p.actual_price_change) || 0) };
+});
+
+const server = await startServer(PORT);
+const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
+let out;
+try {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.clock.setFixedTime(Date.parse(pre.lastUpdated) + 60000);
+  await ctx.route("**/supercoach_data.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(pre) }));
+  // Outside traffic isn't needed (and can't be reached from every machine)
+  await ctx.route(/^https:\/\/(?!localhost)/, (r) => r.abort());
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => console.error(`page error: ${e.message}`));
+  await page.goto(`http://localhost:${PORT}/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#tableBody tr", { timeout: 30000 });
+
+  out = await page.evaluate(async ({ act, SQUADS, round }) => {
+    const S = window.SCHOOPS, st = S.getState(), solver = window.SCHOOPS_SOLVER;
+    // Deterministic random numbers, so reruns give the same squads
+    let seed = 1234 + round;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const pool = Object.values(st.computedById).filter((p) => !p.isInactive && p.price > 0);
+    const pos = (p) => String(p.pos).split("/");
+    const pick = (cands, taken) => {
+      const c = cands.filter((p) => !taken.has(p.id));
+      const w = c.map((p) => Math.max(0.3, p.owned || 0));
+      let x = rnd() * w.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < c.length; i++) { x -= w[i]; if (x <= 0) return c[i]; }
+      return c[c.length - 1];
+    };
+    const makeSquad = () => {
+      const taken = new Set();
+      for (const [ps, n] of [["PG", 3], ["SG", 3], ["C", 2], ["SF", 3], ["PF", 3], [null, 1]]) {
+        for (let k = 0; k < n; k++) taken.add(pick(pool.filter((p) => !ps || pos(p).includes(ps)), taken).id);
+      }
+      return [...taken];
+    };
+    // Team score with the lineup you'd pick from projections, scored with what really happened
+    const teamScore = (ids) => {
+      const ps = ids.map((id) => st.computedById[id]).filter(Boolean);
+      const sol = solver.solveOptimalLineup(ps, {});
+      const byActual = {};
+      ps.forEach((p) => { byActual[p.id] = { ...p, proj: (act[p.id] || { pts: 0 }).pts }; });
+      return solver.evaluateLineup(sol.slots, byActual, sol.captainId, sol.viceCaptainId).totalProj;
+    };
+    const cashOf = (t) => (act[t.inId] || { cash: 0 }).cash - (act[t.outId] || { cash: 0 }).cash;
+
+    const variants = [
+      { key: "default", label: "Default advice (balanced, 3 rounds)", n: 1, goal: "balanced", horizon: 3 },
+      { key: "points1", label: "Points, this round only", n: 1, goal: "points", horizon: 1 },
+      { key: "two", label: "Best pair of trades (balanced, 3 rounds)", n: 2, goal: "balanced", horizon: 3 }
+    ];
+    const rows = [];
+    for (let s = 0; s < SQUADS; s++) {
+      const ids = makeSquad();
+      st.squadIds = {}; ids.forEach((id) => { st.squadIds[id] = true; });
+      st.court = { slots: {}, lockedBenchIds: {}, captainId: null, viceCaptainId: null };
+      st.tradeLab.bankM = 0.3;
+      S.render();
+      const base = teamScore(ids);
+      for (const v of variants) {
+        const res = await window.SchoopsAdvisor.run(v);
+        res.slice(0, 3).forEach((r, rank) => {
+          const after = ids.filter((id) => !r.trades.some((t) => t.outId === id)).concat(r.trades.map((t) => t.inId));
+          rows.push({ squad: s, variant: v.key, rank, trades: r.trades.map((t) => `${t.out} → ${t.in}`),
+            predPts: Math.round(r.dPts * 10) / 10, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round(r.dCash || 0), pBetter: r.pBetter,
+            gotPts: teamScore(after) - base, gotCash: r.trades.reduce((t, x) => t + cashOf(x), 0),
+            inPlayed: r.trades.every((t) => (act[t.inId] || { games: 0 }).games > 0) });
+        });
+      }
+    }
+    return { rows, variants };
+  }, { act, SQUADS, round });
+} finally {
+  await browser.close();
+  server.close();
+}
+
+// Summaries: how often the advice helped, by how much, and whether "chance it helps" was honest
+const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const summary = {};
+for (const v of out.variants) {
+  const top = out.rows.filter((r) => r.variant === v.key && r.rank === 0);
+  if (!top.length) continue;
+  const p = top.map((r) => r.pBetter).filter((x) => typeof x === "number");
+  summary[v.key] = {
+    label: v.label, n: top.length,
+    helped: top.filter((r) => r.gotPts > 0).length / top.length,
+    hurt: top.filter((r) => r.gotPts < 0).length / top.length,
+    avgGotPts: mean(top.map((r) => r.gotPts)), medGotPts: median(top.map((r) => r.gotPts)),
+    avgPredPts: mean(top.map((r) => r.predPts)),
+    avgGotCash: mean(top.map((r) => r.gotCash)), avgPredCash: mean(top.map((r) => r.predCash)),
+    avgChance: p.length ? mean(p) : null,
+    inDnp: top.filter((r) => !r.inPlayed).length
+  };
+}
+// Calibration of "chance it helps" (default advice, top 3 suggestions)
+const cal = [[0, 0.6], [0.6, 0.75], [0.75, 0.9], [0.9, 1.01]].map(([lo, hi]) => {
+  const g = out.rows.filter((r) => r.variant === "default" && typeof r.pBetter === "number" && r.pBetter >= lo && r.pBetter < hi);
+  return { band: `${Math.round(lo * 100)}–${Math.min(100, Math.round(hi * 100))}%`, n: g.length, helped: g.length ? g.filter((r) => r.gotPts > 0).length / g.length : null };
+});
+const worst = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sort((a, b) => a.gotPts - b.gotPts).slice(0, 5);
+const best = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sort((a, b) => b.gotPts - a.gotPts).slice(0, 5);
+
+// Final once the round is over and the real price changes are in
+const final = !provisional && actual.players.filter((p) => p.price_after !== undefined && p.price_after !== null).length > actual.players.length / 2;
+const result = { round, provisional, final, projection, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
+  note: "3-round advice is judged on its first round only here; later rounds are added as they finish." };
+const outDir = process.env.SCHOOPS_ADVISOR_OUT || resolve(ROOT, ".private");
+mkdirSync(outDir, { recursive: true });
+const file = resolve(outDir, `advisor_backtest_r${round}.json`);
+writeFileSync(file, JSON.stringify(result, null, 1));
+for (const [k, s] of Object.entries(summary)) {
+  console.log(`${s.label}: helped ${(s.helped * 100).toFixed(0)}% · avg ${s.avgGotPts >= 0 ? "+" : ""}${s.avgGotPts.toFixed(1)} pts (predicted ${s.avgPredPts >= 0 ? "+" : ""}${s.avgPredPts.toFixed(1)}) · cash ${(s.avgGotCash / 1000).toFixed(0)}K (predicted ${(s.avgPredCash / 1000).toFixed(0)}K)${s.avgChance !== null ? ` · said ${(s.avgChance * 100).toFixed(0)}% chance` : ""}`);
+}
+console.log(`Projections used: ${projection}`);
+console.log(`Calibration: ${cal.map((c) => `${c.band}: ${c.n ? `${(c.helped * 100).toFixed(0)}% helped (${c.n})` : "—"}`).join(" · ")}`);
+console.log(`Wrote ${file}`);
