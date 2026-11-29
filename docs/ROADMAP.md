@@ -134,3 +134,10 @@ Benched by owner: monetisation (decision notes are private).
 - Live box score: starters with no stats yet show their line; bench says "Yet to check in"; DNP only once final (shipped).
 - **Score fix:** a data sync that ran mid-game saved half-game SuperCoach totals, and the site treated them as official (26 players wrong, e.g. Lendeborg 15 of 23). Official totals now only count when saved 3.5 h+ after the player's last tip-off. `npm run check:scores` audits every so-far score against ESPN.
 - **Captain picks lock at tip-off** (owner's request): each player's projection is frozen at his first tip-off of the round (`lock` in the data); the picks use frozen numbers for locked players and show a Locked tag. Odds then never move once he can't be made captain. Same locks are the pre-game record for the accuracy scorecard (still to build: use `lock.proj` vs actual each round, and the trade-advice scorecard).
+
+## 28 Nov 2026 (shipped)
+- **Live: who's on court.** ESPN's box score "active" flag drives an On court / Bench tag per player, a green marker in the box score, and the real on-court count in My team (Live) and My Squad (Live). Each player also shows this game's score beside his round total.
+
+## 29 Nov 2026 status check
+- All data syncs and site deploys since 25 Nov succeeded (two deploys were cancelled because a newer one replaced them; harmless). Tests: 13/13 model, 14/14 scraper, data check passed (live Round 6, snapshots 1-6, 643 players).
+- GitHub runs scheduled syncs 30-70 min late. Fine for injuries; worth knowing for the Monday rollover (hourly 3-11 PM AEDT, so a late run still lands that evening).
