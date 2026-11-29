@@ -9,7 +9,7 @@ const SQUAD = ["Brayden Burries", "Devin Booker", "Cedric Coward", "Darryn Peter
   "Victor Wembanyama", "Karl-Anthony Towns", "Taylor Hendricks", "Darius Acuff Jr.", "Tyrese Proctor", "Mo Bamba", "Sidy Cissoko", "Cameron Boozer"];
 const url = process.argv[2] || null;
 const server = url ? null : await startServer(8795);
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 const page = await (await browser.newContext({ userAgent: UA })).newPage();
 await page.goto(url || "http://localhost:8795/");
 await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });

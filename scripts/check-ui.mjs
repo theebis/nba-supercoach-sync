@@ -3,7 +3,8 @@
 //   npm run check:ui            -> all views
 //   npm run check:ui -- court   -> only views whose name contains "court"
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { startServer } from "./serve.mjs";
 
@@ -11,6 +12,13 @@ const OUT = resolve(import.meta.dirname, "..", ".checks");
 const PORT = 8799;
 const BASE = `http://localhost:${PORT}/`;
 const filter = process.argv[2] || "";
+// Outside traffic (ESPN scores + photos, jsDelivr, fonts) can be recorded and replayed:
+//   SCHOOPS_HAR=record  -> save it to .checks/har/<view>@<width>.zip (GitHub Actions does this)
+//   SCHOOPS_HAR=replay  -> answer it from those files (cloud sessions that can't reach ESPN)
+// Replays also freeze the clock at the recording time, so "live" games look live.
+const HAR_MODE = process.env.SCHOOPS_HAR || "";
+const HAR_DIR = resolve(OUT, "har");
+const EXTERNAL = /^https:\/\/(?!localhost)[^/]*(espn|espncdn|jsdelivr|googleapis|gstatic|nba)\.(com|net)\//;
 
 // Third-party noise that can't work from localhost (Cloudflare analytics beacon on GitHub Pages)
 const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/];
@@ -125,6 +133,10 @@ async function openNav(page, key) {
 
 const server = await startServer(PORT);
 await mkdir(OUT, { recursive: true });
+if (HAR_MODE === "record") {
+  await mkdir(HAR_DIR, { recursive: true });
+  await writeFile(resolve(HAR_DIR, "recorded-at.txt"), String(Date.now()));
+}
 // Use the system Edge (Chromium) so no browser download is needed; fall back to Playwright's Chromium
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 const problems = [];
@@ -144,8 +156,18 @@ try {
           localStorage.setItem("schoops_check_seed", "1");
         }
       });
-      const page = await context.newPage();
       const tag = `${viewName}@${vpName}`;
+      if (HAR_MODE) {
+        const har = resolve(HAR_DIR, `${tag}.zip`);
+        if (HAR_MODE === "record") {
+          await context.routeFromHAR(har, { url: EXTERNAL, update: true, updateContent: "embed" });
+        } else if (existsSync(har)) {
+          await context.routeFromHAR(har, { url: EXTERNAL, notFound: "fallback" });
+          const at = Number(readFileSync(resolve(HAR_DIR, "recorded-at.txt"), "utf8"));
+          if (at) await context.clock.setFixedTime(at);
+        }
+      }
+      const page = await context.newPage();
       page.on("console", (m) => {
         const where = m.location()?.url || "";
         if (m.type() === "error" && !ignored(m.text()) && !ignored(where)) problems.push(`${tag} console: ${m.text()} ${where}`);
