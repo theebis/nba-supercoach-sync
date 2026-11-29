@@ -1647,7 +1647,7 @@
             const cashV = lc ? lc.total : squadCash;
             const cashSub = lc
               ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs projected ${window.SCHOOPS.formatMoney(squadCash)}`
-              : (lockedIds.size ? `all 15 · ${lockedIds.size} frozen at tip-off` : "all 15 players this round");
+              : (lockedIds.size ? (lockedIds.size >= frozenSquad.length ? "all 15 · frozen at tip-off" : `all 15 · ${lockedIds.size} of ${frozenSquad.length} frozen at tip-off`) : "all 15 players this round");
             const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size))}">
               <span class="lc-hero-label">${lc ? "Cash gen, heading for" : "Projected cash gen"}</span>
               <span class="lc-hv mono">${window.SCHOOPS.formatMoney(cashV)}</span>
