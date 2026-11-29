@@ -10,7 +10,8 @@
     "check:data": "python -I scripts/check_data.py",
     "check:import": "node scripts/check-import.mjs",
     "check:clicks": "node scripts/check-clicks.mjs",
-    "check:scores": "node scripts/check-scores.mjs"
+    "check:scores": "node scripts/check-scores.mjs",
+    "check:locks": "node scripts/check-locks.mjs"
   },
   "devDependencies": {
     "playwright": "1.49.1"

@@ -629,6 +629,27 @@
     return results;
   }
 
+  // Used by scripts/advisor_backtest.mjs: run the advisor on the current squad with given settings and return
+  // plain suggestions, so its advice can be replayed on old data and scored against what really happened.
+  window.SchoopsAdvisor = {
+    async run({ n = 1, goal = "balanced", horizon = 3 } = {}) {
+      const state = window.SCHOOPS.getState();
+      ensureTradeState(state);
+      const squad = window.SCHOOPS.getSquadPlayers();
+      const saved = { n: advisor.n, goal: advisor.goal, horizon: advisor.horizon, focusOut: advisor.focusOut, focusIn: advisor.focusIn };
+      Object.assign(advisor, { n, goal, horizon, focusOut: null, focusIn: null });
+      try {
+        const res = await runAdvisor(state, squad);
+        return res.map((r) => ({
+          trades: r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id, out: o.name, in: i.name })),
+          dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter
+        }));
+      } finally {
+        Object.assign(advisor, saved);
+      }
+    }
+  };
+
   // Put suggested swaps into the plan you're working on (replacing a swap for the same player going out)
   // Add these swaps to the current plan, or take them out again if they're all already in it
   function toggleSwaps(swaps) {

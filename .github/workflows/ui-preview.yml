@@ -1,0 +1,44 @@
+name: UI preview
+
+# Screenshots every view at 2560 / 2000 / 1440 / phone on any branch except main, so changes can be
+# checked before they go live (cloud sessions can't reach ESPN; GitHub's machines can).
+# Also records the outside traffic (ESPN scores and photos) so a session can replay it with
+# SCHOOPS_HAR=replay npm run check:ui. Download: the "ui-shots" artifact on the run.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      view:
+        description: Only views whose name contains this (blank = all)
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Screenshots + console/request/overflow checks
+        run: npm run check:ui -- "${{ inputs.view }}"
+        env:
+          SCHOOPS_HAR: record
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-shots
+          path: .checks/
+          include-hidden-files: true
+          retention-days: 7

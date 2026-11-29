@@ -181,13 +181,18 @@
       .lv-prog i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transform-origin: left; }
       @media (prefers-reduced-motion: no-preference) { .lv-prog i { transition: transform 400ms var(--ease-out); } }
 
-      .lv-sec { padding: 8px 14px 4px; font-size: 11px; font-weight: 600; color: var(--text-tertiary); display: flex; justify-content: space-between; }
-      .lv-sec span { font-weight: 400; }
+      /* Section bands: Starters (count) and Bench (doesn't count) are told apart by the band, not by fading the players */
+      .lv-sec { display: flex; align-items: center; gap: 8px; padding: 9px 14px; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.025); border-top: 1px solid var(--border-subtle); box-shadow: inset 3px 0 0 var(--accent); }
+      .lv-sec b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
+      .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
+      .lv-sec.bench { margin-top: 10px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
+      .lv-row.bench .lv-pts b { color: var(--text-secondary); }
       .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto 58px; gap: 10px; align-items: center; padding: 8px 14px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
-      .lv-row.dropped .lv-pts b, .lv-row.bench { opacity: 0.55; }
+      .lv-row.dropped .lv-pts b { opacity: 0.55; }
       .lv-row.is-live { box-shadow: inset 2px 0 0 var(--neg-soft); }
       .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -615,7 +620,12 @@
     const filled = solver.STARTER_SLOTS.filter((s) => slots[s.key] && byId[slots[s.key]]).length;
     if (filled < 5) { const sol = solver.solveOptimalLineup(squad, {}); if (!sol) return null; slots = sol.slots; cap = sol.captainId; vc = sol.viceCaptainId; }
     const ev = solver.evaluateLineup(slots, byId, cap, vc);
-    return { ev, fromCourt: filled >= 5 };
+    // The projection to beat: each player's number frozen at his first tip-off (same as My Squad's Projected tab)
+    const RL = window.SCHOOPS.roundLock;
+    const fById = {};
+    squad.forEach((p) => { fById[p.id] = RL ? RL.frozen(p) : p; });
+    const frozenProj = solver.evaluateLineup(slots, fById, cap, vc).totalProj;
+    return { ev, fromCourt: filled >= 5, frozenProj };
   }
 
   function renderMyTeam(state, perPlayer) {
@@ -643,7 +653,7 @@
     };
     const soFar = total("sc");
     const finish = total("finish");
-    const proj = ev.totalProj;
+    const proj = lu.frozenProj;
     const diff = finish.sum - proj;
     const doneGames = ev.starters.reduce((s, p) => s + (st[p.id].total - st[p.id].left - (st[p.id].now ? 1 : 0)), 0);
     const allGames = ev.starters.reduce((s, p) => s + st[p.id].total, 0) || 1;
@@ -673,7 +683,7 @@
         ["So far", `${s.sc * mult} · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"}`],
         ["Games left", s.now ? `${s.left} + playing now` : String(s.left)],
         ["Heading for", String(s.finish * mult), "tip-pos"],
-        ["Pre-round projection", String(Math.round(p.proj * mult))]
+        ["Projected (at tip-off)", String(Math.round((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult))]
       ], s.official ? "Finished games use SuperCoach's official scores." : "Live scores can be a point or two off until SuperCoach publishes them.");
       // This game's score sits beside the round total, in the live colour, labelled so the two can't be mixed up
       const gamePill = s.gameSc !== null && s.gameSc !== undefined
@@ -701,11 +711,11 @@
         <div><div class="lv-sum-l">Scored so far</div><div class="lv-sum-v">${soFar.sum}</div>
           <div class="lv-prog" data-tip="${tipBox("Starter games played", [["Played", `${doneGames} of ${allGames}`]])}"><i style="transform:scaleX(${(doneGames / allGames).toFixed(3)})"></i></div></div>
         <div><div class="lv-sum-l">Heading for</div><div class="lv-sum-v">${finish.sum}<small class="${diff >= 0 ? "pos-text" : "neg-text"}">${diff >= 0 ? "+" : "−"}${Math.abs(diff)}</small></div></div>
-        <div><div class="lv-sum-l">Pre-round</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
+        <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
-      <div class="lv-sec">Starters <span>so far → projected finish</span></div>
+      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · so far → heading for</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
-      ${ev.bench.length ? `<div class="lv-sec">Bench <span>doesn't count</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
+      ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
   }
 

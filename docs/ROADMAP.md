@@ -134,3 +134,26 @@ Benched by owner: monetisation (decision notes are private).
 - Live box score: starters with no stats yet show their line; bench says "Yet to check in"; DNP only once final (shipped).
 - **Score fix:** a data sync that ran mid-game saved half-game SuperCoach totals, and the site treated them as official (26 players wrong, e.g. Lendeborg 15 of 23). Official totals now only count when saved 3.5 h+ after the player's last tip-off. `npm run check:scores` audits every so-far score against ESPN.
 - **Captain picks lock at tip-off** (owner's request): each player's projection is frozen at his first tip-off of the round (`lock` in the data); the picks use frozen numbers for locked players and show a Locked tag. Odds then never move once he can't be made captain. Same locks are the pre-game record for the accuracy scorecard (still to build: use `lock.proj` vs actual each round, and the trade-advice scorecard).
+
+## 28 Nov 2026 (shipped)
+- **Live: who's on court.** ESPN's box score "active" flag drives an On court / Bench tag per player, a green marker in the box score, and the real on-court count in My team (Live) and My Squad (Live). Each player also shows this game's score beside his round total.
+
+## 29 Nov 2026 status check
+- All data syncs and site deploys since 25 Nov succeeded (two deploys were cancelled because a newer one replaced them; harmless). Tests: 13/13 model, 14/14 scraper, data check passed (live Round 6, snapshots 1-6, 643 players).
+- GitHub runs scheduled syncs 30-70 min late. Fine for injuries; worth knowing for the Monday rollover (hourly 3-11 PM AEDT, so a late run still lands that evening).
+
+## Round 11 answers (30 Nov 2026, Monday morning AEDT), branch claude/magical-dirac-p0ovnj
+Feedback from the owner and a friend (phone user). Decisions (all recommended answers accepted):
+1. **Projected = frozen at each player's tip-off.** My Squad's Projected tab (and Live's "Projected" number) uses each player's projection as it stood when his first game of the round started (`p.lock`). Unlocked players use today's numbers. The total stops moving once all 15 have played. `SCHOOPS.roundLock` in index.html (`isLocked`, `frozen`).
+2. **Live tab has its own cash gen:** "Cash gen, heading for" = price change if each player finishes on his heading-for score (live so far + projection for games left), shown against the frozen projected cash gen (hover: biggest differences). Previously both tabs showed the same number.
+3. **Optimise follows SuperCoach's lockout:** only players who haven't played can move; a locked captain stays captain; a new captain/VC is never a locked player. Button says "Optimise unlocked" mid-round and "Lineup locked" once everyone has played. **Undo** after every optimise (20 s). Manual moves stay allowed so a mid-round import can match the real SuperCoach lineup. "Locked" tag on played players' cards; the old bench "lock" is now called "pin". `npm run check:locks` proves it on a faked mid-round.
+4. **Live bench not faded:** Starters / Bench are clear section bands with counts ("best 9 count", "don't count this round").
+5. **Phone Market (friend's feedback):** Import box has an × that shrinks it to one line (remembered); phone names are short ("B. Burries"), columns tighter (BE, Proj, Proj Chg fit, Price peeks), smaller + button with a full-size touch area; empty-squad $0 tiles hidden on phones.
+6. **Learning round to round (most important):** private round scorecard at the top of the accuracy report (schoops-private): projections judged on frozen tip-off numbers (within 10, inside range, vs SuperCoach, lean, availability vs points-per-game share, biggest misses with reasons), breakevens/prices, captain picks, Trade Advisor replay, and "what to try next". Each round I read it after the rollover, write what I'll change, test changes on past rounds, and only ship what beats the current model.
+   - Trade Advisor replay (`scripts/advisor_backtest.mjs`): today's advisor on the data saved just before lockout (from git history), 30 ownership-weighted squads, scored with real results (lineup from projections, best 9 + captain; real price changes). Rounds before 25 Nov had no SCHOOPS projections saved, so `scripts/project_round.py` recreates them from earlier rounds only.
+   - **First (provisional, round unfinished) Round 6 result:** advice over-promises (predicted about +30 pts a trade, delivered about −5 for the default; +20 vs +46 for points-this-round) and "chance it helps" is overconfident (said ~95%, helped ~55%). Re-run with final scores after the rollover, then fix: shrink predicted gains for the best-of-many effect, and widen the uncertainty to include lineup/captain swings.
+   - Results stay private: written to `.private/` locally (git-ignored) and to `advisor/` in the private repo by the data sync.
+
+Also built: `.github/workflows/ui-preview.yml` screenshots every view on any branch except main (artifact "ui-shots") and records ESPN traffic; `SCHOOPS_HAR=replay npm run check:ui` replays it (cloud sessions can't reach ESPN/SuperCoach: blocked above the environment's settings).
+
+Open: a Trade Advisor overhaul once the final Round 6 replay is in (owner wants to review it after the rollover).

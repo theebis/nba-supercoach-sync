@@ -42,6 +42,7 @@
   const ICON_CHECK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
   const ICON_UPLOAD = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
   const ICON_PHONE = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>`;
+  const ICON_UNDO = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
   const ICON_PLUS = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
 
   const ui = {
@@ -184,7 +185,11 @@
         border-radius: 4px;
         cursor: pointer;
       }
-      .lc-undo-btn:hover { background: rgba(255, 255, 255, 0.2); }
+      .lc-undo-btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 8px; font-size: 12px;
+        transition: background-color 120ms ease, transform 160ms var(--ease-press, ease-out); }
+      .lc-undo-btn:active { transform: scale(0.96); }
+      @media (hover: hover) { .lc-undo-btn:hover { background: rgba(255, 255, 255, 0.2); } }
+      .lc-undo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
       /* Spacious Stretched 2-Column Layout */
       .lc-grid {
@@ -803,6 +808,16 @@
         font-weight: 600;
         cursor: default;
       }
+      /* Everyone has played: nothing can move until the next round */
+      .lc-opt-big.ok.locked { background: rgba(255, 255, 255, 0.04); border-color: var(--border-default); color: var(--text-secondary); cursor: help; }
+      .lc-opt-big.locked svg { width: 13px; height: 13px; }
+      /* "frozen" next to "Round N projected": the projection stopped moving at each player's tip-off */
+      .lc-frozen-tag { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; padding: 0 5px; height: 15px; border-radius: 4px;
+        background: rgba(110, 123, 242, 0.14); color: #A5AEFF; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; vertical-align: 1px; }
+      .lc-frozen-tag svg { width: 8px; height: 8px; }
+      /* Locked by SuperCoach (first game started): a quiet tag in the card footer */
+      .lc-glock { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.06);
+        color: var(--text-secondary); font-family: var(--sans); font-size: 10px; font-weight: 600; cursor: help; }
       @media (hover: hover) {
         .lc-opt-big.needs:hover, .lc-opt-big.locks:hover { filter: brightness(1.07); }
       }
@@ -1054,7 +1069,74 @@
     };
   }
 
+  // Mid-round optimise, following SuperCoach's lockout: a player whose first game has started can't be moved,
+  // made captain/VC, or lose the captaincy. Locked players keep their slots; only the unlocked ones are
+  // rearranged around them. Returns null when nothing can move.
+  function solveWithLocks(squadPlayers, lockedBenchIds, isLocked, cur) {
+    const locked = new Set(squadPlayers.filter((p) => isLocked(p)).map((p) => p.id));
+    if (!locked.size) return solveOptimalLineup(squadPlayers, lockedBenchIds);
+    const byId = {};
+    squadPlayers.forEach((p) => { byId[p.id] = p; });
+    const fixedSlots = {};
+    ALL_SLOTS.forEach((s) => { const pid = cur.slots[s.key]; if (pid && locked.has(pid) && byId[pid]) fixedSlots[s.key] = pid; });
+    const placed = new Set(Object.values(fixedSlots));
+    const free = squadPlayers.filter((p) => !placed.has(p.id) && !locked.has(p.id));
+    if (!free.length) return null;
+    const freeStarterSlots = STARTER_SLOTS.filter((s) => !fixedSlots[s.key]);
+    const freeBenchSlots = BENCH_SLOTS.filter((s) => !fixedSlots[s.key]);
+    const fixedStarters = STARTER_SLOTS.filter((s) => fixedSlots[s.key]).map((s) => byId[fixedSlots[s.key]]);
+    const pinned = new Set(Object.keys(lockedBenchIds || {}).filter((id) => lockedBenchIds[id]));
+    const capLocked = cur.captainId && locked.has(cur.captainId) && fixedStarters.some((p) => p.id === cur.captainId) ? cur.captainId : null;
+    const vcLocked = cur.viceCaptainId && locked.has(cur.viceCaptainId) && fixedStarters.some((p) => p.id === cur.viceCaptainId) ? cur.viceCaptainId : null;
+
+    const score = (starters) => {
+      const cap = capLocked ? starters.find((p) => p.id === capLocked)
+        : [...starters].filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj))[0];
+      let total = starters.reduce((t, p) => t + (p.proj || 0), 0);
+      let drop = 0;
+      if (starters.length === 10) {
+        const nonCap = starters.filter((p) => !cap || p.id !== cap.id).sort((a, b) => a.proj - b.proj);
+        drop = nonCap[0] ? nonCap[0].proj : 0;
+        total -= drop;
+      }
+      if (cap) total += cap.proj || 0;
+      return [Math.round(total), drop, starters.reduce((t, p) => t + (p.games || 0), 0)];
+    };
+    const better = (a, b) => { if (!b) return true; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+
+    const cands = free.filter((p) => !pinned.has(p.id)).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
+    const k = Math.min(freeStarterSlots.length, cands.length);
+    let best = null, bestScore = null;
+    const chosen = [];
+    // First try to fill the bench too; if the leftover positions can't all fit, accept a part-filled bench
+    const search = (fullBench) => (function comb(start) {
+      if (chosen.length === k) {
+        const sc = score(fixedStarters.concat(chosen));
+        if (!better(sc, bestScore)) return;
+        const st = matchPlayersToSlots(chosen, freeStarterSlots);
+        if (st.matched < k) return;
+        const ids = new Set(chosen.map((p) => p.id));
+        const rest = free.filter((p) => !ids.has(p.id)).sort((a, b) => ((pinned.has(a.id) ? 0 : 1) - (pinned.has(b.id) ? 0 : 1)) || (b.proj - a.proj));
+        const bm = matchPlayersToSlots(rest, freeBenchSlots);
+        if (fullBench && bm.matched < Math.min(freeBenchSlots.length, rest.length)) return;
+        bestScore = sc;
+        best = { ...fixedSlots, ...st.assignment, ...bm.assignment };
+        return;
+      }
+      for (let i = start; i <= cands.length - (k - chosen.length); i++) { chosen.push(cands[i]); comb(i + 1); chosen.pop(); }
+    })(0);
+    search(true);
+    if (!best) search(false);
+    if (!best) return null;
+    const starters = STARTER_SLOTS.map((s) => byId[best[s.key]]).filter(Boolean);
+    const open = starters.filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
+    const captainId = capLocked || (open[0] ? open[0].id : cur.captainId);
+    const viceCaptainId = vcLocked || (open.find((p) => p.id !== captainId) || {}).id || cur.viceCaptainId;
+    return { slots: best, captainId, viceCaptainId };
+  }
+
   window.SCHOOPS_SOLVER = {
+    solveWithLocks,
     STARTER_SLOTS,
     BENCH_SLOTS,
     solveOptimalLineup,
@@ -1115,7 +1197,8 @@
   function setBanner(text, tone, undoPayload) {
     ui.bannerMsg = { text, tone: tone || "info", undoPayload: undoPayload || null };
     if (ui.bannerTimer) clearTimeout(ui.bannerTimer);
-    ui.bannerTimer = setTimeout(() => { ui.bannerMsg = null; renderCourt(); }, 7000);
+    // Messages with an Undo stay longer, so there's time to change your mind
+    ui.bannerTimer = setTimeout(() => { ui.bannerMsg = null; renderCourt(); }, undoPayload ? 20000 : 7000);
   }
 
   function flashMoved(ids) {
@@ -1255,6 +1338,51 @@
 
   // Projected / Live view. Remembered per browser; defaults to Live once your team's games have started.
   const MODE_KEY = "schoops_court_mode";
+
+  // SuperCoach locks a player at his first tip-off of the round (index.html roundLock)
+  function gameLocked(p) {
+    const RL = window.SCHOOPS.roundLock;
+    return !!(RL && RL.isLocked(p));
+  }
+  // Best lineup reachable right now: only players who haven't played yet can move
+  function solveForNow(frozenSquad, state) {
+    const c = state.court;
+    return solveWithLocks(frozenSquad, c.lockedBenchIds, gameLocked, { slots: c.slots, captainId: c.captainId, viceCaptainId: c.viceCaptainId });
+  }
+  // Cash gen if every player finishes on his "heading for" score: live score so far + projection for games left.
+  // Players not in the live lineup (overflow) keep their projected change.
+  function liveCash(frozenSquad, liveTeam, state) {
+    const { projectPrice, DEFAULT_MAGIC_NUMBER } = window.SchoopsPricing;
+    const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
+    let total = 0;
+    const rows = [];
+    frozenSquad.forEach((p) => {
+      const lp = liveTeam.players[p.id];
+      const cur = state.computedById[p.id] || p;
+      let chg = p.priceChange || 0;
+      if (lp) {
+        const stillToPlay = lp.left + (lp.now && !lp.nowLine ? 1 : 0);
+        const canPlay = (cur.proj || 0) > 0 && !(cur.injuryStatus && String(cur.injuryStatus).toLowerCase().startsWith("out"));
+        const games = lp.played + (canPlay ? stillToPlay : 0);
+        chg = p.isInactive ? 0 : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price;
+      }
+      total += chg;
+      rows.push({ p, chg, was: p.priceChange || 0 });
+    });
+    rows.sort((a, b) => Math.abs(b.chg - b.was) - Math.abs(a.chg - a.was));
+    return { total, movers: rows.slice(0, 3).filter((r) => r.chg !== r.was) };
+  }
+  function cashTip(lc, projected, nLocked) {
+    const { formatMoney, escapeHtml } = window.SCHOOPS;
+    if (!lc) {
+      return `<div class="tip-h">Projected cash gen</div><div class="tip-dim">How much your 15 players' prices are projected to change after this round.${nLocked ? ` Each player's projection is frozen at his first tip-off (${nLocked} so far), so this number stops moving once they've all played.` : ""}</div>`;
+    }
+    const mv = lc.movers.map((r) => `<div>${escapeHtml(r.p.name)}: <span class="${r.chg >= r.was ? "tip-pos" : "tip-neg"}">${formatMoney(r.chg)}</span> <span class="tip-dim">(projected ${formatMoney(r.was)})</span></div>`).join("");
+    return `<div class="tip-h">Cash gen, heading for</div>
+      <div>Heading for <b>${formatMoney(lc.total)}</b> · projected <b>${formatMoney(projected)}</b></div>
+      ${mv ? `<div class="tip-dim" style="margin-top:6px">Biggest differences</div>${mv}` : ""}
+      <div class="tip-dim" style="margin-top:6px">Price change if each player finishes on his "heading for" score: his live score so far plus his projection for the games he has left. Projected = frozen at each player's tip-off.</div>`;
+  }
   function courtMode() {
     const state = window.SCHOOPS.getState();
     const L = window.SchoopsLive;
@@ -1344,13 +1472,13 @@
                 <button type="button" class="lc-act-btn ${isCap ? "on-c" : ""}" data-set-cap="${escapeHtml(player.id)}" title="Set Captain (2×)">C</button>
                 <button type="button" class="lc-act-btn ${isVc ? "on-vc" : ""}" data-set-vc="${escapeHtml(player.id)}" title="Set Vice-Captain">VC</button>
               ` : ""}
-              <button type="button" class="lc-act-btn ${isLocked ? "on-lock" : ""}" data-toggle-lock="${escapeHtml(player.id)}" title="${isLocked ? "Unlock from Bench" : "Pin to Bench"}">${isLocked ? ICON_LOCK_CLOSED : ICON_LOCK_OPEN}</button>
+              <button type="button" class="lc-act-btn ${isLocked ? "on-lock" : ""}" data-toggle-lock="${escapeHtml(player.id)}" title="${isLocked ? "Unpin from the bench" : "Pin to the bench (Optimise won't start him)"}">${isLocked ? ICON_LOCK_CLOSED : ICON_LOCK_OPEN}</button>
               <button type="button" class="lc-act-btn" data-inspect-player="${escapeHtml(player.id)}" title="Open his profile">${ICON_INFO}</button>
               <button type="button" class="lc-act-btn rem-btn" data-remove-squad="${escapeHtml(player.id)}" data-remove-slot="${slotDef.key}" title="Remove from Squad">${ICON_REMOVE}</button>
             </div>
           </div>
           ${lv ? `<div class="lc-fin lc-fin-live"><span class="lc-livepips" aria-label="${lv.total - lv.left} of ${lv.total} games">${lv.pips.map((c) => `<i class="${c}"></i>`).join("")}</span>${lv.now ? (lv.onCourt ? `<span class="lc-now oc"><i></i>On court</span>` : `<span class="lc-now ${lv.onBench ? "bench" : ""}"><i></i>${lv.onBench ? "Bench · " : ""}${escapeHtml(lv.now)}</span>`) : (lv.left ? `${lv.left} to play` : "done")}</div>`
-          : `<div class="lc-fin">BE ${player.be === null ? "—" : player.be} · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></div>`}
+          : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}BE ${player.be === null ? "—" : player.be} · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></div>`}
         </div>
       </div>
     `;
@@ -1422,14 +1550,18 @@
 
     reconcileCourtState(state, squadPlayers);
 
+    // Projected numbers are frozen at each player's first tip-off (see roundLock in index.html)
+    const RL = window.SCHOOPS.roundLock;
+    const frozenSquad = squadPlayers.map((p) => RL.frozen(p));
     const byId = {};
-    squadPlayers.forEach((p) => { byId[p.id] = p; });
+    frozenSquad.forEach((p) => { byId[p.id] = p; });
     const slots = state.court.slots;
     const lockedBenchIds = state.court.lockedBenchIds;
     const evalRes = evaluateLineup(slots, byId, state.court.captainId, state.court.viceCaptainId);
+    const lockedIds = new Set(frozenSquad.filter((p) => gameLocked(p)).map((p) => p.id));
 
-    // Live Optimality Check for Smart Optimise CTA
-    const optimal = solveOptimalLineup(squadPlayers, lockedBenchIds);
+    // Live Optimality Check for Smart Optimise CTA (only players who haven't played can move)
+    const optimal = solveForNow(frozenSquad, state);
     let optGain = 0;
     let lockedOnStarter = false;
     STARTER_SLOTS.forEach((s) => {
@@ -1439,12 +1571,13 @@
       const optEval = evaluateLineup(optimal.slots, byId, optimal.captainId, optimal.viceCaptainId);
       optGain = optEval.totalProj - evalRes.totalProj;
     }
+    const allLocked = lockedIds.size > 0 && frozenSquad.every((p) => lockedIds.has(p.id) || !p.games);
 
     const { escapeHtml } = window.SCHOOPS;
     const squadFull = squadPlayers.length >= SQUAD_SIZE;
     if (headerActions) {
       headerActions.innerHTML = `
-        ${lockCount > 0 ? `<button type="button" class="ghost-btn" id="courtClearLocksBtn">Clear locks (${lockCount})</button>` : ""}
+        ${lockCount > 0 ? `<button type="button" class="ghost-btn" id="courtClearLocksBtn">Clear pins (${lockCount})</button>` : ""}
         <button type="button" class="ghost-btn" id="courtSendPhoneBtn" title="Open your squad on your phone: a QR code and link that carry your squad">${ICON_PHONE}<span class="lc-share-long">Send to phone</span><span class="lc-share-short">Share</span></button>
         <button type="button" class="ghost-btn" id="courtAddPlayerBtn" title="Add players to your squad one by one">${ICON_PLUS}<span>Add players</span></button>
         <button type="button" class="${squadFull ? "ghost-btn" : "lc-import-btn"}" id="courtImportBtn" title="Import your squad: a screenshot of your SuperCoach team, or a list of names">${ICON_UPLOAD}<span>Import team</span></button>
@@ -1453,8 +1586,10 @@
 
     // The Optimise call to action lives in the hero bar, big and green whenever points are being left out
     let optBtnHtml;
-    if (optGain > 0) {
-      optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="Apply the best legal lineup: best 9 of 10 starters + 2× captain">${ICON_BOLT}<span>Optimise lineup</span><span class="gain">+${optGain} pts</span></button>`;
+    if (allLocked) {
+      optBtnHtml = `<span class="lc-opt-big ok locked" role="status" title="Every player in your squad has played a game this round, so SuperCoach has locked your lineup. Optimise comes back when the next round opens.">${ICON_LOCK_CLOSED}<span>Lineup locked</span></span>`;
+    } else if (optGain > 0) {
+      optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="${lockedIds.size ? `Rearrange the ${frozenSquad.length - lockedIds.size} players who haven't played yet. Players whose first game has started are locked by SuperCoach and stay put.` : "Apply the best legal lineup: best 9 of 10 starters + 2× captain"}">${ICON_BOLT}<span>${lockedIds.size ? "Optimise unlocked" : "Optimise lineup"}</span><span class="gain">+${optGain} pts</span></button>`;
     } else if (lockedOnStarter) {
       optBtnHtml = `<button type="button" class="lc-opt-big locks" id="courtOptimiseBtn" title="Move bench-locked players to the bench and re-optimise">${ICON_BOLT}<span>Apply bench locks</span></button>`;
     } else {
@@ -1477,13 +1612,13 @@
     const overflow = squadPlayers.filter((p) => !assignedSet.has(p.id));
     const cm = courtMode();
     const liveTeam = cm.mode === "live" ? cm.team : null;
-    const ctx = { slots, byId, lockedBenchIds, evalRes, compact: state.density === "compact", suggestFor, live: liveTeam };
+    const ctx = { slots, byId, lockedBenchIds, evalRes, compact: state.density === "compact", suggestFor, live: liveTeam, lockedIds };
     const card = (key) => renderTile(SLOT_BY_KEY[key], slots[key] ? byId[slots[key]] : null, ctx);
 
     let msgHtml = "";
     if (ui.bannerMsg) {
       const undoHtml = ui.bannerMsg.undoPayload
-        ? `<button type="button" class="lc-undo-btn" id="lcUndoRemoveBtn">Undo</button>`
+        ? `<button type="button" class="lc-undo-btn" id="lcUndoRemoveBtn">${ICON_UNDO}<span>Undo</span></button>`
         : "";
       msgHtml = `<span class="lc-banner ${ui.bannerMsg.tone}" role="status"><span>${escapeHtml(ui.bannerMsg.text)}</span>${undoHtml}</span>`;
     } else if (ui.selectedSource) {
@@ -1491,7 +1626,7 @@
     }
 
     const squadValue = squadPlayers.reduce((s, p) => s + p.price, 0);
-    const squadCash = squadPlayers.reduce((s, p) => s + (p.priceChange || 0), 0);
+    const squadCash = frozenSquad.reduce((s, p) => s + (p.priceChange || 0), 0);
     const pips = Array.from({ length: SQUAD_SIZE }, (_, i) => `<span class="lc-pip ${i < squadPlayers.length ? "on" : ""}"></span>`).join("");
 
     root.innerHTML = `
@@ -1502,16 +1637,21 @@
               <button type="button" class="${liveTeam ? "" : "on"}" data-court-mode="proj" aria-pressed="${!liveTeam}">Projected</button>
               <button type="button" class="${liveTeam ? "on live" : ""}" data-court-mode="live" aria-pressed="${!!liveTeam}"><i></i>Live</button>
             </div>` : ""}
-            <span class="lc-hero-label">Round ${state.round} ${liveTeam ? "so far" : "projected"}</span>
+            <span class="lc-hero-label" ${!liveTeam && lockedIds.size ? `data-tip="${escapeHtml(`<div class="tip-h">Projected, frozen at tip-off</div><div class="tip-dim">Each player's projection is frozen when his first game of the round starts (${lockedIds.size} of ${frozenSquad.length} so far), so this is what we expected before they played. The Live tab compares the real scores with it.</div>`)}"` : ""}>Round ${state.round} ${liveTeam ? "so far" : "projected"}${!liveTeam && lockedIds.size ? ` <span class="lc-frozen-tag">${ICON_LOCK_CLOSED}frozen</span>` : ""}</span>
             <span class="lc-hero-big ${liveTeam ? "live" : ""}">${(liveTeam ? liveTeam.soFar : evalRes.totalProj).toLocaleString()}<small>pts</small></span>
           </div>
           ${(() => {
             // Five fixed slots in both views: cash gen and squad stay put, the middle three swap meaning
             const slot = (label, value, sub, extra = "") => `<div class="lc-hstat ${extra}"><span class="lc-hero-label">${label}</span><span class="lc-hv">${value}</span><span class="lc-hsub">${sub}</span></div>`;
-            const cash = `<div class="lc-hstat lc-hstat-cash ${squadCash > 0 ? "pos" : squadCash < 0 ? "neg" : ""}">
-              <span class="lc-hero-label">Projected cash gen</span>
-              <span class="lc-hv mono">${window.SCHOOPS.formatMoney(squadCash)}</span>
-              <span class="lc-hsub">all 15 players this round</span></div>`;
+            const lc = liveTeam ? liveCash(frozenSquad, liveTeam, state) : null;
+            const cashV = lc ? lc.total : squadCash;
+            const cashSub = lc
+              ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs projected ${window.SCHOOPS.formatMoney(squadCash)}`
+              : (lockedIds.size ? (lockedIds.size >= frozenSquad.length ? "all 15 · frozen at tip-off" : `all 15 · ${lockedIds.size} of ${frozenSquad.length} frozen at tip-off`) : "all 15 players this round");
+            const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size))}">
+              <span class="lc-hero-label">${lc ? "Cash gen, heading for" : "Projected cash gen"}</span>
+              <span class="lc-hv mono">${window.SCHOOPS.formatMoney(cashV)}</span>
+              <span class="lc-hsub">${cashSub}</span></div>`;
             const squadSlot = `<div class="lc-hstat lc-hero-squad">
               <span class="lc-hero-label">Squad ${squadPlayers.length}/${SQUAD_SIZE}</span>
               <span class="lc-hv mono">$${(squadValue / 1000000).toFixed(2)}M</span>
@@ -1579,11 +1719,18 @@
     squadPlayers.forEach((p) => { byId[p.id] = p; });
     ui.selectedSource = null;
 
+    const RL = window.SCHOOPS.roundLock;
+    const frozenSquad = squadPlayers.map((p) => RL.frozen(p));
+    frozenSquad.forEach((p) => { byId[p.id] = p; });
     const before = evaluateLineup(state.court.slots, byId, state.court.captainId, state.court.viceCaptainId);
-    const solved = solveOptimalLineup(squadPlayers, state.court.lockedBenchIds);
-    if (!solved) { setBanner("Add players to Squad first.", "neg"); renderCourt(); return; }
+    const solved = solveForNow(frozenSquad, state);
+    if (!solved) {
+      setBanner(squadPlayers.length ? "Everyone who could move has already played, so SuperCoach has locked your lineup." : "Add players to Squad first.", "neg");
+      renderCourt(); return;
+    }
 
     const prev = { ...state.court.slots };
+    const undo = { type: "lineup", slots: prev, captainId: state.court.captainId, viceCaptainId: state.court.viceCaptainId };
     const moved = [];
     ALL_SLOTS.forEach((s) => { if (solved.slots[s.key] && solved.slots[s.key] !== prev[s.key]) moved.push(solved.slots[s.key]); });
     if (solved.captainId && solved.captainId !== state.court.captainId) moved.push(solved.captainId);
@@ -1599,9 +1746,11 @@
     const locks = Object.keys(state.court.lockedBenchIds).filter((k) => state.court.lockedBenchIds[k]).length;
     const suffix = locks ? ` · ${locks} lock${locks > 1 ? "s" : ""}` : "";
 
-    if (diff > 0) setBanner(`Optimised: +${diff} pts (${before.totalProj} → ${after.totalProj})${suffix}`, "pos");
+    const nLocked = frozenSquad.filter((p) => gameLocked(p)).length;
+    const lockNote = nLocked ? ` · ${nLocked} locked player${nLocked > 1 ? "s" : ""} kept in place` : "";
+    if (diff > 0) setBanner(`Optimised: +${diff} pts (${before.totalProj} → ${after.totalProj})${suffix}${lockNote}`, "pos", moved.length ? undo : null);
     else if (diff === 0) setBanner(`Lineup already optimal (${after.totalProj} pts)${suffix}`, "pos");
-    else setBanner(`Applied locks: ${after.totalProj} pts (${diff} vs unlocked)${suffix}`, "warn");
+    else setBanner(`Applied locks: ${after.totalProj} pts (${diff} vs unlocked)${suffix}`, "warn", moved.length ? undo : null);
     renderCourt();
   }
 
@@ -1613,7 +1762,7 @@
     if (e.target.closest("#courtClearLocksBtn")) {
       window.SCHOOPS.getState().court.lockedBenchIds = {};
       window.SCHOOPS.savePrefs();
-      setBanner("Cleared bench locks", "info");
+      setBanner("Cleared bench pins", "info");
       renderCourt();
       return;
     }
@@ -1673,6 +1822,17 @@
     // Undo Remove from Squad
     if (e.target.closest("#lcUndoRemoveBtn")) {
       const undo = ui.bannerMsg && ui.bannerMsg.undoPayload;
+      if (undo && undo.type === "lineup") {
+        const moved = Object.keys(undo.slots).filter((k) => undo.slots[k] !== state.court.slots[k]).map((k) => undo.slots[k]).filter(Boolean);
+        state.court.slots = { ...undo.slots };
+        state.court.captainId = undo.captainId;
+        state.court.viceCaptainId = undo.viceCaptainId;
+        flashMoved(moved);
+        setBanner("Lineup put back the way it was.", "info");
+        window.SCHOOPS.savePrefs();
+        window.SCHOOPS.render();
+        return;
+      }
       if (undo && undo.playerId) {
         state.squadIds[undo.playerId] = true;
         if (undo.slotKey && !state.court.slots[undo.slotKey]) {
@@ -1748,10 +1908,10 @@
       const pid = lockBtn.dataset.toggleLock;
       if (state.court.lockedBenchIds[pid]) {
         delete state.court.lockedBenchIds[pid];
-        setBanner(`Unlocked ${byId[pid] ? byId[pid].name : "player"}`, "info");
+        setBanner(`Unpinned ${byId[pid] ? byId[pid].name : "player"} from the bench`, "info");
       } else {
         state.court.lockedBenchIds[pid] = true;
-        setBanner(`Locked ${byId[pid] ? byId[pid].name : "player"} to Bench`, "warn");
+        setBanner(`Pinned ${byId[pid] ? byId[pid].name : "player"} to the bench`, "warn");
       }
       window.SCHOOPS.savePrefs();
       renderCourt();
