@@ -84,9 +84,20 @@ jobs:
           # model/ too: when a round finishes the scraper refits the projection model (model/projection_params.json).
           # Leaving it unstaged made "git pull --rebase" refuse and the Round 7 rollover never published (30 Nov).
           git add supercoach_data.json history/ model/
-          git diff --staged --quiet || (git commit -m "chore: SuperCoach data refresh" && git pull --rebase --autostash && git push)
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: SuperCoach data refresh"
+          # --autostash: any other file the scraper touched can never block the save again.
+          # Retry: a push can race with another commit landing on main at the same moment.
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "Save attempt $i failed; retrying in $((i * 15))s"; sleep $((i * 15))
+          done
+          exit 1
 
-      - name: Rollover safety net (fails, and GitHub emails you, if a finished round hasn't moved on)
+      - name: Rollover + publish safety net (fails, and GitHub emails you, if the live site is behind)
+        if: always() && steps.mode.outcome == 'success'
+        env:
+          CHECK_PUBLISHED: "1"
         run: python scripts/check_rollover.py
 
       - name: Setup Node (Trade Advisor replay for the private scorecard)
