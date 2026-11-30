@@ -310,3 +310,10 @@ Owner's answers:
   (projected, or live score / on court / bench / done / out like the Live page; "not counting" marked), chance you win
   (capped 1-99% until it's over), games left per side not counting players who are out (hover: who and how many games),
   "players who decide it" as one quiet line. Phones: Your team / Opponent switch instead of one long list.
+- H2H opponent lineups stay editable all round (owner: opponents can still change players who haven't played; the
+  screenshot only shows the lineup at that moment): captain / vice-captain dropdowns + "Edit starters / bench".
+- **Next (agreed order):** advisor lab (hundreds of test squads replayed every round, worst calls explained; launch bar:
+  3 real rounds, top trade helps 70%+, beats holding on average, no illegal trades, chance honest within 10%; aim late
+  December) -> season trade planner -> late-out alerts -> round recap + share image -> player page + compare ->
+  independent mode -> light mode. Pending from the owner: the pre-game website-list screenshot of their opponent, as a
+  file, for the import tests. Round 7 ends Dec 14: first fully real replay + refits then.

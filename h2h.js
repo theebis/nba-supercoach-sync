@@ -163,6 +163,12 @@
         ${sideTop(l.oppName || "Opponent", them, "them")}
       </div>
       ${!over && watch ? `<div class="hh-watch">Players who decide it: ${watch}</div>` : ""}
+      <div class="hh-capedit">
+        <span>Their lineup can still change for players who haven't played yet:</span>
+        <label>C <select data-hh-cap="${esc(l.id)}" aria-label="${esc(l.oppName || "Opponent")}'s captain">${them.ev.starters.map((p) => `<option value="${esc(p.id)}" ${them.captain && them.captain.id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+        <label>VC <select data-hh-vc="${esc(l.id)}" aria-label="${esc(l.oppName || "Opponent")}'s vice-captain">${them.ev.starters.map((p) => `<option value="${esc(p.id)}" ${them.vice && them.vice.id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+        <button type="button" class="linklike" data-hh-lineup="${esc(l.id)}">Edit starters / bench</button>
+      </div>
       <div class="hh-sidesw" role="tablist" aria-label="Which team to show">
         <button type="button" role="tab" aria-selected="${l.side !== "them"}" class="${l.side !== "them" ? "on" : ""}" data-hh-side="${esc(l.id)}:me">Your team</button>
         <button type="button" role="tab" aria-selected="${l.side === "them"}" class="${l.side === "them" ? "on" : ""}" data-hh-side="${esc(l.id)}:them">${esc(l.oppName || "Opponent")}</button>
@@ -227,6 +233,15 @@
   function onChange(e) {
     const ln = e.target.closest && e.target.closest("[data-hh-lname]");
     if (ln) { const l = find(ln.dataset.hhLname); if (l) { l.name = ln.value.trim() || l.name; save(); S().render(); } return; }
+    const cp = e.target.closest && e.target.closest("[data-hh-cap], [data-hh-vc]");
+    if (cp) {
+      const l = find(cp.dataset.hhCap || cp.dataset.hhVc);
+      if (l && l.opp) {
+        if (cp.dataset.hhCap) { l.opp.c = cp.value; if (l.opp.v === cp.value) l.opp.v = null; } else { l.opp.v = cp.value; if (l.opp.c === cp.value) l.opp.c = null; }
+        save(); S().render();
+      }
+      return;
+    }
     const on = e.target.closest && e.target.closest("[data-hh-oname]");
     if (on) { const l = find(on.dataset.hhOname); if (l) { l.oppName = on.value.trim() || l.oppName; save(); S().render(); } }
   }
@@ -278,6 +293,9 @@
       .hh-pl { font-size: 10.5px; color: var(--text-tertiary); }
       .hh-bar { width: 90px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 4px; }
       .hh-bar i { display: block; height: 100%; background: currentColor; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
+      .hh-capedit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 4px 12px; font-size: 12px; color: var(--text-tertiary); }
+      .hh-capedit label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-weight: 600; }
+      .hh-capedit select { height: 28px; max-width: 170px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font: 12.5px var(--sans); }
       .hh-watch { margin: 0 4px 10px; font-size: 12px; color: var(--text-tertiary); text-wrap: pretty; }
       .hh-watch .linklike { color: var(--text-secondary); }
       .hh-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
