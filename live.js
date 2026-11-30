@@ -1026,6 +1026,21 @@
       window.SCHOOPS.setActiveNav("live");
       setTimeout(() => { const el = document.querySelector(".lv-gc"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80);
     },
+    // Many players at once (Rivals table): one pass over the box scores instead of one per player
+    players(ids) {
+      const state = window.SCHOOPS.getState();
+      if (!live.games.length) return null;
+      const { perPlayer } = compute(state);
+      const out = {};
+      (ids || []).forEach((id) => {
+        const p = state.computedById[id];
+        if (!p) return;
+        const s = playerStatus(p, perPlayer);
+        out[id] = { sc: s.sc, finish: s.finish, played: s.played, total: s.total, left: s.left, now: !!s.now,
+          inGame: !!(s.nowLine && !s.nowLine.row.dnp), onCourt: s.onCourt };
+      });
+      return out;
+    },
     player(id) {
       const state = window.SCHOOPS.getState();
       const p = state.computedById[id];

@@ -21,7 +21,8 @@ const HAR_DIR = resolve(OUT, "har");
 const EXTERNAL = /^https:\/\/(?!localhost)[^/]*(espn|espncdn|jsdelivr|googleapis|gstatic|nba)\.(com|net)\//;
 
 // Third-party noise that can't work from localhost (Cloudflare analytics beacon on GitHub Pages)
-const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/];
+// Player photos ESPN/NBA don't have (new signings) fall back to initials on the page, so a missing headshot isn't an error
+const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /headshots\//];
 const ignored = (text) => IGNORE.some((re) => re.test(text));
 
 const VIEWPORTS = {
@@ -88,6 +89,20 @@ const VIEWS = {
     const tile = page.locator("#courtViewRoot .lc-tile[data-slot-key]:not(.is-empty)").first();
     await tile.click();
     await page.waitForTimeout(450);
+  },
+  // My Squad -> Rivals: two friends' teams in the mini-league + the head-to-head
+  rivals: async (page) => {
+    await openNav(page, "court");
+    await page.evaluate(() => {
+      const st = window.SCHOOPS.getState();
+      const all = Object.values(st.computedById).filter((p) => !p.isInactive && p.games > 0).sort((a, b) => b.proj - a.proj);
+      try { localStorage.removeItem("schoops_rivals_v1"); } catch (e) {}
+      window.SchoopsRivals.add({ name: "Dan", ids: [...all.slice(2, 6), ...all.slice(30, 41)].map((p) => p.id) });
+      window.SchoopsRivals.add({ name: "Sam", ids: [...all.slice(0, 3), ...all.slice(60, 72)].map((p) => p.id) });
+    });
+    // Give the live scores (ESPN) time to arrive, so the table shows "so far -> heading for" when games have started
+    await page.waitForFunction(() => window.SchoopsLive && window.SchoopsLive.ready && window.SchoopsLive.ready(), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(1200);
   },
   // Send to phone: QR code dialog from My Squad
   "court-share": async (page) => {

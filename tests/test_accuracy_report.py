@@ -39,3 +39,13 @@ def test_scorecard_flags_overconfident_advisor():
 
 def test_no_scorecard_without_locks():
     assert ar.scorecard(5, {"players": [{"id": "1", "games": 3}] * 60}, None, None) == []
+
+
+def test_independent_drift_runs_on_real_history():
+    import json
+    snaps = {}
+    for r in range(1, 6):
+        with open(os.path.join(ROOT, "history", f"round_{r}.json"), encoding="utf-8") as f:
+            snaps[r] = {p["id"]: p for p in json.load(f)["players"]}
+    n, med, within, dok = ar.independent_drift(snaps, 5, 2)
+    assert n > 400 and med < 300000 and dok > 0.8

@@ -11,7 +11,8 @@ const PORT = 8798;
 const BASE = process.env.SCHOOPS_URL || `http://localhost:${PORT}/`;
 const UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0";
 const UA_PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
-const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/];
+// Missing player photos (new signings) fall back to initials, so they aren't errors
+const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/, /headshots\//];
 const SQUAD = ["Brayden Burries", "Devin Booker", "Cedric Coward", "Darryn Peterson", "Nikola Jokic", "Franz Wagner", "Yaxel Lendeborg",
   "Victor Wembanyama", "Karl-Anthony Towns", "Taylor Hendricks", "Darius Acuff Jr.", "Tyrese Proctor", "Mo Bamba", "Sidy Cissoko", "Cameron Boozer"];
 
@@ -39,7 +40,7 @@ async function suite(label, ctxOpts) {
   const page = await (await browser.newContext(ctxOpts)).newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()))) errors.push(m.text()); });
+  page.on("console", (m) => { const where = (m.location() || {}).url || ""; if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()) || re.test(where))) errors.push(m.text()); });
   await page.goto(BASE);
   await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
   const isPhone = (ctxOpts.viewport.width < 760);
@@ -150,6 +151,28 @@ async function suite(label, ctxOpts) {
     const now = await p.evaluate(() => window.SCHOOPS.getState().court.captainId);
     expect(now === other, "captain did not change");
     await makeCap(was);
+  });
+
+  await run("My Squad: Rivals ranks you against friends and opens a head-to-head", page, async (p) => {
+    await nav(p, "court");
+    // Two test rivals (the stored list is cleared first so the test starts the same every time)
+    await p.evaluate(() => {
+      const st = window.SCHOOPS.getState();
+      const all = Object.values(st.computedById).filter((x) => !x.isInactive && x.games > 0).sort((a, b) => b.proj - a.proj);
+      localStorage.setItem("schoops_rivals_v1", "[]");
+      window.SchoopsRivals.add({ name: "Dan", ids: all.slice(20, 35).map((x) => x.id) });
+      window.SchoopsRivals.add({ name: "Sam", ids: all.slice(40, 55).map((x) => x.id) });
+    });
+    await p.waitForTimeout(300);
+    expect(await p.locator(".rv-table tbody tr").count() === 3, "table should list You + 2 rivals");
+    await p.locator("[data-rv-open]").filter({ hasText: "Dan" }).click(); await p.waitForTimeout(250);
+    expect((await p.locator(".rv-name").inputValue()) === "Dan", "clicking Dan didn't open his head-to-head");
+    const sel = p.locator("[data-rv-cap]");
+    const other = await sel.evaluate((s) => s.options[s.options.length - 1].value);
+    await sel.selectOption(other); await p.waitForTimeout(250);
+    expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
+    await p.locator('[data-rv-view="team"]').click(); await p.waitForTimeout(250);
+    expect(await p.locator(".lc-hero").count() === 1, "My team didn't come back");
   });
 
   await run("My Squad: Send to phone shows a QR code, and the link loads the squad on another device", page, async (p) => {

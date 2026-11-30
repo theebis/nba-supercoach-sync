@@ -94,6 +94,39 @@ def round_stats(snap, rnd=None, hist=None, params=None):
     }
 
 
+def independent_drift(snaps, upto, start):
+    """Plan B check: if SuperCoach had stopped after Round `start`, how far off would our own prices be by the end
+    of Round `upto`? Prices rolled forward with our formula from the last SuperCoach price + real scores.
+    Returns (players, median miss, share within $100K, direction right) or None."""
+    if start not in snaps or upto not in snaps or start > upto:
+        return None
+    misses, dir_ok = [], []
+    for pid, p0 in snaps[start].items():
+        if p0.get("price_after") is None:
+            continue
+        price = p0["price"] - (p0.get("actual_price_change") or 0)  # price during round `start`
+        begin = price
+        prev_pts, prev_g, ok = 0, None, True
+        for r in range(start, upto + 1):
+            p = snaps[r].get(pid)
+            if not p or "games_played" not in p:
+                ok = False
+                break
+            if r == start:
+                prev_pts, prev_g = p.get("r_minus_1") or 0, p.get("r_minus_1_games")
+            price = project_price(price, prev_pts, prev_g, p["actual_points"], p["games_played"])
+            prev_pts, prev_g = p["actual_points"], p["games_played"]
+        real = (snaps[upto].get(pid) or {}).get("price_after")
+        if not ok or real is None:
+            continue
+        misses.append(abs(price - real))
+        if abs(real - begin) >= 100000:
+            dir_ok.append((price - begin > 0) == (real - begin > 0))
+    if len(misses) < 50:
+        return None
+    return len(misses), st.median(misses), sum(m <= 100000 for m in misses) / len(misses), (sum(dir_ok) / len(dir_ok) if dir_ok else None)
+
+
 def load_advisor(rnd):
     """Trade Advisor replay results for a round (scripts/advisor_backtest.mjs), kept in the private repo."""
     d = os.environ.get("SCHOOPS_ADVISOR_DIR") or os.path.join(ROOT, ".private")
@@ -273,6 +306,26 @@ def main(out_path):
     # Newest round's scorecard first: what we got right, what we got wrong, what to try next
     for card in reversed(cards):
         lines += card
+    # Plan B: how well the site would run on its own numbers if SuperCoach stopped
+    finished = [r for r, _ in rows]
+    if finished:
+        snaps = {}
+        for r in range(1, finished[-1] + 1):
+            try:
+                with open(os.path.join(HISTORY, f"round_{r}.json"), encoding="utf-8") as f:
+                    snaps[r] = {p["id"]: p for p in json.load(f)["players"]}
+            except Exception:
+                pass
+        last = finished[-1]
+        drift = [(lbl, independent_drift(snaps, last, st_r)) for lbl, st_r in (("4 rounds ago", max(1, last - 3)), ("at the start of the season", 1))]
+        drift = [(lbl, d) for lbl, d in drift if d]
+        if drift:
+            lines += ["## Plan B: if SuperCoach stopped", "",
+                      "Prices rolled forward with our own formula and the real scores, from the last SuperCoach price, compared with SuperCoach's real prices now.", ""]
+            for lbl, (n, med, within, dok) in drift:
+                lines.append(f"- **Stopped {lbl}:** median {money(med).lstrip('+')} off after Round {last}, {pct(within)} within $100K"
+                             + (f", rise/fall right {pct(dok)}" if dok is not None else "") + f" ({n} players).")
+            lines += ["", "Scores and projections don't depend on SuperCoach (ESPN box scores + our model); ownership % would be lost.", ""]
     if model_info and model_info.get("honest_test"):
         lines += [
             "## SCHOOPS projections vs SuperCoach's (honest test)",

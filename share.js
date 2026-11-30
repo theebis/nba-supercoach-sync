@@ -177,9 +177,9 @@
     const have = S.getSquadPlayers().length;
     showDialog(`
       <div class="sh-head">
-        <div><div class="sh-title" id="shTitle">Load this squad?</div>
+        <div><div class="sh-title" id="shTitle">Open this squad?</div>
         <div class="sh-sub">${found.length} player${found.length === 1 ? "" : "s"}${cap ? ` · Captain ${S.escapeHtml(cap.name)}` : ""}.
-        ${have ? `This replaces the ${have} player${have === 1 ? "" : "s"} saved on this device.` : "It'll be saved on this device."}</div></div>
+        ${have ? `Load it as your squad (replaces the ${have} player${have === 1 ? "" : "s"} saved here), or keep it as a rival to race against.` : "It'll be saved on this device."}</div></div>
         <button type="button" class="sh-x" data-sh-close aria-label="Close">✕</button>
       </div>
       <div class="sh-body">
@@ -187,7 +187,8 @@
         <div class="sh-meta">${found.slice(0, 4).map((p) => S.escapeHtml(p.name.split(" ").slice(-1)[0])).join(", ")}${found.length > 4 ? ` and ${found.length - 4} more` : ""}</div>
         <div class="sh-actions">
           <button type="button" class="sh-btn" data-sh-close>Not now</button>
-          <button type="button" class="sh-btn main" data-sh-load data-sh-focus>Load squad</button>
+          ${window.SchoopsRivals ? `<button type="button" class="sh-btn" data-sh-rival>Add as rival</button>` : ""}
+          <button type="button" class="sh-btn main" data-sh-load data-sh-focus>Load as my squad</button>
         </div>
       </div>`);
   }
@@ -225,6 +226,15 @@
       return;
     }
     if (e.target.closest("[data-sh-load]")) { applyImport(); return; }
+    // A friend's link: keep it as a rival instead of replacing your squad (rivals.js)
+    if (e.target.closest("[data-sh-rival]") && pendingImport && window.SchoopsRivals) {
+      const imp = pendingImport;
+      pendingImport = null;
+      close();
+      clearHash();
+      window.SchoopsRivals.add({ ids: imp.ids, c: imp.c, v: imp.v });
+      return;
+    }
     const copy = e.target.closest("[data-sh-copy]");
     if (copy) {
       const input = document.getElementById("shLinkInput");
