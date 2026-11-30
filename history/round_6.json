@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-11-30T18:19:55.862033+00:00",
+  "lastUpdated": "2026-11-30T21:33:57.297522+00:00",
   "injurySource": null,
   "team_schedule": {
     "ATL": {
@@ -926,6 +926,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png",
       "status": "watchlist",
       "trend": [
@@ -1006,6 +1007,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
       "status": "watchlist",
       "trend": [
@@ -1086,6 +1088,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431941.png",
       "status": "watchlist",
       "trend": [
@@ -1166,6 +1169,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png",
       "status": "watchlist",
       "trend": [
@@ -1246,6 +1250,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106262.png",
       "status": "watchlist",
       "trend": [
@@ -1326,6 +1331,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png",
       "status": "watchlist",
       "trend": [
@@ -1406,6 +1412,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4585618.png",
       "status": "watchlist",
       "trend": [
@@ -1486,6 +1493,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712863.png",
       "status": "watchlist",
       "trend": [
@@ -1566,6 +1574,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png",
       "status": "watchlist",
       "trend": [
@@ -1647,6 +1656,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
       "status": "watchlist",
       "trend": [
@@ -1727,6 +1737,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4280151.png",
       "status": "watchlist",
       "trend": [
@@ -1807,6 +1818,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3146557.png",
       "status": "watchlist",
       "trend": [
@@ -1887,6 +1899,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2490149.png",
       "status": "watchlist",
       "trend": [
@@ -1967,6 +1980,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433629.png",
       "status": "watchlist",
       "trend": [
@@ -2047,6 +2061,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873201.png",
       "status": "watchlist",
       "trend": [
@@ -2127,6 +2142,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png",
       "status": "watchlist",
       "trend": [
@@ -2207,6 +2223,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105571.png",
       "status": "watchlist",
       "trend": [
@@ -2287,6 +2304,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397183.png",
       "status": "watchlist",
       "trend": [
@@ -2367,6 +2385,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431714.png",
       "status": "watchlist",
       "trend": [
@@ -2447,6 +2466,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105626.png",
       "status": "watchlist",
       "trend": [
@@ -2528,6 +2548,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png",
       "status": "watchlist",
       "trend": [
@@ -2609,6 +2630,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712896.png",
       "status": "watchlist",
       "trend": [
@@ -2690,6 +2712,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175643.png",
       "status": "watchlist",
       "trend": [
@@ -2771,6 +2794,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702177.png",
       "status": "watchlist",
       "trend": [
@@ -2852,6 +2876,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870564.png",
       "status": "watchlist",
       "trend": [
@@ -2933,6 +2958,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174655.png",
       "status": "watchlist",
       "trend": [
@@ -3014,6 +3040,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907823.png",
       "status": "watchlist",
       "trend": [
@@ -3095,6 +3122,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4687718.png",
       "status": "watchlist",
       "trend": [
@@ -3176,6 +3204,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702670.png",
       "status": "watchlist",
       "trend": [
@@ -3257,6 +3286,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278104.png",
       "status": "watchlist",
       "trend": [
@@ -3338,6 +3368,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037873.png",
       "status": "watchlist",
       "trend": [
@@ -3419,6 +3450,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
       "status": "watchlist",
       "trend": [
@@ -3500,6 +3532,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5242502.png",
       "status": "watchlist",
       "trend": [
@@ -3581,6 +3614,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png",
       "status": "watchlist",
       "trend": [
@@ -3662,6 +3696,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279130.png",
       "status": "watchlist",
       "trend": [
@@ -3743,6 +3778,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3150844.png",
       "status": "watchlist",
       "trend": [
@@ -3824,6 +3860,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107173.png",
       "status": "watchlist",
       "trend": [
@@ -3905,6 +3942,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -3985,6 +4023,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3195.png",
       "status": "watchlist",
       "trend": [
@@ -4065,6 +4104,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4837238.png",
       "status": "watchlist",
       "trend": [
@@ -4145,6 +4185,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277951.png",
       "status": "watchlist",
       "trend": [
@@ -4225,6 +4266,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
       "status": "watchlist",
       "trend": [
@@ -4305,6 +4347,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175647.png",
       "status": "watchlist",
       "trend": [
@@ -4385,6 +4428,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397251.png",
       "status": "watchlist",
       "trend": [
@@ -4465,6 +4509,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065804.png",
       "status": "watchlist",
       "trend": [
@@ -4545,6 +4590,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106283.png",
       "status": "watchlist",
       "trend": [
@@ -4625,6 +4671,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png",
       "status": "watchlist",
       "trend": [
@@ -4705,6 +4752,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
       "status": "watchlist",
       "trend": [
@@ -4785,6 +4833,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
       "status": "watchlist",
       "trend": [
@@ -4865,6 +4914,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593841.png",
       "status": "watchlist",
       "trend": [
@@ -4945,6 +4995,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
       "status": "watchlist",
       "trend": [
@@ -5025,6 +5076,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106272.png",
       "status": "watchlist",
       "trend": [
@@ -5105,6 +5157,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png",
       "status": "watchlist",
       "trend": [
@@ -5185,6 +5238,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png",
       "status": "watchlist",
       "trend": [
@@ -5265,6 +5319,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702745.png",
       "status": "watchlist",
       "trend": [
@@ -5345,6 +5400,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5176517.png",
       "status": "watchlist",
       "trend": [
@@ -5426,6 +5482,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3135045.png",
       "status": "watchlist",
       "trend": [
@@ -5507,6 +5564,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5060701.png",
       "status": "watchlist",
       "trend": [
@@ -5588,6 +5646,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684269.png",
       "status": "watchlist",
       "trend": [
@@ -5669,6 +5728,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2578239.png",
       "status": "watchlist",
       "trend": [
@@ -5750,6 +5810,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png",
       "status": "watchlist",
       "trend": [
@@ -5831,6 +5892,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2578185.png",
       "status": "watchlist",
       "trend": [
@@ -5911,6 +5973,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701225.png",
       "status": "watchlist",
       "trend": [
@@ -5992,6 +6055,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4602025.png",
       "status": "watchlist",
       "trend": [
@@ -6073,6 +6137,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576060.png",
       "status": "watchlist",
       "trend": [
@@ -6154,6 +6219,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
       "status": "watchlist",
       "trend": [
@@ -6235,6 +6301,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5239590.png",
       "status": "watchlist",
       "trend": [
@@ -6316,6 +6383,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png",
       "status": "watchlist",
       "trend": [
@@ -6397,6 +6465,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2583632.png",
       "status": "watchlist",
       "trend": [
@@ -6478,6 +6547,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png",
       "status": "watchlist",
       "trend": [
@@ -6559,6 +6629,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5211176.png",
       "status": "watchlist",
       "trend": [
@@ -6640,6 +6711,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png",
       "status": "watchlist",
       "trend": [
@@ -6721,6 +6793,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5281370.png",
       "status": "watchlist",
       "trend": [
@@ -6802,6 +6875,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395651.png",
       "status": "watchlist",
       "trend": [
@@ -6883,6 +6957,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066218.png",
       "status": "watchlist",
       "trend": [
@@ -6964,6 +7039,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105555.png",
       "status": "watchlist",
       "trend": [
@@ -7045,6 +7121,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png",
       "status": "watchlist",
       "trend": [
@@ -7126,6 +7203,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278067.png",
       "status": "watchlist",
       "trend": [
@@ -7207,6 +7285,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066650.png",
       "status": "watchlist",
       "trend": [
@@ -7288,6 +7367,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684275.png",
       "status": "watchlist",
       "trend": [
@@ -7369,6 +7449,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5242496.png",
       "status": "watchlist",
       "trend": [
@@ -7450,6 +7531,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
       "status": "watchlist",
       "trend": [
@@ -7531,6 +7613,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395626.png",
       "status": "watchlist",
       "trend": [
@@ -7612,6 +7695,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "trend": [
@@ -7693,6 +7777,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432822.png",
       "status": "watchlist",
       "trend": [
@@ -7774,6 +7859,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
       "status": "watchlist",
       "trend": [
@@ -7855,6 +7941,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898010.png",
       "status": "watchlist",
       "trend": [
@@ -7936,6 +8023,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397189.png",
       "status": "watchlist",
       "trend": [
@@ -8017,6 +8105,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4848625.png",
       "status": "watchlist",
       "trend": [
@@ -8098,6 +8187,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431687.png",
       "status": "watchlist",
       "trend": [
@@ -8179,6 +8269,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5095151.png",
       "status": "watchlist",
       "trend": [
@@ -8260,6 +8351,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png",
       "status": "watchlist",
       "trend": [
@@ -8341,6 +8433,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934723.png",
       "status": "watchlist",
       "trend": [
@@ -8422,6 +8515,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997530.png",
       "status": "watchlist",
       "trend": [
@@ -8503,6 +8597,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431734.png",
       "status": "watchlist",
       "trend": [
@@ -8584,6 +8679,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
       "status": "watchlist",
       "trend": [
@@ -8665,6 +8761,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2995706.png",
       "status": "watchlist",
       "trend": [
@@ -8746,6 +8843,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066757.png",
       "status": "watchlist",
       "trend": [
@@ -8827,6 +8925,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5177362.png",
       "status": "watchlist",
       "trend": [
@@ -8908,6 +9007,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png",
       "status": "watchlist",
       "trend": [
@@ -8989,6 +9089,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432158.png",
       "status": "watchlist",
       "trend": [
@@ -9070,6 +9171,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701233.png",
       "status": "watchlist",
       "trend": [
@@ -9151,6 +9253,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5023693.png",
       "status": "watchlist",
       "trend": [
@@ -9232,6 +9335,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041951.png",
       "status": "watchlist",
       "trend": [
@@ -9313,6 +9417,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106268.png",
       "status": "watchlist",
       "trend": [
@@ -9394,6 +9499,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683747.png",
       "status": "watchlist",
       "trend": [
@@ -9475,6 +9581,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106261.png",
       "status": "watchlist",
       "trend": [
@@ -9556,6 +9663,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png",
       "status": "watchlist",
       "trend": [
@@ -9637,6 +9745,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593125.png",
       "status": "watchlist",
       "trend": [
@@ -9717,6 +9826,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
       "status": "watchlist",
       "trend": [
@@ -9797,6 +9907,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432582.png",
       "status": "watchlist",
       "trend": [
@@ -9877,6 +9988,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701208.png",
       "status": "watchlist",
       "trend": [
@@ -9957,6 +10069,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279129.png",
       "status": "watchlist",
       "trend": [
@@ -10037,6 +10150,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
       "status": "watchlist",
       "trend": [
@@ -10117,6 +10231,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png",
       "status": "watchlist",
       "trend": [
@@ -10197,6 +10312,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105806.png",
       "status": "watchlist",
       "trend": [
@@ -10277,6 +10393,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6442.png",
       "status": "watchlist",
       "trend": [
@@ -10357,6 +10474,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5358755.png",
       "status": "watchlist",
       "trend": [
@@ -10437,6 +10555,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873153.png",
       "status": "watchlist",
       "trend": [
@@ -10517,6 +10636,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106040.png",
       "status": "watchlist",
       "trend": [
@@ -10597,6 +10717,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683688.png",
       "status": "watchlist",
       "trend": [
@@ -10677,6 +10798,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278594.png",
       "status": "watchlist",
       "trend": [
@@ -10757,6 +10879,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png",
       "status": "watchlist",
       "trend": [
@@ -10837,6 +10960,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898238.png",
       "status": "watchlist",
       "trend": [
@@ -10917,6 +11041,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5211175.png",
       "status": "watchlist",
       "trend": [
@@ -10997,6 +11122,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432107.png",
       "status": "watchlist",
       "trend": [
@@ -11077,6 +11203,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278078.png",
       "status": "watchlist",
       "trend": [
@@ -11157,6 +11284,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277848.png",
       "status": "watchlist",
       "trend": [
@@ -11237,6 +11365,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431767.png",
       "status": "watchlist",
       "trend": [
@@ -11317,6 +11446,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4698719.png",
       "status": "watchlist",
       "trend": [
@@ -11397,6 +11527,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3978.png",
       "status": "watchlist",
       "trend": [
@@ -11477,6 +11608,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065813.png",
       "status": "watchlist",
       "trend": [
@@ -11557,6 +11689,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png",
       "status": "watchlist",
       "trend": [
@@ -11637,6 +11770,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433607.png",
       "status": "watchlist",
       "trend": [
@@ -11717,6 +11851,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4565698.png",
       "status": "watchlist",
       "trend": [
@@ -11797,6 +11932,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138196.png",
       "status": "watchlist",
       "trend": [
@@ -11877,6 +12013,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
       "status": "watchlist",
       "trend": [
@@ -11957,6 +12094,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592427.png",
       "status": "watchlist",
       "trend": [
@@ -12037,6 +12175,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3135046.png",
       "status": "watchlist",
       "trend": [
@@ -12117,6 +12256,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
       "status": "watchlist",
       "trend": [
@@ -12197,6 +12337,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431690.png",
       "status": "watchlist",
       "trend": [
@@ -12277,6 +12418,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683834.png",
       "status": "watchlist",
       "trend": [
@@ -12357,6 +12499,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432181.png",
       "status": "watchlist",
       "trend": [
@@ -12437,6 +12580,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png",
       "status": "watchlist",
       "trend": [
@@ -12517,6 +12661,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
       "status": "watchlist",
       "trend": [
@@ -12597,6 +12742,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2596112.png",
       "status": "watchlist",
       "trend": [
@@ -12677,6 +12823,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -12757,6 +12904,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2999547.png",
       "status": "watchlist",
       "trend": [
@@ -12837,6 +12985,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683771.png",
       "status": "watchlist",
       "trend": [
@@ -12917,6 +13066,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
       "status": "watchlist",
       "trend": [
@@ -12997,6 +13147,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png",
       "status": "watchlist",
       "trend": [
@@ -13077,6 +13228,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png",
       "status": "watchlist",
       "trend": [
@@ -13157,6 +13309,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107818.png",
       "status": "watchlist",
       "trend": [
@@ -13237,6 +13390,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4700852.png",
       "status": "watchlist",
       "trend": [
@@ -13317,6 +13471,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5258459.png",
       "status": "watchlist",
       "trend": [
@@ -13397,6 +13552,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037878.png",
       "status": "watchlist",
       "trend": [
@@ -13477,6 +13633,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990962.png",
       "status": "watchlist",
       "trend": [
@@ -13557,6 +13714,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png",
       "status": "watchlist",
       "trend": [
@@ -13637,6 +13795,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png",
       "status": "watchlist",
       "trend": [
@@ -13717,6 +13876,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
       "status": "watchlist",
       "trend": [
@@ -13797,6 +13957,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397886.png",
       "status": "watchlist",
       "trend": [
@@ -13877,6 +14038,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6430.png",
       "status": "watchlist",
       "trend": [
@@ -13957,6 +14119,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433149.png",
       "status": "watchlist",
       "trend": [
@@ -14037,6 +14200,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
       "status": "watchlist",
       "trend": [
@@ -14117,6 +14281,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png",
       "status": "watchlist",
       "trend": [
@@ -14197,6 +14362,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3213.png",
       "status": "watchlist",
       "trend": [
@@ -14277,6 +14443,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108969.png",
       "status": "watchlist",
       "trend": [
@@ -14357,6 +14524,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png",
       "status": "watchlist",
       "trend": [
@@ -14437,6 +14605,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897449.png",
       "status": "watchlist",
       "trend": [
@@ -14517,6 +14686,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066436.png",
       "status": "watchlist",
       "trend": [
@@ -14597,6 +14767,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
       "status": "watchlist",
       "trend": [
@@ -14677,6 +14848,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990969.png",
       "status": "watchlist",
       "trend": [
@@ -14757,6 +14929,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134903.png",
       "status": "watchlist",
       "trend": [
@@ -14837,6 +15010,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png",
       "status": "watchlist",
       "trend": [
@@ -14917,6 +15091,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3102531.png",
       "status": "watchlist",
       "trend": [
@@ -14997,6 +15172,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897262.png",
       "status": "watchlist",
       "trend": [
@@ -15077,6 +15253,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png",
       "status": "watchlist",
       "trend": [
@@ -15157,6 +15334,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433159.png",
       "status": "watchlist",
       "trend": [
@@ -15238,6 +15416,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/52131.png",
       "status": "watchlist",
       "trend": [
@@ -15318,6 +15497,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991235.png",
       "status": "watchlist",
       "trend": [
@@ -15399,6 +15579,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3037789.png",
       "status": "watchlist",
       "trend": [
@@ -15480,6 +15661,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3102529.png",
       "status": "watchlist",
       "trend": [
@@ -15561,6 +15743,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684443.png",
       "status": "watchlist",
       "trend": [
@@ -15641,6 +15824,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683860.png",
       "status": "watchlist",
       "trend": [
@@ -15722,6 +15906,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592857.png",
       "status": "watchlist",
       "trend": [
@@ -15803,6 +15988,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png",
       "status": "watchlist",
       "trend": [
@@ -15884,6 +16070,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433192.png",
       "status": "watchlist",
       "trend": [
@@ -15965,6 +16152,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709131.png",
       "status": "watchlist",
       "trend": [
@@ -16046,6 +16234,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105553.png",
       "status": "watchlist",
       "trend": [
@@ -16127,6 +16316,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
       "status": "watchlist",
       "trend": [
@@ -16208,6 +16398,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711272.png",
       "status": "watchlist",
       "trend": [
@@ -16289,6 +16480,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990992.png",
       "status": "watchlist",
       "trend": [
@@ -16370,6 +16562,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432639.png",
       "status": "watchlist",
       "trend": [
@@ -16451,6 +16644,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136777.png",
       "status": "watchlist",
       "trend": [
@@ -16532,6 +16726,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684740.png",
       "status": "watchlist",
       "trend": [
@@ -16613,6 +16808,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105837.png",
       "status": "watchlist",
       "trend": [
@@ -16694,6 +16890,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432827.png",
       "status": "watchlist",
       "trend": [
@@ -16775,6 +16972,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png",
       "status": "watchlist",
       "trend": [
@@ -16856,6 +17054,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431752.png",
       "status": "watchlist",
       "trend": [
@@ -16937,6 +17136,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5157066.png",
       "status": "watchlist",
       "trend": [
@@ -17018,6 +17218,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "trend": [
@@ -17099,6 +17300,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065731.png",
       "status": "watchlist",
       "trend": [
@@ -17180,6 +17382,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
       "trend": [
@@ -17261,6 +17464,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2530530.png",
       "status": "watchlist",
       "trend": [
@@ -17342,6 +17546,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2580365.png",
       "status": "watchlist",
       "trend": [
@@ -17423,6 +17628,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png",
       "status": "watchlist",
       "trend": [
@@ -17504,6 +17710,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png",
       "status": "watchlist",
       "trend": [
@@ -17585,6 +17792,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png",
       "status": "watchlist",
       "trend": [
@@ -17666,6 +17874,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433076.png",
       "status": "watchlist",
       "trend": [
@@ -17747,6 +17956,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
       "status": "watchlist",
       "trend": [
@@ -17828,6 +18038,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4398207.png",
       "status": "watchlist",
       "trend": [
@@ -17909,6 +18120,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105854.png",
       "status": "watchlist",
       "trend": [
@@ -17990,6 +18202,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278355.png",
       "status": "watchlist",
       "trend": [
@@ -18071,6 +18284,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106060.png",
       "status": "watchlist",
       "trend": [
@@ -18152,6 +18366,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png",
       "status": "watchlist",
       "trend": [
@@ -18233,6 +18448,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6580.png",
       "status": "watchlist",
       "trend": [
@@ -18314,6 +18530,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433569.png",
       "status": "watchlist",
       "trend": [
@@ -18395,6 +18612,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845363.png",
       "status": "watchlist",
       "trend": [
@@ -18476,6 +18694,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106258.png",
       "status": "watchlist",
       "trend": [
@@ -18557,6 +18776,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991139.png",
       "status": "watchlist",
       "trend": [
@@ -18638,6 +18858,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
       "status": "watchlist",
       "trend": [
@@ -18719,6 +18940,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png",
       "status": "watchlist",
       "trend": [
@@ -18800,6 +19022,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png",
       "status": "watchlist",
       "trend": [
@@ -18881,6 +19104,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432170.png",
       "status": "watchlist",
       "trend": [
@@ -18962,6 +19186,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936099.png",
       "status": "watchlist",
       "trend": [
@@ -19043,6 +19268,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5159895.png",
       "status": "watchlist",
       "trend": [
@@ -19124,6 +19350,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png",
       "status": "watchlist",
       "trend": [
@@ -19205,6 +19432,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105832.png",
       "status": "watchlist",
       "trend": [
@@ -19286,6 +19514,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5075626.png",
       "status": "watchlist",
       "trend": [
@@ -19367,6 +19596,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396818.png",
       "status": "watchlist",
       "trend": [
@@ -19448,6 +19678,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5363895.png",
       "status": "watchlist",
       "trend": [
@@ -19529,6 +19760,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -19610,6 +19842,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4398390.png",
       "status": "watchlist",
       "trend": [
@@ -19691,6 +19924,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702352.png",
       "status": "watchlist",
       "trend": [
@@ -19772,6 +20006,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897696.png",
       "status": "watchlist",
       "trend": [
@@ -19853,6 +20088,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png",
       "status": "watchlist",
       "trend": [
@@ -19934,6 +20170,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5254165.png",
       "status": "watchlist",
       "trend": [
@@ -20015,6 +20252,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5113969.png",
       "status": "watchlist",
       "trend": [
@@ -20096,6 +20334,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
       "status": "watchlist",
       "trend": [
@@ -20177,6 +20416,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png",
       "status": "watchlist",
       "trend": [
@@ -20258,6 +20498,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4868423.png",
       "status": "watchlist",
       "trend": [
@@ -20339,6 +20580,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683774.png",
       "status": "watchlist",
       "trend": [
@@ -20420,6 +20662,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433599.png",
       "status": "watchlist",
       "trend": [
@@ -20501,6 +20744,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png",
       "status": "watchlist",
       "trend": [
@@ -20582,6 +20826,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897943.png",
       "status": "watchlist",
       "trend": [
@@ -20662,6 +20907,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592691.png",
       "status": "watchlist",
       "trend": [
@@ -20743,6 +20989,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155535.png",
       "status": "watchlist",
       "trend": [
@@ -20824,6 +21071,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278580.png",
       "status": "watchlist",
       "trend": [
@@ -20905,6 +21153,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702972.png",
       "status": "watchlist",
       "trend": [
@@ -20986,6 +21235,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5114350.png",
       "status": "watchlist",
       "trend": [
@@ -21067,6 +21317,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
       "status": "watchlist",
       "trend": [
@@ -21148,6 +21399,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277811.png",
       "status": "watchlist",
       "trend": [
@@ -21229,6 +21481,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5060631.png",
       "status": "watchlist",
       "trend": [
@@ -21310,6 +21563,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
       "status": "watchlist",
       "trend": [
@@ -21391,6 +21645,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278077.png",
       "status": "watchlist",
       "trend": [
@@ -21472,6 +21727,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433137.png",
       "status": "watchlist",
       "trend": [
@@ -21553,6 +21809,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041935.png",
       "status": "watchlist",
       "trend": [
@@ -21634,6 +21891,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4896372.png",
       "status": "watchlist",
       "trend": [
@@ -21714,6 +21972,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
       "status": "watchlist",
       "trend": [
@@ -21795,6 +22054,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png",
       "status": "watchlist",
       "trend": [
@@ -21876,6 +22136,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991070.png",
       "status": "watchlist",
       "trend": [
@@ -21957,6 +22218,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683750.png",
       "status": "watchlist",
       "trend": [
@@ -22038,6 +22300,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684806.png",
       "status": "watchlist",
       "trend": [
@@ -22119,6 +22382,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -22200,6 +22464,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065733.png",
       "status": "watchlist",
       "trend": [
@@ -22281,6 +22546,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5231919.png",
       "status": "watchlist",
       "trend": [
@@ -22362,6 +22628,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683934.png",
       "status": "watchlist",
       "trend": [
@@ -22443,6 +22710,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594326.png",
       "status": "watchlist",
       "trend": [
@@ -22524,6 +22792,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432185.png",
       "status": "watchlist",
       "trend": [
@@ -22605,6 +22874,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431785.png",
       "status": "watchlist",
       "trend": [
@@ -22686,6 +22956,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593016.png",
       "status": "watchlist",
       "trend": [
@@ -22767,6 +23038,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4595400.png",
       "status": "watchlist",
       "trend": [
@@ -22848,6 +23120,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136776.png",
       "status": "watchlist",
       "trend": [
@@ -22929,6 +23202,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105462.png",
       "status": "watchlist",
       "trend": [
@@ -23010,6 +23284,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4781746.png",
       "status": "watchlist",
       "trend": [
@@ -23091,6 +23366,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png",
       "status": "watchlist",
       "trend": [
@@ -23172,6 +23448,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png",
       "status": "watchlist",
       "trend": [
@@ -23253,6 +23530,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5112087.png",
       "status": "watchlist",
       "trend": [
@@ -23334,6 +23612,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
       "status": "watchlist",
       "trend": [
@@ -23414,6 +23693,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
       "status": "watchlist",
       "trend": [
@@ -23494,6 +23774,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png",
       "status": "watchlist",
       "trend": [
@@ -23574,6 +23855,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4837356.png",
       "status": "watchlist",
       "trend": [
@@ -23654,6 +23936,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3899664.png",
       "status": "watchlist",
       "trend": [
@@ -23734,6 +24017,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431772.png",
       "status": "watchlist",
       "trend": [
@@ -23814,6 +24098,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4700818.png",
       "status": "watchlist",
       "trend": [
@@ -23894,6 +24179,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702784.png",
       "status": "watchlist",
       "trend": [
@@ -23974,6 +24260,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528210.png",
       "status": "watchlist",
       "trend": [
@@ -24054,6 +24341,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431786.png",
       "status": "watchlist",
       "trend": [
@@ -24134,6 +24422,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997528.png",
       "status": "watchlist",
       "trend": [
@@ -24214,6 +24503,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -24294,6 +24584,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png",
       "status": "watchlist",
       "trend": [
@@ -24374,6 +24665,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064482.png",
       "status": "watchlist",
       "trend": [
@@ -24454,6 +24746,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278076.png",
       "status": "watchlist",
       "trend": [
@@ -24534,6 +24827,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066993.png",
       "status": "watchlist",
       "trend": [
@@ -24614,6 +24908,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png",
       "status": "watchlist",
       "trend": [
@@ -24694,6 +24989,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059319.png",
       "status": "watchlist",
       "trend": [
@@ -24774,6 +25070,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5164559.png",
       "status": "watchlist",
       "trend": [
@@ -24855,6 +25152,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png",
       "status": "watchlist",
       "trend": [
@@ -24936,6 +25234,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997526.png",
       "status": "watchlist",
       "trend": [
@@ -25017,6 +25316,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397475.png",
       "status": "watchlist",
       "trend": [
@@ -25098,6 +25398,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png",
       "status": "watchlist",
       "trend": [
@@ -25179,6 +25480,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png",
       "status": "watchlist",
       "trend": [
@@ -25260,6 +25562,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432848.png",
       "status": "watchlist",
       "trend": [
@@ -25341,6 +25644,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4697268.png",
       "status": "watchlist",
       "trend": [
@@ -25422,6 +25726,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134907.png",
       "status": "watchlist",
       "trend": [
@@ -25503,6 +25808,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991043.png",
       "status": "watchlist",
       "trend": [
@@ -25584,6 +25890,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5184016.png",
       "status": "watchlist",
       "trend": [
@@ -25665,6 +25972,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214989.png",
       "status": "watchlist",
       "trend": [
@@ -25746,6 +26054,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397233.png",
       "status": "watchlist",
       "trend": [
@@ -25827,6 +26136,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png",
       "status": "watchlist",
       "trend": [
@@ -25908,6 +26218,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4591725.png",
       "status": "watchlist",
       "trend": [
@@ -25989,6 +26300,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
       "status": "watchlist",
       "trend": [
@@ -26070,6 +26382,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277922.png",
       "status": "watchlist",
       "trend": [
@@ -26151,6 +26464,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277843.png",
       "status": "watchlist",
       "trend": [
@@ -26232,6 +26546,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133628.png",
       "status": "watchlist",
       "trend": [
@@ -26313,6 +26628,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png",
       "status": "watchlist",
       "trend": [
@@ -26394,6 +26710,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -26475,6 +26792,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279133.png",
       "status": "watchlist",
       "trend": [
@@ -26556,6 +26874,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432247.png",
       "status": "watchlist",
       "trend": [
@@ -26637,6 +26956,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934673.png",
       "status": "watchlist",
       "trend": [
@@ -26718,6 +27038,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png",
       "status": "watchlist",
       "trend": [
@@ -26799,6 +27120,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594268.png",
       "status": "watchlist",
       "trend": [
@@ -26880,6 +27202,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061585.png",
       "status": "watchlist",
       "trend": [
@@ -26961,6 +27284,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592699.png",
       "status": "watchlist",
       "trend": [
@@ -27042,6 +27366,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
       "status": "watchlist",
       "trend": [
@@ -27123,6 +27448,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png",
       "status": "watchlist",
       "trend": [
@@ -27204,6 +27530,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897438.png",
       "status": "watchlist",
       "trend": [
@@ -27285,6 +27612,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433247.png",
       "status": "watchlist",
       "trend": [
@@ -27366,6 +27694,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136196.png",
       "status": "watchlist",
       "trend": [
@@ -27447,6 +27776,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png",
       "status": "watchlist",
       "trend": [
@@ -27528,6 +27858,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592979.png",
       "status": "watchlist",
       "trend": [
@@ -27609,6 +27940,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png",
       "status": "watchlist",
       "trend": [
@@ -27690,6 +28022,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4895758.png",
       "status": "watchlist",
       "trend": [
@@ -27771,6 +28104,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5157587.png",
       "status": "watchlist",
       "trend": [
@@ -27852,6 +28186,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397136.png",
       "status": "watchlist",
       "trend": [
@@ -27933,6 +28268,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683736.png",
       "status": "watchlist",
       "trend": [
@@ -28014,6 +28350,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
       "status": "watchlist",
       "trend": [
@@ -28095,6 +28432,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png",
       "status": "watchlist",
       "trend": [
@@ -28176,6 +28514,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433623.png",
       "status": "watchlist",
       "trend": [
@@ -28257,6 +28596,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5170947.png",
       "status": "watchlist",
       "trend": [
@@ -28338,6 +28678,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277813.png",
       "status": "watchlist",
       "trend": [
@@ -28419,6 +28760,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3442.png",
       "status": "watchlist",
       "trend": [
@@ -28500,6 +28842,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431778.png",
       "status": "watchlist",
       "trend": [
@@ -28581,6 +28924,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683634.png",
       "status": "watchlist",
       "trend": [
@@ -28662,6 +29006,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997538.png",
       "status": "watchlist",
       "trend": [
@@ -28743,6 +29088,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576086.png",
       "status": "watchlist",
       "trend": [
@@ -28824,6 +29170,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png",
       "status": "watchlist",
       "trend": [
@@ -28905,6 +29252,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png",
       "status": "watchlist",
       "trend": [
@@ -28986,6 +29334,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907497.png",
       "status": "watchlist",
       "trend": [
@@ -29067,6 +29416,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4703115.png",
       "status": "watchlist",
       "trend": [
@@ -29148,6 +29498,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277956.png",
       "status": "watchlist",
       "trend": [
@@ -29229,6 +29580,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png",
       "status": "watchlist",
       "trend": [
@@ -29310,6 +29662,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431675.png",
       "status": "watchlist",
       "trend": [
@@ -29391,6 +29744,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
       "status": "watchlist",
       "trend": [
@@ -29472,6 +29826,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277869.png",
       "status": "watchlist",
       "trend": [
@@ -29552,6 +29907,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
       "status": "watchlist",
       "trend": [
@@ -29632,6 +29988,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png",
       "status": "watchlist",
       "trend": [
@@ -29712,6 +30069,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
       "status": "watchlist",
       "trend": [
@@ -29792,6 +30150,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
       "status": "watchlist",
       "trend": [
@@ -29872,6 +30231,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5211983.png",
       "status": "watchlist",
       "trend": [
@@ -29952,6 +30312,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5289900.png",
       "status": "watchlist",
       "trend": [
@@ -30032,6 +30393,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "trend": [
@@ -30112,6 +30474,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png",
       "status": "watchlist",
       "trend": [
@@ -30192,6 +30555,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5234862.png",
       "status": "watchlist",
       "trend": [
@@ -30272,6 +30636,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433225.png",
       "status": "watchlist",
       "trend": [
@@ -30352,6 +30717,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431823.png",
       "status": "watchlist",
       "trend": [
@@ -30432,6 +30798,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4838721.png",
       "status": "watchlist",
       "trend": [
@@ -30512,6 +30879,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3914044.png",
       "status": "watchlist",
       "trend": [
@@ -30592,6 +30960,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
       "status": "watchlist",
       "trend": [
@@ -30672,6 +31041,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684208.png",
       "status": "watchlist",
       "trend": [
@@ -30753,6 +31123,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991350.png",
       "status": "watchlist",
       "trend": [
@@ -30834,6 +31205,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105800.png",
       "status": "watchlist",
       "trend": [
@@ -30915,6 +31287,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
       "status": "watchlist",
       "trend": [
@@ -30996,6 +31369,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png",
       "status": "watchlist",
       "trend": [
@@ -31077,6 +31451,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433255.png",
       "status": "watchlist",
       "trend": [
@@ -31158,6 +31533,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png",
       "status": "watchlist",
       "trend": [
@@ -31239,6 +31615,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png",
       "status": "watchlist",
       "trend": [
@@ -31320,6 +31697,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png",
       "status": "watchlist",
       "trend": [
@@ -31401,6 +31779,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106270.png",
       "status": "watchlist",
       "trend": [
@@ -31482,6 +31861,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -31563,6 +31943,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png",
       "status": "watchlist",
       "trend": [
@@ -31644,6 +32025,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5159925.png",
       "status": "watchlist",
       "trend": [
@@ -31725,6 +32107,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683692.png",
       "status": "watchlist",
       "trend": [
@@ -31806,6 +32189,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593803.png",
       "status": "watchlist",
       "trend": [
@@ -31887,6 +32271,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432823.png",
       "status": "watchlist",
       "trend": [
@@ -31968,6 +32353,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png",
       "status": "watchlist",
       "trend": [
@@ -32049,6 +32435,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432573.png",
       "status": "watchlist",
       "trend": [
@@ -32129,6 +32516,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png",
       "status": "watchlist",
       "trend": [
@@ -32209,6 +32597,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4348700.png",
       "status": "watchlist",
       "trend": [
@@ -32289,6 +32678,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png",
       "status": "watchlist",
       "trend": [
@@ -32369,6 +32759,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278572.png",
       "status": "watchlist",
       "trend": [
@@ -32449,6 +32840,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133635.png",
       "status": "watchlist",
       "trend": [
@@ -32529,6 +32921,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png",
       "status": "watchlist",
       "trend": [
@@ -32609,6 +33002,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397204.png",
       "status": "watchlist",
       "trend": [
@@ -32689,6 +33083,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702382.png",
       "status": "watchlist",
       "trend": [
@@ -32769,6 +33164,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065654.png",
       "status": "watchlist",
       "trend": [
@@ -32849,6 +33245,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593034.png",
       "status": "watchlist",
       "trend": [
@@ -32929,6 +33326,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107251.png",
       "status": "watchlist",
       "trend": [
@@ -33009,6 +33407,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214637.png",
       "status": "watchlist",
       "trend": [
@@ -33089,6 +33488,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5239561.png",
       "status": "watchlist",
       "trend": [
@@ -33169,6 +33569,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432165.png",
       "status": "watchlist",
       "trend": [
@@ -33249,6 +33650,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6478.png",
       "status": "watchlist",
       "trend": [
@@ -33329,6 +33731,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
       "status": "watchlist",
       "trend": [
@@ -33409,6 +33812,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
       "status": "watchlist",
       "trend": [
@@ -33490,6 +33894,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105637.png",
       "status": "watchlist",
       "trend": [
@@ -33571,6 +33976,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -33652,6 +34058,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2581018.png",
       "status": "watchlist",
       "trend": [
@@ -33733,6 +34140,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png",
       "status": "watchlist",
       "trend": [
@@ -33814,6 +34222,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711297.png",
       "status": "watchlist",
       "trend": [
@@ -33895,6 +34304,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
       "status": "watchlist",
       "trend": [
@@ -33976,6 +34386,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3904625.png",
       "status": "watchlist",
       "trend": [
@@ -34057,6 +34468,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871141.png",
       "status": "watchlist",
       "trend": [
@@ -34138,6 +34550,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
       "status": "watchlist",
       "trend": [
@@ -34219,6 +34632,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433144.png",
       "status": "watchlist",
       "trend": [
@@ -34300,6 +34714,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
       "status": "watchlist",
       "trend": [
@@ -34381,6 +34796,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702049.png",
       "status": "watchlist",
       "trend": [
@@ -34462,6 +34878,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592444.png",
       "status": "watchlist",
       "trend": [
@@ -34543,6 +34960,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873090.png",
       "status": "watchlist",
       "trend": [
@@ -34624,6 +35042,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5099752.png",
       "status": "watchlist",
       "trend": [
@@ -34705,6 +35124,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4351851.png",
       "status": "watchlist",
       "trend": [
@@ -34786,6 +35206,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897471.png",
       "status": "watchlist",
       "trend": [
@@ -34867,6 +35288,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -34948,6 +35370,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432446.png",
       "status": "watchlist",
       "trend": [
@@ -35029,6 +35452,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
       "status": "watchlist",
       "trend": [
@@ -35110,6 +35534,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4280245.png",
       "status": "watchlist",
       "trend": [
@@ -35191,6 +35616,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4591259.png",
       "status": "watchlist",
       "trend": [
@@ -35272,6 +35698,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png",
       "status": "watchlist",
       "trend": [
@@ -35353,6 +35780,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155526.png",
       "status": "watchlist",
       "trend": [
@@ -35434,6 +35862,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4888725.png",
       "status": "watchlist",
       "trend": [
@@ -35515,6 +35944,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105977.png",
       "status": "watchlist",
       "trend": [
@@ -35596,6 +36026,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278585.png",
       "status": "watchlist",
       "trend": [
@@ -35677,6 +36108,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278402.png",
       "status": "watchlist",
       "trend": [
@@ -35758,6 +36190,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png",
       "status": "watchlist",
       "trend": [
@@ -35839,6 +36272,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4291678.png",
       "status": "watchlist",
       "trend": [
@@ -35920,6 +36354,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702602.png",
       "status": "watchlist",
       "trend": [
@@ -36001,6 +36436,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601023.png",
       "status": "watchlist",
       "trend": [
@@ -36082,6 +36518,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -36163,6 +36600,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5203685.png",
       "status": "watchlist",
       "trend": [
@@ -36244,6 +36682,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041953.png",
       "status": "watchlist",
       "trend": [
@@ -36325,6 +36764,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592714.png",
       "status": "watchlist",
       "trend": [
@@ -36406,6 +36846,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701232.png",
       "status": "watchlist",
       "trend": [
@@ -36487,6 +36928,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
       "status": "watchlist",
       "trend": [
@@ -36568,6 +37010,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png",
       "status": "watchlist",
       "trend": [
@@ -36649,6 +37092,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592435.png",
       "status": "watchlist",
       "trend": [
@@ -36730,6 +37174,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5081727.png",
       "status": "watchlist",
       "trend": [
@@ -36811,6 +37256,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
       "status": "watchlist",
       "trend": [
@@ -36892,6 +37338,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683678.png",
       "status": "watchlist",
       "trend": [
@@ -36973,6 +37420,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png",
       "status": "watchlist",
       "trend": [
@@ -37054,6 +37502,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4703889.png",
       "status": "watchlist",
       "trend": [
@@ -37135,6 +37584,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4578893.png",
       "status": "watchlist",
       "trend": [
@@ -37216,6 +37666,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "trend": [
@@ -37297,6 +37748,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png",
       "status": "watchlist",
       "trend": [
@@ -37378,6 +37830,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066399.png",
       "status": "watchlist",
       "trend": [
@@ -37459,6 +37912,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4914336.png",
       "status": "watchlist",
       "trend": [
@@ -37540,6 +37994,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4610139.png",
       "status": "watchlist",
       "trend": [
@@ -37621,6 +38076,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593043.png",
       "status": "watchlist",
       "trend": [
@@ -37702,6 +38158,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066211.png",
       "status": "watchlist",
       "trend": [
@@ -37783,6 +38240,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -37864,6 +38322,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4706557.png",
       "status": "watchlist",
       "trend": [
@@ -37945,6 +38404,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431679.png",
       "status": "watchlist",
       "trend": [
@@ -38026,6 +38486,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
       "status": "watchlist",
       "trend": [
@@ -38107,6 +38568,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433174.png",
       "status": "watchlist",
       "trend": [
@@ -38188,6 +38650,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702384.png",
       "status": "watchlist",
       "trend": [
@@ -38269,6 +38732,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397654.png",
       "status": "watchlist",
       "trend": [
@@ -38350,6 +38814,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065732.png",
       "status": "watchlist",
       "trend": [
@@ -38431,6 +38896,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4917149.png",
       "status": "watchlist",
       "trend": [
@@ -38512,6 +38978,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064440.png",
       "status": "watchlist",
       "trend": [
@@ -38593,6 +39060,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107897.png",
       "status": "watchlist",
       "trend": [
@@ -38674,6 +39142,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066262.png",
       "status": "watchlist",
       "trend": [
@@ -38755,6 +39224,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594327.png",
       "status": "watchlist",
       "trend": [
@@ -38836,6 +39306,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279318.png",
       "status": "watchlist",
       "trend": [
@@ -38917,6 +39388,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898371.png",
       "status": "watchlist",
       "trend": [
@@ -38998,6 +39470,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png",
       "status": "watchlist",
       "trend": [
@@ -39079,6 +39552,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106058.png",
       "status": "watchlist",
       "trend": [
@@ -39160,6 +39634,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907387.png",
       "status": "watchlist",
       "trend": [
@@ -39241,6 +39716,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6578.png",
       "status": "watchlist",
       "trend": [
@@ -39322,6 +39798,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105337.png",
       "status": "watchlist",
       "trend": [
@@ -39403,6 +39880,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061568.png",
       "status": "watchlist",
       "trend": [
@@ -39484,6 +39962,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
       "status": "watchlist",
       "trend": [
@@ -39565,6 +40044,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592479.png",
       "status": "watchlist",
       "trend": [
@@ -39646,6 +40126,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png",
       "status": "watchlist",
       "trend": [
@@ -39727,6 +40208,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107968.png",
       "status": "watchlist",
       "trend": [
@@ -39808,6 +40290,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png",
       "status": "watchlist",
       "trend": [
@@ -39889,6 +40372,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
       "status": "watchlist",
       "trend": [
@@ -39970,6 +40454,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395723.png",
       "status": "watchlist",
       "trend": [
@@ -40051,6 +40536,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4713010.png",
       "status": "watchlist",
       "trend": [
@@ -40132,6 +40618,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
       "status": "watchlist",
       "trend": [
@@ -40213,6 +40700,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134916.png",
       "status": "watchlist",
       "trend": [
@@ -40294,6 +40782,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
       "status": "watchlist",
       "trend": [
@@ -40375,6 +40864,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105809.png",
       "status": "watchlist",
       "trend": [
@@ -40456,6 +40946,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png",
       "status": "watchlist",
       "trend": [
@@ -40537,6 +41028,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
       "status": "watchlist",
       "trend": [
@@ -40618,6 +41110,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2993874.png",
       "status": "watchlist",
       "trend": [
@@ -40699,6 +41192,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
       "status": "watchlist",
       "trend": [
@@ -40780,6 +41274,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
       "status": "watchlist",
       "trend": [
@@ -40861,6 +41356,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png",
       "status": "watchlist",
       "trend": [
@@ -40942,6 +41438,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432586.png",
       "status": "watchlist",
       "trend": [
@@ -41023,6 +41520,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432737.png",
       "status": "watchlist",
       "trend": [
@@ -41104,6 +41602,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5149115.png",
       "status": "watchlist",
       "trend": [
@@ -41185,6 +41684,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4590360.png",
       "status": "watchlist",
       "trend": [
@@ -41266,6 +41766,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432190.png",
       "status": "watchlist",
       "trend": [
@@ -41347,6 +41848,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431684.png",
       "status": "watchlist",
       "trend": [
@@ -41428,6 +41930,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395623.png",
       "status": "watchlist",
       "trend": [
@@ -41509,6 +42012,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
       "status": "watchlist",
       "trend": [
@@ -41590,6 +42094,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702656.png",
       "status": "watchlist",
       "trend": [
@@ -41671,6 +42176,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
       "status": "watchlist",
       "trend": [
@@ -41752,6 +42258,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png",
       "status": "watchlist",
       "trend": [
@@ -41833,6 +42340,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
       "status": "watchlist",
       "trend": [
@@ -41914,6 +42422,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
       "status": "watchlist",
       "trend": [
@@ -41995,6 +42504,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397784.png",
       "status": "watchlist",
       "trend": [
@@ -42076,6 +42586,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png",
       "status": "watchlist",
       "trend": [
@@ -42157,6 +42668,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433268.png",
       "status": "watchlist",
       "trend": [
@@ -42238,6 +42750,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png",
       "status": "watchlist",
       "trend": [
@@ -42319,6 +42832,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277919.png",
       "status": "watchlist",
       "trend": [
@@ -42400,6 +42914,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683933.png",
       "status": "watchlist",
       "trend": [
@@ -42481,6 +42996,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683766.png",
       "status": "watchlist",
       "trend": [
@@ -42562,6 +43078,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684793.png",
       "status": "watchlist",
       "trend": [
@@ -42643,6 +43160,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
       "status": "watchlist",
       "trend": [
@@ -42724,6 +43242,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432811.png",
       "status": "watchlist",
       "trend": [
@@ -42805,6 +43324,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png",
       "status": "watchlist",
       "trend": [
@@ -42886,6 +43406,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396963.png",
       "status": "watchlist",
       "trend": [
@@ -42967,6 +43488,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433618.png",
       "status": "watchlist",
       "trend": [
@@ -43048,6 +43570,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277961.png",
       "status": "watchlist",
       "trend": [
@@ -43129,6 +43652,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png",
       "status": "watchlist",
       "trend": [
@@ -43210,6 +43734,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
       "status": "watchlist",
       "trend": [
@@ -43291,6 +43816,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3102530.png",
       "status": "watchlist",
       "trend": [
@@ -43372,6 +43898,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065663.png",
       "status": "watchlist",
       "trend": [
@@ -43453,6 +43980,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png",
       "status": "watchlist",
       "trend": [
@@ -43534,6 +44062,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105839.png",
       "status": "watchlist",
       "trend": [
@@ -43615,6 +44144,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278129.png",
       "status": "watchlist",
       "trend": [
@@ -43695,6 +44225,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845374.png",
       "status": "watchlist",
       "trend": [
@@ -43775,6 +44306,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432907.png",
       "status": "watchlist",
       "trend": [
@@ -43855,6 +44387,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104155.png",
       "status": "watchlist",
       "trend": [
@@ -43935,6 +44468,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
       "status": "watchlist",
       "trend": [
@@ -44015,6 +44549,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png",
       "status": "watchlist",
       "trend": [
@@ -44095,6 +44630,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png",
       "status": "watchlist",
       "trend": [
@@ -44175,6 +44711,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5238230.png",
       "status": "watchlist",
       "trend": [
@@ -44255,6 +44792,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432819.png",
       "status": "watchlist",
       "trend": [
@@ -44335,6 +44873,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6609.png",
       "status": "watchlist",
       "trend": [
@@ -44415,6 +44954,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105841.png",
       "status": "watchlist",
       "trend": [
@@ -44495,6 +45035,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144126.png",
       "status": "watchlist",
       "trend": [
@@ -44575,6 +45116,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": null,
       "status": "watchlist",
       "trend": [
@@ -44655,6 +45197,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997537.png",
       "status": "watchlist",
       "trend": [
@@ -44735,6 +45278,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4606840.png",
       "status": "watchlist",
       "trend": [
@@ -44815,6 +45359,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png",
       "status": "watchlist",
       "trend": [
@@ -44895,6 +45440,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277890.png",
       "status": "watchlist",
       "trend": [
@@ -44975,6 +45521,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105592.png",
       "status": "watchlist",
       "trend": [
@@ -45055,6 +45602,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "trend": [
@@ -45135,6 +45683,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134932.png",
       "status": "watchlist",
       "trend": [
@@ -45215,6 +45764,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397018.png",
       "status": "watchlist",
       "trend": [
@@ -45295,6 +45845,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593815.png",
       "status": "watchlist",
       "trend": [
@@ -45376,6 +45927,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684682.png",
       "status": "watchlist",
       "trend": [
@@ -45457,6 +46009,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683730.png",
       "status": "watchlist",
       "trend": [
@@ -45537,6 +46090,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702099.png",
       "status": "watchlist",
       "trend": [
@@ -45618,6 +46172,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432187.png",
       "status": "watchlist",
       "trend": [
@@ -45698,6 +46253,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395650.png",
       "status": "watchlist",
       "trend": [
@@ -45779,6 +46335,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432162.png",
       "status": "watchlist",
       "trend": [
@@ -45860,6 +46417,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065673.png",
       "status": "watchlist",
       "trend": [
@@ -45941,6 +46499,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4565201.png",
       "status": "watchlist",
       "trend": [
@@ -46021,6 +46580,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432946.png",
       "status": "watchlist",
       "trend": [
@@ -46102,6 +46662,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065670.png",
       "status": "watchlist",
       "trend": [
@@ -46182,6 +46743,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395997.png",
       "status": "watchlist",
       "trend": [
@@ -46263,6 +46825,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433138.png",
       "status": "watchlist",
       "trend": [
@@ -46344,6 +46907,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432588.png",
       "status": "watchlist",
       "trend": [
@@ -46425,6 +46989,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433188.png",
       "status": "watchlist",
       "trend": [
@@ -46505,6 +47070,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432646.png",
       "status": "watchlist",
       "trend": [
@@ -46586,6 +47152,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105817.png",
       "status": "watchlist",
       "trend": [
@@ -46667,6 +47234,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432189.png",
       "status": "watchlist",
       "trend": [
@@ -46748,6 +47316,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433176.png",
       "status": "watchlist",
       "trend": [
@@ -46829,6 +47398,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576085.png",
       "status": "watchlist",
       "trend": [
@@ -46909,6 +47479,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155937.png",
       "status": "watchlist",
       "trend": [
@@ -46990,6 +47561,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3914285.png",
       "status": "watchlist",
       "trend": [
@@ -47070,6 +47642,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897504.png",
       "status": "watchlist",
       "trend": [
@@ -47151,6 +47724,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2581184.png",
       "status": "watchlist",
       "trend": [
@@ -47231,6 +47805,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395667.png",
       "status": "watchlist",
       "trend": [
@@ -47311,6 +47886,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5176420.png",
       "status": "watchlist",
       "trend": [
@@ -47391,6 +47967,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432976.png",
       "status": "watchlist",
       "trend": [
@@ -47471,6 +48048,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5116468.png",
       "status": "watchlist",
       "trend": [
@@ -47552,6 +48130,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5177736.png",
       "status": "watchlist",
       "trend": [
@@ -47633,6 +48212,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4703396.png",
       "status": "watchlist",
       "trend": [
@@ -47713,6 +48293,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3999.png",
       "status": "watchlist",
       "trend": [
@@ -47794,6 +48375,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278729.png",
       "status": "watchlist",
       "trend": [
@@ -47875,6 +48457,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898369.png",
       "status": "watchlist",
       "trend": [
@@ -47956,6 +48539,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702159.png",
       "status": "watchlist",
       "trend": [
@@ -48037,6 +48621,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432645.png",
       "status": "watchlist",
       "trend": [
@@ -48117,6 +48702,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105647.png",
       "status": "watchlist",
       "trend": [
@@ -48198,6 +48784,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4696317.png",
       "status": "watchlist",
       "trend": [
@@ -48278,6 +48865,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279143.png",
       "status": "watchlist",
       "trend": [
@@ -48359,6 +48947,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278075.png",
       "status": "watchlist",
       "trend": [
@@ -48439,6 +49028,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107258.png",
       "status": "watchlist",
       "trend": [
@@ -48520,6 +49110,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433622.png",
       "status": "watchlist",
       "trend": [
@@ -48600,6 +49191,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105853.png",
       "status": "watchlist",
       "trend": [
@@ -48681,6 +49273,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431775.png",
       "status": "watchlist",
       "trend": [
@@ -48761,6 +49354,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684737.png",
       "status": "watchlist",
       "trend": [
@@ -48842,6 +49436,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431828.png",
       "status": "watchlist",
       "trend": [
@@ -48923,6 +49518,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592677.png",
       "status": "watchlist",
       "trend": [
@@ -49004,6 +49600,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898237.png",
       "status": "watchlist",
       "trend": [
@@ -49084,6 +49681,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4685802.png",
       "status": "watchlist",
       "trend": [
@@ -49165,6 +49763,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4411057.png",
       "status": "watchlist",
       "trend": [
@@ -49246,6 +49845,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4398356.png",
       "status": "watchlist",
       "trend": [
@@ -49326,6 +49926,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712845.png",
       "status": "watchlist",
       "trend": [
@@ -49406,6 +50007,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432872.png",
       "status": "watchlist",
       "trend": [
@@ -49486,6 +50088,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592965.png",
       "status": "watchlist",
       "trend": [
@@ -49567,6 +50170,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702134.png",
       "status": "watchlist",
       "trend": [
@@ -49648,6 +50252,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2583639.png",
       "status": "watchlist",
       "trend": [
@@ -49729,6 +50334,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4703421.png",
       "status": "watchlist",
       "trend": [
@@ -49810,6 +50416,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397689.png",
       "status": "watchlist",
       "trend": [
@@ -49891,6 +50498,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2531367.png",
       "status": "watchlist",
       "trend": [
@@ -49971,6 +50579,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431720.png",
       "status": "watchlist",
       "trend": [
@@ -50051,6 +50660,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066268.png",
       "status": "watchlist",
       "trend": [
@@ -50132,6 +50742,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683742.png",
       "status": "watchlist",
       "trend": [
@@ -50213,6 +50824,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592686.png",
       "status": "watchlist",
       "trend": [
@@ -50294,6 +50906,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701845.png",
       "status": "watchlist",
       "trend": [
@@ -50375,6 +50988,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593049.png",
       "status": "watchlist",
       "trend": [
@@ -50456,6 +51070,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4693954.png",
       "status": "watchlist",
       "trend": [
@@ -50536,6 +51151,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397882.png",
       "status": "watchlist",
       "trend": [
@@ -50616,6 +51232,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277923.png",
       "status": "watchlist",
       "trend": [
@@ -50697,6 +51314,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4398257.png",
       "status": "watchlist",
       "trend": [
@@ -50778,6 +51396,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5109790.png",
       "status": "watchlist",
       "trend": [
@@ -50859,6 +51478,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431695.png",
       "status": "watchlist",
       "trend": [
@@ -50940,6 +51560,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5170949.png",
       "status": "watchlist",
       "trend": [
@@ -51020,6 +51641,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106708.png",
       "status": "watchlist",
       "trend": [
@@ -51100,6 +51722,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683935.png",
       "status": "watchlist",
       "trend": [
@@ -51181,6 +51804,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592843.png",
       "status": "watchlist",
       "trend": [
@@ -51261,6 +51885,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277880.png",
       "status": "watchlist",
       "trend": [
@@ -51342,6 +51967,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432808.png",
       "status": "watchlist",
       "trend": [
@@ -51422,6 +52048,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278395.png",
       "status": "watchlist",
       "trend": [
@@ -51503,6 +52130,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3950760.png",
       "status": "watchlist",
       "trend": [
@@ -51583,6 +52211,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431914.png",
       "status": "watchlist",
       "trend": [
@@ -51663,6 +52292,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592216.png",
       "status": "watchlist",
       "trend": [
@@ -51743,6 +52373,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702785.png",
       "status": "watchlist",
       "trend": [
@@ -51824,6 +52455,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432753.png",
       "status": "watchlist",
       "trend": [
@@ -51904,6 +52536,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701192.png",
       "status": "watchlist",
       "trend": [
@@ -51985,6 +52618,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701819.png",
       "status": "watchlist",
       "trend": [
@@ -52066,6 +52700,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898260.png",
       "status": "watchlist",
       "trend": [
@@ -52147,6 +52782,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897155.png",
       "status": "watchlist",
       "trend": [
@@ -52228,6 +52864,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683857.png",
       "status": "watchlist",
       "trend": [
@@ -52308,6 +52945,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4909710.png",
       "status": "watchlist",
       "trend": [
@@ -52389,6 +53027,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712902.png",
       "status": "watchlist",
       "trend": [
@@ -52469,6 +53108,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105411.png",
       "status": "watchlist",
       "trend": [
@@ -52549,6 +53189,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5457832.png",
       "status": "watchlist",
       "trend": [
@@ -52630,6 +53271,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4596528.png",
       "status": "watchlist",
       "trend": [
@@ -52711,6 +53353,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2488653.png",
       "status": "watchlist",
       "trend": [
@@ -52780,6 +53423,7 @@
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3137259.png",
       "status": "watchlist",
       "trend": []
