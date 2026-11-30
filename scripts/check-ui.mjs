@@ -196,8 +196,16 @@ try {
       page.on("requestfailed", (r) => { if (!ignored(r.url())) problems.push(`${tag} request failed: ${r.url()} (${r.failure()?.errorText})`); });
       page.on("response", (r) => { if (r.status() >= 400 && !ignored(r.url())) problems.push(`${tag} HTTP ${r.status()}: ${r.url()}`); });
 
-      await page.goto(BASE, { waitUntil: "networkidle" });
-      await page.waitForSelector("#tableBody tr", { timeout: 15000 });
+      // "load", not "networkidle": while NBA games are live the Live scores refresh every 30 s, so the page
+      // never goes quiet (30 Nov: the whole run failed on that). A view that fails is noted and the run carries on.
+      try {
+        await page.goto(BASE, { waitUntil: "load" });
+        await page.waitForSelector("#tableBody tr", { timeout: 20000 });
+      } catch (err) {
+        problems.push(`${tag} page didn't load: ${err.message.split("\n")[0]}`);
+        await context.close();
+        continue;
+      }
       await seedSquad(page);
       try {
         await go(page);

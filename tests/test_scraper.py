@@ -74,3 +74,17 @@ def test_no_lock_before_tip_off_or_from_another_round():
     assert "lock" not in live["players"][0]
     sc.attach_locks(live, {"round": 5, "players": [{"id": 1, "proj_v2": 1}]}, 6, now=datetime(2026, 11, 26, 4, 0, tzinfo=timezone.utc))
     assert live["players"][0]["lock"]["proj"] == 47  # previous file was another round: lock from current values
+
+
+def test_data_check_blocks_going_backwards():
+    """24 Nov: a sync saved Round 5 again after Round 6 had started. The data check must refuse that."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_data", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "check_data.py"))
+    cd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cd)
+    cd.errors.clear()
+    cd.check_not_backwards({"round": 5, "availableRounds": [1, 2, 3, 4, 5]}, {"round": 6, "availableRounds": [1, 2, 3, 4, 5, 6]})
+    assert any("went backwards" in e for e in cd.errors) and any("disappeared" in e for e in cd.errors)
+    cd.errors.clear()
+    cd.check_not_backwards({"round": 7, "availableRounds": [1, 2, 3, 4, 5, 6, 7]}, {"round": 6, "availableRounds": [1, 2, 3, 4, 5, 6]})
+    assert cd.errors == []

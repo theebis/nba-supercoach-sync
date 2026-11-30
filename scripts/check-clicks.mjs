@@ -1,12 +1,14 @@
 // Click-through check: drives the site like a person and fails if a button stops doing its job.
 // Each step clicks something and then checks the result actually changed (not just "no error").
 //   npm run check:clicks           -> desktop (1440) + phone (390)
+//   SCHOOPS_URL=https://theebis.github.io/nba-supercoach-sync/ npm run check:clicks  -> the LIVE site
+//   (.github/workflows/live-check.yml does that after every deploy and once a day)
 // Uses the local data file and live ESPN data (Live steps are skipped politely if no games are loaded).
 import { chromium } from "playwright";
 import { startServer } from "./serve.mjs";
 
 const PORT = 8798;
-const BASE = `http://localhost:${PORT}/`;
+const BASE = process.env.SCHOOPS_URL || `http://localhost:${PORT}/`;
 const UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0";
 const UA_PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/];
@@ -256,7 +258,7 @@ async function p_setSquad(page) {
   await page.waitForTimeout(300);
 }
 
-await startServer(PORT);
+if (!process.env.SCHOOPS_URL) await startServer(PORT);
 await suite("Desktop 1440", { viewport: { width: 1440, height: 900 }, userAgent: UA_DESKTOP });
 await suite("Phone 390", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: UA_PHONE });
 console.log(results.join("\n"));
