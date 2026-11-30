@@ -127,7 +127,7 @@ try {
           const after = ids.filter((id) => !r.trades.some((t) => t.outId === id)).concat(r.trades.map((t) => t.inId));
           rows.push({ squad: s, variant: v.key, rank, trades: r.trades.map((t) => `${t.out} → ${t.in}`),
             // raw = before honesty corrections (fit_advisor.py learns from these); shown = what the site displayed
-            predPts: Math.round((r.dPtsRaw ?? r.dPts) * 10) / 10, predPtsShown: Math.round(r.dPts * 10) / 10, pShown: r.p1, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round(r.dCash || 0), pBetter: r.pBetter,
+            predPts: Math.round((r.dPtsRaw ?? r.dPts) * 10) / 10, predPtsShown: Math.round(r.dPts * 10) / 10, pShown: r.p1, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round((r.dCashRaw ?? r.dCash) || 0), predCashShown: Math.round(r.dCash || 0), pBetter: r.pBetter,
             // chance it helps THIS round (what one round's result can judge; 3-round chances need 3 rounds)
             p1: typeof r.p1Raw === "number" ? r.p1Raw : typeof r.p1 === "number" ? r.p1 : (v.horizon === 1 ? r.pBetter : null),
             gotPts: teamScore(after) - base, gotCash: r.trades.reduce((t, x) => t + cashOf(x), 0),
@@ -158,7 +158,7 @@ for (const v of out.variants) {
     avgGotPts: mean(top.map((r) => r.gotPts)), medGotPts: median(top.map((r) => r.gotPts)),
     avgPredPts: mean(top.map((r) => (typeof r.predPtsShown === "number" ? r.predPtsShown : r.predPts))),
     avgPredPtsRaw: mean(top.map((r) => r.predPts)),
-    avgGotCash: mean(top.map((r) => r.gotCash)), avgPredCash: mean(top.map((r) => r.predCash)),
+    avgGotCash: mean(top.map((r) => r.gotCash)), avgPredCash: mean(top.map((r) => (typeof r.predCashShown === "number" ? r.predCashShown : r.predCash))), avgPredCashRaw: mean(top.map((r) => r.predCash)),
     avgChance: p.length ? mean(p) : null,
     inDnp: top.filter((r) => !r.inPlayed).length
   };

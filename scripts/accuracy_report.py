@@ -35,6 +35,10 @@ def breakeven(price, prev_pts, prev_games, games):
     return round((price / MAGIC) * (g_prev + games) - prev_pts)
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def pct(x):
     return f"{x * 100:.0f}%"
 
@@ -217,7 +221,7 @@ def scorecard(rnd, snap, price_stats, adv):
         L_ += ["### Captain picks", "",
                f"- **Our top 3:** " + ", ".join(f"{p['name']} (proj {L['proj']}, scored {act(p)})" for p, L in top3) + ".",
                f"- **Top scorer:** {best[0]['name']} with {act(best[0])} (we projected {best[1]['proj']}).",
-               f"- Our #1 pick finished {pick1_rank} of the 10 highest projected." if pick1_rank else "", ""]
+               f"- Our #1 pick scored the {ordinal(pick1_rank)}-most points of the 10 players we projected highest." if pick1_rank else "", ""]
     if adv:
         L_ += ["### Trade Advisor", "",
                f"Replayed on the data saved just before lockout ({adv.get('dataAt', '')[:16].replace('T', ' ')} UTC) for {adv.get('squads')} realistic squads, "

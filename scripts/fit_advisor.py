@@ -4,6 +4,7 @@ Learns two honesty corrections for the Trade Advisor from its replays (.private/
 or $SCHOOPS_ADVISOR_DIR), so what it promises matches what its advice really delivered:
 
   shrink       predicted this-round points x shrink = what past advice actually gained on average
+  cashShrink   the same for predicted this-round cash (price rises)
                (the "best of many" effect: the top-ranked trade's projection usually ran a bit high)
   temperature  "chance it helps" = Phi(z / temperature): widens overconfident chances until "70%" helps ~70%
 
@@ -42,6 +43,8 @@ def phi_inv(p):
 def fit(rows):
     pts = [(r["predPts"], r["gotPts"]) for r in rows if r.get("predPts") is not None and r["predPts"] > 0]
     shrink = sum(p * g for p, g in pts) / sum(p * p for p, _ in pts) if pts else 1.0
+    cash = [(r["predCash"], r.get("gotCash") or 0) for r in rows if (r.get("predCash") or 0) > 0]
+    cash_shrink = sum(p * g for p, g in cash) / sum(p * p for p, _ in cash) if cash else 1.0
     probs = [(phi_inv(r["p1"]), 1 if r["gotPts"] > 0 else 0) for r in rows if isinstance(r.get("p1"), (int, float))]
 
     def loss(t):
@@ -52,7 +55,7 @@ def fit(rows):
         return s / max(1, len(probs))
 
     temp = min((x / 20 for x in range(10, 121)), key=loss) if probs else 1.0
-    return max(0.2, min(1.0, shrink)), temp, len(pts), len(probs), loss(1.0) if probs else None, loss(temp) if probs else None
+    return max(0.2, min(1.0, shrink)), max(0.2, min(1.0, cash_shrink)), temp, len(pts), len(probs), loss(1.0) if probs else None, loss(temp) if probs else None
 
 
 def main(include_provisional=False):
@@ -67,15 +70,15 @@ def main(include_provisional=False):
     if not rows:
         print("No finished replays yet; nothing to learn.")
         return
-    shrink, temp, n_pts, n_p, before, after = fit(rows)
-    out = {"shrink": round(shrink, 3), "temperature": round(temp, 2), "rounds": rounds, "suggestions": len(rows),
+    shrink, cash_shrink, temp, n_pts, n_p, before, after = fit(rows)
+    out = {"shrink": round(shrink, 3), "cashShrink": round(cash_shrink, 3), "temperature": round(temp, 2), "rounds": rounds, "suggestions": len(rows),
            "fitted": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
            "note": "Learned from replays of the advisor's top suggestion on data saved before each lockout. "
-                   "shrink scales predicted points; temperature widens 'chance it helps' (1 = unchanged)."}
+                   "shrink scales predicted points; cashShrink scales predicted cash; temperature widens 'chance it helps' (1 = unchanged)."}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2)
-    print(f"Rounds {rounds}: shrink {shrink:.2f} (from {n_pts} suggestions), temperature {temp:.2f} "
+    print(f"Rounds {rounds}: shrink {shrink:.2f} (from {n_pts} suggestions), cash shrink {cash_shrink:.2f}, temperature {temp:.2f} "
           f"(log loss {before:.3f} -> {after:.3f}, {n_p} suggestions). Wrote {OUT}")
 
 

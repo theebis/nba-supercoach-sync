@@ -197,3 +197,9 @@ Owner said yes to all. Order:
 Checked 30 Nov: a rival's squad value $209.75M matches SuperCoach's own prices exactly (15/15 screenshot prices identical to the feed; squad value = SuperCoach prices, not our model).
 Import stress test (npm run check:import-stress, 5 hard squads x 4 layouts): players right 100% / 95% / 97% / 93% (plain / website / mirrored / app board), 6 wrong picks in 300 deliberately hard cases; all 3 real screenshots 15/15.
 - 30 Nov: a rival's rival score was 985 vs SuperCoach's 1,044. Cause: captain assumed (Jokic, best projected) while the rival captained Wembanyama (141 x2). Verified: SuperCoach's 9 scorers + Wembanyama doubled = 1,044 exactly. Fix: the importer reads the captain badge (ⓒ, read as "©"/"(C)") from screenshots and sets the rival's captain (your own import sets your captain too); rivals with an assumed captain show "C?" in the table and "assumed: check this" in the head-to-head. My Squad's empty page now also shows the Rivals switch.
+
+## 30 Nov 2026, evening: Round 7 rollover + Round 6 results
+- **Rollover fix (live):** the sync couldn't save Round 7 (refitted model file not staged) and the rebuild dropped Round 6's tip-off locks. Fixed both, restored Round 6, added a retrying save, a "live site is behind" alarm and a "snapshot lost fields" data check.
+- **Round 6 (final) Trade Advisor replay:** "this round only" advice helped 63% (+23.9 pts avg); default 3-round advice helped 47% on this round alone (it's built for 3 rounds; Rounds 7–8 will judge it). Points ran ~1.7x high and cash ~2.4x high before correction.
+- **Corrections learned (model/advisor_params.json):** points x0.60, cash x0.42 (new; also used when ranking "Balanced"), chance widened (temperature 1.9). In-sample on Round 6 only; Round 7 is the honest test.
+- **Scorecard:** projections 70% within 10 pts, 78% closer than SuperCoach; price direction 95%, breakeven 98%.

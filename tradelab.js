@@ -566,10 +566,11 @@
   }
 
   // Honesty corrections learned from replays of past advice (scripts/fit_advisor.py -> model/advisor_params.json):
-  // shrink = how much of the predicted points past advice really delivered; temperature widens "chance it helps"
-  let honesty = { shrink: 1, temperature: 1 };
+  // shrink / cashShrink = how much of the predicted points / cash past advice really delivered;
+  // temperature widens "chance it helps"
+  let honesty = { shrink: 1, cashShrink: 1, temperature: 1 };
   fetch(`model/advisor_params.json?cb=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (j && j.shrink > 0 && j.temperature > 0) { honesty = j; advisor.key = ""; if (window.SCHOOPS) window.SCHOOPS.render(); }
+    if (j && j.shrink > 0 && j.temperature > 0) { honesty = { cashShrink: 1, ...j }; advisor.key = ""; if (window.SCHOOPS) window.SCHOOPS.render(); }
   }).catch(() => {});
   function normInv(p) {
     let lo = -8, hi = 8;
@@ -579,7 +580,12 @@
   }
   const honestChance = (p) => normCdf(normInv(p) / (honesty.temperature || 1));
 
-  const goalValue = (dPts, dCash) => (advisor.goal === "points" ? dPts : advisor.goal === "cash" ? dCash / CASH_PER_POINT : dPts + dCash / CASH_PER_POINT);
+  // Ranks on what trades really delivered: "balanced" weighs points and cash by how much of each past advice
+  // actually earned (cash predictions ran ~2.4x high in Round 6, so cash-heavy trades were overrated)
+  const goalValue = (dPts, dCash) => {
+    const pts = dPts * (honesty.shrink || 1), cash = (dCash * (honesty.cashShrink || 1)) / CASH_PER_POINT;
+    return advisor.goal === "points" ? pts : advisor.goal === "cash" ? cash : pts + cash;
+  };
 
   // Same squad, same answer: the advisor scores many overlapping squads, so remember each one
   let metricsMemo = { key: "", map: new Map() };
@@ -689,11 +695,13 @@
         r.pBetter = normCdf(((sim ? sim.mean : r.dPts) + ahead) / Math.hypot(r.sdTeam, r.sd * 1.6));
       } else r.pBetter = r.p1;
       // Apply what replays of past advice taught us (raw numbers kept for the tooltip)
-      r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3;
+      r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
       r.p1 = honestChance(r.p1);
       r.pBetter = honestChance(r.pBetter);
       r.dPts = Math.round(r.dPts * honesty.shrink);
       r.dPts3 = Math.round(r.dPts3 * honesty.shrink);
+      r.dCash = Math.round(r.dCash * honesty.cashShrink);
+      r.dCash3 = Math.round(r.dCash3 * honesty.cashShrink);
     });
     return results;
   }
@@ -713,7 +721,7 @@
           trades: r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id, out: o.name, in: i.name })),
           dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter, p1: r.p1,
           // before the honesty corrections (what scripts/fit_advisor.py learns from)
-          dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw
+          dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw, dCashRaw: r.dCashRaw
         }));
       } finally {
         Object.assign(advisor, saved);
