@@ -386,6 +386,7 @@
     .sb-about-brag b { color: var(--pos-bright); font-weight: 600; font-variant-numeric: tabular-nums; }
     @media (max-height: 760px) and (min-width: 761px) { .sb-about-list { display: none; } .sb-about-head { margin-bottom: 0; } }
 
+    .sb-legal { margin: 2px 2px 0; font-size: 10.5px; line-height: 1.4; color: var(--text-tertiary); text-wrap: pretty; }
     .sb-footer {
       border-top: 1px solid var(--border-subtle);
       padding-top: 10px;
@@ -2142,6 +2143,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
         </div>
+        <p class="sb-legal">Independent fan-made tool. Not affiliated with, or endorsed by, SuperCoach or News Corp.</p>
       </div>
     </aside>
 
@@ -4732,7 +4734,7 @@
   <script src="importmatch.js?v=3"></script>
   <script src="importer.js?v=4"></script>
   <script src="share.js?v=2"></script>
-  <script src="mobile.js?v=3"></script>
+  <script src="mobile.js?v=4"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {
