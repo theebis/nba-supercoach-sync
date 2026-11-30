@@ -82,18 +82,9 @@ test("SuperCoach app screenshot: all 15, no false 'Small', cut-short and hyphena
   assert.deepEqual(r.unmatched, [], `menu text listed as unmatched: ${r.unmatched.join(" | ")}`);
 });
 
-// Opponents each team plays, from the saved fixtures (all rounds we know)
-function opponentsFrom(fixtures) {
-  const o = {};
-  Object.values(fixtures || {}).flat().forEach((g) => {
-    (o[g.home] ||= new Set()).add(g.away);
-    (o[g.away] ||= new Set()).add(g.home);
-  });
-  return o;
-}
-
 test("team beats ownership: the opponent on the card decides between two players with the same surname", () => {
-  const opponents = opponentsFrom(data.fixtures);
+  // Pinned fixture (Utah at the Lakers) so the test doesn't depend on whichever round the data file is on
+  const opponents = { UTA: new Set(["LAL"]), LAL: new Set(["UTA"]) };
   // Make the right player the LESS owned one, so ownership can't be what picks him
   const tweaked = players.map((p) => (p.name === "Darryn Peterson" ? { ...p, owned: 0.01 } : p.name === "Drew Peterson" ? { ...p, owned: 60 } : p));
   const r = matchText("D. Peterson (FINALS) @ LAL 48", tweaked, { opponents });
