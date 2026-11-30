@@ -24,7 +24,7 @@ jobs:
       ACCURACY_TOKEN: ${{ secrets.ACCURACY_TOKEN }}
       SCHOOPS_QUIET: "1"
     steps:
-      - name: Checkout (full history: the lab replays data saved before each lockout)
+      - name: "Checkout (full history: the lab replays data saved before each lockout)"
         if: env.ACCURACY_TOKEN != ''
         uses: actions/checkout@v4
         with:
