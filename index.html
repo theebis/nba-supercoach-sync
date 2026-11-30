@@ -2621,12 +2621,12 @@
     }
     function getRoundDateRangeCompact(roundNum) {
       const r = Number(roundNum) || 5;
-      // Weekly Tuesday-Monday rounds, except Round 7: two weeks (Dec 1-14) around the NBA Cup knockouts, so every
-      // later round starts a week later than the plain weekly count
+      // Weekly Tuesday-Monday rounds, except Rounds 7 (NBA Cup, Dec 1-14) and 17 (All-Star break): two weeks each,
+      // so later rounds start a week (two after Round 17) later than the plain weekly count. 23 rounds in all.
       const span = roundFixtureSpan(r);
       const anchorStart = new Date(Date.UTC(2026, 10, 17));
-      const start = span ? new Date(`${sydDay(span.start)}T00:00:00Z`) : new Date(anchorStart.getTime() + ((r - 5) + (r >= 8 ? 1 : 0)) * 7 * 86400000);
-      const end = span ? new Date(`${sydDay(span.end)}T00:00:00Z`) : new Date(start.getTime() + (r === 7 ? 13 : 6) * 86400000);
+      const start = span ? new Date(`${sydDay(span.start)}T00:00:00Z`) : new Date(anchorStart.getTime() + ((r - 5) + (r >= 8 ? 1 : 0) + (r >= 18 ? 1 : 0)) * 7 * 86400000);
+      const end = span ? new Date(`${sydDay(span.end)}T00:00:00Z`) : new Date(start.getTime() + (r === 7 || r === 17 ? 13 : 6) * 86400000);
       const sMon = start.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
       const eMon = end.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
       const sDay = start.getUTCDate();
