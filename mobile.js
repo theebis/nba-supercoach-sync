@@ -176,6 +176,27 @@
         .m-act.danger { color: #FCA5A5; }
         .m-act small { margin-left: auto; font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
       }
+      @media ${PHONE} {
+        /* Trade Advisor: compact suggestion cards (names on top, the three numbers + Add on one line) */
+        .ta-title { display: none; }
+        .ta-sug { grid-template-columns: auto auto minmax(0, 1fr) auto !important; grid-template-areas: "sw sw sw sw" "pts cash ch act" !important;
+          gap: 8px 14px !important; padding: 11px 12px !important; align-items: center !important; }
+        .ta-sug .ta-stat { padding: 0 !important; background: none !important; border-radius: 0 !important; gap: 1px !important; }
+        .ta-sug .ta-l { display: none !important; }
+        .ta-sug .ta-v { font-size: 16px !important; line-height: 1.1; }
+        .ta-sug .ta-v.sm { font-size: 13.5px !important; }
+        .ta-sug .ta-pts .ta-v::after { content: " pts"; font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0; }
+        .ta-sug .ta-this { font-size: 10.5px !important; }
+        .ta-sug .ta-chance { align-items: flex-start !important; }
+        .ta-sug .ta-meter { width: 64px !important; }
+        .ta-sug .ta-act { flex-direction: column !important; align-items: flex-end !important; }
+        .ta-sug .ta-bank { display: none; }
+        .ta-sug .ta-act .ta-add { height: 34px !important; padding: 0 13px !important; font-size: 13px !important; }
+        .ta-sug .ta-sw-meta { font-size: 11px; }
+        .ta-list { gap: 8px !important; }
+        /* My Squad header buttons: smaller, so the squad starts higher up */
+        #moduleHeaderActions .ghost-btn, #moduleHeaderActions .lc-import-btn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+      }
       .m-install { display: none; }
       @media ${PHONE} {
         .m-install { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 4px 8px 10px; padding: 10px 12px; border-radius: 10px;
