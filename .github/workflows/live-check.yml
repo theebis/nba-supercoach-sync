@@ -2,10 +2,9 @@ name: Live site check
 
 # Safety net: clicks through the LIVE site like a person (desktop + phone) after every deploy and once a day.
 # If a button stops working or a page throws an error, this run fails and GitHub emails the owner.
+# (GitHub doesn't start workflow_run for its own Pages deploy, so this runs on pushes to main and waits for the deploy.)
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
   schedule:
     - cron: '17 5 * * *'   # 4:17 PM AEDT, a quiet time
@@ -29,9 +28,9 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Wait a minute for GitHub's page cache to serve the new version
-        if: github.event_name == 'workflow_run'
-        run: sleep 60
+      - name: Wait for GitHub Pages to publish the new version
+        if: github.event_name == 'push'
+        run: sleep 150
       - name: Click through the live site (desktop + phone)
         env:
           SCHOOPS_URL: https://theebis.github.io/nba-supercoach-sync/
