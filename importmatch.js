@@ -166,7 +166,7 @@
         const lineTeams = new Set((String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []).filter((t) => !opps.has(t)));
         cands.forEach((c) => {
           const team = String(c.e.p.team).toUpperCase();
-          if (opps.size && opponents) {
+          if (opps.size && opponents && Object.keys(opponents).length) {
             const plays = opponents[team] && [...opps].some((o) => opponents[team].has(o));
             // Only ever counts FOR a player: the reader sometimes pins a neighbouring card's opponent on a name
             if (plays) c.score += 0.5;
@@ -188,7 +188,10 @@
         const rivals = cands.filter((c) => c !== top && c.start <= top.end && c.end >= top.start && top.score - c.score < 0.15);
         // One far more owned than the rest (Darryn Peterson 48% vs Drew Peterson 0.1%): that's almost certainly him
         const dominant = rivals.length && (top.e.p.owned || 0) >= 2 && rivals.every((c) => (top.e.p.owned || 0) >= 10 * Math.max(0.05, c.e.p.owned || 0));
-        const confidence = top.score >= 1.25 && (!rivals.length || dominant) ? "high" : "check";
+        // ...but not when the card names an opponent that fits NONE of them: then popularity is only a guess, so ask
+        // (30 Nov stress test: "J. Johnson @ CLE" was James Johnson of Indiana; Jalen, 10x more owned, came out "sure")
+        const noneFit = top.teamCheck === "no" && rivals.every((c) => c.teamCheck === "no");
+        const confidence = top.score >= 1.25 && (!rivals.length || (dominant && !noneFit)) ? "high" : "check";
         const prev = found.get(top.e.p.id);
         if (!prev || prev.score < top.score) {
           // Captain / vice-captain badge on his row: ⓒ (read as "©" or "(C)") or ⓥ ("(V)"), but not when
