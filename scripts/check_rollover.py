@@ -40,7 +40,7 @@ def main():
     if not games:
         print(f"Rollover check: no fixture list for Round {rnd}, nothing to check.")
         return 0
-    last_tip = max(datetime.fromisoformat(g["t"].replace("Z", "+00:00")) for g in games)
+    last_tip = max(datetime.fromisoformat(g["t"].replace("Z", "+00:00")) for g in games).astimezone(timezone.utc)
     now = datetime.now(timezone.utc)
     if now > last_tip + GRACE:
         print(f"ROLLOVER PROBLEM: Round {rnd}'s last game tipped off at {last_tip:%a %d %b %H:%M} UTC, "

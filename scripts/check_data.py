@@ -78,6 +78,33 @@ def check_not_backwards(live, prev):
         errors.append(f"snapshots disappeared: rounds {lost}")
 
 
+def committed_snapshot(r):
+    try:
+        out = subprocess.run(["git", "show", f"HEAD:history/round_{r}.json"], cwd=ROOT, capture_output=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def common_fields(players):
+    counts = {}
+    for p in players:
+        for k in p:
+            counts[k] = counts.get(k, 0) + 1
+    return {k for k, n in counts.items() if n >= len(players) / 2}
+
+
+def check_history_kept(r, new, old):
+    """A rebuilt snapshot may update values but must not drop fields most players had (30 Nov: the Round 7
+    rollover rebuilt Round 6 and lost the tip-off locks + SCHOOPS projections the scorecard relies on)."""
+    if not old or not old.get("players") or not new.get("players"):
+        return
+    lost = sorted(common_fields(old["players"]) - common_fields(new["players"]))
+    lost += sorted(k for k in old if k not in new)
+    if lost:
+        errors.append(f"history/round_{r}.json lost fields it had before: {lost}")
+
+
 def main():
     hist_dir = os.path.join(ROOT, "history")
     rounds = sorted(
@@ -87,6 +114,7 @@ def main():
     for r in rounds:
         path = f"history/round_{r}.json"
         snaps[r] = (load(path), check_file(path, load(path), r))
+        check_history_kept(r, snaps[r][0], committed_snapshot(r))
 
     live = load("supercoach_data.json")
     check_file("supercoach_data.json", live)

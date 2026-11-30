@@ -848,6 +848,26 @@ def first_tips(live_data, round_num):
     return tips
 
 
+def keep_own_fields(new_snap, old_snap):
+    """When a finished round's snapshot is rebuilt from SuperCoach (to pick up final scores and price changes),
+    keep everything only SCHOOPS added to the old one: the tip-off locks, our projections and ranges, the
+    projection-model info. SuperCoach's own fields always come from the fresh build. (30 Nov: the Round 7
+    rollover dropped Round 6's locks this way.)"""
+    if not isinstance(old_snap, dict):
+        return new_snap
+    for k, v in old_snap.items():
+        if k not in new_snap:
+            new_snap[k] = v
+    old_players = {p.get("id"): p for p in old_snap.get("players") or [] if p.get("id") is not None}
+    for p in new_snap.get("players") or []:
+        old = old_players.get(p.get("id"))
+        if old:
+            for k, v in old.items():
+                if k not in p:
+                    p[k] = v
+    return new_snap
+
+
 def attach_locks(live_data, existing_data, round_num, now=None):
     """Freezes each player's projection at his first tip-off of the round as p["lock"].
     Captain picks use it (odds as they stood before his first game), and it's the pre-game record for accuracy checks.
@@ -1030,6 +1050,9 @@ def main():
                     headshot_map,
                     compact_headshot_map,
                 )
+                if os.path.exists(snap_path):
+                    with open(snap_path, encoding="utf-8") as f:
+                        keep_own_fields(past_data, json.load(f))
                 with open(snap_path, "w", encoding="utf-8") as f:
                     json.dump(past_data, f, indent=2)
             except Exception as err:

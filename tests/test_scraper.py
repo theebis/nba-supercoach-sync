@@ -114,3 +114,16 @@ def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores():
     # Players not on the report are cleared (the report is the whole truth)
     others = [p for p in data["players"][1:] if p.get("injury_status")]
     assert not others
+
+
+def test_rebuilt_snapshot_keeps_schoops_fields():
+    """Rebuilding a finished round from SuperCoach updates its values but keeps our locks and projections."""
+    old = {"round": 6, "projectionModel": {"v": 2}, "players": [
+        {"id": 1, "price_after": 100, "actual_points": 40, "lock": {"proj": 50}, "proj_v2": 51, "proj_lo": 30}]}
+    new = {"round": 6, "players": [{"id": 1, "price_after": 120, "actual_points": 61}, {"id": 2, "price_after": 5}]}
+    sc.keep_own_fields(new, old)
+    p = new["players"][0]
+    assert (p["price_after"], p["actual_points"]) == (120, 61)  # SuperCoach's final values win
+    assert p["lock"] == {"proj": 50} and p["proj_v2"] == 51 and p["proj_lo"] == 30
+    assert new["projectionModel"] == {"v": 2}
+    assert "lock" not in new["players"][1]
