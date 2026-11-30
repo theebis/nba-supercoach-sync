@@ -569,7 +569,18 @@
     let wins = 0, sum = 0, sq = 0;
     for (let k = 0; k < n; k++) {
       const draw = {};
-      ps.forEach((p, id) => { const m = p.proj || 0; draw[id] = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * gauss()); });
+      ps.forEach((p, id) => {
+        const m = p.proj || 0;
+        let v = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * gauss());
+        // On the injury report: he misses his next game with chance q. His projection already averages that in, so
+        // shift by one game's points either way around the same average: wider, not lower (honest "chance it helps")
+        const q = injuryRisk(p);
+        if (q && m > 0) {
+          const g = p.expPpg || m / Math.max(1, p.expGames || p.games || 1);
+          v += rnd() < q ? -(1 - q) * g : q * g;
+        }
+        draw[id] = v;
+      });
       const d = teamScore(B, draw) - teamScore(A, draw);
       sum += d; sq += d * d;
       wins += d > 0 ? 1 : d === 0 ? 0.5 : 0;
@@ -618,22 +629,28 @@
   // Future rounds aren't solver-exact (lineups change), so count them a little below face value
   const AHEAD_WEIGHT = 0.85;
 
-  // A player coming IN who's on the injury report (not Out: those are never suggested) costs a share of what he's
-  // expected to bring over the horizon, by how likely he is to miss: doubtful 25%, questionable 12%, other
-  // day-to-day 8%, probable 3%. So a doubtful 12-point player sinks to the bottom, while a day-to-day star can still
-  // lead, flagged "Keep an eye on" (owner, 1 Dec: rank by value, don't ban; Caleb Martin came out top while doubtful).
-  function injuryRisk(p) {
+  // A player coming IN who's on the injury report (not Out: those are never suggested). NBA tags are about his NEXT
+  // game, and this round's projection already counts the game he's likely to miss (Caleb Martin, doubtful: 12, not
+  // ~50). On top of that he pays a small "headache tax" on what he's expected to bring over the horizon, points AND
+  // price rise (a doubtful cash cow's rise is delayed too): doubtful 8%, questionable 4%, other day-to-day 3%,
+  // probable 1%. A doubtful 12-point player sinks; a day-to-day star still ranks, flagged "Keep an eye on".
+  // (Owner, 1 Dec: rank by value, don't ban. "Chance it helps" adds the missed-game risk in simChance.)
+  function injuryTag(p) {
     const st = String(p.injuryStatus || "").toLowerCase();
-    if (!st || st.startsWith("out")) return 0;
+    if (!st || st.startsWith("out")) return null;
     const d = `${st} ${String(p.injuryDetail || "").toLowerCase()}`;
-    return /doubtful/.test(d) ? 0.25 : /questionable|game-time/.test(d) ? 0.12 : /probable|expected to play/.test(d) ? 0.03 : 0.08;
+    // miss = chance he misses his next game; tax = share of his horizon value charged
+    return /doubtful/.test(d) ? { miss: 0.75, tax: 0.08 } : /questionable|game-time/.test(d) ? { miss: 0.4, tax: 0.04 }
+      : /probable|expected to play/.test(d) ? { miss: 0.1, tax: 0.01 } : { miss: 0.25, tax: 0.03 };
   }
+  const injuryRisk = (p) => (injuryTag(p) ? injuryTag(p).miss : 0);
   function riskCost(p, state) {
-    const r = injuryRisk(p);
-    if (!r) return 0;
-    const h = horizon(p, state);
-    const pts = (p.proj || 0) + (advisor.horizon === 3 ? h.ahead * AHEAD_WEIGHT : 0);
-    return goalValue(r * pts, 0);
+    const t = injuryTag(p);
+    if (!t) return 0;
+    const h = horizon(p, state), ahead = advisor.horizon === 3;
+    const pts = (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0);
+    const cash = (p.priceChange || 0) + (ahead ? h.cashAhead : 0);
+    return goalValue(t.tax * Math.max(0, pts), t.tax * Math.max(0, cash));
   }
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
