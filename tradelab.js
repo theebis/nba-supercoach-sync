@@ -259,6 +259,8 @@
       .ta-list-h + .ta-sug { border-top: none; }
       .ta-sug.inplan { background: linear-gradient(90deg in oklab, rgba(52, 211, 153, 0.08), transparent 55%); box-shadow: inset 3px 0 0 var(--pos-bright); }
       .ta-swaps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .ta-fund { margin-top: -2px; font-size: 11.5px; color: var(--accent); text-wrap: pretty; }
+      .ta-fund::before { content: "↳ "; color: var(--text-tertiary); }
       .ta-sw { display: flex; align-items: center; gap: 10px; min-width: 0; }
       .ta-faces { display: inline-flex; flex-shrink: 0; }
       .ta-faces .sc-avatar + .sc-avatar { margin-left: -10px; box-shadow: 0 0 0 2px #111115; }
@@ -650,6 +652,75 @@
     }).sort((a, b) => b.value - a.value);
   }
 
+  // Exact score of a whole set of trades at once (lineup solver on the final squad), for combinations that
+  // only make sense together
+  function evalCombo(state, squad, trades, bank) {
+    const base = memoMetrics(squad, state);
+    const outIds = new Set(trades.map((t) => t.o.id));
+    const m = memoMetrics(squad.filter((p) => !outIds.has(p.id)).concat(trades.map((t) => t.i)), state);
+    const dPts = m.optScore - base.optScore, dCash = m.cashGen - base.cashGen;
+    let ahead = 0, cashAhead = 0, var2 = 0;
+    trades.forEach(({ o, i }) => {
+      const hi = horizon(i, state), ho = horizon(o, state);
+      ahead += (hi.ahead - ho.ahead) * AHEAD_WEIGHT;
+      cashAhead += hi.cashAhead - ho.cashAhead;
+      var2 += sigmaOf(i) ** 2 + sigmaOf(o) ** 2;
+    });
+    const dPts3 = dPts + Math.round(ahead), dCash3 = dCash + Math.round(cashAhead / 10000) * 10000;
+    const sd = Math.sqrt(var2);
+    return { trades, dPts, dCash, dPts3, dCash3, sd, sd3: sd * 1.7, bankAfter: bank + trades.reduce((t, x) => t + x.o.price - x.i.price, 0),
+      value: advisor.horizon === 3 ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash) };
+  }
+
+  // Deals that only work together: a premium you can't afford with a straight swap, paid for by a second trade
+  // that frees the money (a player out for a cheaper one, ideally a cash cow). Building trades one at a time
+  // never finds these (owner, 30 Nov: "downgrade to afford Cooper Flagg"). Positions must still match per trade.
+  function fundedPairs(state, squad, bank) {
+    const ahead = advisor.horizon === 3;
+    const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp
+      && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
+    const S = new Map();
+    pool.concat(squad).forEach((p) => {
+      const h = horizon(p, state);
+      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (p.priceChange || 0) + (ahead ? h.cashAhead : 0) });
+    });
+    const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
+    const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash);
+    // "Find who to sell" on a Hot buy (focusIn): how to afford HIM; "Find replacements" (focusOut): fund from that sale
+    const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => S.get(b.id).pts - S.get(a.id).pts).slice(0, 15);
+    const cheap = [...pool].sort((a, b) => val(b) - val(a)).slice(0, 150);
+    const cands = [];
+    premiums.forEach((P) => {
+      squad.forEach((O) => {
+        if (!sharesPosition(P, O) || (advisor.focusOut && O.id !== advisor.focusOut)) return;
+        const gap = P.price - O.price - bank;
+        if (gap <= 0 || gap > 12e6) return; // affordable straight up (the normal search has it), or out of reach
+        squad.forEach((O2) => {
+          if (O2.id === O.id) return;
+          let n = 0;
+          for (const C of cheap) {
+            if (C.id === P.id || C.price > O2.price - gap || !sharesPosition(C, O2)) continue;
+            cands.push({ trades: [{ o: O, i: P }, { o: O2, i: C }], proxy: proxy(O, P) + proxy(O2, C) });
+            if (++n >= 2) break;
+          }
+        });
+      });
+    });
+    cands.sort((a, b) => b.proxy - a.proxy);
+    const out = [];
+    const seen = new Set();
+    for (const c of cands.slice(0, 40)) {
+      const key = `${c.trades.map((t) => t.o.id).sort()}>${c.trades.map((t) => t.i.id).sort()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const r = evalCombo(state, squad, c.trades, bank);
+      if (r.bankAfter < 0 || r.value <= 0) continue;
+      r.funded = { premium: c.trades[0].i, out: c.trades[1].o, cheap: c.trades[1].i };
+      out.push(r);
+    }
+    return out.sort((a, b) => b.value - a.value).slice(0, 6);
+  }
+
   async function runAdvisor(state, squad) {
     const bank = Math.round((Number(state.tradeLab.bankM) || 0) * 1000000);
     const singles = bestSingles(state, squad, bank, new Set(), advisor.n >= 3 ? 36 : 60);
@@ -691,6 +762,28 @@
         // Boozer->Carter + Hendricks->Bassey and Boozer->Bassey + Hendricks->Carter)
         const key = `${combo.trades.map(({ o }) => o.id).sort().join(",")}>${combo.trades.map(({ i }) => i.id).sort().join(",")}`;
         if (!seen.has(key)) { seen.add(key); results.push(combo); }
+      }
+      // Bank-funded deals (premium + the downgrade that pays for it), topped up to n trades with the best follow-ups
+      {
+        await new Promise((r) => setTimeout(r, 0));
+        for (const f of fundedPairs(state, squad, bank)) {
+          let combo = f;
+          let squadNow = squad.filter((p) => !f.trades.some((t) => t.o.id === p.id)).concat(f.trades.map((t) => t.i));
+          const used = new Set(f.trades.flatMap((t) => [t.o.id, t.i.id]));
+          for (let k = 2; k < advisor.n; k++) {
+            const next = bestSingles(state, squadNow, combo.bankAfter, used, follow)[0];
+            if (!next || next.value <= 0) break;
+            const t = next.trades[0];
+            const ext = evalCombo(state, squad, combo.trades.concat([t]), bank);
+            if (ext.value <= combo.value) break;
+            ext.funded = f.funded;
+            combo = ext;
+            squadNow = squadNow.filter((p) => p.id !== t.o.id).concat([t.i]);
+            used.add(t.o.id); used.add(t.i.id);
+          }
+          const key = `${combo.trades.map(({ o }) => o.id).sort().join(",")}>${combo.trades.map(({ i }) => i.id).sort().join(",")}`;
+          if (!seen.has(key)) { seen.add(key); results.push(combo); }
+        }
       }
       results.sort((a, b) => b.value - a.value);
       results = results.slice(0, 8);
@@ -851,7 +944,7 @@
         </div>`;
       }).join("");
       return `<article class="ta-sug ${allIn ? "inplan" : ""}">
-        <div class="ta-swaps">${swaps}</div>
+        <div class="ta-swaps">${swaps}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}</div>
         ${(() => {
           const three = advisor.horizon === 3;
           const P = three ? r.dPts3 : r.dPts, C = three ? r.dCash3 : r.dCash;

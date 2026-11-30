@@ -206,7 +206,8 @@
         .ta-sug .ta-v.sm { font-size: 13.5px !important; }
         .ta-sug .ta-pts .ta-v::after { content: " pts"; font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0; }
         .ta-sug .ta-this { font-size: 10.5px !important; }
-        .ta-sug .ta-chance { align-items: flex-start !important; }
+        .ta-sug .ta-chance { align-items: flex-start !important; min-width: 0 !important; }
+        .ta-sug .ta-conf { white-space: normal !important; font-size: 11.5px !important; line-height: 1.25; }
         .ta-sug .ta-meter { width: 64px !important; }
         .ta-sug .ta-act { flex-direction: column !important; align-items: flex-end !important; }
         .ta-sug .ta-bank { display: none; }
