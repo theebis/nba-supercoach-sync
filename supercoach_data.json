@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 643,
-  "lastUpdated": "2026-11-30T01:37:59.929145+00:00",
+  "lastUpdated": "2026-11-30T00:11:34.892118+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -15073,9 +15073,9 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
+      "injury": "Day-To-Day",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Santos (knee) is questionable for Sunday's game against the Clippers.",
       "injury_return": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png",
       "status": "watchlist",
@@ -15111,10 +15111,10 @@
           7280000
         ]
       ],
-      "proj_v2": 20,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 37,
-      "exp_games": 2.5,
+      "proj_hi": 22,
+      "exp_games": 1.5,
       "exp_ppg": 8.0,
       "ppg_lo": 3,
       "ppg_hi": 19,
@@ -27038,10 +27038,10 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 0.38,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
+      "injury": "Day-To-Day \u00b7 Foot",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Gobert (foot) is questionable for Sunday's game against the Kings.",
+      "injury_return": "2026-11-29",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
       "status": "watchlist",
       "trend": [
@@ -27076,10 +27076,10 @@
           13530000
         ]
       ],
-      "proj_v2": 52,
-      "proj_lo": 21,
-      "proj_hi": 76,
-      "exp_games": 3.7,
+      "proj_v2": 38,
+      "proj_lo": 0,
+      "proj_hi": 72,
+      "exp_games": 2.7,
       "exp_ppg": 14.1,
       "ppg_lo": 8,
       "ppg_hi": 24,
@@ -36483,10 +36483,10 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 12.8,
-      "injury": "Day-To-Day \u00b7 Leg",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Avdija will not return to Sunday's game against the Pelicans due to a right quad contusion.",
-      "injury_return": "2026-12-01",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
       "status": "watchlist",
       "trend": [
@@ -36521,10 +36521,10 @@
           17540000
         ]
       ],
-      "proj_v2": 57,
-      "proj_lo": 24,
-      "proj_hi": 84,
-      "exp_games": 2.5,
+      "proj_v2": 81,
+      "proj_lo": 47,
+      "proj_hi": 102,
+      "exp_games": 3.5,
       "exp_ppg": 23.3,
       "ppg_lo": 17,
       "ppg_hi": 32,
@@ -52770,6 +52770,5 @@
     "rangeLevel": 0.8,
     "rangeCoverage": 0.868,
     "ppgRangeCoverage": 0.755
-  },
-  "scUpdated": "2026-11-30T00:11:34.892118+00:00"
+  }
 }
