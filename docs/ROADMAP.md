@@ -209,3 +209,11 @@ Owner's answers: 1 yes (save squad, C/VC, bank, prices at each lockout; then sco
 - Verified on the owner's real history: Team Value Rounds 4–6 = SuperCoach's $187.96M / $198.37M / $201.04M exactly; bank rebuilt from one known figure: $5.11M / $3.53M / $5.31M (owner confirmed $3.53M from memory).
 - SuperCoach's Team Value excludes the bank: trades that sell dearer than they buy lower it without losing money. My Squad shows "Team Value after" under cash gen; the Trade Advisor shows each plan's Team Value after the round and the money it moves to/from the bank.
 - Trade Advisor: player names in suggestions open the player profile; games this round shown on each suggestion.
+
+## Round 17 (1 Dec 2026): Trade Advisor + import are standing work
+Owner: "I want this and the screenshot importer to be something you're constantly working on."
+- Shipped: bank-funded deals (premium + the downgrade that pays for it). Replay over Rounds 2-6 (2-5 reconstructed, no injury news), best pair of trades, 30 squads/round: +14.3 -> +19.1 pts/round, cash $1.27M -> $1.38M, helped 59% -> 61%; never worse on points.
+- Import: automatic page layout for light screenshots; 6 real screenshots 15/15; stress test website layouts 98.9%, no wrong picks.
+- Tried 1 Dec: re-learning the honesty corrections from Rounds 2-6 (leave-one-round-out): no better than the Round 6 ones (cash slightly better, points/chance slightly worse), so the live corrections stay. Corrections vs none: points miss 41 -> 35, cash miss $570K -> $365K. Re-try once more REAL rounds (with injury news) exist.
+- Advisor backlog (in order): (1) re-learn corrections when Rounds 7-8 are in; (2) find out why Round 4 advice lost points (-32 avg); (3) projections: games-played misses (rest, late outs); (4) plan trades across rounds (when, not just what; bank for a later premium); (5) value of a trade (trades left in the season); (6) cash cow sell timing; (7) reasons you can check (minutes, recent games, team injuries); (8) rival-aware picks.
+- Weekly check-in (Tuesday morning before lockout): replay + refit + import tests + report.

@@ -14,6 +14,10 @@ Standing brief from the owner: [docs/BRIEF.md](docs/BRIEF.md). Read it. Roadmap/
 - UI work: read the relevant skills in `.claude/skills/` first (emil-design-eng, interface-polish, transitions-dev/-polish, design-taste-frontend, break-ui, review-animations). Polish is part of done.
 - Blocked? Unblock yourself → find another source → ask for exactly what you need with steps → only then report it as blocked. Never silently drop a goal.
 
+## Standing priorities (owner, 1 Dec 2026): always being improved
+1. **Trade Advisor.** Every round: replay the finished round (`node scripts/advisor_backtest.mjs N`; rounds before git history are reconstructed from snapshots, no injury news), compare against the previous version on the same squads (`SCHOOPS_NO_FUNDED=1` etc.), re-learn the honesty corrections from ALL replayed rounds (`python scripts/fit_advisor.py`), and ship the next item from the advisor backlog in docs/ROADMAP.md. Report real numbers, including "no improvement".
+2. **Screenshot import.** Every real screenshot the owner sends goes into `.private/import-fixtures/` (expected.json) and must stay 15/15 with no wrong picks; run `npm run check:import` + `check:import-stress` before any import change goes live. Ask the owner for screenshots of any layout that fails (one image per message, or they don't arrive as files).
+
 ## Owner preferences (learned while working together)
 - Plain language, short answers; explain any jargon once. The owner is not a developer.
 - **Show a preview (screenshots) of visual changes before shipping**, and always ask before pushing to main.
