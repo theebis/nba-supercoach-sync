@@ -173,6 +173,10 @@
           const a = m[1].toUpperCase(), b = m[2].toUpperCase();
           if (teams.has(a) && teams.has(b)) { inGame.add(a); inGame.add(b); }
         });
+        // ...or run together with what's before it ("CIHOUvOKC" = C | HOU v OKC): three capitals each side of the v
+        [...String(line).matchAll(/([A-Z]{3})\s*[vV]\s*([A-Z]{3})/g)].forEach((m) => {
+          if (teams.has(m[1]) && teams.has(m[2])) { inGame.add(m[1]); inGame.add(m[2]); }
+        });
         const lineTeams = new Set((String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []).filter((t) => !opps.has(t)));
         cands.forEach((c) => {
           const team = String(c.e.p.team).toUpperCase();
@@ -186,6 +190,11 @@
           if (prices.includes(Math.round(c.e.p.price / 10000))) c.score += 0.3;
           if (lineTeams.has(team)) c.score += 0.2;
           c.evidence = c.score > c.base + 0.05;
+        });
+        // A match on just a piece of someone else's longer name ("Alexander" inside "Gilgeous-Alexander") loses to
+        // the longer name (owner's Round 2 screenshot: "SGllgeous-Alexander" gave Trey Alexander)
+        cands.forEach((b) => {
+          if (cands.some((a) => a !== b && a.base >= 0.85 && a.start <= b.start && a.end >= b.end && a.end - a.start > b.end - b.start)) b.score -= 0.5;
         });
         // A misread name (below 0.85 on its own) only counts if his team's game or price is on the same line
         for (let i = cands.length - 1; i >= 0; i--) if (cands[i].base < 0.85 && !(cands[i].evidence && cands[i].score >= 1.25)) cands.splice(i, 1);
@@ -232,6 +241,14 @@
       if (!matchedAny) { const n = nameLike(line); if (n) unmatched.push(n); }
     });
 
+    // An unsure extra whose surname is only part of a surname already found for sure ("Alexander" next to a sure
+    // Gilgeous-Alexander) is a garbled second reading of that row, not another player
+    const sureLast = [...found.values()].filter((m) => m.confidence === "high").map((m) => tokens(String(m.player.name).split(/\s+/).slice(1).join(" ")).join(" "));
+    for (const [id, m] of found) {
+      if (m.confidence === "high") continue;
+      const last = tokens(String(m.player.name).split(/\s+/).slice(1).join(" ")).join(" ");
+      if (last && sureLast.some((L) => L !== last && L.split(" ").length > last.split(" ").length && ` ${L} `.includes(` ${last} `))) found.delete(id);
+    }
     const matches = [...found.values()].sort((a, b) => (a.confidence === b.confidence ? b.score - a.score : a.confidence === "high" ? -1 : 1));
     return { matches, unmatched };
   }

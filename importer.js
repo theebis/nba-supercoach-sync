@@ -154,13 +154,23 @@
   async function prepareImage(file, mode) {
     const bmp = await createImageBitmap(file);
     // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged more, so the text has enough pixels
-    const scale = Math.min(4, Math.max(1, 2000 / bmp.width));
+    // (up to 6x: at 4x the small grey game line on a 340px website crop was too thin to read)
+    // Whole-number factors for small crops: text resized by an odd factor (5.92x) came out uneven and read worse
+    const raw = 2000 / bmp.width;
+    const scale = raw >= 2 ? Math.min(6, Math.round(raw)) : Math.max(1, raw);
+    // A margin of the page's own background around the picture: the reader misses text right at the edge
+    // (owner's Round 2 screenshot: the last row, M Brown Jr., came out as "Brow Jr.")
+    const pad = Math.round(14 * scale);
     const c = document.createElement("canvas");
-    c.width = Math.round(bmp.width * scale);
-    c.height = Math.round(bmp.height * scale);
+    c.width = Math.round(bmp.width * scale) + 2 * pad;
+    c.height = Math.round(bmp.height * scale) + 2 * pad;
     const ctx = c.getContext("2d", { willReadFrequently: true });
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    ctx.drawImage(bmp, pad, pad, c.width - 2 * pad, c.height - 2 * pad);
+    const bg = ctx.getImageData(pad + 1, pad + 1, 1, 1).data;
+    ctx.fillStyle = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
+    ctx.fillRect(0, 0, c.width, pad); ctx.fillRect(0, c.height - pad, c.width, pad);
+    ctx.fillRect(0, 0, pad, c.height); ctx.fillRect(c.width - pad, 0, pad, c.height);
     const img = ctx.getImageData(0, 0, c.width, c.height);
     const d = img.data;
     let sum = 0;
@@ -172,8 +182,9 @@
     if (mode === "nocolor") {
       for (let i = 0; i < d.length; i += 4) {
         const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
-        let g = mx - mn > 48 ? 255 : 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        g = Math.max(0, Math.min(255, (g - 128) * 1.5 + 128));
+        // ...and make faint grey text solid black: the small grey "PG | HOU v OKC" line under each name holds the
+        // team clue, and a contrast stretch left it too pale to read (owner's Round 2 screenshot, 30 Nov)
+        const g = mx - mn > 48 ? 255 : 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] < 200 ? 0 : 255;
         d[i] = d[i + 1] = d[i + 2] = g;
       }
       ctx.putImageData(img, 0, 0);
@@ -231,12 +242,14 @@
       });
     });
     if (!usable) return datas.map((d) => (d && d.text) || "").join("\n");
+    // the game line, also when the reader runs it together ("PGIHOUvOKC")
+    const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t);
     return segs.map((sg) => {
-      if (!(sg.text.match(NAME_RE) || []).length || OPP_RE.test(sg.text)) return sg.text;
+      if (!(sg.text.match(NAME_RE) || []).length || isGame(sg.text)) return sg.text;
       // the opponent line printed under this name: starts within ~3 line-heights below, overlapping horizontally
       let best = null, bestD = Infinity;
       segs.forEach((o) => {
-        if (o === sg || !OPP_RE.test(o.text)) return;
+        if (o === sg || !isGame(o.text)) return;
         const dy = o.y0 - sg.y0;
         const ov = Math.min(sg.x1, o.x1) - Math.max(sg.x0, o.x0);
         if (dy > sg.h * 0.4 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
