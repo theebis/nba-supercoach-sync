@@ -180,12 +180,11 @@
         for (let i = cands.length - 1; i >= 0; i--) if (cands[i].base < 0.85 && !(cands[i].evidence && cands[i].score >= 1.25)) cands.splice(i, 1);
         if (!cands.length) break;
         cands.sort((a, b) => b.score - a.score || (b.e.p.owned || 0) - (a.e.p.owned || 0));
-        // Two players in one squad can share an initial and surname (Jalen and James Johnson): if the best match is
-        // already taken by another line, this line is the other one
-        const taken = (c) => { const f = found.get(c.e.p.id); return f && f.line !== line; };
-        const top = cands.find((c) => !taken(c) && cands[0].score - c.score < 0.4) || cands[0];
+        // (Not "if he's already found, this line must be someone else": the reader often sees the same name twice,
+        // once per reading. Two squad players with the same initial and surname are told apart by their games.)
+        const top = cands[0];
         // Close runners-up on the same words = ambiguous (e.g. "Thompson" alone)
-        const rivals = cands.filter((c) => c !== top && !taken(c) && c.start <= top.end && c.end >= top.start && Math.abs(top.score - c.score) < 0.15);
+        const rivals = cands.filter((c) => c !== top && c.start <= top.end && c.end >= top.start && top.score - c.score < 0.15);
         // One far more owned than the rest (Darryn Peterson 48% vs Drew Peterson 0.1%): that's almost certainly him
         const dominant = rivals.length && (top.e.p.owned || 0) >= 2 && rivals.every((c) => (top.e.p.owned || 0) >= 10 * Math.max(0.05, c.e.p.owned || 0));
         const confidence = top.score >= 1.25 && (!rivals.length || dominant) ? "high" : "check";
