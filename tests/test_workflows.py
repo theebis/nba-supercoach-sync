@@ -46,3 +46,13 @@ def test_supercoach_read_only_twice_a_day_plus_rollover():
     text = open(path, encoding="utf-8").read()
     assert '"30 7 * * *"|"30 11 * * *"|"0 4-12 * * 1"|"0 15 * * 1"|"") echo "args="' in text
     assert "--espn-only" in text
+
+
+def test_data_sync_commits_everything_the_scraper_writes():
+    """The scraper also refits model/projection_params.json when a round finishes. If that file isn't staged,
+    'git pull --rebase' refuses ("You have unstaged changes") and the new round never publishes (30 Nov, Round 7)."""
+    text = open(os.path.join(ROOT, ".github", "workflows", "weekly-sync.yml"), encoding="utf-8").read()
+    add = next(line for line in text.splitlines() if "git add supercoach_data.json" in line)
+    for path in ("supercoach_data.json", "history/", "model/"):
+        assert path in add
+    assert "git pull --rebase --autostash" in text
