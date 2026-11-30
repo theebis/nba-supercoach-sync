@@ -764,7 +764,8 @@
         if (!seen.has(key)) { seen.add(key); results.push(combo); }
       }
       // Bank-funded deals (premium + the downgrade that pays for it), topped up to n trades with the best follow-ups
-      {
+      // (window.__schoopsNoFunded: switched off, only for scripts/advisor_backtest.mjs comparisons)
+      if (!window.__schoopsNoFunded) {
         await new Promise((r) => setTimeout(r, 0));
         for (const f of fundedPairs(state, squad, bank)) {
           let combo = f;

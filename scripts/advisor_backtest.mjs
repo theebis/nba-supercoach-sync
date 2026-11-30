@@ -45,6 +45,22 @@ for (const line of git("log", "--format=%H", "--", "supercoach_data.json").trim(
   // (A sync on 24 Nov briefly saved Round 5 again, so older rounds are skipped, not a reason to stop)
   if (lockMs && at < lockMs - 14 * 864e5) break;
 }
+// Rounds from before the site's git history (Rounds 2-5): RECONSTRUCT the pre-lockout data from the round's own
+// snapshot with everything that happened afterwards removed (scores, games played, price changes, injury notes,
+// our projections), then recreate projections from earlier rounds only (below). Weaker than a real pre-lockout
+// file: no injury news, so the advisor may suggest injured players (that costs every version equally).
+let reconstructed = false;
+if (!pre && process.env.SCHOOPS_RECONSTRUCT !== "0") {
+  const snap = JSON.parse(JSON.stringify(actual));
+  if (!lockMs) lockMs = Date.parse("2026-11-24T00:00:00Z") - (6 - round) * 7 * 864e5; // Tuesday 11 AM AEDT lockouts
+  const AFTER = ["actual_points", "games_played", "price_after", "actual_price_change", "lock", "proj_v2", "proj_lo", "proj_hi",
+    "exp_games", "exp_ppg", "ppg_lo", "ppg_hi", "injury_detail", "injury_return"];
+  snap.players.forEach((p) => { AFTER.forEach((k) => delete p[k]); p.injury = ""; p.injury_status = ""; });
+  snap.round = round;
+  snap.lastUpdated = new Date(lockMs - 3600e3).toISOString();
+  delete snap.scUpdated;
+  pre = snap; preSha = "snapshot"; reconstructed = true;
+}
 if (!pre) { console.error(`No data saved before Round ${round} locked`); process.exit(1); }
 // Data saved before 25 Nov has only SuperCoach's projections. Recreate what the SCHOOPS model would have said
 // (form from earlier rounds only), so the replay tests today's advisor, as you'd use it now.
@@ -53,7 +69,7 @@ if (!pre.players.some((p) => p.proj_v2 !== undefined && p.proj_v2 !== null)) {
   const endSyd = new Date(lockMs + 6 * 864e5 + 11 * 3600e3).toISOString().slice(0, 10);
   pre = JSON.parse(execFileSync("python3", [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd],
     { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));
-  projection = "SCHOOPS model, recreated (the data then only had SuperCoach's projections)";
+  projection = reconstructed ? "SCHOOPS model, recreated on a RECONSTRUCTED pre-round file (no injury news)" : "SCHOOPS model, recreated (the data then only had SuperCoach's projections)";
 }
 console.log(`Round ${round}: advisor replayed on data saved ${pre.lastUpdated} (${preSha}), lockout ${new Date(lockMs).toISOString()}${provisional ? " · round not finished, results provisional" : ""}`);
 
@@ -68,6 +84,8 @@ const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromiu
 let out;
 try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  // SCHOOPS_NO_FUNDED=1: the advisor without bank-funded deals, to compare old and new on the same squads
+  if (process.env.SCHOOPS_NO_FUNDED) await ctx.addInitScript(() => { window.__schoopsNoFunded = true; });
   await ctx.clock.setFixedTime(Date.parse(pre.lastUpdated) + 60000);
   await ctx.route("**/supercoach_data.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(pre) }));
   // Outside traffic isn't needed (and can't be reached from every machine)
@@ -175,7 +193,7 @@ const best = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sor
 
 // Final once the round is over and the real price changes are in
 const final = !provisional && actual.players.filter((p) => p.price_after !== undefined && p.price_after !== null).length > actual.players.length / 2;
-const result = { round, provisional, final, projection, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
+const result = { round, provisional, final, reconstructed, projection, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
   note: "3-round advice is judged on its first round only here; later rounds are added as they finish." };
 const outDir = process.env.SCHOOPS_ADVISOR_OUT || resolve(ROOT, ".private");
 mkdirSync(outDir, { recursive: true });
