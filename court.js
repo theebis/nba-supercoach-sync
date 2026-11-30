@@ -918,6 +918,11 @@
 
     const slotOwner = new Array(nSlots).fill(-1);
     function dfs(u, vis) {
+      // A free slot he can take (in his order of preference) before bumping anyone along
+      for (let i = 0; i < adj[u].length; i++) {
+        const v = adj[u][i];
+        if (!vis[v] && slotOwner[v] === -1) { vis[v] = true; slotOwner[v] = u; return true; }
+      }
       for (let i = 0; i < adj[u].length; i++) {
         const v = adj[u][i];
         if (vis[v]) continue;
@@ -930,8 +935,14 @@
       return false;
     }
 
+    // Arrange like a person would (and like SuperCoach boards usually are): players with fewer options placed first,
+    // each tries his position slots before the flex. The matching is maximal either way; this only decides WHICH
+    // slot each one sits in (1 Dec: the board had Jokic in flex and Wembanyama at C, so "press S" steps didn't
+    // match the owner's SuperCoach field)
+    adj.forEach((edges) => edges.sort((a, b) => (slotDefs[a].req === "ANY") - (slotDefs[b].req === "ANY") || a - b));
+    const order = players.map((_, u) => u).sort((a, b) => adj[a].length - adj[b].length || a - b);
     let matched = 0;
-    for (let u = 0; u < players.length; u++) {
+    for (const u of order) {
       if (dfs(u, new Array(nSlots).fill(false))) matched++;
     }
 
@@ -1190,26 +1201,71 @@
     return { moves, slot: goal, board };
   }
 
-  // A whole set of trades, in order: the S presses for each, on the board as the earlier trades leave it.
-  // Tries the trades in the given order, then reversed (a downgrade can free the slot a premium needs).
+  // A whole set of trades: everyone going out leaves first (that's how the trade screen works), then each player
+  // coming in takes an empty slot, with the fewest S presses (court<->bench slides only when needed). Players being
+  // traded out are never asked to slide. Tries the incoming players in every order and keeps the cheapest.
   function planSwings(slots, squadPlayers, trades) {
-    const attempt = (order) => {
-      let squad = squadPlayers.slice();
-      let board = slots;
+    const byId = {};
+    squadPlayers.forEach((p) => { byId[p.id] = p; });
+    const outIds = new Set(trades.map((t) => t.o.id));
+    // Same board-building as swingMoves: your board as it is, missing players placed into empty slots
+    let board = {};
+    ALL_SLOTS.forEach((sl) => { const id = slots && slots[sl.key]; if (id && byId[id] && canFillSlot(byId[id], sl.key) && !Object.values(board).includes(id)) board[sl.key] = id; });
+    const placed = new Set(Object.values(board));
+    const rest = squadPlayers.filter((p) => !placed.has(p.id));
+    if (rest.length) {
+      const fill = matchPlayersToSlots(rest, ALL_SLOTS.filter((sl) => !board[sl.key]));
+      board = fill.matched === rest.length ? { ...board, ...fill.assignment } : matchPlayersToSlots(squadPlayers, ALL_SLOTS).assignment;
+    }
+    const start = {};
+    ALL_SLOTS.forEach((sl) => { if (board[sl.key] && !outIds.has(board[sl.key])) start[sl.key] = board[sl.key]; });
+    const isBench = (k) => k.startsWith("B_");
+    // One incoming player: cheapest chain from any empty slot to a slot he can fill
+    function placeOne(bd, inP) {
+      const empty = ALL_SLOTS.filter((sl) => !bd[sl.key]).map((sl) => sl.key);
+      const dist = {}, prev = {}, done = new Set();
+      empty.forEach((k) => { dist[k] = 0; prev[k] = null; });
+      for (;;) {
+        let v = null;
+        Object.keys(dist).forEach((k) => { if (!done.has(k) && (v === null || dist[k] < dist[v])) v = k; });
+        if (v === null) return null;
+        done.add(v);
+        if (bd[v] === undefined || prev[v]) {
+          // v is empty (start) or was just vacated by a slide: can he sit here?
+          if (canFillSlot(inP, v)) {
+            const moves = [];
+            for (let k = v; prev[k]; k = prev[k].to) moves.unshift({ id: prev[k].id, name: byId[prev[k].id].name, from: slotLabel(k), to: slotLabel(prev[k].to), fromKey: k, toKey: prev[k].to });
+            const next = { ...bd };
+            moves.forEach((m) => { delete next[m.fromKey]; });
+            moves.forEach((m) => { next[m.toKey] = m.id; });
+            next[v] = inP.id;
+            return { moves, board: next, cost: dist[v] };
+          }
+        }
+        for (const sl of ALL_SLOTS) {
+          const id = bd[sl.key];
+          if (!id || done.has(sl.key) || !canFillSlot(byId[id] || inP, v)) continue;
+          const d = dist[v] + (isBench(sl.key) === isBench(v) ? 1 : 10);
+          if (!(sl.key in dist) || d < dist[sl.key]) { dist[sl.key] = d; prev[sl.key] = { to: v, id }; }
+        }
+      }
+    }
+    const perms = (a) => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map((r) => [x, ...r])));
+    let best = null;
+    for (const order of perms(trades.slice())) {
+      let bd = start, cost = 0;
       const steps = [];
+      let ok = true;
       for (const t of order) {
-        const r = swingMoves(board, squad, t.o.id, t.i);
-        if (!r) return null;
-        const next = { ...r.board };
-        r.moves.forEach((m) => { next[m.toKey] = m.id; });
-        next[r.slot] = t.i.id;
-        squad = squad.filter((p) => p.id !== t.o.id).concat([t.i]);
-        board = next;
+        byId[t.i.id] = t.i;
+        const r = placeOne(bd, t.i);
+        if (!r) { ok = false; break; }
+        bd = r.board; cost += r.cost;
         steps.push({ o: t.o, i: t.i, moves: r.moves });
       }
-      return steps;
-    };
-    return attempt(trades) || (trades.length > 1 ? attempt(trades.slice().reverse()) : null);
+      if (ok && (!best || cost < best.cost)) best = { cost, steps };
+    }
+    return best ? best.steps : null;
   }
 
   window.SCHOOPS_SOLVER = {

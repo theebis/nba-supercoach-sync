@@ -1021,12 +1021,11 @@
     const { escapeHtml } = window.SCHOOPS;
     const steps = S.planSwings((state.court && state.court.slots) || {}, window.SCHOOPS.getSquadPlayers(), trades);
     if (!steps) return "";
-    const flipped = trades.length > 1 && steps[0].o.id !== trades[0].o.id;
     return steps.filter((st) => st.moves.length).map((st) => {
       const chain = st.moves.map((m, k) => `${k ? "then " : ""}<b>${escapeHtml(m.name)}</b> (${escapeHtml(m.from)} → ${escapeHtml(m.to)})`).join(", ");
       const opens = st.moves[st.moves.length - 1].from;
-      const tip = `<div class="tip-h">Making room on SuperCoach</div><div class="tip-dim">After trading ${escapeHtml(st.o.name)} out, press S on each player in order: he slides into the empty spot and leaves his own (${escapeHtml(opens)}) for ${escapeHtml(st.i.name)}. Worked out from your My Squad board; if your SuperCoach lineup is set differently, the players to slide may differ.</div>`;
-      return `<div class="ta-swing" data-tip="${escapeHtml(tip)}">${flipped && st === steps[0] ? "Do this trade first. " : ""}For ${escapeHtml(st.i.name)}: press S on ${chain}</div>`;
+      const tip = `<div class="tip-h">Making room on SuperCoach</div><div class="tip-dim">With ${trades.length > 1 ? "all your trades" : escapeHtml(st.o.name)} out, press S on each player in order: he slides into the empty spot and leaves his own (${escapeHtml(opens)}) for ${escapeHtml(st.i.name)}. Worked out from your My Squad board: set it up like your SuperCoach field (who sits in which spot) and these steps match exactly. If it's set differently, slide whichever dual-position player frees that spot.</div>`;
+      return `<div class="ta-swing" data-tip="${escapeHtml(tip)}">For ${escapeHtml(st.i.name)}: press S on ${chain}</div>`;
     }).join("");
   }
 
