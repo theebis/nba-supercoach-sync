@@ -86,16 +86,17 @@
       }
       if (!ok || !used) continue;
       let score = sum / k;              // surname similarity, 0.75..1
+      let clash = false;
       let start = i;
       const before = lt[i - 1];
       if (before) {
         if (tokSim(e.first.split(" ")[0], before) >= 0.8) { score += 0.5; start = i - 1; } // full first name
         else if (before.length === 1 && before === e.first[0]) { score += 0.35; start = i - 1; } // initial
         // A clear initial that ISN'T his ("M. Porter Jr." is not Craig Porter Jr.) rules him out
-        else if (init && init[i - 1] && before.length === 1) score -= 0.6;
+        else if (init && init[i - 1] && before.length === 1) { score -= 0.6; clash = true; }
       }
       if (score - (sum / k) === 0 && e.lastShared === 1 && sum / k === 1) score += 0.3; // unique surname, exact
-      if (!best || score > best.score) best = { score, start, end: i + used };
+      if (!best || score > best.score) best = { score, start, end: i + used, clash, raw: clash ? score + 0.6 : score };
     }
     return best;
   }
@@ -160,7 +161,9 @@
         idx.forEach((e) => {
           const hit = locate(e, lt, cut, init);
           // Near misses ("Rendle" for Randle) are kept for now, but only survive with team evidence below
-          if (hit && hit.score >= 0.75) cands.push({ e, ...hit, base: hit.score });
+          // A clashing initial ("A Brown Jr." for M Brown Jr.: the reader misread the M) counts against him but doesn't
+          // rule him out: his game and "Jr." on the line can still outweigh it, and he's only ever offered as "Check"
+          if (hit && (hit.raw ?? hit.score) >= 0.75) cands.push({ e, ...hit, base: hit.score });
         });
         if (!cands.length) break;
         // Evidence from the same line, strongest first: who he's playing ("@ LAL"), his price ($12.51M), his team (CHI)
@@ -189,6 +192,9 @@
           if (inGame.has(team)) c.score += 0.6;
           if (prices.includes(Math.round(c.e.p.price / 10000))) c.score += 0.3;
           if (lineTeams.has(team)) c.score += 0.2;
+          // "Jr." / "II" on the line and in his name
+          const sfx = (String(c.e.p.name).match(/\b(Jr|Sr|II|III|IV)\.?$/i) || [])[1];
+          if (sfx && new RegExp(`\\b${sfx}\\b`, "i").test(line)) c.score += 0.3;
           c.evidence = c.score > c.base + 0.05;
         });
         // A match on just a piece of someone else's longer name ("Alexander" inside "Gilgeous-Alexander") loses to
@@ -211,7 +217,7 @@
         // ...but not when the card names an opponent that fits NONE of them: then popularity is only a guess, so ask
         // (30 Nov stress test: "J. Johnson @ CLE" was James Johnson of Indiana; Jalen, 10x more owned, came out "sure")
         const noneFit = top.teamCheck === "no" && rivals.every((c) => c.teamCheck === "no");
-        const confidence = top.score >= 1.25 && (!rivals.length || (dominant && !noneFit)) ? "high" : "check";
+        const confidence = top.score >= 1.25 && !top.clash && (!rivals.length || (dominant && !noneFit)) ? "high" : "check";
         const prev = found.get(top.e.p.id);
         if (!prev || prev.score < top.score) {
           // Captain / vice-captain badge on his row: ⓒ (read as "©" or "(C)") or ⓥ ("(V)"), but not when

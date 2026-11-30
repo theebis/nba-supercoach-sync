@@ -153,11 +153,13 @@
   // on coloured bars (orange for the captain, blue for the VC), which the normal pass can't see (30 Nov: Jokic).
   async function prepareImage(file, mode) {
     const bmp = await createImageBitmap(file);
-    // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged more, so the text has enough pixels
-    // (up to 6x: at 4x the small grey game line on a 340px website crop was too thin to read)
-    // Whole-number factors for small crops: text resized by an odd factor (5.92x) came out uneven and read worse
+    // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged, so the text has enough pixels. The normal
+    // pass: up to 4x. The light-page "nocolor" pass: up to 6x and by a whole number, because at 4x the small grey
+    // game line on the owner's 338px website crop was too thin to read, and an odd factor (5.92x) came out uneven.
+    // (6x for the normal pass too made other small layouts worse, so each pass keeps its best size and the
+    // readings are lined up afterwards: see toCanvas below.)
     const raw = 2000 / bmp.width;
-    const scale = raw >= 2 ? Math.min(6, Math.round(raw)) : Math.max(1, raw);
+    const scale = mode === "nocolor" ? (raw >= 2 ? Math.min(6, Math.round(raw)) : Math.max(1, raw)) : Math.min(4, Math.max(1, raw));
     // A margin of the page's own background around the picture: the reader misses text right at the edge
     // (owner's Round 2 screenshot: the last row, M Brown Jr., came out as "Brow Jr.")
     const pad = Math.round(14 * scale);
@@ -171,6 +173,8 @@
     ctx.fillStyle = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
     ctx.fillRect(0, 0, c.width, pad); ctx.fillRect(0, c.height - pad, c.width, pad);
     ctx.fillRect(0, 0, pad, c.height); ctx.fillRect(c.width - pad, 0, pad, c.height);
+    c.scale = scale;
+    c.pad = pad;
     const img = ctx.getImageData(0, 0, c.width, c.height);
     const d = img.data;
     let sum = 0;
@@ -215,6 +219,15 @@
   // Rebuild one text line per card from where the words sit, so the matcher sees "D. Peterson FINAL @ LAL 48".
   // Takes both readings of the image (normal + white-text pass): same image size, so positions line up, and a
   // name found only by one pass still gets the opponent found by the other. Plain text if positions are missing.
+  // Move a reading's word positions from one prepared canvas to another (different enlargement and margin), so two
+  // readings can be combined by position in cardText
+  function toCanvas(data, from, to) {
+    if (!data || !from || !to || (from.scale === to.scale && from.pad === to.pad)) return data;
+    const f = to.scale / from.scale;
+    const X = (v) => (v - from.pad) * f + to.pad;
+    const box = (b) => b && { x0: X(b.x0), x1: X(b.x1), y0: X(b.y0), y1: X(b.y1) };
+    return { ...data, lines: (data.lines || []).map((ln) => ({ ...ln, bbox: box(ln.bbox), words: (ln.words || []).map((w) => ({ ...w, bbox: box(w.bbox) })) })) };
+  }
   const OPP_RE = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
   // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
   // (the reader sometimes sees the full stop as a comma: "D, Acuff Jr.")
@@ -229,8 +242,11 @@
         usable = true;
         const h = ws.map((w) => w.bbox.y1 - w.bbox.y0).sort((a, b) => a - b)[ws.length >> 1] || 20;
         const all = ws.map((w) => w.text).join(" ");
+        // cy = the middle of its words (median), so one tall piece of a team logo read as "==" or "O" at the start
+        // of the game line can't drag the line up level with the name (owner's Round 2: Haliburton, Brown Jr.)
         const mk = (list) => ({ text: list.map((w) => w.text).join(" "), x0: list[0].bbox.x0, x1: list[list.length - 1].bbox.x1,
-          y0: Math.min(...list.map((w) => w.bbox.y0)), y1: Math.max(...list.map((w) => w.bbox.y1)), h });
+          y0: Math.min(...list.map((w) => w.bbox.y0)), y1: Math.max(...list.map((w) => w.bbox.y1)), h,
+          cy: list.map((w) => (w.bbox.y0 + w.bbox.y1) / 2).sort((a, b) => a - b)[list.length >> 1] });
         // One name on the line: keep it whole (its price/team further along are clues). Several: split at wide gaps.
         if ((all.match(NAME_RE) || []).length <= 1) { segs.push(mk(ws)); return; }
         let cur = [ws[0]];
@@ -250,7 +266,7 @@
       let best = null, bestD = Infinity;
       segs.forEach((o) => {
         if (o === sg || !isGame(o.text)) return;
-        const dy = o.y0 - sg.y0;
+        const dy = o.cy - sg.cy;
         const ov = Math.min(sg.x1, o.x1) - Math.max(sg.x0, o.x0);
         if (dy > sg.h * 0.4 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
       });
@@ -333,8 +349,9 @@
         render();
         // White names on coloured bars (app) need the white pass; on a light page (website list) that pass only
         // makes noise, so read it again with logos and coloured badges blanked out instead
-        const second = await worker.recognize(await prepareImage(file, canvas.light ? "nocolor" : "white"));
-        text = cardText(data, second.data);
+        const c2 = await prepareImage(file, canvas.light ? "nocolor" : "white");
+        const second = await worker.recognize(c2);
+        text = cardText(data, toCanvas(second.data, c2, canvas));
       }
       await worker.terminate();
       window.__lastOcrText = text;
