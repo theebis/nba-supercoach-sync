@@ -103,7 +103,9 @@
   // Tokens of one line, each marked if the app cut it short ("Wemban..." / "Wemban…")
   function lineTokens(line) {
     const out = [], cut = [], init = [];
-    const words = String(line).split(/\s+/);
+    // An initial stuck to the surname ("SGilgeous-Alexander"): split it off, or the surname is lost and only
+    // "Alexander" is left to match (30 Nov stress test: that gave Trey Alexander, sure)
+    const words = String(line).replace(/(^|\s)([A-Z])([A-Z][a-z]{2,})/g, "$1$2 $3").split(/\s+/);
     words.forEach((w, i) => {
       // An initial like "V." or a bare "V" before a capitalised name is a first name, not the roman numeral V
       // (30 Nov: "V. Wemban..." on the app, "V Wembanyama" on the website list)
@@ -187,7 +189,8 @@
         // Close runners-up on the same words = ambiguous (e.g. "Thompson" alone)
         const rivals = cands.filter((c) => c !== top && c.start <= top.end && c.end >= top.start && top.score - c.score < 0.15);
         // One far more owned than the rest (Darryn Peterson 48% vs Drew Peterson 0.1%): that's almost certainly him
-        const dominant = rivals.length && (top.e.p.owned || 0) >= 2 && rivals.every((c) => (top.e.p.owned || 0) >= 10 * Math.max(0.05, c.e.p.owned || 0));
+        // Only when it's overwhelming (46% vs 0.1%): 4% vs 0.4% still means 1 squad in 11 would be wrong, so ask
+        const dominant = rivals.length && (top.e.p.owned || 0) >= 10 && rivals.every((c) => (top.e.p.owned || 0) >= 50 * Math.max(0.05, c.e.p.owned || 0));
         // ...but not when the card names an opponent that fits NONE of them: then popularity is only a guess, so ask
         // (30 Nov stress test: "J. Johnson @ CLE" was James Johnson of Indiana; Jalen, 10x more owned, came out "sure")
         const noneFit = top.teamCheck === "no" && rivals.every((c) => c.teamCheck === "no");

@@ -87,6 +87,9 @@ try {
   for (let s = 0; s < N; s++) {
     const sq = squad();
     for (const [name, make] of Object.entries(LAYOUTS)) {
+      // SCHOOPS_STRESS_ONLY="0:app,1:web": rerun just those squad/layout pairs (squads are still drawn in order)
+      const only = process.env.SCHOOPS_STRESS_ONLY;
+      if (only && !only.split(",").includes(`${s}:${name}`)) continue;
       const { w, dpr, html } = make(sq);
       const shot = resolve(OUT, `s${s}-${name}.png`);
       const d = await browser.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: dpr });
@@ -108,6 +111,7 @@ try {
       await page.setInputFiles("#imFile", shot);
       await page.waitForSelector(".im-section", { timeout: 240000 });
       const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), alts: [...e.querySelectorAll("[data-pid]")].map((a) => a.textContent.trim()) })));
+      const ocr = await page.evaluate(() => window.__lastOcrText || "");
       await page.close();
       const want = new Set(sq.map((p) => p.name));
       const t = (tally[name] ||= { squads: 0, right: 0, wrong: 0, missed: 0, askedFair: 0, askedWrong: 0, perfect: 0 });
@@ -116,7 +120,12 @@ try {
       rows.forEach((r) => {
         if (want.has(r.name)) { right++; if (!r.sure) t.askedFair++; }
         else if (!r.sure && r.alts.some((a) => want.has(a))) { t.askedWrong++; notes.push(`${name} s${s}: asked "${r.name}?" (right one, ${r.alts.find((a) => want.has(a))}, offered)`); }
-        else { wrong++; notes.push(`${name} s${s}: WRONG ${r.name}${r.sure ? " (sure!)" : " (asked)"}`); }
+        else {
+          wrong++;
+          const sur = r.name.replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").slice(-1)[0];
+          const seen = ocr.split("\n").filter((l) => l.toLowerCase().includes(sur.toLowerCase().slice(0, 5))).slice(0, 3).join(" ‖ ");
+          notes.push(`${name} s${s}: WRONG ${r.name}${r.sure ? " (sure!)" : " (asked)"}${seen ? `  [read: ${seen}]` : ""}`);
+        }
       });
       const missed = [...want].filter((n) => !rows.some((r) => r.name === n) && !rows.some((r) => !r.sure && r.alts.includes(n)));
       missed.forEach((n) => notes.push(`${name} s${s}: missed ${n}`));
