@@ -119,6 +119,7 @@
       .im-paste summary::before { content: "+ "; }
       .im-paste[open] summary::before { content: "− "; }
       .im-paste[open] .im-text { margin-top: 8px; }
+      .im-paste-tip { margin: 8px 0 0; font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
       @media (prefers-reduced-motion: reduce) { .im-slot { animation: none; } }
 
       @media (max-width: 760px) {
@@ -165,6 +166,20 @@
     let sum = 0;
     for (let i = 0; i < d.length; i += 4) sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
     const dark = sum / (d.length / 4) < 128;
+    // mode "nocolor": light screenshots (SuperCoach website list). Team logos, coloured C/VC badges and green
+    // scores sit right next to the names and the reader turns them into junk ("(@] A Sengun", "Eoin Final"),
+    // so blank out anything coloured and keep the dark text (30 Nov: a Round 1 screenshot came out 4/15).
+    if (mode === "nocolor") {
+      for (let i = 0; i < d.length; i += 4) {
+        const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+        let g = mx - mn > 48 ? 255 : 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        g = Math.max(0, Math.min(255, (g - 128) * 1.5 + 128));
+        d[i] = d[i + 1] = d[i + 2] = g;
+      }
+      ctx.putImageData(img, 0, 0);
+      c.light = true;
+      return c;
+    }
     if (mode === "white") {
       for (let i = 0; i < d.length; i += 4) {
         const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
@@ -181,6 +196,7 @@
       d[i] = d[i + 1] = d[i + 2] = g;
     }
     ctx.putImageData(img, 0, 0);
+    c.light = !dark && sum / (d.length / 4) > 200;
     return c;
   }
 
@@ -188,7 +204,7 @@
   // Rebuild one text line per card from where the words sit, so the matcher sees "D. Peterson FINAL @ LAL 48".
   // Takes both readings of the image (normal + white-text pass): same image size, so positions line up, and a
   // name found only by one pass still gets the opponent found by the other. Plain text if positions are missing.
-  const OPP_RE = /(?:@|\bv[sev]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
+  const OPP_RE = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
   // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
   // (the reader sometimes sees the full stop as a comma: "D, Acuff Jr.")
   const NAME_RE = /\b[A-Z][.,]?\s[A-Z][A-Za-z'’-]{2,}|\b[A-Z][.,][A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}/g;
@@ -230,19 +246,48 @@
     }).join("\n");
   }
 
-  // Which teams each team plays (this round and the ones either side), for "@ LAL" on app cards
-  function opponentsMap() {
+  // Which teams each team plays in ONE round, for "@ LAL" on app cards (three rounds at once made it too loose)
+  function opponentsMap(games) {
     const o = {};
-    // This round's games only (a screenshot shows this round; three rounds of opponents made it too loose)
-    const st = window.SCHOOPS.getState();
-    const fx = st.fixtures || {};
-    const rnd = String(st.fixturesRound || st.round);
-    (fx[rnd] || Object.values(fx).flat()).forEach((g) => {
+    if (!games) {
+      const st = window.SCHOOPS.getState();
+      games = (st.fixtures || {})[String(st.fixturesRound || st.round)] || [];
+    }
+    games.forEach((g) => {
       if (!g || !g.home || !g.away) return;
       (o[g.home] = o[g.home] || new Set()).add(g.away);
       (o[g.away] = o[g.away] || new Set()).add(g.home);
     });
     return o;
+  }
+  // A round's games: from the live data, or from that round's saved snapshot (older rounds)
+  const fxCache = {};
+  async function roundGames(r) {
+    const fx = window.SCHOOPS.getState().fixtures || {};
+    if (fx[String(r)] && fx[String(r)].length) return fx[String(r)];
+    if (fxCache[r]) return fxCache[r];
+    try {
+      const d = await (await fetch(window.SCHOOPS.historyUrl(r))).json();
+      fxCache[r] = (d.fixtures || {})[String(r)] || [];
+    } catch (e) { fxCache[r] = []; }
+    return fxCache[r];
+  }
+  // The screenshot may be from an earlier round than the site is on (30 Nov: a Round 6 app screenshot read after
+  // the rollover gave Drew Peterson: "@ LAL" only fits Darryn's Utah in Round 6). Use the round being filled in
+  // (Season tab) or else whichever of this round / last round explains more of the opponents on the cards.
+  async function pickOpponents(text) {
+    const st = window.SCHOOPS.getState();
+    const cur = Number(st.fixturesRound || st.round) || 1;
+    const rounds = ui.round ? [ui.round] : [cur, cur - 1].filter((r) => r > 0);
+    const players = Object.values(st.computedById || {});
+    let best = null;
+    for (const r of rounds) {
+      const o = opponentsMap(await roundGames(r));
+      const res = window.SchoopsImportMatch.matchText(text, players, { opponents: o });
+      const fits = res.matches.filter((m) => m.teamCheck === "yes").length;
+      if (!best || fits > best.fits) best = { o, fits, r };
+    }
+    return best ? best.o : opponentsMap();
   }
 
   async function readScreenshot(file) {
@@ -273,12 +318,14 @@
         ui.status = "Checking the coloured name bars…";
         ui.progress = 0.6;
         render();
-        const second = await worker.recognize(await prepareImage(file, "white"));
+        // White names on coloured bars (app) need the white pass; on a light page (website list) that pass only
+        // makes noise, so read it again with logos and coloured badges blanked out instead
+        const second = await worker.recognize(await prepareImage(file, canvas.light ? "nocolor" : "white"));
         text = cardText(data, second.data);
       }
       await worker.terminate();
       window.__lastOcrText = text;
-      runMatch(text);
+      runMatch(text, await pickOpponents(text));
     } catch (err) {
       ui.step = "choose";
       ui.error = err.message || "Couldn't read that screenshot. Try a clearer one, or paste names instead.";
@@ -286,10 +333,10 @@
     }
   }
 
-  function runMatch(text) {
+  function runMatch(text, opponents) {
     const state = window.SCHOOPS.getState();
     const players = Object.values(state.computedById || {});
-    const res = window.SchoopsImportMatch.matchText(text, players, { opponents: opponentsMap() });
+    const res = window.SchoopsImportMatch.matchText(text, players, { opponents: opponents || opponentsMap() });
     ui.text = text;
     ui.rows = res.matches.map((m) => ({ ...m, checked: m.confidence === "high" || m.alternatives.length === 0 }));
     ui.unmatched = res.unmatched.slice(0, 12);
@@ -438,8 +485,9 @@
           <div class="im-slots">${slots}</div>
         </div>
         <details class="im-paste" ${ui.pasteOpen ? "open" : ""}>
-          <summary>Paste a list of names instead</summary>
-          <textarea class="im-text" id="imText" placeholder="One per line, or separated by commas. e.g.&#10;Nikola Jokic&#10;V. Wembanyama&#10;Maxey">${escapeHtml(ui.text)}</textarea>
+          <summary>Paste names or copied text instead</summary>
+          <p class="im-paste-tip">Most accurate: on the SuperCoach website, select your team list, copy it, and paste it here (no screenshot reading needed). Or type names, one per line.</p>
+          <textarea class="im-text" id="imText" placeholder="Paste your team list, or type names, e.g.&#10;Nikola Jokic&#10;V. Wembanyama&#10;Maxey">${escapeHtml(ui.text)}</textarea>
           <button type="button" class="ghost-btn" id="imFindBtn" style="margin-top:8px">Find these players</button>
         </details>
         ${ui.error ? `<div class="im-err" role="alert">${escapeHtml(ui.error)}</div>` : ""}`;
@@ -537,7 +585,9 @@
     if (t.closest("#imFindBtn")) {
       const txt = document.getElementById("imText").value;
       if (!txt.trim()) { ui.error = "Add a screenshot or type some names first."; render(); return; }
-      runMatch(txt);
+      // copied from the SuperCoach website: each name's game is on the next line
+      const joined = window.SchoopsImportMatch.joinRows(txt);
+      pickOpponents(joined).then((o) => runMatch(joined, o));
       return;
     }
     if (t.closest("#imBackBtn")) { ui.step = "choose"; ui.rows = []; ui.error = ""; render(); return; }
@@ -597,7 +647,7 @@
 
   function open(opts) {
     const o = opts || {};
-    Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "" });
+    Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "", round: Number(o.round) || null });
     Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "",
       picked: [], query: "", hi: 0, results: [], pasteOpen: false, focusQuery: !window.matchMedia("(pointer: coarse)").matches });
     // Start from players already known (e.g. a rival saved with some missing): straight to the review step

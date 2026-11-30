@@ -126,7 +126,7 @@
   }
 
   // "@ LAL", "v DAL", "vs DAL" (OCR often reads v as "Ve"/"Vv"): the OPPONENT on a SuperCoach app card
-  const OPP = /(?:@|\bv[sev]?\.?)\s*[-|:]?\s*([A-Za-z]{2,4})\b/g;
+  const OPP = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*([A-Za-z]{2,4})\b/g;
 
   /**
    * opts.opponents: { TEAM: Set(of teams it plays) } from this round's fixtures. When a line names an opponent,
@@ -158,7 +158,8 @@
         const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t)));
         // "MIL v OKC" (website list): he plays in that game, so his team is one of the two
         const inGame = new Set();
-        [...String(line).matchAll(/\b([A-Za-z]{2,4})\s*(?:v|vs|@)\.?\s*([A-Za-z]{2,4})\b/g)].forEach((m) => {
+        // the reader often sees the "v" as "V", "Vv", "Ve" or "vs", sometimes with no space before the next team
+        [...String(line).matchAll(/\b([A-Za-z]{2,4})\s*(?:[vV][vVsSeE]?|@)\.?\s*([A-Za-z]{2,4})\b/g)].forEach((m) => {
           const a = m[1].toUpperCase(), b = m[2].toUpperCase();
           if (teams.has(a) && teams.has(b)) { inGame.add(a); inGame.add(b); }
         });
@@ -202,6 +203,7 @@
             line,
             captain: capMark || !!(prev && prev.captain),
             vice: (!capMark && vcMark) || !!(prev && prev.vice),
+            teamCheck: top.teamCheck || null,
             alternatives: dominant ? [] : rivals.slice(0, 3).map((c) => c.e.p)
           });
         }
@@ -220,5 +222,30 @@
     return { matches, unmatched };
   }
 
-  root.SchoopsImportMatch = { norm, tokens, matchText };
+  // Text COPIED from the SuperCoach website list puts each player over several lines ("J Johnson" / "PF | ATL v HOU"
+  // / "Final" / "97"). Join each name with the game line under it, so the team clue stays with the name.
+  const GAME_RE = /\b[A-Za-z]{2,4}\s*(?:[vV][vVsSeE]?|@)\.?\s*[A-Za-z]{2,4}\b|(?:^|\s)@\s*[A-Za-z]{2,4}\b/;
+  const NAME_LINE = /^[^\d|]*\b(?:[A-Z][.,]?\s[A-Z][A-Za-z'’-]{2,}|[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,})/;
+  function joinRows(text) {
+    const ls = String(text || "").split(/\r?\n/).map((l) => l.trim());
+    const out = [];
+    for (let i = 0; i < ls.length; i++) {
+      const l = ls[i];
+      if (!l) continue;
+      if (NAME_LINE.test(l) && !GAME_RE.test(l)) {
+        let game = null;
+        for (let j = i + 1, seen = 0; j < ls.length && seen < 3; j++) {
+          const n = ls[j];
+          if (!n) continue;
+          seen++;
+          if (NAME_LINE.test(n) && !GAME_RE.test(n)) break;
+          if (GAME_RE.test(n)) { game = n; ls[j] = ""; break; }
+        }
+        out.push(game ? `${l} ${game}` : l);
+      } else out.push(l);
+    }
+    return out.join("\n");
+  }
+
+  root.SchoopsImportMatch = { norm, tokens, matchText, joinRows };
 })(typeof window !== "undefined" ? window : globalThis);

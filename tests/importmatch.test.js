@@ -130,3 +130,19 @@ test("captain and vice-captain badges are picked up from the row (website list)"
   assert.equal(by["Caleb Martin"].captain, false, "the © was his initial C, not a captain badge");
   assert.equal(by["Stephon Castle"].captain, false);
 });
+
+test("text copied from the SuperCoach website list (each name's game on the next line) gives all 15, no guesses", () => {
+  // As a copy of a past round's list comes out: name (+ C/VC letter), "POS | HOME v AWAY", status, score, section bars
+  const rows = [["J Johnson v", "PF | ATL v HOU", "97"], ["A Sengun", "C | ATL v HOU", "83"], ["A Thompson", "PG | ATL v HOU", "83"],
+    ["K Durant", "SF | ATL v HOU", "76"], ["Y Lendeborg", "FLX | PHX v GSW", "67"], ["S Gilgeous-Alexander c", "PG | OKC v LAC", "166"],
+    ["C Boozer", "PF | SAC v MEM", "62"], "0 Live | 2 / 2 Completed\nCOM", ["J Tatum", "SF | BOS v NYK", "53"], ["T Haliburton", "SG | BKN v IND", "88"],
+    "0 Live | 6 / 6 Completed\nNON S", ["A Dybantsa", "SF | CHI v WAS", "DNP"], ["K Peat", "PF | PHX v GSW", "3"], ["D Peterson", "SG | UTA v LAL", "34"],
+    ["M Bamba", "C | UTA v LAL", "DNP"], ["M Brown Jr.", "SG | BKN v IND", "15"], ["D Acuff Jr.", "PG | SAC v MEM", "36"]];
+  const text = rows.map((r) => (typeof r === "string" ? r : `${r[0]}\n${r[1]}\nFinal\n${r[2]}`)).join("\n");
+  const r = matchText(globalThis.SchoopsImportMatch.joinRows(text), players, { opponents: {} });
+  const want = ["Jalen Johnson", "Alperen Sengun", "Amen Thompson", "Kevin Durant", "Yaxel Lendeborg", "Shai Gilgeous-Alexander", "Cameron Boozer",
+    "Jayson Tatum", "Tyrese Haliburton", "AJ Dybantsa", "Koa Peat", "Darryn Peterson", "Mo Bamba", "Mikel Brown Jr.", "Darius Acuff Jr."];
+  assert.deepEqual([...names(r)].sort(), [...want].sort());
+  const unsure = r.matches.filter((m) => m.confidence !== "high").map((m) => m.player.name);
+  assert.deepEqual(unsure, [], `should all be sure: ${unsure.join(", ")}`);
+});

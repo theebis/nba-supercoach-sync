@@ -27,6 +27,8 @@ const short = (n) => { const [f, ...r] = n.split(" "); return `${f[0]}. ${r.join
 // black bars, the captain's bar orange and the VC's blue, long names cut short with "...".
 // A real opponent for each team this round (the app card shows who he plays, never his own team)
 const DATA = JSON.parse(readFileSync(resolve(import.meta.dirname, "..", "supercoach_data.json"), "utf8"));
+// Prices and teams change every round: draw today's (stale hand-typed prices broke the check after the Round 7 rollover)
+SQUAD.forEach((s) => { const p = (DATA.players || []).find((x) => x.name === s[0]); if (p) { s[1] = p.team; s[3] = (p.price / 1e6).toFixed(2); } });
 const OPP = {};
 ((DATA.fixtures || {})[String(DATA.round)] || []).forEach((g) => { OPP[g.home] ||= `v ${g.away}`; OPP[g.away] ||= `@ ${g.home}`; });
 
@@ -66,6 +68,42 @@ function scWebHtml() {
     <div style="font-size:10px;color:#e66b00;padding:3px 8px;background:#f4f4f4">1 Live | 0 / 1 Completed</div>${SQUAD.map(row).join("")}</body></html>`;
 }
 
+// The SuperCoach WEBSITE list for a PAST round, drawn like the owner's Round 1 screenshot (30 Nov, came out 4/15):
+// two-colour team logos, filled C/VC circles, "Final" + big green scores or "DNP", section bars between starters /
+// flex / bench, bench rows grey, a 340px-wide crop, and that round's games (not this round's).
+const WEB_R1 = [
+  ["Jalen Johnson", "PF", "ATL v HOU", "ATL", 97, "v"], ["Alperen Sengun", "C", "ATL v HOU", "HOU", 83], ["Amen Thompson", "PG", "ATL v HOU", "HOU", 83],
+  ["Kevin Durant", "SF", "ATL v HOU", "HOU", 76], ["Yaxel Lendeborg", "FLX", "PHX v GSW", "GSW", 67], ["Shai Gilgeous-Alexander", "PG", "OKC v LAC", "OKC", 166, "c"],
+  ["Cameron Boozer", "PF", "SAC v MEM", "MEM", 62], "bar:0 Live | 2 / 2 Completed",
+  ["Jayson Tatum", "SF", "BOS v NYK", "BOS", 53], ["Tyrese Haliburton", "SG", "BKN v IND", "IND", 88], "bar:0 Live | 6 / 6 Completed",
+  ["AJ Dybantsa", "SF", "CHI v WAS", "WAS", "DNP"], ["Koa Peat", "PF", "PHX v GSW", "PHX", 3], ["Darryn Peterson", "SG", "UTA v LAL", "UTA", 34],
+  ["Mo Bamba", "C", "UTA v LAL", "UTA", "DNP"], ["Mikel Brown Jr.", "SG", "BKN v IND", "BKN", 15], ["Darius Acuff Jr.", "PG", "SAC v MEM", "SAC", 36]
+];
+const LOGO = { ATL: ["#E03A3E", "#C1D32F"], HOU: ["#CE1141", "#000"], GSW: ["#1D428A", "#FFC72C"], OKC: ["#007AC1", "#EF3B24"], MEM: ["#5D76A9", "#12173F"],
+  BOS: ["#007A33", "#fff"], IND: ["#002D62", "#FDBB30"], WAS: ["#002B5C", "#E31837"], PHX: ["#1D1160", "#E56020"], UTA: ["#002B5C", "#F9A01B"], BKN: ["#000", "#fff"], SAC: ["#5A2D81", "#63727A"] };
+function scWebR1Html() {
+  let bench = false;
+  const rows = WEB_R1.map((r, i) => {
+    if (typeof r === "string") {
+      const [live, ...rest] = r.slice(4).split(" | ");
+      if (r.includes("6 / 6")) bench = true;
+      return `<div style="display:flex;justify-content:space-between;padding:3px 6px;background:#d9d9d9;font-size:9.5px;font-weight:700;color:#555"><span><span style="color:#e66b00">${live}</span> | ${rest.join(" | ")}</span><span>${bench ? "NON S" : "COM"}</span></div>`;
+    }
+    const [n, pos, game, team, score, badge] = r;
+    const [f, ...last] = n.split(" ");
+    const [c1, c2] = LOGO[team] || ["#333", "#999"];
+    const bg = badge === "c" ? "#fbeee0" : badge === "v" ? "#e7eef8" : bench ? "#e6e6e6" : "#fff";
+    const b = badge ? ` <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${badge === "c" ? "#f39c12" : "#2f6fd6"};color:#fff;font-size:8px;text-align:center;line-height:12px;vertical-align:1px">${badge}</span>` : "";
+    return `<div style="display:flex;align-items:center;gap:7px;padding:4px 6px;height:28px;background:${bg};border-bottom:1px solid #e2e2e2">
+      <div style="width:26px;height:26px;border-radius:50%;background:conic-gradient(${c1} 0 50%, ${c2} 0 100%);border:1px solid #ccc;flex-shrink:0;position:relative"><div style="position:absolute;inset:7px;border-radius:50%;background:#fff;opacity:.85"></div></div>
+      <div style="flex:1;min-width:0"><div style="font-size:12px;color:#222">${f[0]} ${last.join(" ")}${b}</div>
+      <div style="font-size:9.5px;color:#777">${pos} | ${game.replace(team, `<b style="color:#444">${team}</b>`)}</div></div>
+      <div style="font-size:11.5px;color:#444;width:60px">Final</div>
+      <div style="width:44px;text-align:right;font-size:${score === "DNP" ? 14 : 17}px;color:#6aa632">${score}</div></div>`;
+  }).join("");
+  return `<html><body style="margin:0;background:#fff;font-family:Roboto,Arial,Helvetica,sans-serif;width:340px">${rows}</body></html>`;
+}
+
 function teamHtml(dark) {
   const bg = dark ? "#121417" : "#f4f5f7", fg = dark ? "#f2f2f2" : "#16181c", sub = dark ? "#8b9099" : "#6b7280", card = dark ? "#1c1f24" : "#ffffff";
   const rows = SQUAD.map(([n, t, p, $], i) => `
@@ -96,12 +134,15 @@ const server = await startServer(PORT);
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 let failed = false;
 try {
-  for (const layout of ["light", "dark", "scapp", "scweb"]) {
+  const ONLY = process.env.SCHOOPS_IMPORT_ONLY || ""; // e.g. scweb-r1: just that layout (no real fixtures), for quick tries
+  for (const layout of ["light", "dark", "scapp", "scweb", "scweb-r1"]) {
+    if (ONLY && layout !== ONLY) continue;
     const label = layout;
     const shot = resolve(OUT, `fake-team-${label}.png`);
     // the website crop is small (1x, 345px wide), like the screenshot that came out 11/15
-    const drawer = await browser.newPage(layout === "scweb" ? { viewport: { width: 345, height: 700 }, deviceScaleFactor: 1 } : { viewport: { width: 462, height: 900 }, deviceScaleFactor: 2 });
-    await drawer.setContent(layout === "scweb" ? scWebHtml() : layout === "scapp" ? scAppHtml() : teamHtml(layout === "dark"));
+    const small = layout.startsWith("scweb");
+    const drawer = await browser.newPage(small ? { viewport: { width: layout === "scweb" ? 345 : 340, height: 600 }, deviceScaleFactor: 1 } : { viewport: { width: 462, height: 900 }, deviceScaleFactor: 2 });
+    await drawer.setContent(layout === "scweb-r1" ? scWebR1Html() : layout === "scweb" ? scWebHtml() : layout === "scapp" ? scAppHtml() : teamHtml(layout === "dark"));
     await drawer.screenshot({ path: shot, fullPage: true });
     await drawer.close();
 
@@ -113,8 +154,9 @@ try {
     await page.setInputFiles("#imFile", shot);
     await page.waitForSelector(".im-section", { timeout: 120000 });
     const found = await page.$$eval(".im-row .im-name", (els) => els.map((e) => e.textContent.trim()));
+    if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${label}:\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
     await page.screenshot({ path: resolve(OUT, `import-review-${label}.png`) });
-    const want = SQUAD.map((s) => s[0].replace(" Jr.", ""));
+    const want = (layout === "scweb-r1" ? WEB_R1.filter((r) => typeof r !== "string") : SQUAD).map((s) => s[0].replace(" Jr.", ""));
     const hits = want.filter((n) => found.some((f) => f.replace(" Jr.", "") === n));
     const extra = found.filter((f) => !want.includes(f.replace(" Jr.", "")));
     console.log(`${label}: found ${hits.length}/15${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${hits.length < 15 ? `, missed: ${want.filter((n) => !hits.includes(n)).join(", ")}` : ""}`);
@@ -125,9 +167,10 @@ try {
   // Real screenshots people have sent (kept private in .private/import-fixtures, never published):
   // each must give exactly its 15 players, all sure ("Matched"), nothing extra
   const FIX = resolve(import.meta.dirname, "..", ".private", "import-fixtures");
-  if (existsSync(resolve(FIX, "expected.json"))) {
+  if ((!ONLY || ONLY === "real") && existsSync(resolve(FIX, "expected.json"))) {
     const expected = JSON.parse(readFileSync(resolve(FIX, "expected.json"), "utf8"));
     for (const [file, want] of Object.entries(expected)) {
+      if (process.env.SCHOOPS_IMPORT_FILE && !file.includes(process.env.SCHOOPS_IMPORT_FILE)) continue;
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       if (OCR_DIR) await serveOcrFromDisk(page);
       await page.goto(`http://localhost:${PORT}/`, { waitUntil: "load" });
@@ -136,6 +179,7 @@ try {
       await page.setInputFiles("#imFile", resolve(FIX, file));
       await page.waitForSelector(".im-section", { timeout: 180000 });
       const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent) })));
+      if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${file}:\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
       const got = rows.map((r) => r.name);
       const missed = want.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
       console.log(`real ${file}: found ${want.length - missed.length}/${want.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}`);

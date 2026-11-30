@@ -278,7 +278,7 @@
     const I = window.SchoopsImporter;
     if (!I) return;
     I.open({
-      target: "rival", title: `Your Round ${r} squad`, saveLabel: `Save Round ${r}`, presetIds: presetIds && presetIds.length ? presetIds : null,
+      target: "rival", title: `Your Round ${r} squad`, saveLabel: `Save Round ${r}`, presetIds: presetIds && presetIds.length ? presetIds : null, round: r,
       onSave(ids, roles) {
         const old = data.rounds[r] || {};
         data.rounds[r] = { ...old, ids: ids.map(String).sort(), c: roles && roles.c ? String(roles.c) : old.c || null,
