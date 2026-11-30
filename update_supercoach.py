@@ -683,6 +683,7 @@ def parse_player(
         "injury_status": (inj_entry or {}).get("status") or (injury and "Injured") or None,
         "injury_detail": (inj_entry or {}).get("detail"),
         "injury_return": (inj_entry or {}).get("return_date"),
+        "injury_updated": (inj_entry or {}).get("updated"),
         "photo": photo,
         "status": status,
     }
@@ -821,7 +822,9 @@ def attach_projections(live_data, target_round):
     else:
         now_syd = datetime.now(timezone.utc) + timedelta(hours=11)
         round_end = (now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)).strftime("%Y-%m-%d")
+    now = datetime.now(timezone.utc)
     for p in live_data["players"]:
+        p["injury_note"] = injury_note_status(p.get("injury_detail"), p.get("injury_updated"), now) if p.get("injury_status") else None
         p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team"))))
     # rangeLevel: how much of real outcomes the likely range covers (0.8 = middle 80%), so the site sizes spreads right
     try:
@@ -853,6 +856,53 @@ def round_game_days(live_data, round_num):
             if team:
                 days.setdefault(team, []).append(d)
     return {k: sorted(v) for k, v in days.items()}
+
+
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+NOTE_CLEAR = re.compile(r"(isn'?t|is not|not) (listed|on) (on )?the injury report|will be available|has been cleared|cleared to play|"
+                        r"is expected to play|will play\b|will suit up|is available|off the injury report|will return to action", re.I)
+NOTE_NEG = re.compile(r"\b(not|won'?t|isn'?t|unlikely to) (be )?(expected to play|available|play\b|suit up)", re.I)
+
+
+def injury_note_status(detail, updated=None, now=None):
+    """What an ESPN injury note says about his NEXT game: "clear", "past", "probable" or None. "Day-To-Day" stays on
+    the report for days, and the note is often about a game already played ("ruled out for Sunday's game" read on Tuesday): 22 of 24 Day-To-Day notes on
+    1 Dec 2026. "clear" = says he's playing / not on the report; "past" = about a game already played; "probable" =
+    probable for his next game; None = can't tell (treat as current). US games, so dates are compared in US Eastern time."""
+    text = str(detail or "")
+    if not text:
+        return None
+    if NOTE_CLEAR.search(text) and not NOTE_NEG.search(text):
+        return "clear"
+    past = _note_game_passed(text, updated, now)
+    if past:
+        return "past"
+    if re.search(r"\bprobable\b", text, re.I):
+        return "probable"
+    return None
+
+
+def _note_game_passed(text, updated, now):
+    """True if the note is about a named game day that has already been played, False if it's about one still to
+    come, None if it names no day (or it's today: can't tell)."""
+    m = re.search(r"\b(" + "|".join(WEEKDAYS) + r")(?:'s)?\b", text, re.I)
+    if not m:
+        return None
+    now = now or datetime.now(timezone.utc)
+    today_et = (now - timedelta(hours=5)).date()
+    wd = WEEKDAYS.index(m.group(1).lower())
+    try:
+        upd = datetime.fromisoformat(str(updated).replace("Z", "+00:00")) if updated else None
+    except Exception:
+        upd = None
+    if upd:
+        base = (upd.astimezone(timezone.utc) - timedelta(hours=5)).date()
+        game = base + timedelta(days=(wd - base.weekday()) % 7)   # the first such day on or after the note
+    else:
+        game = today_et - timedelta(days=(today_et.weekday() - wd) % 7)  # no date saved: the most recent such day
+        if game == today_et:
+            return None
+    return game < today_et
 
 
 def first_tips(live_data, round_num):
@@ -938,6 +988,7 @@ def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
         p["injury_status"] = (inj or {}).get("status") or (p["injury"] and "Injured") or None
         p["injury_detail"] = (inj or {}).get("detail")
         p["injury_return"] = (inj or {}).get("return_date")
+        p["injury_updated"] = (inj or {}).get("updated")
     data["scUpdated"] = existing.get("scUpdated") or existing.get("lastUpdated")
     data["lastUpdated"] = now.isoformat()
     data["injurySource"] = "ESPN" if injury_map else data.get("injurySource")

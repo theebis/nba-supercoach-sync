@@ -2404,7 +2404,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=1"></script>
+  <script src="pricing.js?v=2"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2698,6 +2698,9 @@
         if (parsed.tradeLab && typeof parsed.tradeLab === "object") {
           state.tradeLab = {
             bankM: Number(parsed.tradeLab.bankM) || 0,
+            // Trades and boosts left this season (typed in on the Trade Advisor; null = not set)
+            tradesLeft: Number.isFinite(parsed.tradeLab.tradesLeft) ? parsed.tradeLab.tradesLeft : null,
+            boostsLeft: Number.isFinite(parsed.tradeLab.boostsLeft) ? parsed.tradeLab.boostsLeft : null,
             activePlanId: parsed.tradeLab.activePlanId || "A",
             plans: Array.isArray(parsed.tradeLab.plans) && parsed.tradeLab.plans.length
               ? parsed.tradeLab.plans
@@ -2809,6 +2812,8 @@
         injury: p.injury || p.injury_status || null,
         injuryStatus: p.injury_status || (p.injury ? "Injured" : null),
         injuryDetail: p.injury_detail || null,
+        // What the ESPN note says about his NEXT game (scraper: injury_note_status): "clear", "past", "probable" or null
+        injuryNote: p.injury_note || null,
         injuryReturn: p.injury_return || null,
         formHistory: Array.isArray(p.trend) ? p.trend : [],
         photo
@@ -3386,7 +3391,7 @@
         const lo = p.ppgLo, hi = Math.max(p.ppgHi, lo + 1);
         const scale = hi * 1.15 || 1;
         const pct = (v) => Math.max(0, Math.min(100, (v / scale) * 100));
-        rows.push(`<div class="tip-row"><span>Most games</span><b>${lo}–${hi} a game</b></div>`,
+        rows.push(`<div class="tip-row"><span>His average this round</span><b>${lo}–${hi} a game</b></div>`,
           `<div class="tip-range"><span class="tip-range-band" style="left:${pct(lo)}%; width:${pct(hi) - pct(lo)}%"></span><span class="tip-range-mark" style="left:${pct(p.expPpg)}%"></span></div>`);
       }
       rows.push(`<div class="tip-row"><span>Games</span><b>${availText(p)}</b></div>`);
@@ -3394,7 +3399,7 @@
       if (p.injuryStatus) rows.push(`<div class="tip-neg">${escapeHtml(p.injury || p.injuryStatus)}</div>`);
       const held = state.ppgCoverage ? Math.round(state.ppgCoverage * 100) : 80;
       return `${head}${rows.join("")}
-        <div class="tip-dim" style="margin-top:4px">Projection = about ${p.expPpg ? Math.round(p.expPpg) : "?"} a game × the games he's expected to play. "Most games" is his usual per-game score when he plays (held ${held}% of the time in testing).</div>`;
+        <div class="tip-dim" style="margin-top:4px">Projection = about ${p.expPpg ? Math.round(p.expPpg) : "?"} a game × the games he's expected to play. The range is what his average per game this round usually lands in when he plays (held ${held}% of the time in testing); a single game can swing wider.</div>`;
     }
 
     // Points mode: the 3-round total split by round, with games and any injury return
@@ -3706,7 +3711,7 @@
           <div class="prop-list">
             <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? "—" : p.be}</span></div>
             <div class="prop-row"><span class="prop-key">Round ${r} projection</span><span class="prop-val">${p.proj}</span></div>
-            ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">Most games</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
+            ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">Average this round</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
             ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>
             <div class="prop-row"><span class="prop-key">SuperCoach projection</span><span class="prop-val muted-text">${p.scProj}</span></div>` : ""}
             <div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
@@ -4744,17 +4749,17 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=32"></script>
-  <script src="tradelab.js?v=35"></script>
+  <script src="court.js?v=33"></script>
+  <script src="tradelab.js?v=36"></script>
   <script src="briefing.js?v=5"></script>
-  <script src="captains.js?v=6"></script>
+  <script src="captains.js?v=7"></script>
   <script src="live.js?v=18"></script>
   <script src="notify.js?v=1"></script>
-  <script src="importmatch.js?v=12"></script>
+  <script src="importmatch.js?v=13"></script>
   <script src="importer.js?v=14"></script>
   <script src="share.js?v=3"></script>
   <script src="rivals.js?v=6"></script>
-  <script src="season.js?v=2"></script>
+  <script src="season.js?v=3"></script>
   <script src="mobile.js?v=5"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.

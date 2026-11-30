@@ -168,7 +168,15 @@
         if (!cands.length) break;
         // Evidence from the same line, strongest first: who he's playing ("@ LAL"), his price ($12.51M), his team (CHI)
         const prices = [...line.matchAll(/(\d{1,2}\.\d{1,2})\s*m?\b/gi)].map((m) => Math.round(parseFloat(m[1]) * 100));
-        const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t)));
+        // A game written after the bar on a website row ("SG | MIA v ATL") is HIS game (either team), not "playing ATL":
+        // reading "v ATL" as the opponent made a Miami Wiggins a confident pick for Atlanta's (stress test, 1 Dec 2026).
+        // Only straight after the bar: on app boards a neighbouring card's team can run into "v DAL".
+        const barGame = new Set();
+        [...String(line).matchAll(/\|\s*([A-Za-z]{2,4})\s*(?:[vV][vVsSeE]?|@)\.?\s*([A-Za-z]{2,4})\b/g)].forEach((m) => {
+          const a = m[1].toUpperCase(), b = m[2].toUpperCase();
+          if (teams.has(a) && teams.has(b)) { barGame.add(a); barGame.add(b); }
+        });
+        const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t) && !barGame.has(t)));
         // "MIL v OKC" (website list): he plays in that game, so his team is one of the two
         const inGame = new Set();
         // the reader often sees the "v" as "V", "Vv", "Ve" or "vs", sometimes with no space before the next team

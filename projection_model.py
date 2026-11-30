@@ -50,7 +50,8 @@ def features(pid, rnd, hist):
     }
 
 
-def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None, game_days=None):
+def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None, game_days=None,
+            injury_note=None):
     """Returns (projection, expected_games, expected_ppg). `past` = [(points, games_played, games_scheduled), ...] oldest first."""
     if games_sched <= 0:
         return 0.0, 0.0, 0.0
@@ -94,7 +95,12 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
         else:
             exp_games = 0.0 if (not injury_return or not round_end or injury_return > round_end) else max(0.0, exp_games - 1.5)
     elif "day" in status:
-        exp_games = max(0.0, exp_games - 1.0)
+        # Day-To-Day: one game fewer, unless the note says he's playing ("clear") or is about a game already played
+        # ("past", e.g. "ruled out for Sunday's game" read on Tuesday): then a small leftover risk
+        # (probable for his next game: ~1 in 10 sit). Questionable / doubtful / unclear wording keep the full game until
+        # the tip-off locks show how often they really sit (Round 6: 14 Day-To-Day players missed 1.5 games each)
+        miss = {"clear": 0.0, "past": 0.25, "probable": 0.1}.get(injury_note, 1.0)
+        exp_games = max(0.0, exp_games - miss)
     return ppg * exp_games, exp_games, ppg
 
 
@@ -102,9 +108,14 @@ def backtest_rows(hist, rounds):
     rows = []
     for r in rounds:
         for pid, p in hist[r].items():
-            if p.get("games", 0) <= 0 or p.get("proj", 0) <= 0 or "actual_points" not in p:
+            if p.get("games", 0) <= 0 or "actual_points" not in p:
                 continue
             f = features(pid, r, hist)
+            # Who counts as a regular: only what was known BEFORE the round (played in one of the last two rounds),
+            # the same rule every round. Before 1 Dec 2026 this used the snapshot's `proj` > 0, which is re-saved after
+            # the round (Gemini audit: a leak in which rows were tested).
+            if not any(gp > 0 for _, gp, _ in f["past"][-2:]):
+                continue
             rows.append({"r": r, "price": p["price"], "sc": sc_pre(p), "g": p["games"], "past": f["past"], "actual": p["actual_points"],
                          "gp": int(p.get("games_played") or 0)})
     return rows
@@ -219,7 +230,8 @@ def project_player(params, live_player, pid, live_round, hist, round_end=None, g
     round (Sydney, YYYY-MM-DD), used to count the games left after an injury return date."""
     f = features(pid, live_round, hist)
     proj, eg, ppg = project(params, live_player["price"], live_player.get("proj", 0), live_player.get("games", 0), f["past"],
-                            live_player.get("injury_status"), live_player.get("injury_return"), round_end, game_days)
+                            live_player.get("injury_status"), live_player.get("injury_return"), round_end, game_days,
+                            live_player.get("injury_note"))
     lo_r, hi_r = 0.62, 1.30
     for b_lo, q25, q75 in params.get("range_q", DEFAULT_PARAMS["range_q"]):
         if proj >= b_lo:

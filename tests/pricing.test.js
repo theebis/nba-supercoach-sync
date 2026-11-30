@@ -77,3 +77,33 @@ test("backtest on real price changes, Rounds 3-5", async () => {
   assert.ok(median <= 80000, `median error $${median} is above $80k`);
   assert.ok(direction >= 0.9, `direction ${direction} below 90%`);
 });
+
+test("price can't move until 3 games this season (SuperCoach rule, 68/68 held at 1-2 games)", () => {
+  const rookie = { price: 5000000, r_minus_1: 0, prevGames: 0, formHistory: [[5, 0, 0, 5000000], [6, 30, 1, 5000000]] };
+  assert.equal(projectPrice(rookie, 40, 1), rookie.price);           // 1 + 1 = 2 games: frozen
+  assert.equal(calcBreakeven(rookie, DEFAULT_MAGIC_NUMBER, 1), null);
+  assert.notEqual(projectPrice(rookie, 60, 2), rookie.price);        // 1 + 2 = 3 games: moves
+  assert.equal(projectPrice({ ...jokic }, 200, 3) > jokic.price, true); // no history known: rule not applied
+});
+
+test("3-game rule on real data: no price change predicted while under 3 season games", async () => {
+  const H = JSON.parse(await readFile(resolve(ROOT, "debug/price_history.json"), "utf8"));
+  const F = H.fields;
+  const by = {};
+  for (const [r, o] of Object.entries(H.rounds)) {
+    if (Number(r) !== Number(o.stat_rounds_returned?.[0] ?? r)) continue;
+    for (const row of o.rows) { const s = Object.fromEntries(F.map((f, i) => [f, row[i]])); (by[s.id] ||= {})[r] = s; }
+  }
+  let ok = 0, n = 0;
+  for (const p of Object.values(by)) {
+    for (let r = 2; r <= 6; r++) {
+      const s = p[r]; if (!s || !s.games) continue;
+      const hist = []; for (let k = 1; k < r; k++) if (p[k]) hist.push([k, p[k].points, p[k].games, p[k].price]);
+      const before = { price: s.price - s.price_change, r_minus_1: p[r - 1] ? p[r - 1].points : 0, prevGames: p[r - 1] ? p[r - 1].games : 0, formHistory: hist };
+      if (!globalThis.SchoopsPricing.priceFrozen(before, s.games)) continue;
+      n++; if (s.price_change === 0) ok++;
+    }
+  }
+  console.log(`3-game rule: ${ok}/${n} frozen cases had no real change`);
+  assert.ok(n > 30 && ok / n >= 0.95);
+});

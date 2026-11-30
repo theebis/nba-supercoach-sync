@@ -214,6 +214,13 @@
       .ta-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .ta-seg.sm button { min-width: 32px; padding: 0 9px; }
       .ta-seg-l { padding: 0 6px 0 8px; font-size: 11.5px; color: var(--text-tertiary); }
+      .ta-bud { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: -6px 0 16px; font-size: 12px; color: var(--text-tertiary); }
+      .ta-bud label { display: inline-flex; align-items: center; gap: 6px; }
+      .ta-bud input { width: 46px; height: 30px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: inherit; font-variant-numeric: tabular-nums; text-align: center; }
+      .ta-bud input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .ta-bud-note { color: var(--text-tertiary); flex: 1 1 260px; min-width: 0; text-wrap: pretty; }
+      .ta-bud-note.tight { color: #f5b14c; }
+      .ta-bud-warn { color: #f5b14c; }
       .ta-flash { font-size: 12.5px; color: var(--pos-bright); }
 
       /* Sell first / Hot buys */
@@ -564,8 +571,8 @@
 
   function sigmaOf(p) {
     if (window.SCHOOPS.projSigma) return window.SCHOOPS.projSigma(p);
-    if (p.projIsOurs && p.projLo !== null && p.projHi !== null) return Math.max(4, (p.projHi - p.projLo) / 1.35);
-    return Math.max(6, (p.proj || 0) * 0.3);
+    if (p.projIsOurs && p.projLo !== null && p.projHi !== null) return Math.max(4, (p.projHi - p.projLo) / 2.563); // middle-80% range
+    return Math.max(6, (p.proj || 0) * 0.22);
   }
   function normCdf(z) {
     const t = 1 / (1 + 0.2316419 * Math.abs(z));
@@ -599,17 +606,24 @@
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(2 * Math.PI * rnd());
     let wins = 0, sum = 0, sq = 0;
+    // Antithetic pairs: every draw z is followed by its mirror -z (half the noise for the same number of draws)
+    let zs = null;
     for (let k = 0; k < n; k++) {
       const draw = {};
+      const mirror = k % 2 === 1;
+      if (!mirror) zs = new Map();
       ps.forEach((p, id) => {
         const m = p.proj || 0;
-        let v = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * gauss());
+        if (!mirror) zs.set(id, gauss());
+        const z = mirror ? -zs.get(id) : zs.get(id);
+        let v = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * z);
         // On the injury report: he misses his next game with chance q. His projection already averages that in, so
         // shift by one game's points either way around the same average: wider, not lower (honest "chance it helps")
         const q = injuryRisk(p);
         if (q && m > 0) {
           const g = p.expPpg || m / Math.max(1, p.expGames || p.games || 1);
           v += rnd() < q ? -(1 - q) * g : q * g;
+          v = Math.max(-5, v); // a score can't go below what a bad game gives
         }
         draw[id] = v;
       });
@@ -642,6 +656,27 @@
     const pts = dPts * (honesty.shrink || 1), cash = (dCash * (honesty.cashShrink || 1)) / CASH_PER_POINT;
     return advisor.goal === "points" ? pts : advisor.goal === "cash" ? cash : pts + cash;
   };
+
+  // ---------- trade budget: trades and boosts left for the season ----------
+  // SuperCoach NBA (owner, 1 Dec 2026): 23 rounds, up to 3 trades a round, a boost = 4 trades that round (5 a season;
+  // an activated but unused boost comes back). With more trades left than you can ever use (rounds left x 3 + boosts),
+  // trades are free: use them whenever they help. With fewer, each trade has to earn its place: a hurdle per trade
+  // that grows with how tight the budget is (3 rounds left and 6 trades = very conservative).
+  const SEASON_ROUNDS = 23, TRADES_PER_ROUND = 3;
+  function tradeBudget(state) {
+    const tl = state.tradeLab || {};
+    const left = Number.isFinite(Number(tl.tradesLeft)) && tl.tradesLeft !== "" && tl.tradesLeft !== null ? Number(tl.tradesLeft) : null;
+    const boosts = Number.isFinite(Number(tl.boostsLeft)) && tl.boostsLeft !== "" && tl.boostsLeft !== null ? Number(tl.boostsLeft) : 0;
+    const w = window.SCHOOPS.tradeWindow ? window.SCHOOPS.tradeWindow() : null;
+    const windows = Math.max(1, SEASON_ROUNDS - Number(state.round || 1) + (w && !w.open ? 0 : 1));
+    const capacity = windows * TRADES_PER_ROUND + Math.min(boosts, windows);
+    if (left === null) return { set: false, windows, capacity, hurdle: 0, scarcity: 0 };
+    const scarcity = left >= capacity ? 0 : Math.max(0, 1 - left / capacity);
+    // In the advisor's own units (points, or points + $50K of price rise): about what a decent trade adds
+    const hurdle = scarcity * (advisor.horizon === 3 ? 30 : 12);
+    return { set: true, left, boosts, windows, capacity, scarcity, hurdle, perRound: left / windows };
+  }
+  const hurdleFor = (k) => tradeBudget(window.SCHOOPS.getState()).hurdle * k;
 
   // Same squad, same answer: the advisor scores many overlapping squads, so remember each one
   let metricsMemo = { key: "", map: new Map() };
@@ -690,19 +725,24 @@
   function injuryTag(p) {
     const st = String(p.injuryStatus || "").toLowerCase();
     if (!st || st.startsWith("out")) return null;
+    // The note is about a game already played, or says he's playing: no real news about his next game (scraper's
+    // injury_note_status; 1 Dec: 13 of 24 Day-To-Day notes were about weekend games already gone)
+    if (p.injuryNote === "clear") return null;
+    if (p.injuryNote === "past") return { miss: 0.1, tax: 0.01 };
     const d = `${st} ${String(p.injuryDetail || "").toLowerCase()}`;
-    // miss = chance he misses his next game; tax = share of his horizon value charged
-    return /doubtful/.test(d) ? { miss: 0.75, tax: 0.08 } : /questionable|game-time/.test(d) ? { miss: 0.4, tax: 0.04 }
-      : /probable|expected to play/.test(d) ? { miss: 0.1, tax: 0.01 } : { miss: 0.25, tax: 0.03 };
+    // miss = chance he misses his next game; tax = share of this round's value charged. "Not expected to play" is
+    // checked before "expected to play" (Gemini's reorder would have read it as probable)
+    return /doubtful|not expected to play|won't play|will not play|ruled out/.test(d) ? { miss: 0.75, tax: 0.08 }
+      : /questionable|game-time/.test(d) ? { miss: 0.4, tax: 0.04 }
+      : p.injuryNote === "probable" || /probable|expected to play/.test(d) ? { miss: 0.1, tax: 0.01 } : { miss: 0.25, tax: 0.03 };
   }
   const injuryRisk = (p) => (injuryTag(p) ? injuryTag(p).miss : 0);
   function riskCost(p, state) {
     const t = injuryTag(p);
     if (!t) return 0;
-    const h = horizon(p, state), ahead = advisor.horizon === 3;
-    const pts = (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0);
-    const cash = (p.priceChange || 0) + (ahead ? h.cashAhead : 0);
-    return goalValue(t.tax * Math.max(0, pts), t.tax * Math.max(0, cash));
+    // The tag is about his NEXT game, so the headache tax is on this round's points and price rise only (it used to
+    // run over all 3 rounds: Gemini audit)
+    return goalValue(t.tax * Math.max(0, p.proj || 0), t.tax * Math.max(0, p.priceChange || 0));
   }
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
@@ -721,7 +761,7 @@
         const hi = horizon(i, state);
         const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
         const cash = (i.priceChange - o.priceChange) + (ahead ? hi.cashAhead - ho.cashAhead : 0);
-        pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) });
+        pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) + riskCost(o, state) });
       });
     });
     pairs.sort((a, b) => b.proxy - a.proxy);
@@ -737,7 +777,7 @@
       const sd = Math.hypot(sigmaOf(i), sigmaOf(o));
       const useAhead = advisor.horizon === 3;
       return { trades: [{ o, i }], dPts, dCash, dPts3, dCash3, sd, sd3: sd * 1.7, bankAfter: bank + o.price - i.price,
-        value: (useAhead ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - riskCost(i, state) };
+        value: (useAhead ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - riskCost(i, state) + riskCost(o, state) - hurdleFor(1) };
     }).sort((a, b) => b.value - a.value);
   }
 
@@ -759,7 +799,7 @@
     const dPts3 = dPts + Math.round(ahead), dCash3 = dCash + Math.round(cashAhead / 10000) * 10000;
     const sd = Math.sqrt(var2);
     return { trades, dPts, dCash, dPts3, dCash3, sd, sd3: sd * 1.7, bankAfter: bank + trades.reduce((t, x) => t + x.o.price - x.i.price, 0),
-      value: (advisor.horizon === 3 ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - trades.reduce((t, x) => t + riskCost(x.i, state), 0) };
+      value: (advisor.horizon === 3 ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - trades.reduce((t, x) => t + riskCost(x.i, state) - riskCost(x.o, state), 0) - hurdleFor(trades.length) };
   }
 
   // Deals that only work together: a premium you can't afford with a straight swap, paid for by a second trade
@@ -775,7 +815,7 @@
       S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (p.priceChange || 0) + (ahead ? h.cashAhead : 0) });
     });
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
-    const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state);
+    const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state) + riskCost(o, state);
     // "Find who to sell" on a Hot buy (focusIn): how to afford HIM; "Find replacements" (focusOut): fund from that sale
     const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => S.get(b.id).pts - S.get(a.id).pts).slice(0, 15);
     // Every candidate downgrade, best first (not just the top 150: in "Most points" mode those are nearly all
@@ -818,13 +858,13 @@
   }
 
   async function runAdvisor(state, squad) {
-    const bank = Math.round((Number(state.tradeLab.bankM) || 0) * 1000000);
+    const bank = Math.round((Number(state.tradeLab.bankM) || 0) * 1000) * 1000;
     const singles = bestSingles(state, squad, bank, new Set(), advisor.n >= 3 ? 36 : 60);
     let results;
     if (advisor.n === 1) {
       // Variety: at most two ideas per player going out, so one obvious sell doesn't fill the list
       const perOut = {};
-      results = singles.filter((r) => {
+      results = singles.filter((r) => !(tradeBudget(state).hurdle > 0 && r.value <= 0)).filter((r) => {
         const id = r.trades[0].o.id;
         perOut[id] = (perOut[id] || 0) + 1;
         return advisor.focusOut || advisor.focusIn || perOut[id] <= 2;
@@ -970,7 +1010,24 @@
   }
 
   function advisorKey(state, squad) {
-    return [state.projSource, state.tradeLab.bankM, squad.map((p) => p.id).sort().join(","), advisor.goal, advisor.n, advisor.horizon, advisor.focusOut, advisor.focusIn, state.round].join("|");
+    return [state.projSource, state.tradeLab.bankM, state.tradeLab.tradesLeft, state.tradeLab.boostsLeft, squad.map((p) => p.id).sort().join(","), advisor.goal, advisor.n, advisor.horizon, advisor.focusOut, advisor.focusIn, state.round].join("|");
+  }
+
+  // Trades and boosts left (typed in by the user, remembered): tells the advisor how picky to be
+  function renderBudget(state) {
+    const { escapeHtml } = window.SCHOOPS;
+    const b = tradeBudget(state);
+    const tl = state.tradeLab || {};
+    const note = !b.set ? "Add your trades left so the advice fits your season"
+      : b.scarcity === 0 ? `Plenty: up to ${b.capacity} usable in ${b.windows} rounds. Use them when they help.`
+      : `Tight: ${b.left} for ${b.windows} rounds (${b.perRound.toFixed(1)} a round). A trade has to add about ${Math.round(b.hurdle)} pts${advisor.goal === "points" ? "" : ` (or ${window.SCHOOPS.formatMoney(Math.round(b.hurdle * 50) * 1000).replace("+", "")} of price rise)`} to be worth using.`;
+    const needBoost = advisor.n === 4 ? `<span class="ta-bud-warn">4 trades needs a boost${b.set && !b.boosts ? " (none left)" : ""}</span>` : "";
+    const tip = `<div class="tip-h">Your trade budget</div><div class="tip-dim">SuperCoach NBA: 23 rounds, up to 3 trades a round, or 4 with a boost. ${b.windows} trade windows left including this one. When you have more trades than you can use, the advisor suggests every trade that helps; when trades are tight, each one has to beat a bar that rises the tighter it gets.</div>`;
+    return `<div class="ta-bud" data-tip="${escapeHtml(tip)}">
+      <label>Trades left <input type="number" min="0" max="99" inputmode="numeric" id="taTradesLeft" value="${tl.tradesLeft ?? ""}" placeholder="?" aria-label="Trades left this season" /></label>
+      <label>Boosts <input type="number" min="0" max="5" inputmode="numeric" id="taBoostsLeft" value="${tl.boostsLeft ?? ""}" placeholder="?" aria-label="Boosts left this season" /></label>
+      <span class="ta-bud-note ${b.scarcity > 0 ? "tight" : ""}">${escapeHtml(note)}</span>${needBoost}
+    </div>`;
   }
 
   // Trade window banner: open (counting down to lockout) or closed (when it reopens)
@@ -1450,6 +1507,7 @@
           ${advisor.focusOut || advisor.focusIn ? (() => { const fp = state.computedById[advisor.focusOut || advisor.focusIn]; return fp ? `<button type="button" class="ta-focus" data-ta-unfocus>${advisor.focusOut ? "Selling" : "Buying"} ${escapeHtml(fp.name)} <span aria-hidden="true">×</span><span class="sr-only">Show all trades</span></button>` : ""; })() : ""}
           ${advisor.flash ? `<span class="ta-flash" role="status">${escapeHtml(advisor.flash)}</span>` : ""}
         </div>
+        ${renderBudget(state)}
 
         ${renderPriorities(state, squad)}
         <div class="ta-grid">
@@ -1478,7 +1536,7 @@
             </div>
             <div class="ta-bankrow">
               <label for="tlBankInput">Your bank</label>
-              <span class="tl-bank-in"><span>$</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${bankM.toFixed(2)}" /><span>M</span></span>
+              <span class="tl-bank-in"><span>$</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${Number(bankM.toFixed(3))}" /><span>M</span></span>
               <span class="ta-left">left after <b class="${ev.isLegalCap ? "pos-text" : "neg-text"}">${formatMoney(ev.remainingBank).replace("+", "")}</b></span>
             </div>
             <div class="ta-tv" data-tip="${escapeHtml(`<div class="tip-h">Team Value after this round</div><div class="tip-dim">What SuperCoach's Team Value should show once this round's prices change, with this plan. Team Value counts your players' prices only, not your bank, so ${ev.toBank ? `the ${money(Math.abs(ev.toBank))} these trades move ${ev.toBank > 0 ? "into" : "out of"} your bank changes it without changing your money.` : "trades that sell dearer players than they buy lower it without changing your money."}</div>`)}">
@@ -1677,7 +1735,7 @@
         delete state.squadIds[t.outId];
         state.squadIds[t.inId] = true;
       });
-      state.tradeLab.bankM = Math.max(0, Number((((Number(state.tradeLab.bankM) || 0) * 1000000 + net) / 1000000).toFixed(2)));
+      state.tradeLab.bankM = Math.max(0, Number((((Number(state.tradeLab.bankM) || 0) * 1000000 + net) / 1000000).toFixed(3)));
       plan.trades = [{ outId: "", inId: "" }];
       window.SCHOOPS.savePrefs();
       window.SCHOOPS.setActiveNav("court");
@@ -1700,6 +1758,12 @@
 
   function handleChange(e) {
     if (e.target.id === "tlBankInput") commitBank(e.target.value);
+    if (e.target.id === "taTradesLeft" || e.target.id === "taBoostsLeft") {
+      const st = window.SCHOOPS.getState();
+      const v = e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value) || 0));
+      if (e.target.id === "taTradesLeft") st.tradeLab.tradesLeft = v; else st.tradeLab.boostsLeft = v;
+      save();
+    }
   }
 
   function handleInput(e) {

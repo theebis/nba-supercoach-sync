@@ -283,3 +283,12 @@ Owner's answers:
   random squads (realistic and deliberately odd), see what it said, what worked and what didn't, every round.
 - The already-agreed fixes (stale injury notes, SuperCoach's 3-game price rule, "a game this round" wording, small
   fixes, wrong-Wiggins importer fix) ship before the next trade window (Dec 14-15).
+- Built 1 Dec (Round 18 list): stale injury notes (scraper `injury_note_status`: a Day-To-Day note about a game
+  already played costs 0.25 of a game, not 1; "will play"/"not on the report" = 0; "probable" = 0.1; 16 players change
+  today, e.g. Avdija 47 -> 68, LeBron 29 -> 51), SuperCoach's 3-game price rule in pricing.js (116/116 real cases),
+  "Trades left / Boosts" on the Trade Advisor (23 rounds, 3 a round, boost = 4; a per-trade hurdle only when trades
+  are tighter than rounds left x 3 + boosts), injury tax this round only and credited when selling an injured player,
+  antithetic draws in "chance it helps", bank to $1K, "averages X-Y a game this round" wording, wrong-Wiggins importer
+  fix (stress test: website 100% / 0 wrong, mirrored 0 wrong, app 93.3%; real 6/6 all sure), training rows chosen
+  from pre-round info only. Replay (same squads): default +27.0 -> +24.2 pts/round, pair +60.3 -> +57.0 (the 3-game
+  rule removes rookie price rises that never happened; kept because the rule is proven).

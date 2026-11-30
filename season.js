@@ -361,7 +361,7 @@
     const ub = t.closest("[data-se-usebank]");
     if (ub) {
       const st = S().getState();
-      st.tradeLab.bankM = Math.round(Number(ub.dataset.seUsebank) / 10000) / 100;
+      st.tradeLab.bankM = Math.round(Number(ub.dataset.seUsebank) / 1000) / 1000; // $1K precision (starting budget $164.961M)
       S().savePrefs(); S().render();
       return;
     }

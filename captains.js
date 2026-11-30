@@ -117,7 +117,7 @@
   // Spread of a projection: from the likely range when we have it, else ~22% of the projection
   function sigmaOf(p) {
     if (window.SCHOOPS.projSigma) return window.SCHOOPS.projSigma(p);
-    if (p.projIsOurs && p.projLo !== null && p.projHi !== null) return Math.max(4, (p.projHi - p.projLo) / 1.35);
+    if (p.projIsOurs && p.projLo !== null && p.projHi !== null) return Math.max(4, (p.projHi - p.projLo) / 2.563); // middle-80% range
     return Math.max(6, (p.proj || 0) * 0.22);
   }
   // Chance each player is the pool's top scorer this round
@@ -297,7 +297,7 @@
       ${cards.length ? `<div class="cp-grid">${cards.map((p) => {
         const role = roleOf(p);
         const chance = chances[p.id] || 0;
-        const range = p.projIsOurs && p.ppgLo !== null ? `most games ${p.ppgLo}–${p.ppgHi}` : "SuperCoach proj";
+        const range = p.projIsOurs && p.ppgLo !== null ? `averages ${p.ppgLo}–${p.ppgHi} a game this round` : "SuperCoach proj";
         const tag = p.locked
           ? `<span class="cp-lock" title="His first game started ${escapeHtml(new Date(p.lockTip).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }))}, so he can't be made captain now. His odds are frozen as they stood before that game.">${LOCK_ICON}<span>Locked ${escapeHtml(new Date(p.lockTip).toLocaleDateString(undefined, { weekday: "short" }))}</span></span>`
           : p.injuryStatus ? `<span class="micro-tag ${isOut(p) ? "out" : "dtd"}">${isOut(p) ? "OUT" : "DTD"}</span>` : "";

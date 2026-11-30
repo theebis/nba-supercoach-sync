@@ -55,11 +55,15 @@ def test_supercoach_projection_only_used_when_saved_before_the_round():
     assert pm.sc_pre({"proj": 136, "lock": {"sc_proj": 58}}) == 58
     assert pm.sc_pre({"proj": 136, "sc_pre": 60, "lock": {"sc_proj": 58}}) == 60
     hist = {
+        3: {"a": {"price": 13_000_000, "proj": 70, "games": 4, "games_played": 4, "actual_points": 78}},
         4: {"a": {"price": 13_000_000, "proj": 136, "games": 2, "games_played": 2, "actual_points": 50}},
         5: {"a": {"price": 13_000_000, "proj": 141, "games": 4, "games_played": 4, "actual_points": 103,
                   "lock": {"sc_proj": 58}}},
     }
     rows = {x["r"]: x for x in pm.backtest_rows(hist, [4, 5])}
+    assert pm.backtest_rows({1: {"b": {"price": 5_000_000, "proj": 40, "games": 3, "games_played": 3, "actual_points": 30}},
+                             2: {"b": {"price": 5_000_000, "proj": 40, "games": 3, "games_played": 0, "actual_points": 0}},
+                             3: {"b": {"price": 5_000_000, "proj": 0, "games": 3, "games_played": 3, "actual_points": 60}}}, [3])  # played R1: still a regular in R3
     assert rows[4]["sc"] is None and rows[5]["sc"] == 58
 
 
