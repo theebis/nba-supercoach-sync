@@ -171,6 +171,21 @@ async function suite(label, ctxOpts) {
     const other = await sel.evaluate((s) => s.options[s.options.length - 1].value);
     await sel.selectOption(other); await p.waitForTimeout(250);
     expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
+    // Edit players: untick one (remove), search and add another, save
+    await p.locator("[data-rv-fill]").first().click(); await p.waitForTimeout(300);
+    expect(await p.locator(".im-row").count() === 15, "Edit players should list his 15");
+    await p.locator("[data-im-check]").first().uncheck(); await p.waitForTimeout(150);
+    const extra = await p.evaluate(() => { const st = window.SCHOOPS.getState(); const r = window.SchoopsRivals.list().find((x) => x.name === "Dan");
+      return Object.values(st.computedById).filter((x) => !x.isInactive && !r.ids.includes(x.id)).sort((a, b) => b.proj - a.proj)[0].name; });
+    await p.locator("#imAdd").fill(extra.split(" ").slice(-1)[0]); await p.waitForTimeout(250);
+    await p.locator("[data-im-add]").filter({ hasText: extra }).first().click(); await p.waitForTimeout(150);
+    await p.locator("#imReplaceBtn").click(); await p.waitForTimeout(300);
+    const dan = await p.evaluate((n) => { const st = window.SCHOOPS.getState(); const r = window.SchoopsRivals.list().find((x) => x.name === "Dan"); return { n: r.ids.length, has: r.ids.some((id) => st.computedById[id].name === n) }; }, extra);
+    expect(dan.n === 15 && dan.has, `edit didn't remove one and add ${extra}: ${JSON.stringify(dan)}`);
+    // Delete rival (confirms first)
+    p.once("dialog", (d) => d.accept());
+    await p.locator("[data-rv-remove]").click(); await p.waitForTimeout(300);
+    expect(await p.evaluate(() => window.SchoopsRivals.list().length) === 1, "Delete rival didn't delete");
     await p.locator('[data-rv-view="team"]').click(); await p.waitForTimeout(250);
     expect(await p.locator(".lc-hero").count() === 1, "My team didn't come back");
   });

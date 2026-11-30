@@ -113,6 +113,8 @@
     </div>`;
   }
 
+  // "Darius Acuff Jr." -> "Acuff"
+  const surname = (n) => String(n).replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/i, "").split(" ").slice(-1)[0];
   const signed = (v) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(Math.round(v))}`;
   const cls = (v) => (v > 0 ? "pos-text" : v < 0 ? "neg-text" : "");
 
@@ -158,10 +160,13 @@
       <div class="rv-h2h-head">
         <label class="rv-namefield"><span class="sr-only">Rival's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
         <span class="rv-head-acts">
-          <button type="button" class="ghost-btn" data-rv-update="${esc(r.id)}">Update team</button>
-          <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Remove</button>
+          <button type="button" class="ghost-btn" data-rv-fill="${esc(r.id)}" title="Add or remove players by hand">Edit players</button>
+          <button type="button" class="ghost-btn" data-rv-update="${esc(r.id)}" title="Import a new screenshot of their team">New screenshot</button>
+          <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Delete rival</button>
         </span>
       </div>
+      ${r.ids.length < 15 ? `<div class="rv-missing" role="status"><span><b>${r.ids.length} of 15 players.</b> ${15 - r.ids.length} weren't picked up from the screenshot, so ${esc(r.name)}'s score and cash gen are short.</span>
+        <button type="button" class="lc-import-btn" data-rv-fill="${esc(r.id)}">Add missing players</button></div>` : ""}
       ${me ? `<div class="rv-bigs">
         ${started ? big("Scored so far", me.soFar, them.soFar, num) + big("Heading for", me.finish, them.finish, num, `projected ${me.proj} vs ${them.proj}`)
           : big("Projected score", me.proj, them.proj, num, "frozen at each player's tip-off")}
@@ -176,7 +181,7 @@
         <div><div class="rv-colh">Only you have <b>${onlyMe.length}</b></div>${onlyMe.sort(sortBy(me)).map((p) => playerRow(p, me, me.captain && me.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
         <div><div class="rv-colh them">Only ${esc(r.name)} has <b>${onlyThem.length}</b></div>${onlyThem.sort(sortBy(them)).map((p) => playerRow(p, them, them.captain && them.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
       </div>
-      <div class="rv-shared">${shared.length} player${shared.length === 1 ? "" : "s"} in common${shared.length ? `: ${shared.slice(0, 6).map((p) => esc(p.name.split(" ").slice(-1)[0])).join(", ")}${shared.length > 6 ? "…" : ""}` : ""}. Their lineup is assumed to be their best by our projections.</div>
+      <div class="rv-shared">${shared.length} player${shared.length === 1 ? "" : "s"} in common${shared.length ? `: ${shared.slice(0, 6).map((p) => esc(surname(p.name))).join(", ")}${shared.length > 6 ? "…" : ""}` : ""}. Their lineup is assumed to be their best by our projections.</div>
       ${ideas.length ? `<div class="rv-ideas">
         <div class="rv-colh">Ideas for your next trade window <span>their players you don't own, by points over the next 2 rounds</span></div>
         ${ideas.map(({ p, pts }) => `<div class="rv-idea">${S().renderAvatar(p, 28)}<span class="rv-pn"><span>${esc(p.name)}</span><small>${esc(p.team)} · ${esc(p.pos)} · $${(p.price / 1e6).toFixed(2)}M · ${pts} pts next 2 rds</small></span>
@@ -213,7 +218,7 @@
       <table class="rv-table"><thead><tr><th>#</th><th>Team</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Cash gen</th><th class="num rv-hide-s">Value</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>
-        <td class="nm">${esc(x.r.name)}</td>
+        <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num ${cls(x.t.cash)}">${money(x.t.cash)}</td>
         <td class="num rv-hide-s">$${(x.t.value / 1e6).toFixed(1)}M</td></tr>`).join("")}</tbody></table>
@@ -230,10 +235,12 @@
     if (t.closest("[data-rv-add]")) { openImporter(null); return; }
     const up = t.closest("[data-rv-update]");
     if (up) { openImporter(up.dataset.rvUpdate); return; }
+    const fill = t.closest("[data-rv-fill]");
+    if (fill) { openImporter(fill.dataset.rvFill, true); return; }
     const rm = t.closest("[data-rv-remove]");
     if (rm) {
       const r = rivals.find((x) => x.id === rm.dataset.rvRemove);
-      if (r && window.confirm(`Remove ${r.name} from your rivals?`)) { rivals = rivals.filter((x) => x !== r); save(); openId = null; S().render(); }
+      if (r && window.confirm(`Delete ${r.name} from your rivals? This can't be undone.`)) { rivals = rivals.filter((x) => x !== r); save(); openId = null; S().render(); }
       return;
     }
     const op = t.closest("[data-rv-open]");
@@ -255,14 +262,16 @@
   }
 
   // The importer in "rival" mode: same reader and review step, saves here instead of over your squad
-  function openImporter(updateId) {
+  function openImporter(updateId, keep) {
     const I = window.SchoopsImporter;
     if (!I) return;
     const r = updateId && rivals.find((x) => x.id === updateId);
     I.open({
       target: "rival",
-      title: r ? `Update ${r.name}'s team` : "Import a rival's team",
-      saveLabel: r ? "Update rival" : "Save as rival",
+      title: r ? (keep ? `Edit ${r.name}'s players` : `New screenshot of ${r.name}'s team`) : "Import a rival's team",
+      saveLabel: r ? "Save changes" : "Save as rival",
+      // "Add missing players": start from the players we already have, so you only add the rest
+      presetIds: keep && r ? r.ids : null,
       onSave(ids) {
         if (r) { r.ids = ids.slice(0, 15); if (r.c && !r.ids.includes(r.c)) r.c = null; save(); openId = r.id; setView("rivals"); }
         else add({ ids });
@@ -306,7 +315,11 @@
       .rv-head-acts { display: flex; gap: 6px; flex-shrink: 0; }
       .rv-head-acts .ghost-btn { height: 30px; font-size: 12px; }
       .rv-del:hover { color: var(--neg-soft); }
-      .rv-bigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .rv-bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .rv-missing { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
+        background: rgba(255, 196, 0, 0.08); border: 1px solid rgba(255, 196, 0, 0.28); font-size: 12.5px; line-height: 1.5; color: #e8c25a; }
+      .rv-missing b { color: #f5d77e; }
+      .rv-short { margin-left: 4px; padding: 0 4px; border-radius: 4px; background: rgba(255, 196, 0, 0.14); color: #e8c25a; font-size: 10px; font-weight: 700; font-family: var(--mono); }
       .rv-big { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); min-width: 0; }
       .rv-l { font-size: 11px; color: var(--text-tertiary); }
       .rv-v { display: flex; align-items: baseline; gap: 6px; font-family: var(--mono); white-space: nowrap; overflow: hidden; }

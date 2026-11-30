@@ -108,3 +108,18 @@ test("an initial V. counts as a first name (not the roman numeral), so a cut-sho
   assert.equal(r.matches[0].player.name, "Victor Wembanyama");
   assert.equal(r.matches[0].confidence, "high");
 });
+
+test("SuperCoach website list: bare initials, and 'MIL v OKC' puts him in that game", () => {
+  const r = matchText("V Wembanyama (v)\nJ Smith\nSF | CHI v CLE Final 55 40", players);
+  assert.ok(names(r).includes("Victor Wembanyama"));
+  const one = matchText("J Smith SF | CHI v CLE Final 55", players);
+  assert.equal(one.matches[0].player.name, "Jalen Smith", "his team (CHI) is in the game shown");
+});
+
+test("a misread surname is accepted only when his team's game is on the line", () => {
+  const randle = players.find((p) => p.name === "Julius Randle");
+  const g = Object.values(data.fixtures).flat().find((x) => x.home === randle.team || x.away === randle.team);
+  const r = matchText(`Final Rendle PF | ${g.home} v ${g.away}`, players);
+  assert.equal(r.matches[0] && r.matches[0].player.name, "Julius Randle");
+  assert.equal(matchText("Final Rendle", players).matches.length, 0, "no evidence, no guess");
+});

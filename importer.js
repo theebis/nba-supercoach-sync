@@ -79,6 +79,8 @@
       .im-count { font-size: 12.5px; color: var(--text-secondary); }
       .im-count strong { color: var(--text-primary); font-family: var(--mono); }
       .im-err { font-size: 12.5px; color: var(--neg-soft); }
+      .im-warn { font-size: 12.5px; line-height: 1.5; color: #e8c25a; background: rgba(255, 196, 0, 0.08); border: 1px solid rgba(255, 196, 0, 0.25); border-radius: 8px; padding: 8px 10px; }
+      .im-warn b { color: #f5d77e; }
       /* Build-your-15: compact screenshot row, type-ahead search and a 15-slot roster tray */
       .im-drop.compact { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; }
       .im-drop.compact .im-drop-title { display: block; margin: 0; font-size: 13.5px; }
@@ -148,7 +150,8 @@
   // on coloured bars (orange for the captain, blue for the VC), which the normal pass can't see (30 Nov: Jokic).
   async function prepareImage(file, mode) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(3, Math.max(1, 1800 / bmp.width));
+    // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged more, so the text has enough pixels
+    const scale = Math.min(4, Math.max(1, 2000 / bmp.width));
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * scale);
     c.height = Math.round(bmp.height * scale);
@@ -184,7 +187,9 @@
   // Takes both readings of the image (normal + white-text pass): same image size, so positions line up, and a
   // name found only by one pass still gets the opponent found by the other. Plain text if positions are missing.
   const OPP_RE = /(?:@|\bv[sev]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
-  const NAME_RE = /\b[A-Z]\.\s?[A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}/g;
+  // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
+  // (the reader sometimes sees the full stop as a comma: "D, Acuff Jr.")
+  const NAME_RE = /\b[A-Z][.,]?\s[A-Z][A-Za-z'’-]{2,}|\b[A-Z][.,][A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}/g;
   function cardText(...datas) {
     const segs = [];
     let usable = false;
@@ -218,7 +223,8 @@
         const ov = Math.min(sg.x1, o.x1) - Math.max(sg.x0, o.x0);
         if (dy > sg.h * 0.4 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
       });
-      return best ? `${sg.text} ${(best.text.match(OPP_RE) || [""])[0]}` : sg.text;
+      // the whole line under the name ("SF | CHI v CLE Final 55"): his own team is there too, not just the opponent
+      return best ? `${sg.text} ${best.text}` : sg.text;
     }).join("\n");
   }
 
@@ -460,7 +466,8 @@
           <input class="im-search" id="imAdd" value="${escapeHtml(ui.addQuery)}" placeholder="Search by name…" autocomplete="off" />
           <div class="im-results">${results.map((p) => `<button type="button" class="im-result" data-im-add="${escapeHtml(p.id)}">${renderAvatar(p, 22)} ${escapeHtml(p.name)} <span class="im-meta">${escapeHtml(p.team)} · ${escapeHtml(p.pos)}</span></button>`).join("")}</div>
         </div>
-        ${chosen.length > SQUAD_SIZE ? `<div class="im-err" role="alert">That's ${chosen.length} players. A squad holds ${SQUAD_SIZE}, so untick ${chosen.length - SQUAD_SIZE}.</div>` : ""}`;
+        ${chosen.length > SQUAD_SIZE ? `<div class="im-err" role="alert">That's ${chosen.length} players. A squad holds ${SQUAD_SIZE}, so untick ${chosen.length - SQUAD_SIZE}.</div>` : ""}
+        ${chosen.length < SQUAD_SIZE ? `<div class="im-warn" role="status"><b>${SQUAD_SIZE - chosen.length} missing.</b> ${rival ? "Their scores and cash gen will be short until you add them" : "Add the rest"} with the search above${ui.rows.some((r) => !r.checked) ? `, or tick a player marked <b>Check</b> if he's right` : ""}.</div>` : ""}`;
       const value = chosen.reduce((s, r) => s + r.player.price, 0);
       const ok = chosen.length > 0 && chosen.length <= SQUAD_SIZE;
       foot = `
@@ -478,7 +485,7 @@
       <div class="im-backdrop" id="imBackdrop">
         <div class="im-dialog" role="dialog" aria-modal="true" aria-labelledby="imTitle">
           <div class="im-head">
-            <div><div class="im-title" id="imTitle">${escapeHtml(ui.titleText || "Import your squad")}</div><div class="im-sub">${ui.target === "rival" ? "A screenshot of their team (from the round's start), or their names. Your own squad isn't changed." : "Screenshot or names. You'll check everything before it's saved."}</div></div>
+            <div><div class="im-title" id="imTitle">${escapeHtml(ui.titleText || "Import your squad")}</div><div class="im-sub">${ui.target === "rival" ? (ui.step === "review" ? "Untick a player to remove him, or search below to add one. Your own squad isn't changed." : "A screenshot of their team (from the round's start), or their names. Your own squad isn't changed.") : "Screenshot or names. You'll check everything before it's saved."}</div></div>
             <button type="button" class="insp-close" id="imCloseBtn" aria-label="Close">✕</button>
           </div>
           <div class="im-body">${body}</div>
@@ -581,6 +588,12 @@
     Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "" });
     Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "",
       picked: [], query: "", hi: 0, results: [], pasteOpen: false, focusQuery: !window.matchMedia("(pointer: coarse)").matches });
+    // Start from players already known (e.g. a rival saved with some missing): straight to the review step
+    if (Array.isArray(o.presetIds) && o.presetIds.length) {
+      const st = window.SCHOOPS.getState();
+      ui.rows = o.presetIds.map((id) => st.computedById[id]).filter(Boolean).map((p) => ({ player: p, confidence: "high", checked: true, alternatives: [], line: "" }));
+      ui.step = "review";
+    }
     render();
   }
   function close() {

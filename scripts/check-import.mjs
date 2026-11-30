@@ -46,6 +46,26 @@ function scAppHtml() {
     <div style="flex:2">${left}</div><div style="flex:1"><div style="color:#7a3b10;font-weight:700;font-size:15px;margin:8px 0">Bench</div>${bench}</div></body></html>`;
 }
 
+// The SuperCoach WEBSITE list view (30 Nov, a rival's team): one row per player, initial without a full stop
+// ("B Burries"), a circled C/VC letter, "PG | MIL v OKC", status and score; captain/VC rows tinted; often a small crop.
+function scWebHtml() {
+  const games = {};
+  ((DATA.fixtures || {})[String(DATA.round)] || []).forEach((g) => { games[g.home] ||= `${g.home} v ${g.away}`; games[g.away] ||= `${g.home} v ${g.away}`; });
+  const row = ([n, t, pos], i) => {
+    const [f, ...rest] = n.split(" ");
+    const bg = i === 0 ? "#fbe9d9" : i === 1 ? "#e3ecf7" : i % 2 ? "#ececec" : "#fff";
+    const badge = i === 0 ? "C" : i === 1 ? "V" : "";
+    return `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;background:${bg};border-bottom:1px solid #ddd">
+      <div style="width:28px;height:28px;border-radius:50%;background:#1d428a;flex-shrink:0"></div>
+      <div style="flex:1;min-width:0"><div style="font-size:12.5px;color:#222">${f[0]} ${rest.join(" ")}${badge ? ` <span style="display:inline-block;width:12px;height:12px;border:1px solid #555;border-radius:50%;font-size:8px;text-align:center;line-height:12px">${badge}</span>` : ""}</div>
+      <div style="font-size:10.5px;color:#666">${pos.split("/")[0]} | ${(games[t] || `${t} v ---`).replace(t, `<b>${t}</b>`)}</div></div>
+      <div style="font-size:12px;color:#555;width:46px">Final</div>
+      <div style="text-align:right;width:34px"><div style="font-size:17px;color:#6aa632">${40 + ((i * 17) % 70)}</div><div style="font-size:9px;color:#999">${30 + ((i * 13) % 60)}</div></div></div>`;
+  };
+  return `<html><body style="margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;width:345px">
+    <div style="font-size:10px;color:#e66b00;padding:3px 8px;background:#f4f4f4">1 Live | 0 / 1 Completed</div>${SQUAD.map(row).join("")}</body></html>`;
+}
+
 function teamHtml(dark) {
   const bg = dark ? "#121417" : "#f4f5f7", fg = dark ? "#f2f2f2" : "#16181c", sub = dark ? "#8b9099" : "#6b7280", card = dark ? "#1c1f24" : "#ffffff";
   const rows = SQUAD.map(([n, t, p, $], i) => `
@@ -76,11 +96,12 @@ const server = await startServer(PORT);
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 let failed = false;
 try {
-  for (const layout of ["light", "dark", "scapp"]) {
+  for (const layout of ["light", "dark", "scapp", "scweb"]) {
     const label = layout;
     const shot = resolve(OUT, `fake-team-${label}.png`);
-    const drawer = await browser.newPage({ viewport: { width: 462, height: 900 }, deviceScaleFactor: 2 });
-    await drawer.setContent(layout === "scapp" ? scAppHtml() : teamHtml(layout === "dark"));
+    // the website crop is small (1x, 345px wide), like the screenshot that came out 11/15
+    const drawer = await browser.newPage(layout === "scweb" ? { viewport: { width: 345, height: 700 }, deviceScaleFactor: 1 } : { viewport: { width: 462, height: 900 }, deviceScaleFactor: 2 });
+    await drawer.setContent(layout === "scweb" ? scWebHtml() : layout === "scapp" ? scAppHtml() : teamHtml(layout === "dark"));
     await drawer.screenshot({ path: shot, fullPage: true });
     await drawer.close();
 
@@ -97,12 +118,13 @@ try {
     const hits = want.filter((n) => found.some((f) => f.replace(" Jr.", "") === n));
     const extra = found.filter((f) => !want.includes(f.replace(" Jr.", "")));
     console.log(`${label}: found ${hits.length}/15${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${hits.length < 15 ? `, missed: ${want.filter((n) => !hits.includes(n)).join(", ")}` : ""}`);
-    if (hits.length < 13 || extra.length > 1) failed = true;
+    // The owner's rule: import must not make mistakes. Every layout must find all 15 with no wrong extras.
+    if (hits.length < 15 || extra.length > 0) failed = true;
     await page.close();
   }
 } finally {
   await browser.close();
   server.close();
 }
-if (failed) { console.error("Import check FAILED (needs 13+/15 found and at most 1 wrong extra)"); process.exit(1); }
+if (failed) { console.error("Import check FAILED (every layout must find 15/15 with no wrong extras)"); process.exit(1); }
 console.log("Import check passed.");

@@ -94,9 +94,12 @@
   // Tokens of one line, each marked if the app cut it short ("Wemban..." / "Wemban…")
   function lineTokens(line) {
     const out = [], cut = [];
-    String(line).split(/\s+/).forEach((w) => {
-      // An initial like "V." is a first name, not the roman numeral V (30 Nov: "V. Wemban..." lost its V)
-      const t = /^[A-Za-z]\.$/.test(w) ? [w[0].toLowerCase()] : tokens(w);
+    const words = String(line).split(/\s+/);
+    words.forEach((w, i) => {
+      // An initial like "V." or a bare "V" before a capitalised name is a first name, not the roman numeral V
+      // (30 Nov: "V. Wemban..." on the app, "V Wembanyama" on the website list)
+      const bareInitial = /^[A-Z]$/.test(w) && /^[A-Z][a-z]/.test(words[i + 1] || "");
+      const t = /^[A-Za-z]\.$/.test(w) || bareInitial ? [w[0].toLowerCase()] : tokens(w);
       if (!t.length) return;
       const short = /(\.\.\.|…)$/.test(w);
       t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); });
@@ -122,7 +125,8 @@
     const opponents = (opts && opts.opponents) || null;
     const teams = new Set(players.map((p) => String(p.team).toUpperCase()));
     const idx = buildIndex(players);
-    const lines = String(text || "").replace(LABELS, " ").split(/\r?\n|,|;|\|/).map((l) => l.trim()).filter(Boolean);
+    // Not split at "|": SuperCoach rows read "J Smith SF | CHI v CLE", and the game after the bar is the best clue
+    const lines = String(text || "").replace(LABELS, " ").split(/\r?\n|,|;/).map((l) => l.trim()).filter(Boolean);
     const found = new Map();
     const unmatched = [];
 
@@ -133,12 +137,19 @@
         const cands = [];
         idx.forEach((e) => {
           const hit = locate(e, lt, cut);
-          if (hit && hit.score >= 0.85) cands.push({ e, ...hit });
+          // Near misses ("Rendle" for Randle) are kept for now, but only survive with team evidence below
+          if (hit && hit.score >= 0.75) cands.push({ e, ...hit, base: hit.score });
         });
         if (!cands.length) break;
         // Evidence from the same line, strongest first: who he's playing ("@ LAL"), his price ($12.51M), his team (CHI)
         const prices = [...line.matchAll(/(\d{1,2}\.\d{1,2})\s*m?\b/gi)].map((m) => Math.round(parseFloat(m[1]) * 100));
         const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t)));
+        // "MIL v OKC" (website list): he plays in that game, so his team is one of the two
+        const inGame = new Set();
+        [...String(line).matchAll(/\b([A-Za-z]{2,4})\s*(?:v|vs|@)\.?\s*([A-Za-z]{2,4})\b/g)].forEach((m) => {
+          const a = m[1].toUpperCase(), b = m[2].toUpperCase();
+          if (teams.has(a) && teams.has(b)) { inGame.add(a); inGame.add(b); }
+        });
         const lineTeams = new Set((String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []).filter((t) => !opps.has(t)));
         cands.forEach((c) => {
           const team = String(c.e.p.team).toUpperCase();
@@ -148,9 +159,14 @@
             if (plays) c.score += 0.5;
             c.teamCheck = plays ? "yes" : "no";
           }
+          if (inGame.has(team)) c.score += 0.6;
           if (prices.includes(Math.round(c.e.p.price / 10000))) c.score += 0.3;
           if (lineTeams.has(team)) c.score += 0.2;
+          c.evidence = c.score > c.base + 0.05;
         });
+        // A misread name (below 0.85 on its own) only counts if his team's game or price is on the same line
+        for (let i = cands.length - 1; i >= 0; i--) if (cands[i].base < 0.85 && !(cands[i].evidence && cands[i].score >= 1.25)) cands.splice(i, 1);
+        if (!cands.length) break;
         cands.sort((a, b) => b.score - a.score || (b.e.p.owned || 0) - (a.e.p.owned || 0));
         const top = cands[0];
         // Close runners-up on the same words = ambiguous (e.g. "Thompson" alone)
