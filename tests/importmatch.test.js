@@ -130,3 +130,12 @@ test("© read for a C initial still counts (C Martin), but a © badge before an 
   assert.equal(r.matches[0].confidence, "high");
   assert.ok(names(matchText("282 Final © V Wembanyama (1)", players)).includes("Victor Wembanyama"));
 });
+
+test("captain and vice-captain badges are picked up from the row (website list)", () => {
+  const r = matchText("282 Final © V Wembanyama (1)\n85 Final (v) N Jokic\n40 Final © Martin J\n111 Final S Castle (1)", players);
+  const by = Object.fromEntries(r.matches.map((m) => [m.player.name, m]));
+  assert.equal(by["Victor Wembanyama"].captain, true);
+  assert.equal(by["Nikola Jokic"].vice, true);
+  assert.equal(by["Caleb Martin"].captain, false, "the © was his initial C, not a captain badge");
+  assert.equal(by["Stephon Castle"].captain, false);
+});

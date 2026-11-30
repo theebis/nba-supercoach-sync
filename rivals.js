@@ -175,7 +175,7 @@
       </div>` : `<div class="rv-empty">Add your own squad in My team to compare.</div>`}
       <div class="rv-caps">
         <span>Your captain <b>${me && me.captain ? esc(me.captain.name) : "—"}</b></span>
-        <label>Their captain <select data-rv-cap="${esc(r.id)}" aria-label="${esc(r.name)}'s captain">${capOpts}</select>${!r.c ? `<span class="rv-assumed" title="We can't see their captain, so we assume their best-projected starter. Change it if you know.">assumed</span>` : ""}</label>
+        <label class="${!r.c ? "rv-capwarn" : ""}">Their captain <select data-rv-cap="${esc(r.id)}" aria-label="${esc(r.name)}'s captain">${capOpts}</select>${!r.c ? `<span class="rv-assumed" title="We couldn't see their captain, so we assume their best-projected starter. A wrong captain can move their score by 50+ points: set it if you know.">assumed: check this</span>` : ""}</label>
       </div>
       <div class="rv-cols">
         <div><div class="rv-colh">Only you have <b>${onlyMe.length}</b></div>${onlyMe.sort(sortBy(me)).map((p) => playerRow(p, me, me.captain && me.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
@@ -218,7 +218,7 @@
       <table class="rv-table"><thead><tr><th>#</th><th>Team</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Cash gen</th><th class="num rv-hide-s">Value</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>
-        <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}</td>
+        <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num ${cls(x.t.cash)}">${money(x.t.cash)}</td>
         <td class="num rv-hide-s">$${(x.t.value / 1e6).toFixed(1)}M</td></tr>`).join("")}</tbody></table>
@@ -272,9 +272,15 @@
       saveLabel: r ? "Save changes" : "Save as rival",
       // "Add missing players": start from the players we already have, so you only add the rest
       presetIds: keep && r ? r.ids : null,
-      onSave(ids) {
-        if (r) { r.ids = ids.slice(0, 15); if (r.c && !r.ids.includes(r.c)) r.c = null; save(); openId = r.id; setView("rivals"); }
-        else add({ ids });
+      // roles: captain / vice-captain read from the screenshot's badges (ⓒ ⓥ), when it shows them
+      onSave(ids, roles) {
+        const c = roles && roles.c, v = roles && roles.v;
+        if (r) {
+          r.ids = ids.slice(0, 15);
+          if (c) r.c = c; else if (r.c && !r.ids.includes(r.c)) r.c = null;
+          if (v) r.v = v; else if (r.v && !r.ids.includes(r.v)) r.v = null;
+          save(); openId = r.id; setView("rivals");
+        } else add({ ids, c, v });
       }
     });
   }
@@ -330,6 +336,7 @@
       .rv-caps { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; }
       .rv-caps b { color: var(--text-primary); }
       .rv-caps select { margin-left: 6px; height: 28px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font-size: 12.5px; max-width: 190px; }
+      .rv-capwarn { padding: 4px 6px; border-radius: 8px; background: rgba(255, 196, 0, 0.08); outline: 1px solid rgba(255, 196, 0, 0.3); }
       .rv-assumed { margin-left: 6px; font-size: 10.5px; padding: 1px 5px; border-radius: 4px; background: rgba(255, 196, 0, 0.12); color: #e8c25a; cursor: help; }
       .rv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .rv-colh { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; }

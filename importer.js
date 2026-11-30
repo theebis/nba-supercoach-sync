@@ -79,6 +79,8 @@
       .im-count { font-size: 12.5px; color: var(--text-secondary); }
       .im-count strong { color: var(--text-primary); font-family: var(--mono); }
       .im-err { font-size: 12.5px; color: var(--neg-soft); }
+      .im-role { display: inline-block; margin-right: 6px; padding: 0 4px; border-radius: 4px; font-family: var(--sans); font-size: 9.5px; font-weight: 800; line-height: 14px; vertical-align: 1px; }
+      .im-role.c { background: var(--warn); color: #161004; } .im-role.vc { background: var(--accent); color: #fff; }
       .im-warn { font-size: 12.5px; line-height: 1.5; color: #e8c25a; background: rgba(255, 196, 0, 0.08); border: 1px solid rgba(255, 196, 0, 0.25); border-radius: 8px; padding: 8px 10px; }
       .im-warn b { color: #f5d77e; }
       /* Build-your-15: compact screenshot row, type-ahead search and a 15-slot roster tray */
@@ -362,7 +364,7 @@
         ${renderAvatar(p, 30)}
         <span style="min-width:0">
           <div class="im-name">${escapeHtml(p.name)}</div>
-          <div class="im-meta">${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</div>
+          <div class="im-meta">${r.captain ? `<span class="im-role c" title="Captain badge seen in the screenshot">C</span>` : r.vice ? `<span class="im-role vc" title="Vice-captain badge seen in the screenshot">VC</span>` : ""}${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</div>
           ${alts}
         </span>
         <span class="im-pill ${r.confidence}">${r.confidence === "high" ? "Matched" : "Check"}</span>
@@ -506,10 +508,14 @@
     const state = window.SCHOOPS.getState();
     const chosen = ui.rows.filter((r) => r.checked).map((r) => r.player.id);
     // Rival mode (rivals.js): hand the players over; your own squad is never touched
+    // Captain / vice-captain read from the screenshot's badges (ⓒ ⓥ), if any
+    const capRow = ui.rows.find((r) => r.checked && r.captain);
+    const vcRow = ui.rows.find((r) => r.checked && r.vice && r !== capRow);
+    const roles = { c: capRow ? capRow.player.id : null, v: vcRow ? vcRow.player.id : null };
     if (ui.target === "rival" && typeof ui.onSave === "function") {
       const cb = ui.onSave;
       close();
-      cb(chosen);
+      cb(chosen, roles);
       return;
     }
     if (replace) {
@@ -517,6 +523,8 @@
       if (state.court) { state.court.slots = {}; state.court.captainId = null; state.court.viceCaptainId = null; }
     }
     chosen.forEach((id) => { state.squadIds[id] = true; });
+    if (state.court && roles.c) state.court.captainId = roles.c;
+    if (state.court && roles.v) state.court.viceCaptainId = roles.v;
     window.SCHOOPS.savePrefs();
     close();
     window.SCHOOPS.setActiveNav("court");
