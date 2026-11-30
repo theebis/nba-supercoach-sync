@@ -10,16 +10,19 @@ on:
     # SuperCoach's official scores the same evening), plus the Monday rollover hours above:
     - cron: '30 7 * * *'    #  6:30 PM AEDT (3.5 h+ after most tip-offs)
     - cron: '30 11 * * *'   # 10:30 PM AEDT (late games, corrections)
-    # The rest are ESPN-only refreshes (injuries + projections), bunched before tip-offs (~11 AM-2:30 PM AEDT),
-    # and never contact SuperCoach. Times are UTC; AEDT = UTC+11 (AEST = UTC+10 from April).
-    - cron: '0 19 * * *'    #  6:00 AM AEDT
-    - cron: '0 21 * * *'    #  8:00 AM AEDT
-    - cron: '30 22 * * *'   #  9:30 AM AEDT
-    - cron: '30 23 * * *'   # 10:30 AM AEDT
-    - cron: '30 0 * * *'    # 11:30 AM AEDT
-    - cron: '30 1 * * *'    # 12:30 PM AEDT
-    - cron: '30 3 * * *'    #  2:30 PM AEDT
-    - cron: '0 9 * * *'     #  8:00 PM AEDT
+    # The rest are ESPN-only refreshes (injury report + projections + tip-off locks) and never contact SuperCoach.
+    # Owner, 1 Dec 2026: check ESPN's injury report constantly in the hours before games, last check as close to
+    # tip-off as possible, less often once the day's games are done. Tip-offs run ~7 AM-3 PM AEDT, most at
+    # 11 AM-12:30 PM, so: every 30 min early, every 20 min mid-morning, every 15 min through the main tip-off
+    # window, every 30 min after. Each player's projection is frozen from the last refresh before HIS tip-off.
+    # GitHub often starts scheduled runs late (seen 30-70 min), so frequent runs keep that last check fresh.
+    # Times are UTC; AEDT = UTC+11 (AEST = UTC+10 from April).
+    - cron: '0 19 * * *'        #  6:00 AM AEDT
+    - cron: '*/30 20-21 * * *'  #  7:00-8:30 AM AEDT, every 30 min
+    - cron: '*/20 22-23 * * *'  #  9:00-10:40 AM AEDT, every 20 min
+    - cron: '*/15 0-1 * * *'    # 11:00 AM-12:45 PM AEDT, every 15 min (main tip-off window)
+    - cron: '*/30 2-3 * * *'    #  1:00-2:30 PM AEDT, every 30 min
+    - cron: '0 9 * * *'         #  8:00 PM AEDT
   workflow_dispatch: # Allows you to manually click "Run workflow" to test
     inputs:
       espn_only:
