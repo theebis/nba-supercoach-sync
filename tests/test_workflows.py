@@ -34,3 +34,15 @@ def test_data_sync_schedule_and_concurrency():
     assert len(crons) >= 8, "expected the 8-a-day refresh schedule"
     assert "workflow_dispatch" in on and "push" in on
     assert doc["concurrency"]["group"] == "data-sync"
+
+
+def test_supercoach_read_only_twice_a_day_plus_rollover():
+    """SuperCoach is contacted only by the two evening syncs and the Monday rollover; the rest are ESPN-only."""
+    path = os.path.join(ROOT, ".github", "workflows", "weekly-sync.yml")
+    doc = load(path)
+    crons = [c["cron"] for c in doc["on"]["schedule"]]
+    for c in ("30 7 * * *", "30 11 * * *", "0 4-12 * * 1"):
+        assert c in crons
+    text = open(path, encoding="utf-8").read()
+    assert '"30 7 * * *"|"30 11 * * *"|"0 4-12 * * 1"|"0 15 * * 1"|"") echo "args="' in text
+    assert "--espn-only" in text

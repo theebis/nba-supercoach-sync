@@ -534,7 +534,8 @@
     // AND the data was saved after his last finished game was over. SuperCoach's feed updates during games,
     // so a sync that runs mid-game saves half-game scores with a matching game count (25 Nov: Lendeborg 15
     // of 23, Wembanyama, Cissoko, Acuff). Until a later sync, those games keep the ESPN box-score total.
-    const savedMs = Date.parse(state.lastUpdated || "") || 0;
+    // When SuperCoach was last READ (ESPN-only refreshes move lastUpdated but not scUpdated)
+    const savedMs = Date.parse(state.scUpdated || state.lastUpdated || "") || 0;
     Object.entries(perPlayer).forEach(([id, e]) => {
       const p = state.computedById[id];
       if (!p || !p.scRoundGames) return;
