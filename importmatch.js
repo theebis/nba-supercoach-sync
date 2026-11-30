@@ -99,7 +99,9 @@
       // An initial like "V." or a bare "V" before a capitalised name is a first name, not the roman numeral V
       // (30 Nov: "V. Wemban..." on the app, "V Wembanyama" on the website list)
       const bareInitial = /^[A-Z]$/.test(w) && /^[A-Z][a-z]/.test(words[i + 1] || "");
-      const t = /^[A-Za-z]\.$/.test(w) || bareInitial ? [w[0].toLowerCase()] : tokens(w);
+      // The reader often sees a C as © and an R as ® ("© Martin" = C Martin), but only right before a surname
+      const symbolInitial = /^[©®]$/.test(w) && /^[A-Z][a-z]/.test(words[i + 1] || "");
+      const t = symbolInitial ? [w === "©" ? "c" : "r"] : /^[A-Za-z]\.$/.test(w) || bareInitial ? [w[0].toLowerCase()] : tokens(w);
       if (!t.length) return;
       const short = /(\.\.\.|…)$/.test(w);
       t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); });

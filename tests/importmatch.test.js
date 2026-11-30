@@ -123,3 +123,10 @@ test("a misread surname is accepted only when his team's game is on the line", (
   assert.equal(r.matches[0] && r.matches[0].player.name, "Julius Randle");
   assert.equal(matchText("Final Rendle", players).matches.length, 0, "no evidence, no guess");
 });
+
+test("© read for a C initial still counts (C Martin), but a © badge before an initial doesn't", () => {
+  const r = matchText("40 Final © Martin J", players);
+  assert.equal(r.matches[0].player.name, "Caleb Martin");
+  assert.equal(r.matches[0].confidence, "high");
+  assert.ok(names(matchText("282 Final © V Wembanyama (1)", players)).includes("Victor Wembanyama"));
+});

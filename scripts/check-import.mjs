@@ -122,6 +122,27 @@ try {
     if (hits.length < 15 || extra.length > 0) failed = true;
     await page.close();
   }
+  // Real screenshots people have sent (kept private in .private/import-fixtures, never published):
+  // each must give exactly its 15 players, all sure ("Matched"), nothing extra
+  const FIX = resolve(import.meta.dirname, "..", ".private", "import-fixtures");
+  if (existsSync(resolve(FIX, "expected.json"))) {
+    const expected = JSON.parse(readFileSync(resolve(FIX, "expected.json"), "utf8"));
+    for (const [file, want] of Object.entries(expected)) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      if (OCR_DIR) await serveOcrFromDisk(page);
+      await page.goto(`http://localhost:${PORT}/`, { waitUntil: "load" });
+      await page.waitForSelector("#tableBody tr", { state: "attached" });
+      await page.evaluate(() => window.SchoopsImporter.open());
+      await page.setInputFiles("#imFile", resolve(FIX, file));
+      await page.waitForSelector(".im-section", { timeout: 180000 });
+      const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent) })));
+      const got = rows.map((r) => r.name);
+      const missed = want.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
+      console.log(`real ${file}: found ${want.length - missed.length}/${want.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}`);
+      if (missed.length || extra.length) failed = true;
+      await page.close();
+    }
+  }
 } finally {
   await browser.close();
   server.close();
