@@ -259,6 +259,8 @@
       .ta-list-h + .ta-sug { border-top: none; }
       .ta-sug.inplan { background: linear-gradient(90deg in oklab, rgba(52, 211, 153, 0.08), transparent 55%); box-shadow: inset 3px 0 0 var(--pos-bright); }
       .ta-swaps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .ta-watchnote { margin-top: -2px; font-size: 11.5px; color: #f5b14c; text-wrap: pretty; }
+      .ta-watchnote::before { content: "⚠ "; }
       .ta-fund { margin-top: -2px; font-size: 11.5px; color: var(--accent); text-wrap: pretty; }
       .ta-fund::before { content: "↳ "; color: var(--text-tertiary); }
       .ta-sw { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -616,13 +618,27 @@
   // Future rounds aren't solver-exact (lineups change), so count them a little below face value
   const AHEAD_WEIGHT = 0.85;
 
-  // Players coming IN must be off the injury report entirely, not just "not Out": a trade into a doubtful player is a
-  // trap even when his reduced projection still beats an injured player going out (1 Dec: Boozer -> Caleb Martin,
-  // doubtful for his next game). Same rule as the Hot buys list.
+  // A player coming IN who's on the injury report (not Out: those are never suggested) costs a share of what he's
+  // expected to bring over the horizon, by how likely he is to miss: doubtful 25%, questionable 12%, other
+  // day-to-day 8%, probable 3%. So a doubtful 12-point player sinks to the bottom, while a day-to-day star can still
+  // lead, flagged "Keep an eye on" (owner, 1 Dec: rank by value, don't ban; Caleb Martin came out top while doubtful).
+  function injuryRisk(p) {
+    const st = String(p.injuryStatus || "").toLowerCase();
+    if (!st || st.startsWith("out")) return 0;
+    const d = `${st} ${String(p.injuryDetail || "").toLowerCase()}`;
+    return /doubtful/.test(d) ? 0.25 : /questionable|game-time/.test(d) ? 0.12 : /probable|expected to play/.test(d) ? 0.03 : 0.08;
+  }
+  function riskCost(p, state) {
+    const r = injuryRisk(p);
+    if (!r) return 0;
+    const h = horizon(p, state);
+    const pts = (p.proj || 0) + (advisor.horizon === 3 ? h.ahead * AHEAD_WEIGHT : 0);
+    return goalValue(r * pts, 0);
+  }
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !used.has(p.id) && !p.isInactive
-      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !p.injuryStatus && !squad.some((s) => s.id === p.id));
+      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
     const pairs = [];
     const ahead = advisor.horizon === 3;
     squad.forEach((o) => {
@@ -635,7 +651,7 @@
         const hi = horizon(i, state);
         const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
         const cash = (i.priceChange - o.priceChange) + (ahead ? hi.cashAhead - ho.cashAhead : 0);
-        pairs.push({ o, i, proxy: goalValue(pts, cash) });
+        pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) });
       });
     });
     pairs.sort((a, b) => b.proxy - a.proxy);
@@ -651,7 +667,7 @@
       const sd = Math.hypot(sigmaOf(i), sigmaOf(o));
       const useAhead = advisor.horizon === 3;
       return { trades: [{ o, i }], dPts, dCash, dPts3, dCash3, sd, sd3: sd * 1.7, bankAfter: bank + o.price - i.price,
-        value: useAhead ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash) };
+        value: (useAhead ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - riskCost(i, state) };
     }).sort((a, b) => b.value - a.value);
   }
 
@@ -672,7 +688,7 @@
     const dPts3 = dPts + Math.round(ahead), dCash3 = dCash + Math.round(cashAhead / 10000) * 10000;
     const sd = Math.sqrt(var2);
     return { trades, dPts, dCash, dPts3, dCash3, sd, sd3: sd * 1.7, bankAfter: bank + trades.reduce((t, x) => t + x.o.price - x.i.price, 0),
-      value: advisor.horizon === 3 ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash) };
+      value: (advisor.horizon === 3 ? goalValue(dPts3, dCash3) : goalValue(dPts, dCash)) - trades.reduce((t, x) => t + riskCost(x.i, state), 0) };
   }
 
   // Deals that only work together: a premium you can't afford with a straight swap, paid for by a second trade
@@ -681,14 +697,14 @@
   function fundedPairs(state, squad, bank) {
     const ahead = advisor.horizon === 3;
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp
-      && p.games > 0 && !p.injuryStatus && !squad.some((s) => s.id === p.id));
+      && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
       S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (p.priceChange || 0) + (ahead ? h.cashAhead : 0) });
     });
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
-    const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash);
+    const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state);
     // "Find who to sell" on a Hot buy (focusIn): how to afford HIM; "Find replacements" (focusOut): fund from that sale
     const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => S.get(b.id).pts - S.get(a.id).pts).slice(0, 15);
     const cheap = [...pool].sort((a, b) => val(b) - val(a)).slice(0, 150);
@@ -948,7 +964,7 @@
         </div>`;
       }).join("");
       return `<article class="ta-sug ${allIn ? "inplan" : ""}">
-        <div class="ta-swaps">${swaps}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}</div>
+        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}</div>
         ${(() => {
           const three = advisor.horizon === 3;
           const P = three ? r.dPts3 : r.dPts, C = three ? r.dCash3 : r.dCash;
