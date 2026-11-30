@@ -1,39 +1,39 @@
 {
   "params": {
-    "decay": 0.5,
+    "decay": 1.0,
     "k": 6.0,
-    "w_sc": 0.5,
+    "w_sc": 0.7,
     "avail_prior": 0.8,
     "avail_strength": 2.0,
     "range_q": [
       [
         0,
         0.0,
-        1.887
+        1.931
       ],
       [
         40,
-        0.41,
-        1.458
+        0.436,
+        1.464
       ],
       [
         80,
-        0.583,
-        1.267
+        0.48,
+        1.245
       ]
     ],
     "ppg_sd": [
       [
         0,
-        0.6705
+        0.6473
       ],
       [
         15,
-        0.3293
+        0.3598
       ],
       [
         25,
-        0.2876
+        0.2713
       ]
     ]
   },
@@ -41,9 +41,10 @@
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
-  "rows": 2560,
+  "rows": 3027,
   "honest_test": [
     {
       "round": 2,
@@ -54,26 +55,32 @@
     {
       "round": 3,
       "n": 639,
-      "ours_mae": 11.47,
+      "ours_mae": 11.48,
       "sc_mae": 19.38
     },
     {
       "round": 4,
       "n": 638,
-      "ours_mae": 10.71,
+      "ours_mae": 10.79,
       "sc_mae": 19.29
     },
     {
       "round": 5,
       "n": 641,
-      "ours_mae": 10.88,
+      "ours_mae": 10.98,
       "sc_mae": 19.1
+    },
+    {
+      "round": 6,
+      "n": 467,
+      "ours_mae": 12.04,
+      "sc_mae": 12.34
     }
   ],
-  "in_sample_mae": 11.05,
-  "range_coverage": 0.871,
-  "range_coverage_cv": 0.868,
+  "in_sample_mae": 11.19,
+  "range_coverage": 0.866,
+  "range_coverage_cv": 0.865,
   "range_level": 0.8,
-  "ppg_range_coverage_cv": 0.755,
+  "ppg_range_coverage_cv": 0.757,
   "ppg_range_level": 0.8
 }
