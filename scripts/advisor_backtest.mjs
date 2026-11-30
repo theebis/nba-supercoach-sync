@@ -75,7 +75,7 @@ try {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.error(`page error: ${e.message}`));
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#tableBody tr", { timeout: 30000 });
+  await page.waitForSelector("#tableBody tr", { timeout: 30000, state: "attached" });
 
   out = await page.evaluate(async ({ act, SQUADS, round }) => {
     const S = window.SCHOOPS, st = S.getState(), solver = window.SCHOOPS_SOLVER;

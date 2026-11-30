@@ -1,0 +1,459 @@
+/* SCHOOPS: phone layer (screens up to 760px wide). The desktop site is untouched.
+   - Bottom tab bar: Market · My Squad · Trades · Live · More (More opens the side menu: views, settings).
+   - Market as player cards (photo, name, team · position · price, three numbers that line up like columns).
+     Tap a column label to sort by it; "Sort" picks any other order. Tap a card for his profile.
+   - Hover boxes never pop up from a tap (index.html skips them on touch screens).
+   Reads the same state and rows as the desktop table (state.visibleRows), so filters, views and search all apply. */
+(function () {
+  const PHONE = "(max-width: 760px)";
+  const isPhone = () => window.matchMedia(PHONE).matches;
+
+  const ICONS = {
+    market: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>`,
+    court: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="3"/></svg>`,
+    tradelab: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>`,
+    live: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg>`,
+    more: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`
+  };
+  const TABS = [
+    { key: "market", label: "Market" },
+    { key: "court", label: "My Squad" },
+    { key: "tradelab", label: "Trades" },
+    { key: "live", label: "Live" },
+    { key: "more", label: "More" }
+  ];
+
+  // Three numbers per card. Cash mode: breakeven, projection, projected price change. Points mode: this round,
+  // next three rounds, points per $1M. "Sort" adds price, ownership and points per game.
+  const COLS = {
+    cash: [
+      { sort: "be", label: "BE" },
+      { sort: "proj", label: "Proj" },
+      { sort: "priceChange", label: "Chg" }
+    ],
+    points: [
+      { sort: "proj", label: "Proj" },
+      { sort: "pts3", label: "3 rds" },
+      { sort: "ptsPerM", label: "/$1M" }
+    ]
+  };
+  const MORE_SORTS = [
+    { sort: "price", label: "Price" },
+    { sort: "owned", label: "Ownership" },
+    { sort: "ppgExp", label: "Points per game" },
+    { sort: "name", label: "Name" }
+  ];
+
+  function css() {
+    const s = document.createElement("style");
+    s.textContent = `
+      .m-tabs, .m-market { display: none; }
+      @media ${PHONE} {
+        /* Room for the tab bar under everything */
+        .app-shell { padding-bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+        .mobile-menu-btn { display: none !important; }
+        .m-tabs { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+          height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+          background: rgba(14, 14, 17, 0.88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          border-top: 1px solid var(--border-subtle); }
+        .m-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none;
+          background: transparent; color: var(--text-tertiary); font-family: var(--sans); font-size: 10.5px; font-weight: 550; cursor: pointer;
+          -webkit-tap-highlight-color: transparent; transition: color 120ms ease; }
+        .m-tab svg { width: 22px; height: 22px; transition: transform 160ms var(--ease-press, ease-out); }
+        .m-tab:active svg { transform: scale(0.9); }
+        .m-tab[aria-current="page"] { color: var(--text-primary); }
+        .m-tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; border-radius: 0 0 2px 2px; background: var(--accent); }
+        .m-tab .m-dot { position: absolute; top: 9px; left: calc(50% + 8px); width: 7px; height: 7px; border-radius: 50%; background: var(--neg); box-shadow: 0 0 0 2px #0e0e11; }
+        .m-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 10px; }
+
+        /* Market: cards instead of the table */
+        #marketTable, #showingCount { display: none !important; }
+        .m-market { display: block; }
+        .m-head { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px 66px; align-items: center;
+          gap: 0 2px; padding: 0 12px 0 10px; height: 38px; background: rgba(12, 12, 14, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--border-subtle); }
+        .m-sortsel { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 8px;
+          border: 1px solid var(--border-default); color: var(--text-secondary); font-size: 12px; font-weight: 550; }
+        .m-sortsel b { color: var(--text-primary); font-weight: 600; }
+        .m-sortsel svg { width: 11px; height: 11px; }
+        .m-sortsel select { position: absolute; inset: 0; opacity: 0; font-size: 16px; }
+        .m-col { height: 38px; border: none; background: transparent; color: var(--text-tertiary); font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+          text-align: right; padding: 0 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+        .m-col[aria-sort] { color: var(--text-primary); }
+        .m-col .m-arrow { font-size: 9px; margin-left: 2px; color: var(--accent); }
+        .m-card { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 46px 46px 66px; align-items: center; gap: 0 2px;
+          padding: 9px 12px 9px 10px; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.04); background: transparent; color: var(--text-primary);
+          text-align: left; font-family: var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease; }
+        .m-card:active { background: var(--bg-hover); }
+        .m-card .sc-avatar { width: 40px !important; height: 40px !important; }
+        .m-ava { position: relative; width: 40px; height: 40px; }
+        .m-card.sq .m-ava::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); pointer-events: none; }
+        .m-sq { position: absolute; right: -3px; bottom: -3px; padding: 0 3px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 8.5px; font-weight: 700; line-height: 13px; }
+        .m-who { min-width: 0; padding-left: 10px; }
+        .m-name { display: flex; align-items: center; gap: 5px; font-size: 14.5px; font-weight: 550; line-height: 1.25; }
+        .m-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .m-sub { margin-top: 2px; font-size: 11.5px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+        .m-sub .m-g4 { color: var(--pos-bright); font-weight: 600; }
+        .m-tag { flex-shrink: 0; padding: 0 4px; border-radius: 4px; font-size: 9.5px; font-weight: 700; line-height: 15px; }
+        .m-tag.out { background: var(--neg-bg); color: #FCA5A5; }
+        .m-tag.dtd { background: rgba(255, 196, 0, 0.12); color: #e8c25a; }
+        .m-tag.dnp { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); }
+        .m-num { text-align: right; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; line-height: 1.15; }
+        .m-num.on { color: var(--text-primary); font-weight: 650; }
+        .m-card .m-num:last-child { font-size: 13.5px; }
+        .m-num small { display: block; font-size: 10.5px; font-weight: 500; }
+        .m-card.dim { opacity: 0.55; }
+        .m-more { display: block; width: calc(100% - 24px); margin: 12px; height: 42px; border-radius: 10px; border: 1px solid var(--border-default);
+          background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; font-family: var(--sans); }
+        .m-empty { padding: 40px 20px; text-align: center; color: var(--text-tertiary); font-size: 13px; }
+
+        /* "Your round" shrinks to a compact summary: the tab bar replaces its buttons */
+        .yr:not([hidden]) { gap: 8px !important; padding: 10px 12px !important; margin: 8px 10px 2px !important; border-radius: 12px !important; cursor: pointer; }
+        .yr-go { display: none !important; }
+        .yr-big { font-size: 22px !important; }
+        .yr-v { font-size: 13.5px !important; }
+        .yr-nums { gap: 8px !important; }
+        /* The partly-filled import banner fits on one line */
+        .imp-banner.partial .ghost-btn { display: none; }
+        .imp-banner.partial { flex-wrap: nowrap !important; margin: 8px 10px 2px !important; }
+        .imp-banner.partial .imp-copy { flex: 1 1 0 !important; }
+        .imp-banner.partial .imp-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      }
+      @media ${PHONE} {
+        /* My Squad: slim rows instead of big cards. Tap a player for his actions (bottom sheet). */
+        .lc-svg { display: none; }
+        .lc-board-card, .lc-bench-panel { padding: 12px 10px 12px !important; background: transparent !important; border-color: var(--border-subtle) !important; }
+        .lc-section-head { margin-bottom: 8px !important; }
+        .lc-formation { gap: 6px !important; }
+        .lc-pair-row { display: grid !important; grid-template-columns: 26px minmax(0, 1fr) !important; gap: 6px 4px !important; align-items: center; }
+        .lc-pair-row > .lc-pos-lbl { grid-row: span 2; align-self: stretch; display: flex; align-items: center; justify-content: center;
+          border-right: 1px solid var(--border-subtle); margin-right: 4px; font-size: 10px; }
+        .lc-pair-row > .lc-tile, .lc-pair-row > .lc-tile + .lc-tile { grid-column: 2; }
+        .lc-center-row { display: block !important; }
+        .lc-center-wrap { display: grid !important; grid-template-columns: 26px minmax(0, 1fr); gap: 0 4px; width: 100% !important; min-width: 0 !important; }
+        .lc-center-wrap .lc-pos-lbl { position: static !important; transform: none !important; margin: 0 4px 0 0 !important; display: flex !important; align-items: center;
+          justify-content: center; border-right: 1px solid var(--border-subtle); font-size: 10px; }
+        .lc-tile:not(.is-empty) { min-height: 0 !important; padding: 7px 10px 7px 12px !important; gap: 0 !important; box-shadow: none !important; border-radius: 10px !important; }
+        .lc-tile:not(.is-empty) .lc-top { min-height: 38px; }
+        .lc-tile .lc-id { gap: 10px !important; }
+        .lc-tile .sc-avatar { width: 34px !important; height: 34px !important; }
+        .lc-tile .lc-name { font-size: 14px !important; }
+        .lc-tile .lc-sub { display: none !important; }
+        .lc-tile .lc-name-col { padding-bottom: 15px; }
+        .lc-tile .lc-foot { position: absolute; left: 56px; right: 64px; bottom: 7px; padding: 0 !important; border: none !important; }
+        .lc-tile .lc-acts, .lc-tile .lc-badges { display: none !important; }
+        .lc-tile .lc-fin { font-size: 10.5px !important; }
+        .lc-tile .lc-pts { font-size: 16px !important; }
+        .lc-tile.is-drop { margin-top: 0 !important; }
+        .lc-drop-strip { display: none !important; }
+        .lc-tile.is-cap::after, .lc-tile.is-vc::after { position: absolute; left: 34px; top: 30px; z-index: 2; padding: 0 4px; border-radius: 4px;
+          font-size: 9px; font-weight: 800; line-height: 14px; box-shadow: 0 0 0 2px #141418; }
+        .lc-tile.is-cap::after { content: "C"; background: var(--warn); color: #161004; }
+        .lc-tile.is-vc::after { content: "VC"; background: var(--accent); color: #fff; }
+        .lc-tile.is-empty { min-height: 50px !important; }
+        .lc-bench-stack { gap: 6px !important; }
+
+        /* Bottom sheet (player actions) */
+        .m-sheet-bg { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 240ms ease; }
+        .m-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 97; padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+          border-radius: 16px 16px 0 0; background: #17171b; border-top: 1px solid var(--border-default); box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.5);
+          transform: translateY(100%); transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+        .m-sheet.open { transform: translateY(0); }
+        .m-sheet-bg.open { opacity: 1; }
+        .m-grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); margin: 0 auto 12px; }
+        .m-sheet-head { display: flex; align-items: center; gap: 12px; padding: 0 2px 12px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 8px; }
+        .m-sheet-head .sc-avatar { width: 44px !important; height: 44px !important; }
+        .m-sheet-name { font-size: 16px; font-weight: 650; }
+        .m-sheet-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+        .m-sheet-note { font-size: 12px; color: var(--text-secondary); background: rgba(255, 255, 255, 0.04); border-radius: 8px; padding: 8px 10px; margin: 4px 0 8px; }
+        .m-act { width: 100%; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 6px; border: none; border-radius: 10px; background: transparent;
+          color: var(--text-primary); font-family: var(--sans); font-size: 15px; font-weight: 550; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .m-act:active { background: var(--bg-hover); }
+        .m-act[disabled] { color: var(--text-tertiary); }
+        .m-act .m-act-ico { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06);
+          font-size: 12px; font-weight: 800; flex-shrink: 0; }
+        .m-act .m-act-ico svg { width: 15px; height: 15px; }
+        .m-act.danger { color: #FCA5A5; }
+        .m-act small { margin-left: auto; font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
+      }
+      @media ${PHONE} {
+        /* Trade Advisor: compact suggestion cards (names on top, the three numbers + Add on one line) */
+        .ta-title { display: none; }
+        .ta-sug { grid-template-columns: auto auto minmax(0, 1fr) auto !important; grid-template-areas: "sw sw sw sw" "pts cash ch act" !important;
+          gap: 8px 14px !important; padding: 11px 12px !important; align-items: center !important; }
+        .ta-sug .ta-stat { padding: 0 !important; background: none !important; border-radius: 0 !important; gap: 1px !important; }
+        .ta-sug .ta-l { display: none !important; }
+        .ta-sug .ta-v { font-size: 16px !important; line-height: 1.1; }
+        .ta-sug .ta-v.sm { font-size: 13.5px !important; }
+        .ta-sug .ta-pts .ta-v::after { content: " pts"; font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0; }
+        .ta-sug .ta-this { font-size: 10.5px !important; }
+        .ta-sug .ta-chance { align-items: flex-start !important; }
+        .ta-sug .ta-meter { width: 64px !important; }
+        .ta-sug .ta-act { flex-direction: column !important; align-items: flex-end !important; }
+        .ta-sug .ta-bank { display: none; }
+        .ta-sug .ta-act .ta-add { height: 34px !important; padding: 0 13px !important; font-size: 13px !important; }
+        .ta-sug .ta-sw-meta { font-size: 11px; }
+        .ta-list { gap: 8px !important; }
+        /* My Squad header buttons: smaller, so the squad starts higher up */
+        #moduleHeaderActions .ghost-btn, #moduleHeaderActions .lc-import-btn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+      }
+      .m-install { display: none; }
+      @media ${PHONE} {
+        .m-install { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 4px 8px 10px; padding: 10px 12px; border-radius: 10px;
+          border: 1px solid rgba(34, 197, 139, 0.35); background: var(--pos-bg); color: var(--pos-bright); font-family: var(--sans); font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+        .m-install img { width: 28px; height: 28px; border-radius: 7px; }
+        .m-install small { display: block; font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-top: 1px; }
+        .m-steps { margin: 4px 2px 6px; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+        .m-steps b { color: var(--text-primary); }
+      }
+      @media (display-mode: standalone) { .m-install { display: none !important; } }
+      @media ${PHONE} and (prefers-reduced-motion: reduce) { .m-tab svg, .m-sheet, .m-sheet-bg { transition: none; } }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function tabBar() {
+    const nav = document.createElement("nav");
+    nav.className = "m-tabs";
+    nav.setAttribute("aria-label", "Main");
+    nav.innerHTML = TABS.map((t) => `<button type="button" class="m-tab" data-m-tab="${t.key}">${ICONS[t.key]}<span>${t.label}</span></button>`).join("");
+    document.body.appendChild(nav);
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-m-tab]");
+      if (!b) return;
+      const k = b.dataset.mTab;
+      if (k === "more") { const m = document.getElementById("mobileMenuBtn"); if (m) m.click(); return; }
+      const S = window.SCHOOPS;
+      if (k === "market" && S.getState().activeNav === "market") {
+        // Second tap on Market: back to the top of the list
+        const body = document.getElementById("marketScrollBody");
+        if (body) body.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      S.setActiveNav(k);
+    });
+    return nav;
+  }
+
+  function syncTabs(nav) {
+    const S = window.SCHOOPS, st = S.getState();
+    nav.querySelectorAll("[data-m-tab]").forEach((b) => {
+      const on = b.dataset.mTab === st.activeNav;
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    // Red dot on Live while any game is on
+    const liveBtn = nav.querySelector('[data-m-tab="live"]');
+    const L = window.SchoopsLive;
+    let liveNow = false;
+    try { liveNow = !!(L && L.anyLive && L.anyLive()); } catch (err) { liveNow = false; }
+    let dot = liveBtn.querySelector(".m-dot");
+    if (liveNow && !dot) { dot = document.createElement("i"); dot.className = "m-dot"; dot.setAttribute("aria-label", "Games live now"); liveBtn.appendChild(dot); }
+    if (!liveNow && dot) dot.remove();
+  }
+
+  function tagFor(p) {
+    const s = String(p.injuryStatus || "").toLowerCase();
+    if (s) {
+      if (s.startsWith("out")) return `<span class="m-tag out">OUT</span>`;
+      if (s.includes("day")) return `<span class="m-tag dtd">DTD</span>`;
+      return `<span class="m-tag out">INJ</span>`;
+    }
+    if (p.isLikelyDnp || p.isFringeDnp) return `<span class="m-tag dnp">DNP</span>`;
+    return "";
+  }
+
+  function cell(p, sort, on) {
+    const S = window.SCHOOPS;
+    const cls = `m-num ${on ? "on" : ""}`;
+    switch (sort) {
+      case "be": {
+        if (p.be === null || p.be === undefined) return `<span class="${cls}">—</span>`;
+        const d = p.dist;
+        return `<span class="${cls}">${p.be}<small class="${d >= 0 ? "pos-text" : "neg-text"}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}</small></span>`;
+      }
+      case "proj": return `<span class="${cls}">${p.proj}<small class="dim-text">${p.games}G</small></span>`;
+      case "priceChange": return `<span class="${cls} ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : ""}">${S.formatMoney(p.priceChange)}</span>`;
+      case "pts3": return `<span class="${cls}">${p.pts3}</span>`;
+      case "ptsPerM": return `<span class="${cls} ${p.ptsPerM >= 15 ? "pos-text" : ""}">${p.ptsPerM === null ? "—" : p.ptsPerM.toFixed(1)}</span>`;
+      default: return `<span class="${cls}"></span>`;
+    }
+  }
+
+  function renderMarket() {
+    const S = window.SCHOOPS, st = S.getState();
+    const body = document.getElementById("marketScrollBody");
+    if (!body) return;
+    let box = document.getElementById("mMarket");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "mMarket";
+      box.className = "m-market";
+      body.insertBefore(box, body.firstChild);
+    }
+    const mode = st.marketMode === "points" ? "points" : "cash";
+    const cols = COLS[mode];
+    const rows = st.visibleRows || [];
+    const sortLabel = (cols.find((c) => c.sort === st.sortKey) || MORE_SORTS.find((c) => c.sort === st.sortKey) || { label: "Sort" }).label;
+    const opts = [...cols.map((c) => ({ ...c, label: { BE: "Breakeven", Proj: "Projection", Chg: "Price change", "3 rds": "Points, next 3 rounds", "/$1M": "Points per $1M" }[c.label] || c.label })), ...MORE_SORTS];
+    const arrow = st.sortDir === "asc" ? "▲" : "▼";
+    const head = `<div class="m-head">
+        <label class="m-sortsel"><span>Sort</span> <b>${S.escapeHtml(sortLabel)}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          <select data-m-sort aria-label="Sort players by">${opts.map((o) => `<option value="${o.sort}" ${o.sort === st.sortKey ? "selected" : ""}>${o.label}</option>`).join("")}</select></label>
+        ${cols.map((c) => `<button type="button" class="m-col" data-m-col="${c.sort}" ${c.sort === st.sortKey ? `aria-sort="${st.sortDir === "asc" ? "ascending" : "descending"}"` : ""}>${c.label}${c.sort === st.sortKey ? `<span class="m-arrow">${arrow}</span>` : ""}</button>`).join("")}
+      </div>`;
+    const cards = rows.map((p) => {
+      const dim = p.isRelevantOut || p.isFringeDnp || p.isZeroGames;
+      const price = `$${(p.price / 1000000).toFixed(2)}M`;
+      return `<button type="button" class="m-card ${p.inSquad ? "sq" : ""} ${dim ? "dim" : ""}" data-m-player="${S.escapeHtml(p.id)}">
+        <span class="m-ava">${S.renderAvatar(p, 40)}${p.inSquad ? `<span class="m-sq">SQ</span>` : ""}</span>
+        <span class="m-who"><span class="m-name"><span>${S.escapeHtml(p.name)}</span>${tagFor(p)}</span>
+          <span class="m-sub">${S.escapeHtml(p.team)} · ${S.escapeHtml(p.pos)} · ${price}${p.games >= 4 ? ` · <span class="m-g4">4G</span>` : ""}</span></span>
+        ${cols.map((c) => cell(p, c.sort, c.sort === st.sortKey)).join("")}
+      </button>`;
+    }).join("");
+    const total = st.filteredCount || rows.length;
+    const more = rows.length < total ? `<button type="button" class="m-more" data-m-showall>Show all ${total} players</button>` : "";
+    box.innerHTML = head + (rows.length ? cards + more : `<div class="m-empty">No players match this view.</div>`);
+  }
+
+  function onClick(e) {
+    if (!isPhone()) return;
+    const S = window.SCHOOPS;
+    const card = e.target.closest("[data-m-player]");
+    if (card) { S.openInspector(card.dataset.mPlayer); return; }
+    const col = e.target.closest("[data-m-col]");
+    if (col) { setSort(col.dataset.mCol); return; }
+    if (e.target.closest("[data-m-showall]")) { S.getState().showAll = true; S.render(); return; }
+    // The compact round summary opens My Squad (its own buttons are hidden on phones)
+    const yr = e.target.closest("#yourRound");
+    if (yr && !e.target.closest("button")) S.setActiveNav("court");
+  }
+
+  function setSort(key, keepDir) {
+    const S = window.SCHOOPS, st = S.getState();
+    // sortKey is what the list is ordered by; sortCol is the highlighted column (same names for these columns)
+    if (st.sortKey === key && !keepDir) st.sortDir = st.sortDir === "asc" ? "desc" : "asc";
+    else { st.sortKey = key; st.sortCol = key; st.sortDir = key === "name" || key === "be" ? "asc" : "desc"; }
+    S.render();
+  }
+
+  // ---------- My Squad: player action sheet ----------
+  let passThrough = false;
+  function closeSheet() {
+    const sh = document.querySelector(".m-sheet"), bg = document.querySelector(".m-sheet-bg");
+    if (!sh) return;
+    sh.classList.remove("open"); bg.classList.remove("open");
+    const done = () => { sh.remove(); bg.remove(); };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) done(); else setTimeout(done, 300);
+  }
+  function openSheet(tile) {
+    const S = window.SCHOOPS, st = S.getState();
+    const cap = tile.querySelector("[data-set-cap]"), vc = tile.querySelector("[data-set-vc]");
+    const pin = tile.querySelector("[data-toggle-lock]"), info = tile.querySelector("[data-inspect-player]"), rem = tile.querySelector("[data-remove-squad]");
+    const id = (info && info.dataset.inspectPlayer) || (rem && rem.dataset.removeSquad);
+    const p = id && st.computedById[id];
+    if (!p) return;
+    const locked = S.roundLock && S.roundLock.isLocked(p) && st.round === st.liveRound;
+    const isCap = st.court.captainId === id, isVc = st.court.viceCaptainId === id;
+    const pinned = !!(st.court.lockedBenchIds || {})[id];
+    const score = (tile.querySelector(".lc-pts") || {}).textContent || "";
+    const ico = (t) => `<span class="m-act-ico">${t}</span>`;
+    const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const acts = [];
+    if (cap) acts.push(`<button type="button" class="m-act" data-m-act="cap" ${isCap ? "disabled" : ""}>${ico("C")}${isCap ? "Captain" : "Make captain"}${isCap ? "<small>now</small>" : ""}</button>`);
+    if (vc) acts.push(`<button type="button" class="m-act" data-m-act="vc" ${isVc ? "disabled" : ""}>${ico("VC")}${isVc ? "Vice-captain" : "Make vice-captain"}${isVc ? "<small>now</small>" : ""}</button>`);
+    acts.push(`<button type="button" class="m-act" data-m-act="move">${ico(svg('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>'))}Move or swap<small>then tap where</small></button>`);
+    if (pin) acts.push(`<button type="button" class="m-act" data-m-act="pin">${ico(svg('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'))}${pinned ? "Unpin from the bench" : "Pin to the bench"}<small>${pinned ? "" : "Optimise won't start him"}</small></button>`);
+    acts.push(`<button type="button" class="m-act" data-m-act="info">${ico(svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'))}Player profile</button>`);
+    if (rem) acts.push(`<button type="button" class="m-act danger" data-m-act="rem">${ico(svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'))}Remove from squad</button>`);
+    const bg = document.createElement("div"); bg.className = "m-sheet-bg";
+    const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", `${p.name}: actions`);
+    sh.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
+      <div class="m-sheet-head">${S.renderAvatar(p, 44)}<div style="min-width:0"><div class="m-sheet-name">${S.escapeHtml(p.name)}</div>
+        <div class="m-sheet-sub">${S.escapeHtml(p.team)} · ${S.escapeHtml(p.pos)} · $${(p.price / 1e6).toFixed(2)}M${score ? ` · ${S.escapeHtml(score.trim())} pts` : ""}</div></div></div>
+      ${locked ? `<div class="m-sheet-note">His first game this round has started, so SuperCoach has locked him. Changes here only update SCHOOPS (use them to match your real lineup).</div>` : ""}
+      ${acts.join("")}`;
+    document.body.appendChild(bg); document.body.appendChild(sh);
+    requestAnimationFrame(() => { bg.classList.add("open"); sh.classList.add("open"); });
+    const first = sh.querySelector(".m-act:not([disabled])"); if (first) first.focus({ preventScroll: true });
+    bg.addEventListener("click", closeSheet);
+    sh.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-m-act]");
+      if (!b || b.disabled) return;
+      const a = b.dataset.mAct;
+      closeSheet();
+      const fire = (el) => { if (el) { passThrough = true; el.click(); passThrough = false; } };
+      if (a === "cap") fire(cap);
+      else if (a === "vc") fire(vc);
+      else if (a === "pin") fire(pin);
+      else if (a === "info") fire(info);
+      else if (a === "rem") fire(rem);
+      else if (a === "move") fire(tile);
+    });
+  }
+  // Tapping a player on My Squad (phones) opens his action sheet instead of selecting him straight away.
+  // While a swap is in progress (a tile is selected), taps go through so you can pick where he goes.
+  function onSquadTap(e) {
+    if (!isPhone() || passThrough) return;
+    const tile = e.target.closest("#courtViewRoot .lc-tile[data-slot-key]:not(.is-empty)");
+    if (!tile || document.querySelector("#courtViewRoot .lc-tile.selected")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openSheet(tile);
+  }
+
+  // ---------- Install the app (home-screen icon) ----------
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+  function installButton() {
+    const side = document.getElementById("sidebar");
+    if (!side || document.querySelector(".m-install")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "m-install";
+    b.innerHTML = `<img src="icons/icon-192.png" alt=""><span>Install SCHOOPS<small>Home-screen icon, opens instantly, works on bad signal</small></span>`;
+    const top = side.querySelector(".sb-top");
+    if (top && top.nextSibling) side.insertBefore(b, top.nextSibling); else side.prepend(b);
+    b.addEventListener("click", async () => {
+      if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (err) {} installEvt = null; return; }
+      // iPhone/iPad (and browsers without an install prompt): show the steps
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const bg = document.createElement("div"); bg.className = "m-sheet-bg";
+      const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Install SCHOOPS");
+      sh.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
+        <div class="m-sheet-head"><img src="icons/icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div><div class="m-sheet-name">Install SCHOOPS</div>
+          <div class="m-sheet-sub">Free · no app store · nothing to sign up for</div></div></div>
+        <ol class="m-steps">${isIos
+          ? `<li>Tap <b>Share</b> (the square with an arrow) at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>`
+          : `<li>Open your browser's <b>menu</b> (⋮)</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li>`}</ol>
+        <button type="button" class="m-act" data-m-close>Got it</button>`;
+      document.body.appendChild(bg); document.body.appendChild(sh);
+      requestAnimationFrame(() => { bg.classList.add("open"); sh.classList.add("open"); });
+      const close = () => closeSheet();
+      bg.addEventListener("click", close);
+      sh.querySelector("[data-m-close]").addEventListener("click", close);
+    });
+  }
+
+  function init() {
+    const S = window.SCHOOPS;
+    if (!S || !S.onRenderListeners) return;
+    css();
+    const nav = tabBar();
+    installButton();
+    document.addEventListener("click", onClick);
+    document.addEventListener("click", onSquadTap, true);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+    document.addEventListener("change", (e) => { if (e.target.matches("[data-m-sort]")) setSort(e.target.value, true); });
+    const update = () => {
+      syncTabs(nav);
+      if (isPhone() && S.getState().activeNav === "market") renderMarket();
+    };
+    S.onRenderListeners.push(update);
+    document.addEventListener("schoops:live", () => syncTabs(nav));
+    window.matchMedia(PHONE).addEventListener("change", () => S.render());
+    update();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

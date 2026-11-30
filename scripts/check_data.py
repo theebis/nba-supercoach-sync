@@ -9,9 +9,12 @@ Checks:
 - round chaining: a player's price during round N equals his price after round N-1,
   and round N's "last round" score/games equal what he actually did in round N-1
 - the live file matches the newest snapshot
+- the data never goes backwards: the new file's round can't be lower than the last committed one
+  (24 Nov: a sync briefly saved Round 5 again after Round 6 had started, and nothing stopped it)
 """
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +57,27 @@ def check_file(path, data, expect_round=None):
     return {p["id"]: p for p in players}
 
 
+def committed_live():
+    """supercoach_data.json as last committed (what's live now), or None outside git."""
+    try:
+        out = subprocess.run(["git", "show", "HEAD:supercoach_data.json"], cwd=ROOT, capture_output=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def check_not_backwards(live, prev):
+    """The live round and the rounds we have snapshots for may only move forward."""
+    if not prev:
+        return
+    old, new = int(prev.get("round") or 0), int(live.get("round") or 0)
+    if new < old:
+        errors.append(f"data went backwards: new file is Round {new}, the live site has Round {old}")
+    lost = sorted(set(prev.get("availableRounds") or []) - set(live.get("availableRounds") or []))
+    if lost:
+        errors.append(f"snapshots disappeared: rounds {lost}")
+
+
 def main():
     hist_dir = os.path.join(ROOT, "history")
     rounds = sorted(
@@ -66,6 +90,7 @@ def main():
 
     live = load("supercoach_data.json")
     check_file("supercoach_data.json", live)
+    check_not_backwards(live, committed_live())
     newest = rounds[-1]
     if live.get("round") != newest:
         errors.append(f"live round {live.get('round')} != newest snapshot {newest}")

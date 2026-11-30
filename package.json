@@ -11,7 +11,8 @@
     "check:import": "node scripts/check-import.mjs",
     "check:clicks": "node scripts/check-clicks.mjs",
     "check:scores": "node scripts/check-scores.mjs",
-    "check:locks": "node scripts/check-locks.mjs"
+    "check:locks": "node scripts/check-locks.mjs",
+    "check:offline": "node scripts/check-offline.mjs"
   },
   "devDependencies": {
     "playwright": "1.49.1"

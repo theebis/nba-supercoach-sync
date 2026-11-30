@@ -1,12 +1,14 @@
 // Click-through check: drives the site like a person and fails if a button stops doing its job.
 // Each step clicks something and then checks the result actually changed (not just "no error").
 //   npm run check:clicks           -> desktop (1440) + phone (390)
+//   SCHOOPS_URL=https://theebis.github.io/nba-supercoach-sync/ npm run check:clicks  -> the LIVE site
+//   (.github/workflows/live-check.yml does that after every deploy and once a day)
 // Uses the local data file and live ESPN data (Live steps are skipped politely if no games are loaded).
 import { chromium } from "playwright";
 import { startServer } from "./serve.mjs";
 
 const PORT = 8798;
-const BASE = `http://localhost:${PORT}/`;
+const BASE = process.env.SCHOOPS_URL || `http://localhost:${PORT}/`;
 const UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0";
 const UA_PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/];
@@ -41,6 +43,8 @@ async function suite(label, ctxOpts) {
   await page.goto(BASE);
   await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
   const isPhone = (ctxOpts.viewport.width < 760);
+  // Phones show the Market as cards (mobile.js), computers as a table
+  const ROW = isPhone ? ".m-card" : "#tableBody tr";
 
   await run("new visitor sees the import banner and it opens the importer", page, async (p) => {
     expect(await p.locator("#importBanner:not([hidden])").count() === 1, "import banner not shown");
@@ -53,20 +57,20 @@ async function suite(label, ctxOpts) {
 
   await run("Market: sorting by a column changes the order", page, async (p) => {
     await nav(p, "market");
-    const before = await p.locator("#tableBody tr").first().innerText();
-    const th = p.locator("th[data-sort]").nth(1);
+    const before = await p.locator(ROW).first().innerText();
+    const th = isPhone ? p.locator("[data-m-col]").nth(1) : p.locator("th[data-sort]").nth(1);
     await th.click(); await p.waitForTimeout(250);
-    const after = await p.locator("#tableBody tr").first().innerText();
+    const after = await p.locator(ROW).first().innerText();
     expect(before !== after, "first row did not change after sorting");
   });
 
   await run("Market: Cash / Points switch changes the columns and sort, and is remembered", page, async (p) => {
     await nav(p, "market");
-    const heads = async () => p.locator("#tableHead").innerText();
+    const heads = async () => p.locator(isPhone ? ".m-head" : "#tableHead").innerText();
     await p.locator("[data-market-mode=\"points\"]").click(); await p.waitForTimeout(300);
     const ptsHead = await heads();
     const st = await p.evaluate(() => { const s = window.SCHOOPS.getState(); return { mode: s.marketMode, sort: s.sortKey, saved: JSON.parse(localStorage.getItem("schoops_terminal_v3") || "{}").marketMode }; });
-    expect(ptsHead.includes("Pts / $1M") && !/\bBE\b/.test(ptsHead), `points header: ${ptsHead.replace(/\s+/g, " ")}`);
+    expect(ptsHead.includes(isPhone ? "/$1M" : "Pts / $1M") && !/\bBE\b/.test(ptsHead), `points header: ${ptsHead.replace(/\s+/g, " ")}`);
     expect(st.mode === "points" && st.sort === "pts3" && st.saved === "points", JSON.stringify(st));
     const pts = await p.evaluate(() => window.SCHOOPS.getState().visibleRows.slice(0, 5).map((r) => r.pts3));
     expect(pts.every((v, i) => i === 0 || pts[i - 1] >= v), `not sorted by 3-round points: ${pts}`);
@@ -90,14 +94,14 @@ async function suite(label, ctxOpts) {
     if (isPhone) { await p.evaluate(() => window.SCHOOPS.setActiveNav("market", "injured")); }
     else { await p.locator('[data-view="injured"]').click(); }
     await p.waitForTimeout(300);
-    const n = await p.locator("#tableBody tr").count();
+    const n = await p.locator(ROW).count();
     const all = await p.evaluate(() => Object.values(window.SCHOOPS.getState().computedById).filter((x) => x.injuryStatus).length);
     expect(n > 0 && n <= Math.max(all, 100), `injured rows ${n}, injured players ${all}`);
     await p.evaluate(() => window.SCHOOPS.setActiveNav("market", "all"));
   });
 
   await run("Market: clicking a player opens his profile, which shows Most games", page, async (p) => {
-    await p.locator("#tableBody tr").first().click(); await p.waitForTimeout(400);
+    await p.locator(ROW).first().click(); await p.waitForTimeout(400);
     expect(await p.locator("#playerInspector.open").count() === 1, "profile did not open");
     await p.locator("#closeInspectorBtn").click(); await p.waitForTimeout(300);
     expect(await p.locator("#playerInspector.open").count() === 0, "profile did not close");
@@ -132,10 +136,20 @@ async function suite(label, ctxOpts) {
     expect(await btns.count() > 2, "no captain buttons");
     const was = await p.evaluate(() => window.SCHOOPS.getState().court.captainId);
     const other = await p.evaluate((w) => [...document.querySelectorAll("[data-set-cap]")].map((b) => b.dataset.setCap).find((id) => id !== w), was);
-    await p.locator(`[data-set-cap="${other}"]`).first().click({ force: true }); await p.waitForTimeout(300);
+    // Phones: tap the player, then "Make captain" in his action sheet (mobile.js). Computers: the C button.
+    const makeCap = async (id) => {
+      if (isPhone) {
+        await p.locator(`#courtViewRoot .lc-tile:has([data-set-cap="${id}"])`).first().click(); await p.waitForTimeout(400);
+        expect(await p.locator(".m-sheet.open").count() === 1, "player action sheet did not open");
+        await p.locator('[data-m-act="cap"]').click(); await p.waitForTimeout(400);
+      } else {
+        await p.locator(`[data-set-cap="${id}"]`).first().click({ force: true }); await p.waitForTimeout(300);
+      }
+    };
+    await makeCap(other);
     const now = await p.evaluate(() => window.SCHOOPS.getState().court.captainId);
     expect(now === other, "captain did not change");
-    await p.locator(`[data-set-cap="${was}"]`).first().click({ force: true }); await p.waitForTimeout(200);
+    await makeCap(was);
   });
 
   await run("My Squad: Send to phone shows a QR code, and the link loads the squad on another device", page, async (p) => {
@@ -225,7 +239,7 @@ async function suite(label, ctxOpts) {
   });
 
   await run("Settings: opens and closes", page, async (p) => {
-    if (isPhone) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(300); }
+    if (isPhone) { await p.locator('[data-m-tab="more"]').click(); await p.waitForTimeout(300); }
     await p.locator("#openSettingsBtn").click(); await p.waitForTimeout(300);
     expect(await p.locator("#settingsOverlay.open").count() === 1, "settings did not open");
     await p.locator("#closeSettingsBtn").click(); await p.waitForTimeout(250);
@@ -233,7 +247,7 @@ async function suite(label, ctxOpts) {
   });
 
   await run("Feedback button opens the feedback form", page, async (p) => {
-    if (isPhone && !(await p.locator("#feedbackBtn").isVisible())) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(400); }
+    if (isPhone && !(await p.locator("#feedbackBtn").isVisible())) { await p.locator('[data-m-tab="more"]').click(); await p.waitForTimeout(400); }
     await p.locator("#feedbackBtn").click();
     const ok = await p.waitForFunction(() => [...document.querySelectorAll("iframe")].some((f) => /tally\.so/.test(f.src)), null, { timeout: 8000 }).then(() => true).catch(() => false);
     expect(ok, "feedback form did not open");
@@ -256,7 +270,7 @@ async function p_setSquad(page) {
   await page.waitForTimeout(300);
 }
 
-await startServer(PORT);
+if (!process.env.SCHOOPS_URL) await startServer(PORT);
 await suite("Desktop 1440", { viewport: { width: 1440, height: 900 }, userAgent: UA_DESKTOP });
 await suite("Phone 390", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: UA_PHONE });
 console.log(results.join("\n"));

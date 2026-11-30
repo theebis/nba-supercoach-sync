@@ -53,7 +53,7 @@ const VIEWS = {
     await page.waitForTimeout(300);
   },
   inspector: async (page) => {
-    await page.locator("#tableBody tr").first().click();
+    await page.locator("#tableBody tr:visible, .m-card").first().click();
     await page.waitForTimeout(400);
   },
   court: async (page) => openNav(page, "court"),
@@ -68,6 +68,18 @@ const VIEWS = {
       window.SCHOOPS.render();
     });
     await page.waitForTimeout(300);
+  },
+  // Phones: the More tab opens the side menu (views, settings, Install SCHOOPS)
+  more: async (page) => {
+    const t = page.locator('[data-m-tab="more"]');
+    if (await t.isVisible().catch(() => false)) { await t.click(); await page.waitForTimeout(450); }
+  },
+  // Phones: tapping a player on My Squad opens his action sheet (mobile.js)
+  "court-sheet": async (page) => {
+    await openNav(page, "court");
+    const tile = page.locator("#courtViewRoot .lc-tile[data-slot-key]:not(.is-empty)").first();
+    await tile.click();
+    await page.waitForTimeout(450);
   },
   // Send to phone: QR code dialog from My Squad
   "court-share": async (page) => {
@@ -138,7 +150,13 @@ async function emptySquad(page) {
 }
 
 async function openNav(page, key) {
-  // phone: the sidebar is a drawer, so open it the way a person would, then tap the item
+  // phone: the main pages are on the bottom tab bar (mobile.js); tap it like a person would
+  const tab = page.locator(`[data-m-tab="${key}"]`);
+  if (await tab.isVisible().catch(() => false)) {
+    await tab.click();
+    await page.waitForTimeout(500);
+    return;
+  }
   const toggle = page.locator("#mobileMenuBtn");
   if (await toggle.isVisible()) {
     await toggle.click();
@@ -159,7 +177,10 @@ const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromiu
 const problems = [];
 
 try {
+  // SCHOOPS_VP=phone (or xwide,phone ...) limits the screen sizes
+  const onlyVp = (process.env.SCHOOPS_VP || "").split(",").filter(Boolean);
   for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
+    if (onlyVp.length && !onlyVp.includes(vpName)) continue;
     for (const [viewName, go] of Object.entries(VIEWS)) {
       if (filter && !viewName.includes(filter)) continue;
       // ESPN (live scores) refuses the "HeadlessChrome" browser name, so present as a normal Edge
@@ -193,8 +214,16 @@ try {
       page.on("requestfailed", (r) => { if (!ignored(r.url())) problems.push(`${tag} request failed: ${r.url()} (${r.failure()?.errorText})`); });
       page.on("response", (r) => { if (r.status() >= 400 && !ignored(r.url())) problems.push(`${tag} HTTP ${r.status()}: ${r.url()}`); });
 
-      await page.goto(BASE, { waitUntil: "networkidle" });
-      await page.waitForSelector("#tableBody tr", { timeout: 15000 });
+      // "load", not "networkidle": while NBA games are live the Live scores refresh every 30 s, so the page
+      // never goes quiet (30 Nov: the whole run failed on that). A view that fails is noted and the run carries on.
+      try {
+        await page.goto(BASE, { waitUntil: "load" });
+        await page.waitForSelector("#tableBody tr", { timeout: 20000, state: "attached" });
+      } catch (err) {
+        problems.push(`${tag} page didn't load: ${err.message.split("\n")[0]}`);
+        await context.close();
+        continue;
+      }
       await seedSquad(page);
       try {
         await go(page);
