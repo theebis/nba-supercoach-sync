@@ -56,3 +56,11 @@ def test_data_sync_commits_everything_the_scraper_writes():
     for path in ("supercoach_data.json", "history/", "model/"):
         assert path in add
     assert "git pull --rebase --autostash" in text
+
+
+def test_publish_safety_net_runs_even_when_the_save_fails():
+    doc = load(os.path.join(ROOT, ".github", "workflows", "weekly-sync.yml"))
+    steps = next(iter(doc["jobs"].values()))["steps"]
+    net = next(s for s in steps if "check_rollover.py" in s.get("run", ""))
+    assert net["if"].startswith("always()")
+    assert net["env"]["CHECK_PUBLISHED"] == "1"
