@@ -616,10 +616,13 @@
   // Future rounds aren't solver-exact (lineups change), so count them a little below face value
   const AHEAD_WEIGHT = 0.85;
 
+  // Players coming IN must be off the injury report entirely, not just "not Out": a trade into a doubtful player is a
+  // trap even when his reduced projection still beats an injured player going out (1 Dec: Boozer -> Caleb Martin,
+  // doubtful for his next game). Same rule as the Hot buys list.
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !used.has(p.id) && !p.isInactive
-      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
+      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !p.injuryStatus && !squad.some((s) => s.id === p.id));
     const pairs = [];
     const ahead = advisor.horizon === 3;
     squad.forEach((o) => {
@@ -678,7 +681,7 @@
   function fundedPairs(state, squad, bank) {
     const ahead = advisor.horizon === 3;
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp
-      && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
+      && p.games > 0 && !p.injuryStatus && !squad.some((s) => s.id === p.id));
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
