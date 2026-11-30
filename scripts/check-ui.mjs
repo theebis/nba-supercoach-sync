@@ -159,7 +159,10 @@ const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromiu
 const problems = [];
 
 try {
+  // SCHOOPS_VP=phone (or xwide,phone ...) limits the screen sizes
+  const onlyVp = (process.env.SCHOOPS_VP || "").split(",").filter(Boolean);
   for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
+    if (onlyVp.length && !onlyVp.includes(vpName)) continue;
     for (const [viewName, go] of Object.entries(VIEWS)) {
       if (filter && !viewName.includes(filter)) continue;
       // ESPN (live scores) refuses the "HeadlessChrome" browser name, so present as a normal Edge
