@@ -16,6 +16,7 @@ Standing brief from the owner: [docs/BRIEF.md](docs/BRIEF.md). Read it. Roadmap/
 
 ## Standing priorities (owner, 1 Dec 2026): always being improved
 1. **Trade Advisor.** Every round: replay the finished round (`node scripts/advisor_backtest.mjs N`; rounds before git history are reconstructed from snapshots, no injury news), compare against the previous version on the same squads (`SCHOOPS_NO_FUNDED=1` etc.), re-learn the honesty corrections from ALL replayed rounds (`python scripts/fit_advisor.py`), and ship the next item from the advisor backlog in docs/ROADMAP.md. Report real numbers, including "no improvement".
+**Fresh machine (new session):** `.private/` is local only. Copies live in the private repo `theebis/schoops-private`: `import-fixtures/` → `.private/import-fixtures/`, `replays/advisor_backtest_rN.json` → `.private/` (the `_no-funded` files are the A/B baseline). Save new real screenshots and replays there too. A weekly scheduled task (Tuesdays 7:13 AM Sydney) starts a fresh session that does this setup, replays the finished round, runs the import checks and reports.
 2. **Screenshot import.** Every real screenshot the owner sends goes into `.private/import-fixtures/` (expected.json) and must stay 15/15 with no wrong picks; run `npm run check:import` + `check:import-stress` before any import change goes live. Ask the owner for screenshots of any layout that fails (one image per message, or they don't arrive as files).
 
 ## Owner preferences (learned while working together)
