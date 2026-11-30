@@ -1,0 +1,57 @@
+/* SCHOOPS offline layer (service worker). Keeps the site working on bad signal and lets it be installed.
+   Rules, chosen so a deploy can never leave anyone stuck on an old version:
+   - The page itself (index.html) and the data: network first; if the network fails or takes over 4 s,
+     use the last saved copy. So you always get the newest version when you have signal.
+   - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
+   - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
+   Bump VERSION to clear old saved copies. */
+const VERSION = "schoops-v1";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+const isData = (u) => /supercoach_data\.json$|\/history\/round_\d+\.json$|projection_params\.json$/.test(u.pathname);
+const isVersioned = (u) => u.origin === self.location.origin && (u.searchParams.has("v") || u.pathname.includes("/icons/"));
+const isPage = (req, u) => req.mode === "navigate" || (u.origin === self.location.origin && /\/$|index\.html$/.test(u.pathname));
+
+// The same data file is fetched with a different ?cb= every time; save it under one name
+const keyFor = (u) => (isData(u) ? u.origin + u.pathname : u.href);
+
+async function networkFirst(req, u) {
+  const cache = await caches.open(VERSION);
+  try {
+    const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 4000))]);
+    if (res && res.ok) cache.put(keyFor(u), res.clone());
+    return res;
+  } catch (err) {
+    const hit = await cache.match(keyFor(u));
+    if (hit) return hit;
+    if (req.mode === "navigate") { const shell = await cache.match("./"); if (shell) return shell; }
+    throw err;
+  }
+}
+
+async function cacheFirst(req) {
+  const cache = await caches.open(VERSION);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res && res.ok) cache.put(req, res.clone());
+  return res;
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const u = new URL(req.url);
+  if (isPage(req, u) || isData(u)) { e.respondWith(networkFirst(req, u)); return; }
+  if (isVersioned(u)) { e.respondWith(cacheFirst(req)); return; }
+  // everything else (ESPN live data, photos, analytics): normal network
+});

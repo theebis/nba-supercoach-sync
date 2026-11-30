@@ -166,3 +166,5 @@ Owner: "the phone is basically all the web's information on one page: scroll, sc
 4. **Order:** Trade Advisor fixes (after final Round 6 numbers) → phone redesign + installable app → late-out alerts (starter ruled out before his tip-off: alert + one-tap swap with a bench player who hasn't played) → round recap + share image → launch to a small group → rival compare → multi-round planner → optional sign-in.
 
 30 Nov: GitHub emailed "UI preview: all jobs have failed": the screenshot tool waited for the page to go quiet, which never happens while live games refresh every 30 s. Fixed (waits for load; a failing view no longer stops the run).
+
+Progress 30 Nov (preview branch): phone redesign part 1 built: tab bar, Market cards (photos, full names, three lined-up numbers, sort by tapping a label), compact round summary, My Squad slim rows + action sheet, no tap-triggered hover boxes. Installable app (manifest, icons, offline layer, Install button in More). Part 2 to do: Trade Advisor and Live phone layouts, tighter My Squad header.

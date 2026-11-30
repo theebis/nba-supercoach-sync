@@ -176,6 +176,16 @@
         .m-act.danger { color: #FCA5A5; }
         .m-act small { margin-left: auto; font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
       }
+      .m-install { display: none; }
+      @media ${PHONE} {
+        .m-install { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 4px 8px 10px; padding: 10px 12px; border-radius: 10px;
+          border: 1px solid rgba(34, 197, 139, 0.35); background: var(--pos-bg); color: var(--pos-bright); font-family: var(--sans); font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+        .m-install img { width: 28px; height: 28px; border-radius: 7px; }
+        .m-install small { display: block; font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-top: 1px; }
+        .m-steps { margin: 4px 2px 6px; padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+        .m-steps b { color: var(--text-primary); }
+      }
+      @media (display-mode: standalone) { .m-install { display: none !important; } }
       @media ${PHONE} and (prefers-reduced-motion: reduce) { .m-tab svg, .m-sheet, .m-sheet-bg { transition: none; } }
     `;
     document.head.appendChild(s);
@@ -371,11 +381,44 @@
     openSheet(tile);
   }
 
+  // ---------- Install the app (home-screen icon) ----------
+  let installEvt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+  function installButton() {
+    const side = document.getElementById("sidebar");
+    if (!side || document.querySelector(".m-install")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "m-install";
+    b.innerHTML = `<img src="icons/icon-192.png" alt=""><span>Install SCHOOPS<small>Home-screen icon, opens instantly, works on bad signal</small></span>`;
+    const top = side.querySelector(".sb-top");
+    if (top && top.nextSibling) side.insertBefore(b, top.nextSibling); else side.prepend(b);
+    b.addEventListener("click", async () => {
+      if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (err) {} installEvt = null; return; }
+      // iPhone/iPad (and browsers without an install prompt): show the steps
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const bg = document.createElement("div"); bg.className = "m-sheet-bg";
+      const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Install SCHOOPS");
+      sh.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
+        <div class="m-sheet-head"><img src="icons/icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div><div class="m-sheet-name">Install SCHOOPS</div>
+          <div class="m-sheet-sub">Free · no app store · nothing to sign up for</div></div></div>
+        <ol class="m-steps">${isIos
+          ? `<li>Tap <b>Share</b> (the square with an arrow) at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>`
+          : `<li>Open your browser's <b>menu</b> (⋮)</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li>`}</ol>
+        <button type="button" class="m-act" data-m-close>Got it</button>`;
+      document.body.appendChild(bg); document.body.appendChild(sh);
+      requestAnimationFrame(() => { bg.classList.add("open"); sh.classList.add("open"); });
+      const close = () => closeSheet();
+      bg.addEventListener("click", close);
+      sh.querySelector("[data-m-close]").addEventListener("click", close);
+    });
+  }
+
   function init() {
     const S = window.SCHOOPS;
     if (!S || !S.onRenderListeners) return;
     css();
     const nav = tabBar();
+    installButton();
     document.addEventListener("click", onClick);
     document.addEventListener("click", onSquadTap, true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });

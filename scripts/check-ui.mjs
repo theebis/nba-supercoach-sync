@@ -69,6 +69,11 @@ const VIEWS = {
     });
     await page.waitForTimeout(300);
   },
+  // Phones: the More tab opens the side menu (views, settings, Install SCHOOPS)
+  more: async (page) => {
+    const t = page.locator('[data-m-tab="more"]');
+    if (await t.isVisible().catch(() => false)) { await t.click(); await page.waitForTimeout(450); }
+  },
   // Phones: tapping a player on My Squad opens his action sheet (mobile.js)
   "court-sheet": async (page) => {
     await openNav(page, "court");
