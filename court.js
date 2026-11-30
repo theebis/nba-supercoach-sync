@@ -758,6 +758,7 @@
       .lc-hv { font-size: 18px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 23px; height: 23px; }
       .lc-hv.mono { font-family: var(--mono); letter-spacing: -0.01em; }
       .lc-hsub { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+      .lc-hsub-v { color: var(--text-secondary); font-weight: 600; font-family: var(--mono); font-variant-numeric: tabular-nums; }
       .lc-hstat-cash .lc-hv { font-size: 22px; }
       .lc-hstat-cash.pos .lc-hv { color: var(--pos-bright); }
       .lc-hstat-cash.neg .lc-hv { color: var(--neg-soft); }
@@ -1373,16 +1374,19 @@
     rows.sort((a, b) => Math.abs(b.chg - b.was) - Math.abs(a.chg - a.was));
     return { total, movers: rows.slice(0, 3).filter((r) => r.chg !== r.was) };
   }
-  function cashTip(lc, projected, nLocked) {
+  // SuperCoach's "Team Value" counts player prices only (not the bank), so it moves by cash gen PLUS whatever
+  // trades shift between players and the bank. Said plainly here because the two are easy to mix up.
+  const teamValueNote = (after) => `<div class="tip-dim" style="margin-top:6px">SuperCoach's <b>Team Value</b> counts your players' prices only, not your bank. With no more trades it should be about <b>$${(after / 1e6).toFixed(2)}M</b> after this round. Trades move it too: swapping a $20M player for a $15M one puts $5M in your bank, so Team Value drops $5M while your money stays the same.</div>`;
+  function cashTip(lc, projected, nLocked, teamAfter) {
     const { formatMoney, escapeHtml } = window.SCHOOPS;
     if (!lc) {
-      return `<div class="tip-h">Projected cash gen</div><div class="tip-dim">How much your 15 players' prices are projected to change after this round.${nLocked ? ` Each player's projection is frozen at his first tip-off (${nLocked} so far), so this number stops moving once they've all played.` : ""}</div>`;
+      return `<div class="tip-h">Projected cash gen</div><div class="tip-dim">How much your 15 players' prices are projected to change after this round.${nLocked ? ` Each player's projection is frozen at his first tip-off (${nLocked} so far), so this number stops moving once they've all played.` : ""}</div>${teamValueNote(teamAfter)}`;
     }
     const mv = lc.movers.map((r) => `<div>${escapeHtml(r.p.name)}: <span class="${r.chg >= r.was ? "tip-pos" : "tip-neg"}">${formatMoney(r.chg)}</span> <span class="tip-dim">(projected ${formatMoney(r.was)})</span></div>`).join("");
     return `<div class="tip-h">Cash gen, heading for</div>
       <div>Heading for <b>${formatMoney(lc.total)}</b> · projected <b>${formatMoney(projected)}</b></div>
       ${mv ? `<div class="tip-dim" style="margin-top:6px">Biggest differences</div>${mv}` : ""}
-      <div class="tip-dim" style="margin-top:6px">Price change if each player finishes on his "heading for" score: his live score so far plus his projection for the games he has left. Projected = frozen at each player's tip-off.</div>`;
+      <div class="tip-dim" style="margin-top:6px">Price change if each player finishes on his "heading for" score: his live score so far plus his projection for the games he has left. Projected = frozen at each player's tip-off.</div>${teamValueNote(teamAfter)}`;
   }
   function courtMode() {
     const state = window.SCHOOPS.getState();
@@ -1661,13 +1665,13 @@
             const cashV = lc ? lc.total : squadCash;
             const cashSub = lc
               ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs projected ${window.SCHOOPS.formatMoney(squadCash)}`
-              : (lockedIds.size ? (lockedIds.size >= frozenSquad.length ? "all 15 · frozen at tip-off" : `all 15 · ${lockedIds.size} of ${frozenSquad.length} frozen at tip-off`) : "all 15 players this round");
-            const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size))}">
+              : `Team Value after <b class="lc-hsub-v">$${((squadValue + cashV) / 1e6).toFixed(2)}M</b>`;
+            const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size, squadValue + cashV))}">
               <span class="lc-hero-label">${lc ? "Cash gen, heading for" : "Projected cash gen"}</span>
               <span class="lc-hv mono">${window.SCHOOPS.formatMoney(cashV)}</span>
               <span class="lc-hsub">${cashSub}</span></div>`;
-            const squadSlot = `<div class="lc-hstat lc-hero-squad">
-              <span class="lc-hero-label">Squad ${squadPlayers.length}/${SQUAD_SIZE}</span>
+            const squadSlot = `<div class="lc-hstat lc-hero-squad" data-tip="${escapeHtml(`<div class="tip-h">Team Value now</div>${teamValueNote(squadValue + cashV)}`)}">
+              <span class="lc-hero-label">Team Value · ${squadPlayers.length}/${SQUAD_SIZE}</span>
               <span class="lc-hv mono">$${(squadValue / 1000000).toFixed(2)}M</span>
               <span class="lc-hsub"><span class="lc-pips" aria-label="${squadPlayers.length} of ${SQUAD_SIZE} squad spots filled">${pips}</span></span></div>`;
             let mid;
