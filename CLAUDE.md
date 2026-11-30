@@ -7,6 +7,8 @@ Standing brief from the owner: [docs/BRIEF.md](docs/BRIEF.md). Read it. Roadmap/
 - Plain language with the owner; explain jargon once. They are new to coding agents and GitHub.
 - Routine work (reading, editing, installing, running, local commits): just do it.
 - **Ask first** before: pushing to GitHub (= going live), deleting data not in git, spending money, signing up for things, sending anything, rewriting git history.
+- **Standing exception (owner, 30 Nov):** a fix that only restores the data sync (workflows, scraper, data checks; nothing users see changes) may be pushed to main without asking, when all tests + `check_data.py` pass. Tell the owner straight after, with evidence. Anything visible on the site still needs a preview + yes.
+- **This repo is PUBLIC.** Never write here: legal/data-source strategy, talk about the data owner, real people's names (owner, friends, rivals), emails or personal details. Those go in the private repo `theebis/schoops-private` → `notes/PRIVATE_NOTES.md`. Commits use a no-reply email, never a personal one.
 - Verify before saying done: tests, data check, UI screenshots at desktop + phone. Show evidence.
 - UI work: read the relevant skills in `.claude/skills/` first (emil-design-eng, interface-polish, transitions-dev/-polish, design-taste-frontend, break-ui, review-animations). Polish is part of done.
 - Blocked? Unblock yourself → find another source → ask for exactly what you need with steps → only then report it as blocked. Never silently drop a goal.
