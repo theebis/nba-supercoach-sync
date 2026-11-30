@@ -269,3 +269,17 @@ Owner: "I want this and the screenshot importer to be something you're constantl
 - ESPN injury report every 15-30 min through the tip-off window (owner's request).
 - Next: injury notes about games already played (22 of 24 day-to-day notes), riskCost this-round-only + symmetric,
   pricing 3-game rule, "averages X-Y a game this round" wording, simChance antithetic draws + re-clip, bank precision.
+
+## Round 18 interview (1 Dec 2026, Round 7 lockout morning)
+Owner's answers:
+- Trades: 59 left before Round 7, 3 trades a round, boosts = 4 trades that round (5 a season, 4 left; a boost activated
+  but unused comes back). 17 windows left (Rounds 7-23) x 3 + 4 boosts = 55 usable at most, so trades never run out:
+  use them every round when they help.
+- **Order: Rivals v2 first** (owner: "very important"): rivals + import leagues, or at minimum track my opponent's
+  projected score vs mine through the week, with a live "chance you win this matchup" (SuperCoach's app is poor at it).
+  Then: season trade planner (budget, boosts, two-week rounds, cash cow timing), late-out alerts, round recap + share
+  image, player page + compare, independent mode, light mode.
+- **Launch to a small group only once the Trade Advisor earns real confidence.** It must be tested continually: many
+  random squads (realistic and deliberately odd), see what it said, what worked and what didn't, every round.
+- The already-agreed fixes (stale injury notes, SuperCoach's 3-game price rule, "a game this round" wording, small
+  fixes, wrong-Wiggins importer fix) ship before the next trade window (Dec 14-15).
