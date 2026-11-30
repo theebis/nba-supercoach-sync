@@ -153,13 +153,13 @@
   // on coloured bars (orange for the captain, blue for the VC), which the normal pass can't see (30 Nov: Jokic).
   async function prepareImage(file, mode) {
     const bmp = await createImageBitmap(file);
-    // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged, so the text has enough pixels. The normal
-    // pass: up to 4x. The light-page "nocolor" pass: up to 6x and by a whole number, because at 4x the small grey
-    // game line on the owner's 338px website crop was too thin to read, and an odd factor (5.92x) came out uneven.
-    // (6x for the normal pass too made other small layouts worse, so each pass keeps its best size and the
-    // readings are lined up afterwards: see toCanvas below.)
+    // Small crops (e.g. a 345px-wide desktop screenshot) get enlarged, so the text has enough pixels: up to 4x, and
+    // by a whole number on the light-page "nocolor" pass (an odd factor, 5.92x, came out uneven). With automatic
+    // page layout (PSM 3, see readScreenshot) 4x read every game line on the owner's Round 2 and 3 screenshots;
+    // 6x had only helped while the reader was on its default single-block layout. Readings are combined by position
+    // (toCanvas), so the passes may differ in size and margin.
     const raw = 2000 / bmp.width;
-    const scale = mode === "nocolor" ? (raw >= 2 ? Math.min(6, Math.round(raw)) : Math.max(1, raw)) : Math.min(4, Math.max(1, raw));
+    const scale = mode === "nocolor" ? (raw >= 2 ? Math.min(4, Math.round(raw)) : Math.max(1, raw)) : Math.min(4, Math.max(1, raw));
     // The light-page pass gets a white margin all round: the reader misses text right at the edge (owner's Round 2
     // screenshot: the last row, M Brown Jr., came out as "Brow Jr."). The normal pass gets none: a margin there lost
     // the first (tinted, captain) rows of a small mirrored list. The two readings are combined, so each does its part.
@@ -167,7 +167,7 @@
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * scale) + 2 * pad;
     c.height = Math.round(bmp.height * scale) + 2 * pad;
-    const ctx = c.getContext("2d", { willReadFrequently: true });
+    const ctx = c.getContext("2d"); // (not willReadFrequently: that switches to a cruder enlargement and the reader lost most names on a 336px screenshot)
     ctx.imageSmoothingQuality = "high";
     if (pad) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }
     ctx.drawImage(bmp, pad, pad, c.width - 2 * pad, c.height - 2 * pad);
@@ -260,7 +260,9 @@
     if (!usable) return datas.map((d) => (d && d.text) || "").join("\n");
     // the game line, also when the reader runs it together ("PGIHOUvOKC")
     // ...or as the website's "PG | ATL HOU" with the v lost: a position, then a team
-    const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t) || /(?:^|[^A-Za-z])(?:PG|SG|SF|PF|C|FLX)\s*[|Il\[\]]?\s*[A-Z]{3}\b/.test(t);
+    // ...or a plain list's "CHI - PF/C" (team, then position) under the name
+    const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t) || /(?:^|[^A-Za-z])(?:PG|SG|SF|PF|C|FLX)\s*[|Il\[\]]?\s*[A-Z]{3}\b/.test(t)
+      || /^\W*[A-Z]{3}\s*[-·•|]\s*(?:PG|SG|SF|PF|C)\b/.test(t);
     return segs.map((sg) => {
       if (!(sg.text.match(NAME_RE) || []).length || isGame(sg.text)) return sg.text;
       // the opponent line printed under this name: starts within ~3 line-heights below, overlapping horizontally
@@ -269,7 +271,9 @@
         if (o === sg || !isGame(o.text)) return;
         const dy = o.cy - sg.cy;
         const ov = Math.min(sg.x1, o.x1) - Math.max(sg.x0, o.x0);
-        if (dy > sg.h * 0.4 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
+        // "below" = a little below the middle of the name (0.15 of its height: one tall logo fragment inflated "A Thompson" to
+        // twice the usual height and his own game line, 29 below, was skipped for the next row's)
+        if (dy > sg.h * 0.15 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
       });
       // the whole line under the name ("SF | CHI v CLE Final 55"): his own team is there too, not just the opponent
       return best ? `${sg.text} ${best.text}` : sg.text;
@@ -340,6 +344,10 @@
           else if (typeof m.progress === "number") { ui.progress = Math.max(ui.progress, m.progress * 0.25); updateProgress(); }
         }
       });
+      // Automatic page layout (Tesseract's PSM 3). The library's default treats the picture as one uniform block of
+      // text, which lost most names in a list with team logos (owner's Round 3 screenshot: 5/15; PSM 3 read all 15)
+      // Only for light list screenshots (website): the app's coloured card board reads best with the default.
+      if (canvas.light) await worker.setParameters({ tessedit_pageseg_mode: "3" });
       const { data } = await worker.recognize(canvas);
       let text = cardText(data);
       // Not all 15 found? Read again for white names on coloured bars, and combine both readings
@@ -700,7 +708,7 @@
     injectStyles();
     document.addEventListener("paste", onPaste);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ui.open) close(); });
-    window.SchoopsImporter = { open, close, matchAndReview: (text) => { open(); runMatch(text); }, readScreenshot };
+    window.SchoopsImporter = { open, close, matchAndReview: (text) => { open(); runMatch(text); }, readScreenshot, prepareImage };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

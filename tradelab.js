@@ -687,7 +687,9 @@
           squadNow = squadNow.filter((p) => p.id !== t.o.id).concat([t.i]);
           used.add(t.o.id); used.add(t.i.id);
         }
-        const key = combo.trades.map(({ o, i }) => `${o.id}>${i.id}`).sort().join("|");
+        // Same players out and in = the same move, however they're paired (owner, 30 Nov: options 1 and 2 were
+        // Boozer->Carter + Hendricks->Bassey and Boozer->Bassey + Hendricks->Carter)
+        const key = `${combo.trades.map(({ o }) => o.id).sort().join(",")}>${combo.trades.map(({ i }) => i.id).sort().join(",")}`;
         if (!seen.has(key)) { seen.add(key); results.push(combo); }
       }
       results.sort((a, b) => b.value - a.value);
@@ -876,6 +878,9 @@
   }
   function sellPriorities(squad, state) {
     const { formatMoney } = window.SCHOOPS;
+    // The league's top 12 projected scorers this round (captain-calibre): a small price dip or one quiet round is no
+    // reason to sell one (owner + a second opinion, 30 Nov: "Sell Jokic: -$350K" could trap newer players into wasting trades)
+    const elite = new Set(Object.values(state.computedById || {}).filter((p) => !p.isInactive).sort((a, b) => (b.proj || 0) - (a.proj || 0)).slice(0, 12).map((p) => p.id));
     const fmtDate = (ms) => new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" });
     return squad.map((p) => {
       const h = horizon(p, state);
@@ -896,11 +901,11 @@
         tag = "Injured";
         why = h.ret ? `Out until about ${fmtDate(h.ret)}: ${h.roundsOut >= 3 ? "3+ rounds" : `${h.roundsOut} round${h.roundsOut === 1 ? "" : "s"}`} of 0 points and a frozen price`
           : "Out, no return date yet: 0 points and a frozen price";
-      } else if ((p.priceChange || 0) <= -150000) {
+      } else if ((p.priceChange || 0) <= -150000 && (!elite.has(p.id) || -(p.priceChange || 0) >= p.price * 0.05)) {
         score = 400 + -p.priceChange / 10000;
         tag = "Price falling";
         why = `Projected ${formatMoney(p.priceChange)} this round: needs ${p.be} but projected ${p.proj}`;
-      } else if (form !== null && h.ppg > 0 && form < h.ppg * 0.75) {
+      } else if (form !== null && h.ppg > 0 && form < h.ppg * (elite.has(p.id) ? 0.5 : 0.75)) {
         score = 100 + (h.ppg - form);
         tag = "Form down";
         why = `${Math.round(form)} a game last round vs about ${Math.round(h.ppg)} usually`;
