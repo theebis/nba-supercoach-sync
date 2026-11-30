@@ -81,6 +81,13 @@
       .im-err { font-size: 12.5px; color: var(--neg-soft); }
       .im-role { display: inline-block; margin-right: 6px; padding: 0 4px; border-radius: 4px; font-family: var(--sans); font-size: 9.5px; font-weight: 800; line-height: 14px; vertical-align: 1px; }
       .im-role.c { background: var(--warn); color: #161004; } .im-role.vc { background: var(--accent); color: #fff; }
+      .im-lu { height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border-default); background: rgba(255, 255, 255, 0.04); color: var(--text-secondary);
+        font: 600 11px var(--sans); cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease; }
+      .im-lu-note { margin: 6px 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); font-size: 12px; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty; }
+      .im-lu-note.warn { background: rgba(255, 196, 0, 0.08); color: #e8c25a; }
+      .im-lu.bench { background: rgba(255, 255, 255, 0.02); color: var(--text-tertiary); border-style: dashed; }
+      @media (hover: hover) { .im-lu:hover { color: var(--text-primary); } }
+      .im-lu:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .im-warn { font-size: 12.5px; line-height: 1.5; color: #e8c25a; background: rgba(255, 196, 0, 0.08); border: 1px solid rgba(255, 196, 0, 0.25); border-radius: 8px; padding: 8px 10px; }
       .im-warn b { color: #f5d77e; }
       /* Build-your-15: compact screenshot row, type-ahead search and a 15-slot roster tray */
@@ -228,6 +235,7 @@
     return { ...data, lines: (data.lines || []).map((ln) => ({ ...ln, bbox: box(ln.bbox), words: (ln.words || []).map((w) => ({ ...w, bbox: box(w.bbox) })) })) };
   }
   const OPP_RE = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
+  const BENCH_MARK = "\u27e6nsc\u27e7";
   // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
   // (the reader sometimes sees the full stop as a comma: "D, Acuff Jr.")
   // (or a surname with Jr./Sr./II/III after it, when the initial in front came out garbled: "bl Brow Jr.")
@@ -258,6 +266,21 @@
       });
     });
     if (!usable) return datas.map((d) => (d && d.text) || "").join("\n");
+    // Who's on the bench (Rivals v2: their real lineup). App board: everything in the "Bench" column on the right.
+    // Website list: everything after the LAST "N Live | k / m Completed" band (or a readable "NON SCORING" band):
+    // that's the non-scoring group (the 5 bench players, plus the starter who didn't count once the round is over).
+    // Marked with BENCH_MARK for the matcher; the review step lets you fix it.
+    const W = Math.max(...segs.map((s2) => s2.x1));
+    const benchCol = segs.find((s2) => /^\W*bench\W*$/i.test(s2.text.trim()) && s2.x0 > W * 0.5);
+    const bands = segs.filter((s2) => /\d\s*live\b[^a-z]{0,12}\d+\s*\/\s*\d+\s*complet|non[\s-]*scor/i.test(s2.text)).sort((a, b) => a.cy - b.cy);
+    const lastBand = bands.length ? bands[bands.length - 1] : null;
+    // The app board's "Bench" heading is often not read (brown on orange), but its position headings are: then the
+    // bench is the column of cards in the right third (owner's app board: bench cards start at 70% of the width,
+    // the court's right-hand cards at 36%)
+    const posHead = segs.find((s2) => /point guards|shooting guards|small forwards|power forwards/i.test(s2.text));
+    const onBench = (sg) => (benchCol ? sg.x0 >= benchCol.x0 - benchCol.h * 2 && sg.cy > benchCol.cy
+      : posHead ? sg.x0 > W * 0.62 && sg.cy > posHead.cy - posHead.h
+      : lastBand ? sg.cy > lastBand.cy + lastBand.h * 0.5 : false);
     // the game line, also when the reader runs it together ("PGIHOUvOKC")
     // ...or as the website's "PG | ATL HOU" with the v lost: a position, then a team
     // ...or a plain list's "CHI - PF/C" (team, then position) under the name
@@ -276,7 +299,8 @@
         if (dy > sg.h * 0.15 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
       });
       // the whole line under the name ("SF | CHI v CLE Final 55"): his own team is there too, not just the opponent
-      return best ? `${sg.text} ${best.text}` : sg.text;
+      const out = best ? `${sg.text} ${best.text}` : sg.text;
+      return onBench(sg) ? `${out} ${BENCH_MARK}` : out;
     }).join("\n");
   }
 
@@ -379,6 +403,8 @@
     const res = window.SchoopsImportMatch.matchText(text, players, { opponents: opponents || opponentsMap() });
     ui.text = text;
     ui.rows = res.matches.map((m) => ({ ...m, checked: m.confidence === "high" || m.alternatives.length === 0 }));
+    // The screenshot showed a bench (app "Bench" column / website "non-scoring" group): offer starter/bench per player
+    ui.hasLineup = ui.rows.some((r) => r.bench);
     ui.unmatched = res.unmatched.slice(0, 12);
     ui.step = "review";
     ui.addQuery = "";
@@ -454,6 +480,7 @@
           <div class="im-meta">${r.captain ? `<span class="im-role c" title="Captain badge seen in the screenshot">C</span>` : r.vice ? `<span class="im-role vc" title="Vice-captain badge seen in the screenshot">VC</span>` : ""}${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</div>
           ${alts}
         </span>
+        ${ui.hasLineup ? `<button type="button" class="im-lu ${r.bench ? "bench" : ""}" data-im-bench="${i}" title="Tap to switch: starter or bench (read from the screenshot)">${r.bench ? "Bench" : "Starter"}</button>` : ""}
         <span class="im-pill ${r.confidence}">${r.confidence === "high" ? "Matched" : "Check"}</span>
       </label>`;
   }
@@ -552,6 +579,9 @@
       const results = q.length >= 2 ? Object.values(state.computedById).filter((p) => !have.has(p.id) && p.name.toLowerCase().includes(q)).slice(0, 6) : [];
       body = `
         <div class="im-section">Found ${ui.rows.length} player${ui.rows.length === 1 ? "" : "s"} <span>Untick anything wrong · "Check" means confirm it</span></div>
+        ${ui.hasLineup ? (() => { const nb = ui.rows.filter((r) => r.checked && r.bench).length; return `<div class="im-lu-note ${nb === 5 ? "" : "warn"}" role="status">${nb === 5 ? "Lineup read from the screenshot: 10 starters, 5 on the bench. Tap Starter / Bench to fix one."
+          : nb === 6 ? "6 players are in SuperCoach's non-scoring group: the 5 on the bench plus the starter who isn't counting right now. Tap the one who started to make him a Starter."
+          : `${nb} on the bench: a lineup has 5. Tap Starter / Bench to fix it.`}</div>`; })() : ""}
         <div>${ui.rows.map(rowHtml).join("") || `<div class="im-note">No players found. Try a clearer screenshot or type the names.</div>`}</div>
         ${ui.unmatched.length ? `<div><div class="im-section" style="margin-bottom:6px">Couldn't match <span>add them below if they're players</span></div>
           <div class="im-chips">${ui.unmatched.map((l) => `<span class="im-chip">${escapeHtml(l.slice(0, 40))}</span>`).join("")}</div></div>` : ""}
@@ -599,7 +629,9 @@
     // Captain / vice-captain read from the screenshot's badges (ⓒ ⓥ), if any
     const capRow = ui.rows.find((r) => r.checked && r.captain);
     const vcRow = ui.rows.find((r) => r.checked && r.vice && r !== capRow);
-    const roles = { c: capRow ? capRow.player.id : null, v: vcRow ? vcRow.player.id : null };
+    const roles = { c: capRow ? capRow.player.id : null, v: vcRow ? vcRow.player.id : null,
+      // the bench as read (and corrected) in the review: only when the screenshot showed one
+      bench: ui.hasLineup ? ui.rows.filter((r) => r.checked && r.bench).map((r) => r.player.id) : null };
     if (ui.target === "rival" && typeof ui.onSave === "function") {
       const cb = ui.onSave;
       close();
@@ -613,6 +645,11 @@
     chosen.forEach((id) => { state.squadIds[id] = true; });
     if (state.court && roles.c) state.court.captainId = roles.c;
     if (state.court && roles.v) state.court.viceCaptainId = roles.v;
+    // Your own screenshot showed your bench: set My Squad's lineup the same (starters on court, bench on the bench)
+    if (state.court && roles.bench && roles.bench.length === 5 && window.SCHOOPS_SOLVER && window.SCHOOPS_SOLVER.lineupFrom) {
+      const slots = window.SCHOOPS_SOLVER.lineupFrom(chosen.map((id) => state.computedById[id]).filter(Boolean), roles.bench);
+      if (slots) state.court.slots = slots;
+    }
     window.SCHOOPS.savePrefs();
     close();
     window.SCHOOPS.setActiveNav("court");
@@ -621,6 +658,8 @@
   function onClick(e) {
     const t = e.target;
     if (t.id === "imBackdrop" || t.closest("#imCloseBtn") || t.closest("#imCancelBtn")) { close(); return; }
+    const lu = t.closest("[data-im-bench]");
+    if (lu) { e.preventDefault(); const r = ui.rows[Number(lu.dataset.imBench)]; r.bench = !r.bench; render(); return; }
     if (t.closest("[data-im-pick]")) { document.getElementById("imFile").click(); return; }
     if (t.closest("#imFindBtn")) {
       const txt = document.getElementById("imText").value;
@@ -688,12 +727,15 @@
   function open(opts) {
     const o = opts || {};
     Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "", round: Number(o.round) || null });
-    Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "",
+    Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "", hasLineup: false,
       picked: [], query: "", hi: 0, results: [], pasteOpen: false, focusQuery: !window.matchMedia("(pointer: coarse)").matches });
     // Start from players already known (e.g. a rival saved with some missing): straight to the review step
     if (Array.isArray(o.presetIds) && o.presetIds.length) {
       const st = window.SCHOOPS.getState();
-      ui.rows = o.presetIds.map((id) => st.computedById[id]).filter(Boolean).map((p) => ({ player: p, confidence: "high", checked: true, alternatives: [], line: "" }));
+      const bench = new Set(o.presetBench || []);
+      ui.rows = o.presetIds.map((id) => st.computedById[id]).filter(Boolean).map((p) => ({ player: p, confidence: "high", checked: true, alternatives: [], line: "", bench: bench.has(p.id) }));
+      // A rival's lineup: starter / bench switches straight away (Edit lineup)
+      ui.hasLineup = !!o.presetBench;
       ui.step = "review";
     }
     render();

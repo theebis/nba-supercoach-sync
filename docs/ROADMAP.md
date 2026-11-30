@@ -292,3 +292,10 @@ Owner's answers:
   fix (stress test: website 100% / 0 wrong, mirrored 0 wrong, app 93.3%; real 6/6 all sure), training rows chosen
   from pre-round info only. Replay (same squads): default +27.0 -> +24.2 pts/round, pair +60.3 -> +57.0 (the 3-game
   rule removes rookie price rises that never happened; kept because the rule is proven).
+- **Rivals v2 built (1 Dec):** rival lineups read from screenshots (bench right on all 4 checked real screenshots; app
+  board's bench column found by position, the website's non-scoring group by its last "Completed" band), Starter/Bench
+  switches in the review + "Edit lineup", never re-optimised. "My opponent this round" + league name per rival; matchup
+  card per opponent: both scores (projected frozen at tip-off, or live so far -> heading for), chance you win (identical
+  teams = 50%), games left each side, the players who decide it (yours / theirs, captains doubled, shared players
+  cancel). Your own screenshot import now sets your My Squad lineup to the screenshot's starters/bench too.
+  Next for Rivals: read the website list's slot labels (FLX etc.) for exact positions; league import (later).

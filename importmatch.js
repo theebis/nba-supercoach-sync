@@ -136,6 +136,7 @@
     return m ? m[0] : null;
   }
 
+  const BENCH_MARK = "\u27e6nsc\u27e7";
   // "@ LAL", "v DAL", "vs DAL" (OCR often reads v as "Ve"/"Vv"): the OPPONENT on a SuperCoach app card
   const OPP = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*([A-Za-z]{2,4})\b/g;
 
@@ -153,7 +154,10 @@
     const found = new Map();
     const unmatched = [];
 
-    lines.forEach((line) => {
+    lines.forEach((line0) => {
+      // the importer marks lines it read in the bench column / non-scoring group
+      const bench = line0.includes(BENCH_MARK);
+      const line = bench ? line0.split(BENCH_MARK).join(" ").trim() : line0;
       let { lt, cut, init } = lineTokens(line);
       let matchedAny = false;
       for (let guard = 0; guard < 4 && lt.some((t) => t.length >= 3 && /[a-z]/.test(t)); guard++) {
@@ -239,6 +243,7 @@
             score: Math.round(top.score * 100) / 100,
             confidence,
             line,
+            bench: bench || !!(prev && prev.bench),
             captain: capMark || !!(prev && prev.captain),
             vice: (!capMark && vcMark) || !!(prev && prev.vice),
             teamCheck: top.teamCheck || null,

@@ -1268,7 +1268,18 @@
     return best ? best.steps : null;
   }
 
+  // A lineup read from a screenshot: these players start, those sit on the bench. Slots by the natural arrangement;
+  // null if they can't fill the court and bench (then the caller assumes the best lineup instead)
+  function lineupFrom(players, benchIds) {
+    const bench = new Set(benchIds || []);
+    const st = players.filter((p) => !bench.has(p.id)), bn = players.filter((p) => bench.has(p.id));
+    const a = matchPlayersToSlots(st, STARTER_SLOTS), b = matchPlayersToSlots(bn, BENCH_SLOTS);
+    if (a.matched !== st.length || b.matched !== bn.length || st.length > STARTER_SLOTS.length) return null;
+    return { ...a.assignment, ...b.assignment };
+  }
+
   window.SCHOOPS_SOLVER = {
+    lineupFrom,
     solveWithLocks,
     STARTER_SLOTS,
     BENCH_SLOTS,

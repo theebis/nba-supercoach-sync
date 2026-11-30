@@ -4,7 +4,12 @@
    tip-off like My Squad), cash generation and squad value. Tap a rival for the head-to-head: scores, captains,
    the players only one of you has (they decide the matchup), and their players you don't own as ideas for your
    next trade window (you can only see a rival's real team after lockout, so they're for next week).
-   Rival lineups aren't known, so we assume their best lineup by our projections; their captain can be set.
+   Rivals v2 (1 Dec 2026): a rival's lineup is read from their screenshot (app board "Bench" column / website
+   "non-scoring" group, fixable in the review and via "Edit lineup") and used as is, never re-optimised (owner: what
+   they set is what counts; lineups lock at each player's first game). Leagues are head-to-head, so each rival can
+   be marked as this round's opponent: the matchup card shows both scores, the chance you win (simulation of both
+   teams, updating live from ESPN), how many games each side has left and the players who decide it.
+   Without a bench in the screenshot we assume their best lineup by our projections; their captain can be set.
    Saved in this browser only (localStorage "schoops_rivals_v1"). */
 (function () {
   const KEY = "schoops_rivals_v1";
@@ -53,6 +58,17 @@
     const byId = {};
     frozen.forEach((p) => { byId[p.id] = p; });
     let slots = pref && pref.slots, cap = pref && pref.c, vc = pref && pref.v;
+    // A rival's lineup as read from their screenshot. 6 "non-scoring" = 5 bench + the starter not counting right now:
+    // try each as the starter (must still make a legal lineup), the best-projected first
+    let benchNote = "";
+    if (!slots && pref && Array.isArray(pref.bench) && pref.bench.length >= 5 && solver.lineupFrom) {
+      const bench = pref.bench.filter((id) => byId[id]);
+      if (bench.length === 5) slots = solver.lineupFrom(frozen, bench);
+      else if (bench.length === 6) {
+        const order = bench.slice().sort((a, b) => (byId[b].proj || 0) - (byId[a].proj || 0));
+        for (const starter of order) { slots = solver.lineupFrom(frozen, bench.filter((id) => id !== starter)); if (slots) { benchNote = byId[starter].name; break; } }
+      }
+    }
     const filled = slots ? solver.STARTER_SLOTS.filter((x) => slots[x.key] && byId[slots[x.key]]).length : 0;
     let assumed = false;
     if (filled < 5) {
@@ -94,7 +110,7 @@
       players, frozen, byId, ev, assumed, live, started,
       proj: ev.totalProj, soFar: started ? total("sc") : null, finish: started ? total("finish") : null,
       cash: started ? cashLive : cashProj, cashProj, value: players.reduce((t, p) => t + p.price, 0),
-      starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain
+      starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain, benchNote
     };
   }
 
@@ -133,7 +149,7 @@
   }
 
   function h2h(me, r) {
-    const them = teamStats(r.ids, { c: r.c, v: r.v });
+    const them = teamStats(r.ids, { c: r.c, v: r.v, bench: r.bench });
     if (!them) return "";
     const myIds = new Set(me ? me.players.map((p) => p.id) : []);
     const theirIds = new Set(them.players.map((p) => p.id));
@@ -161,6 +177,8 @@
       <div class="rv-h2h-head">
         <label class="rv-namefield"><span class="sr-only">Rival's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
         <span class="rv-head-acts">
+          <button type="button" class="ghost-btn rv-opp ${r.oppRound === S().getState().round ? "on" : ""}" data-rv-opp="${esc(r.id)}" aria-pressed="${r.oppRound === S().getState().round}" title="Head-to-head: mark ${esc(r.name)} as who you play this round">${r.oppRound === S().getState().round ? "✓ My opponent this round" : "My opponent this round"}</button>
+          <button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}" title="Who starts and who's on the bench">Edit lineup</button>
           <button type="button" class="ghost-btn" data-rv-fill="${esc(r.id)}" title="Add or remove players by hand">Edit players</button>
           <button type="button" class="ghost-btn" data-rv-update="${esc(r.id)}" title="Import a new screenshot of their team">New screenshot</button>
           <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Delete rival</button>
@@ -182,13 +200,114 @@
         <div><div class="rv-colh">Only you have <b>${onlyMe.length}</b></div>${onlyMe.sort(sortBy(me)).map((p) => playerRow(p, me, me.captain && me.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
         <div><div class="rv-colh them">Only ${esc(r.name)} has <b>${onlyThem.length}</b></div>${onlyThem.sort(sortBy(them)).map((p) => playerRow(p, them, them.captain && them.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
       </div>
-      <div class="rv-shared">${shared.length} player${shared.length === 1 ? "" : "s"} in common${shared.length ? `: ${shared.slice(0, 6).map((p) => esc(surname(p.name))).join(", ")}${shared.length > 6 ? "…" : ""}` : ""}. Their lineup is assumed to be their best by our projections.</div>
+      <div class="rv-shared">${shared.length} player${shared.length === 1 ? "" : "s"} in common${shared.length ? `: ${shared.slice(0, 6).map((p) => esc(surname(p.name))).join(", ")}${shared.length > 6 ? "…" : ""}` : ""}. ${them.assumed ? "Their lineup is assumed to be their best by our projections (their screenshot didn't show the bench): use Edit lineup if you know it." : `Their lineup is as in their screenshot${them.benchNote ? ` (${esc(them.benchNote)} taken as the starter not counting at the time)` : ""}.`}</div>
       ${ideas.length ? `<div class="rv-ideas">
         <div class="rv-colh">Ideas for your next trade window <span>their players you don't own, by points over the next 2 rounds</span></div>
         ${ideas.map(({ p, pts }) => `<div class="rv-idea">${S().renderAvatar(p, 28)}<span class="rv-pn"><span>${esc(p.name)}</span><small>${esc(p.team)} · ${esc(p.pos)} · $${(p.price / 1e6).toFixed(2)}M · ${pts} pts next 2 rds</small></span>
           <button type="button" class="ghost-btn" data-rv-trade="${esc(p.id)}">Try in Trade Advisor</button></div>`).join("")}
         <div class="rv-note">You can only see a rival's real team after lockout, when trades are closed, so these are for next week.</div>
       </div>` : ""}
+    </section>`;
+  }
+
+
+  // ---------- head-to-head matchup (Rivals v2) ----------
+  // One player's round: what he has (so far) + what's still to come (mean, spread, games left). Before his games,
+  // his frozen projection and its likely range; during the round, the live box scores plus the rest of his games.
+  const sigmaOf = (p) => (S().projSigma ? S().projSigma(p) : Math.max(6, (p.proj || 0) * 0.22));
+  function playerOutlook(p, t) {
+    const f = t.byId[p.id] || p;
+    const lp = t.live && t.live[p.id];
+    if (lp && (lp.played > 0 || lp.inGame || lp.left < lp.total)) {
+      const left = lp.left + (lp.inGame ? 0.5 : lp.now ? 1 : 0);
+      const mean = Math.max(0, lp.finish - lp.sc);
+      const exp = Math.max(1, f.expGames || f.games || lp.total || 1);
+      return { has: lp.sc, mean, sd: mean > 0 ? sigmaOf(f) * Math.sqrt(Math.min(1, left / exp)) : 0, left, out: lp.played === 0 && lp.left === 0 && !lp.now };
+    }
+    const g = Number(f.games) || 0;
+    return { has: 0, mean: Math.max(0, f.proj || 0), sd: (f.proj || 0) > 0 ? sigmaOf(f) : 0, left: g, out: (f.proj || 0) <= 0 };
+  }
+  // Chance you win: simulate both teams many times (a shared player gets the SAME result on both sides), each with its
+  // real lineup: best 9 of 10 starters + captain x2 (vice-captain if the captain doesn't play). Antithetic pairs.
+  function winChance(me, them, n = 2000) {
+    const sides = [me, them].map((t) => {
+      const st = t.ev.starters;
+      const cap = t.captain && !playerOutlook(t.captain, t).out ? t.captain : (t.vice || t.captain);
+      return { t, ids: st.map((p) => p.id), cap: cap ? cap.id : null, o: Object.fromEntries(st.map((p) => [p.id, playerOutlook(p, t)])) };
+    });
+    const ids = [...new Set(sides.flatMap((x) => x.ids))];
+    let seed = 11;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(2 * Math.PI * rnd());
+    let wins = 0, z = null;
+    const score = (side, Z) => {
+      const vals = side.ids.map((id) => { const o = side.o[id]; return { id, v: o.has + (o.sd > 0 ? Math.max(-5, o.mean + o.sd * Z.get(id)) : o.mean) }; });
+      let drop = null;
+      if (vals.length === 10) drop = vals.filter((x) => x.id !== side.cap).sort((a, b) => a.v - b.v)[0];
+      return vals.reduce((t, x) => t + (drop && x.id === drop.id ? 0 : x.v), 0) + ((vals.find((x) => x.id === side.cap) || { v: 0 }).v);
+    };
+    for (let k = 0; k < n; k++) {
+      if (k % 2 === 0) { z = new Map(ids.map((id) => [id, gauss()])); }
+      const Z = k % 2 === 0 ? z : new Map([...z].map(([id, v]) => [id, -v]));
+      // to 0.01 of a point: the same players added in a different order mustn't decide a tie
+      const a = Math.round(score(sides[0], Z) * 100), b = Math.round(score(sides[1], Z) * 100);
+      wins += a > b ? 1 : a === b ? 0.5 : 0;
+    }
+    return { p: wins / n, sides };
+  }
+  // Players who decide it: starters only one side has (a shared player cancels out), plus captains (doubled), ranked
+  // by how much is still to come and how uncertain it is
+  function deciders(sim) {
+    const [A, B] = sim.sides;
+    const pick = (X, Y) => X.ids.map((id) => {
+      const o = X.o[id], mult = id === X.cap ? 2 : 1, yMult = Y.ids.includes(id) ? (id === Y.cap ? 2 : 1) : 0;
+      const net = mult - yMult;
+      return { p: X.t.byId[id] || X.t.players.find((q) => q.id === id), o, cap: id === X.cap, both: yMult > 0, w: Math.abs(net) * (o.mean + o.sd), net };
+    }).filter((x) => x.net > 0 && x.o.left > 0 && x.w > 0).sort((a, b) => b.w - a.w).slice(0, 4);
+    return [pick(A, B), pick(B, A)];
+  }
+  const gamesLeft = (sim, k) => sim.sides[k].ids.reduce((t, id) => t + sim.sides[k].o[id].left, 0);
+
+  function matchupCard(me, r) {
+    const them = teamStats(r.ids, { c: r.c, v: r.v, bench: r.bench });
+    if (!me || !them) return "";
+    const sim = winChance(me, them);
+    const pct = Math.round(sim.p * 100);
+    const [dMe, dThem] = deciders(sim);
+    const started = me.started || them.started;
+    const gl = [gamesLeft(sim, 0), gamesLeft(sim, 1)];
+    const over = started && gl[0] === 0 && gl[1] === 0;
+    const fmtG = (g) => (Number.isInteger(g) ? String(g) : g.toFixed(1));
+    const sideHtml = (label, t, g, cls2) => `<div class="mu-side ${cls2}">
+        <span class="mu-who">${esc(label)}</span>
+        <span class="mu-score">${started ? `<b>${t.soFar}</b><small>→ ${t.finish}</small>` : `<b>${t.proj}</b><small>projected</small>`}</span>
+        <span class="mu-games"><b>${fmtG(g)}</b> game${g === 1 ? "" : "s"} left</span>
+        <span class="mu-cap">C ${t.captain ? esc(surname(t.captain.name)) : "—"}</span>
+      </div>`;
+    const dRow = (x) => {
+      const p = x.p;
+      return `<button type="button" class="mu-d" data-rv-player="${esc(p.id)}">${S().renderAvatar(p, 26)}<span class="rv-pn"><span>${esc(p.name)}${x.cap ? ` <i class="rv-c">C</i>` : ""}</span><small>${started ? `${Math.round(x.o.has * (x.cap ? 2 : 1))} so far · ` : ""}~${Math.round(x.o.mean * (x.cap ? 2 : 1))} to come · ${fmtG(x.o.left)} game${x.o.left === 1 ? "" : "s"} left${x.both ? " · both have him, captain here" : ""}</small></span></button>`;
+    };
+    const tone = pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
+    const tip = `<div class="tip-h">Chance you win: ${pct}%</div><div class="tip-dim">From simulating both teams 2,000 times: every player's likely range (${started ? "his live score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's real lineup, best 9 of 10 + captain x2. A player you both have scores the same for both of you, so only the differences decide it.</div>`;
+    return `<section class="rv-card mu" aria-label="Matchup: you versus ${esc(r.name)}">
+      <div class="mu-h"><span>Round ${S().getState().round} matchup${r.league ? ` · ${esc(r.league)}` : ""}</span>
+        <label class="mu-league">League <input data-rv-league="${esc(r.id)}" value="${esc(r.league || "")}" maxlength="24" placeholder="name (optional)" /></label></div>
+      <div class="mu-main">
+        ${sideHtml("You", me, gl[0], "me")}
+        <div class="mu-mid ${tone}" data-tip="${esc(tip)}">
+          <span class="mu-pct">${over ? (me.finish > them.finish ? "Won" : me.finish < them.finish ? "Lost" : "Draw") : `${pct}%`}</span>
+          <span class="mu-pl">${over ? "final" : "chance you win"}</span>
+          <span class="mu-bar" aria-hidden="true"><i style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></span>
+        </div>
+        ${sideHtml(r.name, them, gl[1], "them")}
+      </div>
+      ${over ? "" : `<div class="mu-dh">These players decide it: keep an eye on them</div>
+      <div class="mu-ds">
+        <div><div class="mu-dcol">Yours</div>${dMe.map(dRow).join("") || `<div class="rv-none">Nothing left that only you have</div>`}</div>
+        <div><div class="mu-dcol them">${esc(r.name)}'s</div>${dThem.map(dRow).join("") || `<div class="rv-none">Nothing left that only ${esc(r.name)} has</div>`}</div>
+      </div>`}
+      ${them.assumed ? `<div class="rv-note">${esc(r.name)}'s lineup is assumed (their screenshot didn't show the bench). <button type="button" class="linklike" data-rv-lineup="${esc(r.id)}">Set it</button></div>` : ""}
     </section>`;
   }
 
@@ -209,7 +328,7 @@
       return;
     }
     if (!openId || !rivals.some((r) => r.id === openId)) openId = rivals[0].id;
-    const rows = rivals.map((r) => ({ r, t: teamStats(r.ids, { c: r.c, v: r.v }) })).filter((x) => x.t);
+    const rows = rivals.map((r) => ({ r, t: teamStats(r.ids, { c: r.c, v: r.v, bench: r.bench }) })).filter((x) => x.t);
     const all = (me ? [{ r: { id: "me", name: "You" }, t: me }] : []).concat(rows);
     const started = all.some((x) => x.t.started);
     const key = (x) => (started ? x.t.finish : x.t.proj);
@@ -225,7 +344,11 @@
         <td class="num rv-hide-s">$${(x.t.value / 1e6).toFixed(1)}M</td></tr>`).join("")}</tbody></table>
     </section>`;
     const open = rivals.find((r) => r.id === openId);
-    root.innerHTML = `${switchHtml()}<div class="rv-wrap">${table}${open ? h2h(me, open) : ""}</div>`;
+    const round = S().getState().round;
+    const opps = rivals.filter((r) => r.oppRound === round);
+    const matchups = opps.length ? `<div class="mu-list">${opps.map((r) => matchupCard(me, r)).join("")}</div>`
+      : `<div class="mu-hint">Playing someone this round? Open them below and tap <b>My opponent this round</b> to see your matchup: both scores, your chance of winning, games left and the players who decide it.</div>`;
+    root.innerHTML = `${switchHtml()}<div class="rv-wrap">${matchups}${table}${open ? h2h(me, open) : ""}</div>`;
   }
 
   // ---------- events ----------
@@ -244,6 +367,15 @@
       if (r && window.confirm(`Delete ${r.name} from your rivals? This can't be undone.`)) { rivals = rivals.filter((x) => x !== r); save(); openId = null; S().render(); }
       return;
     }
+    const opp = t.closest("[data-rv-opp]");
+    if (opp) {
+      const r = rivals.find((x) => x.id === opp.dataset.rvOpp);
+      const round = S().getState().round;
+      if (r) { r.oppRound = r.oppRound === round ? null : round; save(); S().render(); }
+      return;
+    }
+    const lu = t.closest("[data-rv-lineup]");
+    if (lu) { openLineup(lu.dataset.rvLineup); return; }
     const op = t.closest("[data-rv-open]");
     if (op) { openId = op.dataset.rvOpen; S().render(); return; }
     const pl = t.closest("[data-rv-player]");
@@ -254,12 +386,14 @@
   function onChange(e) {
     const c = e.target.closest("[data-rv-cap]");
     if (c) { const r = rivals.find((x) => x.id === c.dataset.rvCap); if (r) { r.c = c.value; save(); S().render(); } return; }
+    const lg = e.target.closest("[data-rv-league]");
+    if (lg) { const r = rivals.find((x) => x.id === lg.dataset.rvLeague); if (r) { r.league = lg.value.trim(); save(); S().render(); } return; }
     const n = e.target.closest("[data-rv-rename]");
     if (n) { const r = rivals.find((x) => x.id === n.dataset.rvRename); if (r) { r.name = n.value.trim() || r.name; save(); S().render(); } }
   }
   function onKey(e) {
     if (e.key === "Enter" && e.target.matches && e.target.matches("[data-rv-open]")) { openId = e.target.dataset.rvOpen; S().render(); }
-    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-rv-rename]")) e.target.blur();
+    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-rv-rename], [data-rv-league]")) e.target.blur();
   }
 
   // The importer in "rival" mode: same reader and review step, saves here instead of over your squad
@@ -278,12 +412,28 @@
         const c = roles && roles.c, v = roles && roles.v;
         if (r) {
           r.ids = ids.slice(0, 15);
+          if (roles && Array.isArray(roles.bench)) r.bench = roles.bench.filter((id) => r.ids.includes(id));
           if (c) r.c = c; else if (r.c && !r.ids.includes(r.c)) r.c = null;
           if (v) r.v = v; else if (r.v && !r.ids.includes(r.v)) r.v = null;
           save(); openId = r.id; setView("rivals");
-        } else add({ ids, c, v });
+        } else { const nr = add({ ids, c, v }); if (nr && roles && Array.isArray(roles.bench)) { nr.bench = roles.bench.filter((id) => nr.ids.includes(id)); save(); S().render(); } }
       }
     });
+  }
+
+  // Who starts and who's on the bench: the importer's review step with starter / bench switches
+  function openLineup(id) {
+    const I = window.SchoopsImporter;
+    const r = rivals.find((x) => x.id === id);
+    if (!I || !r) return;
+    let bench = Array.isArray(r.bench) && r.bench.length ? r.bench : null;
+    if (!bench) { const t = teamStats(r.ids, { c: r.c, v: r.v }); bench = t ? t.players.filter((p) => !t.starterIds.has(p.id)).map((p) => p.id) : []; }
+    I.open({ target: "rival", title: `${r.name}'s lineup`, saveLabel: "Save lineup", presetIds: r.ids, presetBench: bench,
+      onSave(ids, roles) {
+        r.ids = ids.slice(0, 15);
+        if (roles && Array.isArray(roles.bench)) r.bench = roles.bench.filter((x) => r.ids.includes(x));
+        save(); openId = r.id; setView("rivals");
+      } });
   }
 
   function css() {
@@ -360,6 +510,38 @@
       .rv-idea { cursor: default; }
       .rv-idea .ghost-btn { height: 30px; font-size: 12px; flex-shrink: 0; }
       .rv-empty { font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px; }
+      .rv-opp.on { color: var(--pos); border-color: rgba(52, 211, 153, 0.4); }
+      .linklike { background: none; border: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+      .mu-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+      .mu-hint { grid-column: 1 / -1; padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--border-default); font-size: 12.5px; color: var(--text-tertiary); text-wrap: pretty; }
+      .mu-hint b { color: var(--text-secondary); }
+      .mu-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; }
+      .mu-league { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; color: var(--text-tertiary); font-size: 11.5px; }
+      .mu-league input { width: 130px; height: 26px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: 12px var(--sans); }
+      .mu-main { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+      .mu-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .mu-side.them { text-align: right; align-items: flex-end; }
+      .mu-who { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+      .mu-side.me .mu-who { color: #A5AEFF; }
+      .mu-score { font-family: var(--mono); display: flex; align-items: baseline; gap: 6px; }
+      .mu-side.them .mu-score { flex-direction: row-reverse; }
+      .mu-score b { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .mu-score small { font-size: 12px; color: var(--text-tertiary); }
+      .mu-games { font-size: 12px; color: var(--text-secondary); } .mu-games b { font-family: var(--mono); color: var(--text-primary); font-size: 13px; }
+      .mu-cap { font-size: 11px; color: var(--text-tertiary); }
+      .mu-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 112px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); cursor: help; }
+      .mu-pct { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .mu-pl { font-size: 10.5px; color: var(--text-tertiary); }
+      .mu-bar { width: 88px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 4px; }
+      .mu-bar i { display: block; height: 100%; background: currentColor; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
+      .mu-mid.win { color: var(--pos); } .mu-mid.lose { color: var(--neg-soft); } .mu-mid.even { color: var(--warn-bright); }
+      .mu-mid .mu-pl { color: var(--text-tertiary); }
+      .mu-dh { margin: 14px 0 6px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+      .mu-ds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .mu-d { width: 100%; display: flex; align-items: center; gap: 8px; padding: 5px 4px; border: none; border-top: 1px solid rgba(255, 255, 255, 0.04); background: transparent; color: var(--text-primary); text-align: left; font-family: var(--sans); cursor: pointer; border-radius: 6px; }
+      @media (hover: hover) { .mu-d:hover { background: var(--bg-hover); } }
+      .mu-d .rv-pn > span:first-child { font-size: 12.5px; }
+      .mu-dcol { font-size: 11px; font-weight: 600; color: #A5AEFF; margin: 0 0 4px 4px; } .mu-dcol.them { color: var(--warn-bright); }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       @media (max-width: 1100px) { .rv-wrap { grid-template-columns: minmax(0, 1fr); } }
       @media (max-width: 760px) {
@@ -371,6 +553,9 @@
         .rv-big { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 8px 10px; }
         .rv-big .rv-l { width: 100%; }
         .rv-cols { grid-template-columns: 1fr; }
+        .mu-main { gap: 8px; } .mu-score b { font-size: 22px; } .mu-mid { min-width: 84px; padding: 6px; } .mu-pct { font-size: 20px; } .mu-bar { width: 64px; }
+        .mu-ds { grid-template-columns: 1fr; }
+        .mu-h { flex-wrap: wrap; } .mu-league input { width: 110px; }
         .rv-h2h-head { flex-wrap: wrap; }
         .rv-idea { flex-wrap: wrap; } .rv-idea .ghost-btn { margin-left: 37px; }
       }`;

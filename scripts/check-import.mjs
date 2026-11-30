@@ -178,11 +178,20 @@ try {
       await page.evaluate(() => window.SchoopsImporter.open());
       await page.setInputFiles("#imFile", resolve(FIX, file));
       await page.waitForSelector(".im-section", { timeout: 180000 });
-      const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent) })));
+      const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), bench: !!e.querySelector(".im-lu.bench") })));
       if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${file}:\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
       const got = rows.map((r) => r.name);
       const missed = want.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
-      console.log(`real ${file}: found ${want.length - missed.length}/${want.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}`);
+      console.log(`real ${file}: found ${want.length - missed.length}/${want.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}${rows.some((r) => r.bench) ? ` · bench read: ${rows.filter((r) => r.bench).map((r) => r.name).join(", ")}` : ""}`);
+      // Rivals v2: the bench as shown in the screenshot (private expected_bench.json, when listed)
+      const benchFile = resolve(FIX, "expected_bench.json");
+      const wantBench = existsSync(benchFile) ? JSON.parse(readFileSync(benchFile, "utf8"))[file] : null;
+      if (wantBench) {
+        const gotBench = rows.filter((r) => r.bench).map((r) => r.name);
+        const bad = wantBench.filter((n) => !gotBench.includes(n)).concat(gotBench.filter((n) => !wantBench.includes(n)));
+        console.log(`   bench ${bad.length ? `WRONG (${bad.join(", ")})` : "right"}`);
+        if (bad.length) failed = true;
+      }
       if (missed.length || extra.length) failed = true;
       await page.close();
     }
