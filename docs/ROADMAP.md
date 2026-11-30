@@ -304,3 +304,9 @@ Owner's answers:
   applying trades, importing or restoring, the whole team (players, lineup, C/VC, pins, bank) is saved
   (`schoops_squad_history_v1`, last 30); "Start of Round N" = last round's team from the Season tab + its rebuilt bank,
   i.e. before this round's trades. Restoring saves the current team first.
+- **H2H Matchups tab (owner's spec, 1 Dec):** My Squad tabs are now My team · H2H Matchups · Rivals · Season. Rivals
+  (season-long friends) and H2H (this round's opponent per league) are separate. Leagues default "League 1" /
+  "Opponent 1" (renamable), fold open/shut (League 1 open), any number. Each matchup: every player on both teams
+  (projected, or live score / on court / bench / done / out like the Live page; "not counting" marked), chance you win
+  (capped 1-99% until it's over), games left per side not counting players who are out (hover: who and how many games),
+  "players who decide it" as one quiet line. Phones: Your team / Opponent switch instead of one long list.

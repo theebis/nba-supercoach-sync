@@ -24,7 +24,7 @@
 
   function load() {
     try { rivals = JSON.parse(localStorage.getItem(KEY) || "[]").filter((r) => r && Array.isArray(r.ids)); } catch (e) { rivals = []; }
-    try { const v = localStorage.getItem(VIEW_KEY); view = v === "rivals" || v === "season" ? v : "team"; } catch (e) { view = "team"; }
+    try { const v = localStorage.getItem(VIEW_KEY); view = v === "rivals" || v === "season" || v === "h2h" ? v : "team"; } catch (e) { view = "team"; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rivals)); } catch (e) {} }
   function setView(v) {
@@ -123,8 +123,9 @@
 
   // ---------- view ----------
   function switchHtml() {
-    return `<div class="rv-switch" role="tablist" aria-label="My team, rivals or season">
+    return `<div class="rv-switch" role="tablist" aria-label="My team, head-to-head matchups, rivals or season">
       <button type="button" role="tab" aria-selected="${view === "team"}" class="${view === "team" ? "on" : ""}" data-rv-view="team">My team</button>
+      ${window.SchoopsH2H ? `<button type="button" role="tab" aria-selected="${view === "h2h"}" class="${view === "h2h" ? "on" : ""}" data-rv-view="h2h"><span class="rv-long">H2H Matchups</span><span class="rv-short-l">H2H</span>${window.SchoopsH2H.count() ? ` <b>${window.SchoopsH2H.count()}</b>` : ""}</button>` : ""}
       <button type="button" role="tab" aria-selected="${view === "rivals"}" class="${view === "rivals" ? "on" : ""}" data-rv-view="rivals">Rivals${rivals.length ? ` <b>${rivals.length}</b>` : ""}</button>
       ${window.SchoopsSeason ? `<button type="button" role="tab" aria-selected="${view === "season"}" class="${view === "season" ? "on" : ""}" data-rv-view="season">Season</button>` : ""}
     </div>`;
@@ -177,7 +178,6 @@
       <div class="rv-h2h-head">
         <label class="rv-namefield"><span class="sr-only">Rival's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
         <span class="rv-head-acts">
-          <button type="button" class="ghost-btn rv-opp ${r.oppRound === S().getState().round ? "on" : ""}" data-rv-opp="${esc(r.id)}" aria-pressed="${r.oppRound === S().getState().round}" title="Head-to-head: mark ${esc(r.name)} as who you play this round">${r.oppRound === S().getState().round ? "✓ My opponent this round" : "My opponent this round"}</button>
           <button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}" title="Who starts and who's on the bench">Edit lineup</button>
           <button type="button" class="ghost-btn" data-rv-fill="${esc(r.id)}" title="Add or remove players by hand">Edit players</button>
           <button type="button" class="ghost-btn" data-rv-update="${esc(r.id)}" title="Import a new screenshot of their team">New screenshot</button>
@@ -345,9 +345,9 @@
     </section>`;
     const open = rivals.find((r) => r.id === openId);
     const round = S().getState().round;
-    const opps = rivals.filter((r) => r.oppRound === round);
-    const matchups = opps.length ? `<div class="mu-list">${opps.map((r) => matchupCard(me, r)).join("")}</div>`
-      : `<div class="mu-hint">Playing someone this round? Open them below and tap <b>My opponent this round</b> to see your matchup: both scores, your chance of winning, games left and the players who decide it.</div>`;
+    // Head-to-head matchups have their own tab now (h2h.js): rivals are the friends you race all season
+    const matchups = window.SchoopsH2H ? `<div class="mu-hint">Playing someone this round? Head-to-head matchups have their own tab: <button type="button" class="linklike" data-rv-view="h2h">H2H Matchups</button>.</div>` : "";
+    void round;
     root.innerHTML = `${switchHtml()}<div class="rv-wrap">${matchups}${table}${open ? h2h(me, open) : ""}</div>`;
   }
 
@@ -444,6 +444,7 @@
         transition: background-color 120ms ease, color 120ms ease; }
       .rv-switch button.on { background: var(--bg-active); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
       .rv-switch b { margin-left: 3px; font-size: 11px; color: var(--accent); }
+      .rv-short-l { display: none; }
       .rv-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .rv-wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 16px; padding: 14px 18px 24px; align-items: start; }
       .rv-card { background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; min-width: 0; }
@@ -545,7 +546,8 @@
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       @media (max-width: 1100px) { .rv-wrap { grid-template-columns: minmax(0, 1fr); } }
       @media (max-width: 760px) {
-        .rv-switch { margin: 10px 10px 0; display: flex; } .rv-switch button { flex: 1; }
+        .rv-switch { margin: 10px 10px 0; display: flex; } .rv-switch button { flex: 1; padding: 0 6px; }
+        .rv-long { display: none; } .rv-short-l { display: inline; }
         .rv-wrap { padding: 10px; gap: 10px; }
         .rv-card { padding: 12px; }
         .rv-hide-s { display: none; }
@@ -569,7 +571,8 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsRivals = { active: () => view === "rivals", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats };
+    window.SchoopsRivals = { active: () => view === "rivals", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats,
+      winChance, deciders, playerOutlook, mine };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

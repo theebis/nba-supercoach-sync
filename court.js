@@ -1702,6 +1702,7 @@
     const RV = window.SchoopsRivals;
     if (RV && RV.active()) { RV.render(root, headerActions); return; }
     if (RV && RV.view && RV.view() === "season" && window.SchoopsSeason) { window.SchoopsSeason.render(root, headerActions); return; }
+    if (RV && RV.view && RV.view() === "h2h" && window.SchoopsH2H) { window.SchoopsH2H.render(root, headerActions); return; }
 
     const squadPlayers = window.SCHOOPS.getSquadPlayers();
     const lockCount = Object.keys(state.court.lockedBenchIds || {}).filter((k) => state.court.lockedBenchIds[k]).length;
