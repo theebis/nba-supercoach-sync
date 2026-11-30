@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 643,
-  "lastUpdated": "2026-11-30T02:35:32.382303+00:00",
+  "lastUpdated": "2026-11-30T04:47:07.185097+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -11953,8 +11953,8 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 0.09,
-      "injury": "Out \u00b7 Thumb",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Thumb",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Jones (thumb) has been ruled out for the remainder of Sunday's game against the Raptors, Bennett Durando of The Denver Post reports.",
       "injury_return": "2026-11-30",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592427.png",
@@ -11991,10 +11991,10 @@
           5510000
         ]
       ],
-      "proj_v2": 1,
+      "proj_v2": 4,
       "proj_lo": 0,
-      "proj_hi": 2,
-      "exp_games": 0.2,
+      "proj_hi": 8,
+      "exp_games": 0.7,
       "exp_ppg": 6.4,
       "ppg_lo": 2,
       "ppg_hi": 17,
@@ -14035,8 +14035,8 @@
       "owned": 3.0,
       "injury": "Out \u00b7 Abdomen",
       "injury_status": "Out",
-      "injury_detail": "Curry (abdomen/oblique) has been ruled out for each of the Warriors' next three games, Anthony Slater of ESPN.com reports",
-      "injury_return": "2026-12-12",
+      "injury_detail": "Curry (abdomen) told reporters he expects to return to play next week, Brett Siegel of ClutchPoints.com reports.",
+      "injury_return": "2026-12-07",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
       "status": "watchlist",
       "trend": [
