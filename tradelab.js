@@ -1729,6 +1729,7 @@
       }
       clearTimeout(tlUi.confirmTimer);
       tlUi.confirmApply = false;
+      if (window.SchoopsHistory) window.SchoopsHistory.push(`Before applying ${plan.name} (${pairs.length} trade${pairs.length === 1 ? "" : "s"})`);
       let net = 0;
       pairs.forEach((t) => {
         net += state.computedById[t.outId].price - state.computedById[t.inId].price;

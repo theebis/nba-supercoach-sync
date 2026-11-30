@@ -767,6 +767,22 @@
       .lc-pip { width: 11px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
       .lc-pip.on { background: var(--text-primary); }
       .lc-hero-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .lc-hist { position: relative; display: inline-flex; gap: 6px; }
+      .lc-hist-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-default); background: rgba(255, 255, 255, 0.03);
+        color: var(--text-secondary); font: 600 12.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
+      @media (hover: hover) { .lc-hist-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); } }
+      .lc-hist-btn:active { transform: scale(0.97); }
+      .lc-hist-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .lc-hist-btn svg { width: 14px; height: 14px; }
+      .lc-hist-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(360px, 86vw); max-height: 340px; overflow: auto; padding: 6px; border-radius: 12px;
+        background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); transform-origin: top right; animation: lcHistIn 140ms cubic-bezier(0.2, 0, 0, 1); }
+      @keyframes lcHistIn { from { opacity: 0; transform: scale(0.97) translateY(-2px); } }
+      .lc-hist-opt { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border: none; border-radius: 8px; background: transparent; color: var(--text-primary);
+        font: 500 12.5px var(--sans); text-align: left; cursor: pointer; text-wrap: pretty; }
+      @media (hover: hover) { .lc-hist-opt:hover { background: var(--bg-hover); } }
+      .lc-hist-opt small { font-size: 11px; color: var(--text-tertiary); }
+      .lc-hist-opt.start span { color: var(--accent); }
+      .lc-hist-note { padding: 6px 10px 4px; font-size: 11px; color: var(--text-tertiary); border-top: 1px solid var(--border-subtle); margin-top: 4px; }
       .lc-hero-msg { flex-basis: 100%; display: flex; }
 
       /* "Not counted" sits on the card's top edge as a tab, so it never changes the card's height */
@@ -1836,7 +1852,19 @@
             }
             return `<div class="lc-hstats">${cash + mid + squadSlot}</div>`;
           })()}
-          <div class="lc-hero-actions">${optBtnHtml}</div>
+          <div class="lc-hero-actions">${optBtnHtml}${(() => {
+            const pts = restorePoints();
+            if (!pts.length) return "";
+            const last = pts[0];
+            const when = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }); };
+            return `<span class="lc-hist">
+              <button type="button" class="lc-hist-btn" id="lcHistUndo" title="${escapeHtml(`Go back to: ${last.label}${last.at ? ` (${when(last.at)})` : ""}`)}">${ICON_UNDO}<span>Undo</span></button>
+              <button type="button" class="lc-hist-btn" id="lcHistMore" aria-expanded="${!!ui.histOpen}" aria-haspopup="true" title="All restore points">History</button>
+              ${ui.histOpen ? `<div class="lc-hist-pop" role="menu">${pts.map((h, i) => `<button type="button" role="menuitem" class="lc-hist-opt ${h.start ? "start" : ""}" data-hist="${i}">
+                <span>${escapeHtml(h.label)}</span><small>${h.at ? when(h.at) : ""}${h.ids ? ` · ${h.ids.length} players` : ""}</small></button>`).join("")}
+                <div class="lc-hist-note">Restoring saves your current team first, so you can always come back.</div></div>` : ""}
+            </span>`;
+          })()}</div>
           ${msgHtml ? `<div class="lc-hero-msg">${msgHtml}</div>` : ""}
         </div>
 
@@ -1895,6 +1923,7 @@
       renderCourt(); return;
     }
 
+    pushRestore("Before Optimise");
     const prev = { ...state.court.slots };
     const undo = { type: "lineup", slots: prev, captainId: state.court.captainId, viceCaptainId: state.court.viceCaptainId };
     const moved = [];
@@ -1920,8 +1949,79 @@
     renderCourt();
   }
 
+
+  // ---------- restore points: undo any big change, any time (owner, 1 Dec 2026) ----------
+  // Before Optimise, applying trades, importing a screenshot or restoring, the whole squad (players, lineup, C/VC, pins,
+  // bank) is saved here, so "Undo" is always there, not just for 20 seconds. Plus "start of this round": your team as
+  // the Season tab saved it for last round = before this round's trades (e.g. to check trades again after projections
+  // changed). This browser only (localStorage "schoops_squad_history_v1"), newest last, at most 30.
+  const HIST_KEY = "schoops_squad_history_v1";
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(HIST_KEY) || "[]").filter((h) => h && Array.isArray(h.ids)); } catch (e) { history = []; }
+  const saveHist = () => { try { localStorage.setItem(HIST_KEY, JSON.stringify(history.slice(-30))); } catch (e) {} };
+  function snapshotNow(label) {
+    const st = window.SCHOOPS.getState();
+    const c = st.court || {};
+    return { at: new Date().toISOString(), label, round: st.round, ids: Object.keys(st.squadIds || {}).filter((id) => st.squadIds[id]).sort(),
+      slots: { ...(c.slots || {}) }, c: c.captainId || null, v: c.viceCaptainId || null, pins: { ...(c.lockedBenchIds || {}) },
+      bankM: Number(st.tradeLab && st.tradeLab.bankM) || 0 };
+  }
+  const sameTeam = (a, b) => a && b && a.ids.join() === b.ids.join() && JSON.stringify(a.slots) === JSON.stringify(b.slots) && a.c === b.c && a.v === b.v && a.bankM === b.bankM;
+  function pushRestore(label) {
+    const snap = snapshotNow(label);
+    if (!snap.ids.length) return;
+    if (sameTeam(snap, history[history.length - 1])) return;
+    history.push(snap);
+    history = history.slice(-30);
+    saveHist();
+  }
+  function applySnap(snap) {
+    const st = window.SCHOOPS.getState();
+    st.squadIds = {};
+    snap.ids.forEach((id) => { if (st.computedById[id] || true) st.squadIds[id] = true; });
+    st.court = { ...(st.court || {}), slots: { ...(snap.slots || {}) }, captainId: snap.c || null, viceCaptainId: snap.v || null, lockedBenchIds: { ...(snap.pins || {}) } };
+    if (st.tradeLab && snap.bankM !== undefined && snap.bankM !== null) st.tradeLab.bankM = snap.bankM;
+    window.SCHOOPS.savePrefs();
+  }
+  // This round's starting team, from the Season tab's saved squad for last round (+ the bank it rebuilt)
+  function roundStartPoint() {
+    const st = window.SCHOOPS.getState();
+    const SS = window.SchoopsSeason;
+    const d = SS && SS.data ? SS.data() : null;
+    const r = Number(st.liveRound || st.round);
+    const prev = d && d.rounds && d.rounds[r - 1];
+    if (!prev || !Array.isArray(prev.ids) || prev.ids.length < 10) return null;
+    const bank = SS.bankFor ? SS.bankFor(r - 1) : null;
+    return { at: prev.at || null, label: `Start of Round ${r}: your Round ${r - 1} team, before this round's trades`, round: r, ids: prev.ids.map(String).sort(),
+      slots: { ...(prev.slots || {}) }, c: prev.c || null, v: prev.v || null, pins: {}, bankM: bank !== null && bank !== undefined ? Math.round(bank / 1000) / 1000 : null, start: true };
+  }
+  function restorePoints() {
+    const cur = snapshotNow("");
+    const list = history.slice().reverse().filter((h) => !sameTeam(h, cur));
+    const start = roundStartPoint();
+    if (start && start.ids.join() !== cur.ids.join() && !list.some((h) => h.ids.join() === start.ids.join() && h.c === start.c)) list.push(start);
+    return list;
+  }
+  function restore(snap) {
+    pushRestore(`Before restoring "${snap.label}"`);
+    applySnap(snap);
+    setBanner(`Restored: ${snap.label}${snap.bankM === null ? " (bank unchanged: set it in the Trade Advisor)" : ""}`, "info");
+    ui.histOpen = false;
+    window.SCHOOPS.render();
+  }
+  function histClick(e) {
+    if (e.target.closest("#lcHistUndo")) { const pts = restorePoints(); if (pts[0]) restore(pts[0]); return true; }
+    if (e.target.closest("#lcHistMore")) { ui.histOpen = !ui.histOpen; renderCourt(); return true; }
+    const ho = e.target.closest("[data-hist]");
+    if (ho) { const pts = restorePoints(); const h = pts[Number(ho.dataset.hist)]; if (h) restore(h); return true; }
+    if (ui.histOpen && !e.target.closest(".lc-hist-pop")) { ui.histOpen = false; renderCourt(); }
+    return false;
+  }
+  window.SchoopsHistory = { push: pushRestore, list: restorePoints, restore };
+
   function handleActionClick(e) {
     if (e.target.closest("#courtOptimiseBtn")) { runOptimise(); return; }
+    if (histClick(e)) return;
     if (e.target.closest("#courtAddPlayerBtn")) { openAddPlayerPicker(null); return; }
     if (e.target.closest("#courtSendPhoneBtn") && window.SchoopsShare) { window.SchoopsShare.open(); return; }
     if (e.target.closest("#courtImportBtn") && window.SchoopsImporter) { window.SchoopsImporter.open(); return; }
@@ -1955,6 +2055,7 @@
     }
 
     if (e.target.closest("#courtOptimiseBtn")) { runOptimise(); return; }
+    if (histClick(e)) return;
 
     // One-tap add from an empty slot's "Top pick" suggestion
     const quick = e.target.closest("[data-quick-add]");

@@ -638,6 +638,7 @@
       cb(chosen, roles);
       return;
     }
+    if (window.SchoopsHistory) window.SchoopsHistory.push(replace ? "Before importing a new squad" : "Before adding imported players");
     if (replace) {
       state.squadIds = {};
       if (state.court) { state.court.slots = {}; state.court.captainId = null; state.court.viceCaptainId = null; }

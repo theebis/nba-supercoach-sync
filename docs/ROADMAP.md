@@ -299,3 +299,8 @@ Owner's answers:
   teams = 50%), games left each side, the players who decide it (yours / theirs, captains doubled, shared players
   cancel). Your own screenshot import now sets your My Squad lineup to the screenshot's starters/bench too.
   Next for Rivals: read the website list's slot labels (FLX etc.) for exact positions; league import (later).
+- **1 Dec fixes (owner):** (1) choosing a past-round snapshot no longer drops the live round from the round menu
+  (snapshots carry an older round list; now merged). (2) **Undo + History in My Squad, always there:** before Optimise,
+  applying trades, importing or restoring, the whole team (players, lineup, C/VC, pins, bank) is saved
+  (`schoops_squad_history_v1`, last 30); "Start of Round N" = last round's team from the Season tab + its rebuilt bank,
+  i.e. before this round's trades. Restoring saves the current team first.

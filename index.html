@@ -3101,7 +3101,9 @@
 
       state.round = roundNum;
       if (Array.isArray(data.availableRounds) && data.availableRounds.length) {
-        state.availableRounds = [...new Set([...data.availableRounds.map(Number), roundNum])];
+        // Keep the rounds we already know: an older snapshot's list stops at its own round, and replacing ours with
+        // it dropped the live round from the menu (owner, 1 Dec: no way back to live without a refresh)
+        state.availableRounds = [...new Set([...state.availableRounds, ...data.availableRounds.map(Number), roundNum])];
       } else if (!state.availableRounds.includes(roundNum)) {
         state.availableRounds.push(roundNum);
       }
@@ -4749,17 +4751,17 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=34"></script>
-  <script src="tradelab.js?v=36"></script>
+  <script src="court.js?v=35"></script>
+  <script src="tradelab.js?v=37"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
   <script src="live.js?v=18"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=14"></script>
-  <script src="importer.js?v=15"></script>
+  <script src="importer.js?v=16"></script>
   <script src="share.js?v=3"></script>
   <script src="rivals.js?v=7"></script>
-  <script src="season.js?v=3"></script>
+  <script src="season.js?v=4"></script>
   <script src="mobile.js?v=5"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
