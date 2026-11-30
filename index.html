@@ -4211,6 +4211,7 @@
       renderSchedStrip,
       renderDismissibleTip,
       getState: () => state,
+      historyUrl: (r) => getHistoryUrl(r),
       horizon: (p) => (p && p.horizon) || horizonOf(p),
       // Trade window: trades lock at the first tip-off of a round. If the live round hasn't tipped off yet,
       // the window is open now; otherwise it reopens when this round ends (Monday afternoon AEDT).
@@ -4726,8 +4727,8 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=29"></script>
-  <script src="tradelab.js?v=26"></script>
+  <script src="court.js?v=30"></script>
+  <script src="tradelab.js?v=28"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
   <script src="live.js?v=18"></script>
@@ -4735,7 +4736,8 @@
   <script src="importmatch.js?v=7"></script>
   <script src="importer.js?v=9"></script>
   <script src="share.js?v=3"></script>
-  <script src="rivals.js?v=5"></script>
+  <script src="rivals.js?v=6"></script>
+  <script src="season.js?v=1"></script>
   <script src="mobile.js?v=4"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.

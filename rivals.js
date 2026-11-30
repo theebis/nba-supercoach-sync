@@ -19,7 +19,7 @@
 
   function load() {
     try { rivals = JSON.parse(localStorage.getItem(KEY) || "[]").filter((r) => r && Array.isArray(r.ids)); } catch (e) { rivals = []; }
-    try { view = localStorage.getItem(VIEW_KEY) === "rivals" ? "rivals" : "team"; } catch (e) { view = "team"; }
+    try { const v = localStorage.getItem(VIEW_KEY); view = v === "rivals" || v === "season" ? v : "team"; } catch (e) { view = "team"; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rivals)); } catch (e) {} }
   function setView(v) {
@@ -107,9 +107,10 @@
 
   // ---------- view ----------
   function switchHtml() {
-    return `<div class="rv-switch" role="tablist" aria-label="My team or rivals">
+    return `<div class="rv-switch" role="tablist" aria-label="My team, rivals or season">
       <button type="button" role="tab" aria-selected="${view === "team"}" class="${view === "team" ? "on" : ""}" data-rv-view="team">My team</button>
       <button type="button" role="tab" aria-selected="${view === "rivals"}" class="${view === "rivals" ? "on" : ""}" data-rv-view="rivals">Rivals${rivals.length ? ` <b>${rivals.length}</b>` : ""}</button>
+      ${window.SchoopsSeason ? `<button type="button" role="tab" aria-selected="${view === "season"}" class="${view === "season" ? "on" : ""}" data-rv-view="season">Season</button>` : ""}
     </div>`;
   }
 
@@ -383,7 +384,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsRivals = { active: () => view === "rivals", render, switchHtml, add, list: () => rivals.slice(), teamStats };
+    window.SchoopsRivals = { active: () => view === "rivals", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

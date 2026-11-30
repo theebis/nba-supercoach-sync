@@ -13,7 +13,8 @@
     "check:clicks": "node scripts/check-clicks.mjs",
     "check:scores": "node scripts/check-scores.mjs",
     "check:locks": "node scripts/check-locks.mjs",
-    "check:offline": "node scripts/check-offline.mjs"
+    "check:offline": "node scripts/check-offline.mjs",
+    "check:season": "node scripts/check-season.mjs"
   },
   "devDependencies": {
     "playwright": "1.49.1"

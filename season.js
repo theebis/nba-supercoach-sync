@@ -1,0 +1,489 @@
+/* SCHOOPS: Season (inside My Squad: "My team | Rivals | Season").
+   Your squad, round by round, with what it scored, the cash it made, its Team Value and your bank.
+
+   - Saved automatically: until a round locks (first tip-off), the round's entry follows your current squad
+     (players, lineup, C/VC). After lockout it's kept as it was.
+   - Past rounds can be filled in: copy a neighbouring round and edit it (like listing your trades), or use a
+     screenshot / pasted names (the importer, in "hand me the players" mode, so your own squad isn't touched).
+   - Prices, scores and price changes come from the league snapshots the data sync saves each round
+     (history/round_N.json), so Team Value matches SuperCoach's to the dollar.
+   - Bank: only trades move it (sell price in, buy price out, at that round's prices). From any known point
+     (the starting budget with your Round 1 squad, or a bank you remember) the rest is calculated both ways.
+     Two known points that disagree are flagged.
+   - Stored in this browser only (localStorage "schoops_season_v1"); Download / Restore backup; a #season=
+     link adds rounds on another device (nothing is uploaded: the link carries the data). */
+(function () {
+  const KEY = "schoops_season_v1";
+  const DEFAULT_BUDGET = 164961000; // SuperCoach NBA 2026-27 starting budget (owner, 30 Nov; editable)
+  const S = () => window.SCHOOPS;
+  const esc = (t) => S().escapeHtml(t);
+  const M = (v) => `$${(v / 1e6).toFixed(2)}M`;
+  const signedM = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}$${(Math.abs(v) / 1e6).toFixed(2)}M`;
+  const cls = (v) => (v > 0 ? "pos-text" : v < 0 ? "neg-text" : "");
+
+  let data = { budget: DEFAULT_BUDGET, rounds: {} };
+  let openRound = null;
+  const snaps = {};
+  const loading = {};
+
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (d && typeof d === "object" && d.rounds) data = { budget: Number(d.budget) || DEFAULT_BUDGET, rounds: d.rounds };
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+
+  // ---------- league snapshots ----------
+  function snap(r) {
+    if (snaps[r]) return snaps[r];
+    if (!loading[r]) {
+      loading[r] = fetch(S().historyUrl(r)).then((res) => (res.ok ? res.json() : Promise.reject(res.status))).then((d) => {
+        const byId = {};
+        (d.players || []).forEach((p) => { byId[String(p.id)] = p; });
+        const withAfter = (d.players || []).filter((p) => p.price_after !== undefined && p.price_after !== null).length;
+        snaps[r] = { byId, final: withAfter > (d.players || []).length / 2 };
+        S().render();
+      }).catch(() => { snaps[r] = { byId: {}, failed: true }; S().render(); });
+    }
+    return null;
+  }
+
+  // ---------- auto-save the current round until it locks ----------
+  function currentEntry() {
+    const st = S().getState();
+    const squad = S().getSquadPlayers();
+    if (squad.length < 10) return null;
+    const slots = {};
+    Object.entries((st.court && st.court.slots) || {}).forEach(([k, id]) => { if (id) slots[k] = String(id); });
+    return { ids: squad.map((p) => String(p.id)).sort(), c: st.court && st.court.captainId ? String(st.court.captainId) : null,
+      v: st.court && st.court.viceCaptainId ? String(st.court.viceCaptainId) : null, slots };
+  }
+  function autosave() {
+    const st = S().getState();
+    if (!st || !st.liveRound || !S().tradeWindow) return;
+    const tw = S().tradeWindow();
+    const r = tw.open ? tw.round : st.liveRound;
+    const old = data.rounds[r];
+    if (!tw.open && old) return; // locked: keep the squad as it was at lockout
+    if (old && old.src === "you") return; // filled in by hand: never overwrite
+    const cur = currentEntry();
+    if (!cur) return;
+    const next = { ...(old || {}), ...cur, src: "auto" };
+    if (JSON.stringify({ ...next, at: 0 }) === JSON.stringify({ ...(old || {}), at: 0 })) return;
+    next.at = new Date().toISOString();
+    data.rounds[r] = next;
+    save();
+  }
+
+  // ---------- the maths ----------
+  function roundStats(r) {
+    const e = data.rounds[r];
+    if (!e || !e.ids || !e.ids.length) return { r, e: null };
+    const s = snap(r);
+    if (!s) return { r, e, loading: true };
+    const ps = e.ids.map((id) => s.byId[id]).filter(Boolean);
+    const missing = e.ids.length - ps.length;
+    const start = ps.reduce((t, p) => t + (p.price || 0), 0);
+    const end = s.final ? ps.reduce((t, p) => t + (p.price_after ?? p.price ?? 0), 0) : null;
+    let pts = null, ptsSrc = null;
+    if (typeof e.pts === "number") { pts = e.pts; ptsSrc = "official"; }
+    else if (e.slots && Object.keys(e.slots).length) {
+      const est = lineupScore(e, s);
+      if (est !== null) { pts = est; ptsSrc = s.final ? "lineup" : "so far"; }
+    }
+    return { r, e, s, ps, missing, start, end, cash: end === null ? null : end - start, final: s.final, pts, ptsSrc };
+  }
+  // SuperCoach scoring from the saved lineup: best 9 of the 10 on court + captain doubled (VC if C didn't play)
+  function lineupScore(e, s) {
+    const SOL = window.SCHOOPS_SOLVER;
+    if (!SOL) return null;
+    const starters = SOL.STARTER_SLOTS.map((k) => e.slots[k.key]).filter(Boolean).map((id) => s.byId[id]).filter(Boolean);
+    if (starters.length < 9) return null;
+    const pts = (p) => Number(p.actual_points) || 0;
+    const sorted = [...starters].sort((a, b) => pts(b) - pts(a));
+    const cap = e.c && s.byId[e.c], vc = e.v && s.byId[e.v];
+    const counted = sorted.slice(0, 9);
+    if (cap && starters.includes(cap) && !counted.includes(cap)) { counted.pop(); counted.push(cap); }
+    let total = counted.reduce((t, p) => t + pts(p), 0);
+    const doubled = cap && Number(cap.games_played) > 0 ? cap : vc;
+    if (doubled && counted.includes(doubled)) total += pts(doubled);
+    return Math.round(total);
+  }
+  // Money the round's trades moved into (+) or out of (−) the bank, at that round's prices
+  function trades(r) {
+    const a = data.rounds[r - 1], b = data.rounds[r];
+    if (!a || !b || !a.ids || !b.ids) return null;
+    const s = snap(r);
+    if (!s) return null;
+    const A = new Set(a.ids), B = new Set(b.ids);
+    const out = a.ids.filter((id) => !B.has(id)).map((id) => s.byId[id]).filter(Boolean);
+    const inn = b.ids.filter((id) => !A.has(id)).map((id) => s.byId[id]).filter(Boolean);
+    return { out, inn, cash: out.reduce((t, p) => t + p.price, 0) - inn.reduce((t, p) => t + p.price, 0) };
+  }
+  // Bank after each round's trades: known points (yours, or the budget with a Round 1 squad), then calculated
+  function banks(maxR) {
+    const bank = {}, src = {}, conflict = {};
+    for (let r = 1; r <= maxR; r++) {
+      const e = data.rounds[r];
+      if (e && typeof e.bank === "number") { bank[r] = e.bank; src[r] = "you"; }
+    }
+    const r1 = data.rounds[1];
+    if (bank[1] === undefined && r1 && r1.ids && data.budget) {
+      const s = snap(1);
+      if (s) { bank[1] = data.budget - r1.ids.reduce((t, id) => t + ((s.byId[id] && s.byId[id].price) || 0), 0); src[1] = "budget"; }
+    }
+    for (let pass = 0; pass < 3; pass++) {
+      for (let r = 2; r <= maxR; r++) {
+        const t = trades(r);
+        if (!t || bank[r - 1] === undefined) continue;
+        const v = bank[r - 1] + t.cash;
+        if (bank[r] === undefined) { bank[r] = v; src[r] = "calc"; }
+        else if (Math.abs(bank[r] - v) > 15000 && src[r] === "you") conflict[r] = v;
+      }
+      for (let r = maxR; r >= 2; r--) {
+        const t = trades(r);
+        if (!t || bank[r] === undefined || bank[r - 1] !== undefined) continue;
+        bank[r - 1] = bank[r] - t.cash; src[r - 1] = "calc";
+      }
+    }
+    if (src[1] === "you" && r1 && data.budget && snap(1)) {
+      const viaBudget = data.budget - r1.ids.reduce((t, id) => t + ((snap(1).byId[id] && snap(1).byId[id].price) || 0), 0);
+      if (Math.abs(viaBudget - bank[1]) > 15000) conflict[1] = viaBudget;
+    }
+    return { bank, src, conflict };
+  }
+
+  // ---------- view ----------
+  function render(root, headerActions) {
+    const st = S().getState();
+    const RV = window.SchoopsRivals;
+    autosave();
+    const maxR = Math.max(st.liveRound || 1, ...Object.keys(data.rounds).map(Number));
+    const rows = [];
+    for (let r = 1; r <= maxR; r++) rows.push(roundStats(r));
+    const B = banks(maxR);
+    if (headerActions) {
+      headerActions.innerHTML = `<button type="button" class="ghost-btn" data-se-backup>Download backup</button>
+        <label class="ghost-btn se-restore">Restore backup<input type="file" accept="application/json,.json" data-se-restore hidden /></label>`;
+    }
+    const have = rows.filter((x) => x.e);
+    const latestBank = [...rows].reverse().find((x) => B.bank[x.r] !== undefined);
+    const latestTv = [...rows].reverse().find((x) => x.e && x.start);
+    const conflicts = Object.keys(B.conflict).map(Number);
+
+    const bars = rows.filter((x) => B.bank[x.r] !== undefined);
+    const maxBank = Math.max(1, ...bars.map((x) => Math.abs(B.bank[x.r])));
+    const chart = bars.length ? `<div class="se-bank" role="img" aria-label="Bank after each round's trades">
+        ${bars.map((x) => { const v = B.bank[x.r]; const h = Math.max(3, Math.round((Math.abs(v) / maxBank) * 64));
+          return `<div class="se-bar ${v < 0 ? "neg" : ""} ${B.src[x.r] === "calc" ? "calc" : ""}" data-se-open="${x.r}" title="Round ${x.r}: ${M(v)}${B.src[x.r] === "calc" ? " (calculated)" : B.src[x.r] === "budget" ? " (from the starting budget)" : " (you entered it)"}">
+            <span class="se-bar-v">${M(v)}</span><i style="height:${h}px"></i><span class="se-bar-r">R${x.r}</span></div>`; }).join("")}
+      </div>` : `<p class="se-dim">Your bank history appears here once two rounds are in, or one round plus a bank you remember.</p>`;
+
+    const table = `<div class="se-table" role="table" aria-label="Your season, round by round">
+      <div class="se-tr se-th" role="row"><span>Round</span><span>Points</span><span>Cash gen</span><span>Team Value</span><span>Bank</span><span>Trades</span></div>
+      ${rows.map((x) => {
+        const isLive = x.r === st.liveRound;
+        if (!x.e) return `<button type="button" class="se-tr se-empty ${openRound === x.r ? "on" : ""}" data-se-open="${x.r}"><span>R${x.r}</span><span class="se-add">+ Add your Round ${x.r} squad</span></button>`;
+        if (x.loading) return `<div class="se-tr" role="row"><span>R${x.r}</span><span class="se-dim">loading…</span></div>`;
+        const t = trades(x.r);
+        const b = B.bank[x.r];
+        return `<button type="button" class="se-tr ${openRound === x.r ? "on" : ""}" data-se-open="${x.r}">
+          <span>R${x.r}${isLive ? ` <em class="se-now">${x.final ? "" : "now"}</em>` : ""}</span>
+          <span class="mono">${x.pts !== null ? `${x.pts.toLocaleString()}${x.ptsSrc !== "official" ? `<small>${x.ptsSrc === "so far" ? " so far" : " est"}</small>` : ""}` : `<small class="se-dim">add</small>`}</span>
+          <span class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? signedM(x.cash) : `<small class="se-dim">${isLive ? "in play" : "—"}</small>`}</span>
+          <span class="mono">${M(x.end !== null ? x.end : x.start)}${x.end === null ? `<small> start</small>` : ""}</span>
+          <span class="mono ${B.conflict[x.r] !== undefined ? "neg-text" : ""}">${b !== undefined ? `${M(b)}${B.src[x.r] === "calc" ? "<small> calc</small>" : ""}` : `<small class="se-dim">—</small>`}</span>
+          <span class="mono">${t ? `${t.out.length}${t.out.length ? ` <small class="${cls(t.cash)}">${signedM(t.cash)}</small>` : ""}` : `<small class="se-dim">—</small>`}</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+
+    const summary = `<div class="se-sum">
+      <div><span class="se-l">Bank now</span><b class="mono">${latestBank ? M(B.bank[latestBank.r]) : "—"}</b><small>${latestBank ? `after Round ${latestBank.r} trades` : "add a bank you remember"}</small></div>
+      <div><span class="se-l">Team Value</span><b class="mono">${latestTv ? M(latestTv.end !== null ? latestTv.end : latestTv.start) : "—"}</b><small>${latestTv ? `Round ${latestTv.r}${latestTv.end === null ? ", start" : ""}` : ""}</small></div>
+      <div><span class="se-l">Rounds saved</span><b class="mono">${have.length}</b><small>of ${maxR}</small></div>
+      <div class="se-budget"><label for="seBudget" class="se-l">Starting budget</label><span class="se-in">$<input id="seBudget" inputmode="decimal" value="${(data.budget / 1e6).toFixed(3)}" data-se-budget aria-label="Starting budget in millions" />M</span><small>used with your Round 1 squad</small></div>
+    </div>`;
+
+    const warn = conflicts.length ? `<div class="se-warn">Round ${conflicts.join(", ")}: the bank you entered doesn't match what your trades add up to (${conflicts.map((r) => `calculated ${M(B.conflict[r])}`).join(", ")}). One of the squads, a bank figure or the starting budget is probably off.</div>` : "";
+
+    root.innerHTML = `${RV ? RV.switchHtml() : ""}<div class="se-wrap">
+      <section class="se-card se-main">
+        <div class="se-h"><h3>Your season</h3><span class="se-dim">Tap a round to see that week's squad. Prices and scores are SuperCoach's.</span></div>
+        ${summary}${warn}
+        <div class="se-sub">Bank after each round's trades</div>
+        ${chart}
+        ${table}
+      </section>
+      ${openRound ? detail(openRound, rows.find((x) => x.r === openRound), B) : ""}
+    </div>`;
+  }
+
+  function detail(r, x, B) {
+    const st = S().getState();
+    const prev = data.rounds[r - 1], next = data.rounds[r + 1];
+    if (!x || !x.e) {
+      return `<section class="se-card se-detail"><div class="se-h"><h3>Round ${r}</h3><button type="button" class="se-x" data-se-close aria-label="Close">×</button></div>
+        <p class="se-dim">Add the squad you had in Round ${r}. Bank and Team Value are then worked out from SuperCoach's prices.</p>
+        <div class="se-actions">
+          ${prev ? `<button type="button" class="lc-import-btn" data-se-copy="${r}" data-se-from="${r - 1}">Copy Round ${r - 1}, then make your trades</button>` : ""}
+          ${next ? `<button type="button" class="${prev ? "ghost-btn" : "lc-import-btn"}" data-se-copy="${r}" data-se-from="${r + 1}">Copy Round ${r + 1}, then undo its trades</button>` : ""}
+          <button type="button" class="ghost-btn" data-se-import="${r}">Screenshot or paste names</button>
+        </div></section>`;
+    }
+    if (x.loading) return `<section class="se-card se-detail"><p class="se-dim">Loading Round ${r}…</p></section>`;
+    const t = trades(r);
+    const byPrice = [...x.ps].sort((a, b) => b.price - a.price);
+    const players = byPrice.map((p) => {
+      const id = String(p.id);
+      const chg = x.final ? (p.price_after ?? p.price) - p.price : null;
+      const role = x.e.c === id ? `<b class="se-role c">C</b>` : x.e.v === id ? `<b class="se-role v">VC</b>` : "";
+      const isNew = t && t.inn.some((q) => String(q.id) === id);
+      return `<div class="se-p"><span class="se-pn">${esc(p.name)}${role}${isNew ? `<em class="se-new">in</em>` : ""}<small>${esc(p.team)} · ${esc(p.pos || "")}</small></span>
+        <span class="mono">${M(p.price)}${chg !== null ? ` <small class="${cls(chg)}">${chg ? signedM(chg).replace("M", "M") : "±0"}</small>` : ""}</span>
+        <span class="mono">${p.actual_points ?? "—"}<small> ${p.games_played ?? 0}G</small></span></div>`;
+    }).join("");
+    const tradesHtml = t && t.out.length ? `<div class="se-sub">Trades into Round ${r}</div>
+      <div class="se-trade">
+        <div><span class="se-l">Out</span>${t.out.map((o) => `<span class="neg-text">${esc(o.name)} <small>${M(o.price)}</small></span>`).join("")}</div>
+        <div><span class="se-l">In</span>${t.inn.map((n) => `<span class="pos-text">${esc(n.name)} <small>${M(n.price)}</small></span>`).join("")}</div>
+      </div>
+      <div class="se-dim se-tnote">${t.cash >= 0 ? `${M(t.cash)} moved into your bank` : `${M(-t.cash)} came out of your bank`}.</div>` : (t ? `<div class="se-dim se-tnote">No trades into Round ${r}.</div>` : "");
+    const bank = B.bank[r];
+    const isNow = r === st.liveRound;
+    return `<section class="se-card se-detail">
+      <div class="se-h"><h3>Round ${r}</h3><span class="se-dim">${x.e.src === "auto" ? "saved automatically" : "filled in by you"}</span><button type="button" class="se-x" data-se-close aria-label="Close">×</button></div>
+      <div class="se-sum sm">
+        <div><span class="se-l">Team Value</span><b class="mono">${M(x.end !== null ? x.end : x.start)}</b><small>${x.end !== null ? `start ${M(x.start)}` : "start of round"}</small></div>
+        <div><span class="se-l">Cash gen</span><b class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? signedM(x.cash) : "—"}</b><small>price changes</small></div>
+        <div><span class="se-l">Points</span><span class="se-in"><input inputmode="numeric" value="${typeof x.e.pts === "number" ? x.e.pts : ""}" placeholder="${x.pts !== null ? x.pts : "SuperCoach's"}" data-se-pts="${r}" aria-label="Your official Round ${r} points" /></span><small>${typeof x.e.pts === "number" ? "official" : x.pts !== null ? "estimate · type the official" : "type SuperCoach's"}</small></div>
+        <div><span class="se-l">Bank after trades</span><span class="se-in">$<input inputmode="decimal" value="${typeof x.e.bank === "number" ? (x.e.bank / 1e6).toFixed(2) : ""}" placeholder="${bank !== undefined ? (bank / 1e6).toFixed(2) : "?"}" data-se-bank="${r}" aria-label="Your bank after Round ${r} trades, in millions" />M</span><small>${typeof x.e.bank === "number" ? "you entered it" : bank !== undefined ? "calculated · type to correct" : "type it if you know it"}</small></div>
+      </div>
+      ${isNow && bank !== undefined ? `<button type="button" class="ghost-btn se-use" data-se-usebank="${bank}">Use ${M(bank)} as your bank in the Trade Advisor</button>` : ""}
+      ${x.missing ? `<div class="se-warn">${x.missing} player${x.missing > 1 ? "s" : ""} from this round aren't in SuperCoach's Round ${r} list.</div>` : ""}
+      ${tradesHtml}
+      <div class="se-sub">Squad <small class="se-dim">price · ${x.final ? "change" : "this round"} · points</small></div>
+      <div class="se-plist">${players}</div>
+      <div class="se-actions">
+        <button type="button" class="ghost-btn" data-se-edit="${r}">Edit players</button>
+        <button type="button" class="ghost-btn" data-se-import="${r}">New screenshot</button>
+        <button type="button" class="ghost-btn se-del" data-se-delete="${r}">Delete round</button>
+      </div>
+    </section>`;
+  }
+
+  // ---------- fill-in through the importer ----------
+  function openImporter(r, presetIds) {
+    const I = window.SchoopsImporter;
+    if (!I) return;
+    I.open({
+      target: "rival", title: `Your Round ${r} squad`, saveLabel: `Save Round ${r}`, presetIds: presetIds && presetIds.length ? presetIds : null,
+      onSave(ids, roles) {
+        const old = data.rounds[r] || {};
+        data.rounds[r] = { ...old, ids: ids.map(String).sort(), c: roles && roles.c ? String(roles.c) : old.c || null,
+          v: roles && roles.v ? String(roles.v) : old.v || null, src: "you", at: new Date().toISOString() };
+        if (old.slots && Object.keys(old.slots).length && old.ids && old.ids.join() !== data.rounds[r].ids.join()) delete data.rounds[r].slots;
+        save(); openRound = r; showSeason();
+      }
+    });
+  }
+  function showSeason() {
+    try { localStorage.setItem("schoops_court_view", "season"); } catch (e) {}
+    const RV = window.SchoopsRivals;
+    if (RV && RV.setView) RV.setView("season"); else S().render();
+  }
+
+  // ---------- backup / link ----------
+  function download() {
+    const blob = new Blob([JSON.stringify({ schoopsSeason: 1, ...data }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `schoops-season-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function merge(incoming, how) {
+    const rs = Object.keys(incoming.rounds || {}).map(Number).filter((n) => n > 0 && Array.isArray(incoming.rounds[n].ids)).sort((a, b) => a - b);
+    if (!rs.length) { window.alert("That doesn't contain any rounds."); return; }
+    const clash = rs.filter((n) => data.rounds[n]);
+    if (!window.confirm(`${how}: add Round${rs.length > 1 ? "s" : ""} ${rs.join(", ")} to your season?${clash.length ? ` Round${clash.length > 1 ? "s" : ""} ${clash.join(", ")} already saved here will be replaced.` : ""}`)) return;
+    rs.forEach((n) => { const e = incoming.rounds[n]; data.rounds[n] = { ...e, ids: e.ids.map(String).sort(), src: e.src || "you" }; });
+    if (Number(incoming.budget) > 0) data.budget = Number(incoming.budget);
+    save(); openRound = rs[rs.length - 1]; showSeason();
+  }
+  function fromHash() {
+    const m = /(?:^#|&)season=([^&]+)/.exec(location.hash || "");
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try {
+      const b64 = decodeURIComponent(m[1]).replace(/-/g, "+").replace(/_/g, "/");
+      const json = new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+      const inc = JSON.parse(json);
+      S().setActiveNav("court");
+      setTimeout(() => merge(inc, "From your link"), 300);
+    } catch (e) { window.alert("That season link looks damaged."); }
+  }
+  function buildLink(rounds) {
+    const json = JSON.stringify({ rounds });
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return `${location.origin}${location.pathname}#season=${b64}`;
+  }
+
+  // ---------- events ----------
+  function onClick(e) {
+    const t = e.target;
+    if (!t.closest || !t.closest(".se-wrap, [data-se-backup], .se-restore")) return;
+    const o = t.closest("[data-se-open]");
+    if (o) {
+      const r = Number(o.dataset.seOpen);
+      openRound = openRound === r ? null : r;
+      S().render();
+      // Phones: the round's squad opens below the table, so bring it into view
+      if (openRound && window.matchMedia("(max-width: 1100px)").matches) {
+        requestAnimationFrame(() => { const d = document.querySelector(".se-detail"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      }
+      return;
+    }
+    if (t.closest("[data-se-close]")) { openRound = null; S().render(); return; }
+    const cp = t.closest("[data-se-copy]");
+    if (cp) { const from = data.rounds[Number(cp.dataset.seFrom)]; openImporter(Number(cp.dataset.seCopy), from && from.ids); return; }
+    const im = t.closest("[data-se-import]");
+    if (im) { openImporter(Number(im.dataset.seImport), null); return; }
+    const ed = t.closest("[data-se-edit]");
+    if (ed) { const r = Number(ed.dataset.seEdit); openImporter(r, data.rounds[r] && data.rounds[r].ids); return; }
+    const dl = t.closest("[data-se-delete]");
+    if (dl) {
+      const r = Number(dl.dataset.seDelete);
+      if (window.confirm(`Delete your saved Round ${r} squad? This can't be undone (unless you have a backup).`)) { delete data.rounds[r]; save(); S().render(); }
+      return;
+    }
+    const ub = t.closest("[data-se-usebank]");
+    if (ub) {
+      const st = S().getState();
+      st.tradeLab.bankM = Math.round(Number(ub.dataset.seUsebank) / 10000) / 100;
+      S().savePrefs(); S().render();
+      return;
+    }
+    if (t.closest("[data-se-backup]")) { download(); return; }
+  }
+  function onChange(e) {
+    const t = e.target;
+    if (t.matches("[data-se-restore]")) {
+      const f = t.files && t.files[0];
+      if (!f) return;
+      f.text().then((txt) => { try { merge(JSON.parse(txt), "From your backup"); } catch (err) { window.alert("That file isn't a SCHOOPS season backup."); } });
+      t.value = "";
+      return;
+    }
+    const num = (v) => { const s = String(v).replace(/[^0-9.\-]/g, ""); return s === "" ? null : Number(s); };
+    if (t.matches("[data-se-budget]")) { const v = num(t.value); if (v && v > 50) { data.budget = Math.round(v * 1e6); save(); S().render(); } return; }
+    if (t.matches("[data-se-bank]")) {
+      const r = Number(t.dataset.seBank), v = num(t.value);
+      if (data.rounds[r]) { if (v === null) delete data.rounds[r].bank; else data.rounds[r].bank = Math.round(v * 1e6); save(); S().render(); }
+      return;
+    }
+    if (t.matches("[data-se-pts]")) {
+      const r = Number(t.dataset.sePts), v = num(t.value);
+      if (data.rounds[r]) { if (v === null) delete data.rounds[r].pts; else data.rounds[r].pts = Math.round(v); save(); S().render(); }
+    }
+  }
+
+  // For the Trade Advisor: "R4 $5.11M · R5 $3.53M · R6 $5.31M"
+  function bankHistoryHtml() {
+    const st = S().getState();
+    const maxR = Math.max(st.liveRound || 1, ...Object.keys(data.rounds).map(Number));
+    const B = banks(maxR);
+    const rs = Object.keys(B.bank).map(Number).sort((a, b) => a - b).slice(-5);
+    if (rs.length < 2) return "";
+    return `<div class="ta-bankhist"><span>Bank history</span>${rs.map((r) => `<span class="mono">R${r} <b>${M(B.bank[r])}</b></span>`).join("")}</div>`;
+  }
+
+  function css() {
+    const s = document.createElement("style");
+    s.textContent = `
+      .se-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 16px; padding: 14px 18px 24px; align-items: start; }
+      .se-card { background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+      .se-main:only-child { grid-column: 1 / -1; max-width: 980px; }
+      .se-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .se-h h3 { margin: 0; font-size: 16px; }
+      .se-dim { color: var(--text-tertiary); font-size: 12px; }
+      .se-x { margin-left: auto; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary); font-size: 16px; cursor: pointer; }
+      .se-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+      .se-sum > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
+      .se-sum b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .se-sum small, .se-l { font-size: 11px; color: var(--text-tertiary); }
+      .se-sum.sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .se-sum.sm b { font-size: 15px; }
+      .se-in { display: inline-flex; align-items: center; gap: 2px; font-family: var(--mono); font-size: 14px; color: var(--text-secondary); }
+      .se-in input { width: 84px; height: 28px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.3); color: var(--text-primary); font: inherit; font-size: 14px; }
+      .se-in input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .se-sub { margin: 14px 0 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-secondary); text-transform: uppercase; }
+      .se-bank { display: flex; align-items: flex-end; gap: 6px; height: 104px; padding: 0 2px 2px; overflow-x: auto; }
+      .se-bar { flex: 1 0 52px; max-width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; cursor: pointer; }
+      .se-bar i { width: 100%; max-width: 40px; border-radius: 5px 5px 2px 2px; background: var(--accent); opacity: 0.85; transition: opacity 120ms ease; }
+      .se-bar.calc i { opacity: 0.5; }
+      .se-bar.neg i { background: var(--neg, #f87171); }
+      .se-bar:hover i { opacity: 1; }
+      .se-bar-v { font-family: var(--mono); font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+      .se-bar-r { font-size: 11px; color: var(--text-tertiary); }
+      .se-table { display: flex; flex-direction: column; margin-top: 10px; border-top: 1px solid var(--border-subtle); }
+      .se-tr { display: grid; grid-template-columns: 70px repeat(5, minmax(0, 1fr)); align-items: center; gap: 8px; min-height: 40px; padding: 0 8px; border: 0; border-bottom: 1px solid var(--border-subtle);
+        background: transparent; color: var(--text-primary); font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: background-color 120ms ease; }
+      .se-tr:hover { background: rgba(255, 255, 255, 0.03); }
+      .se-tr.on { background: rgba(255, 255, 255, 0.05); }
+      .se-tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .se-tr small { font-size: 11px; color: var(--text-tertiary); }
+      .se-th { cursor: default; min-height: 32px; font-size: 11px; color: var(--text-tertiary); }
+      .se-th:hover { background: transparent; }
+      .se-empty { grid-template-columns: 70px 1fr; }
+      .se-add { color: var(--accent); font-size: 12.5px; font-weight: 600; }
+      .se-now { font-style: normal; font-size: 10.5px; color: var(--accent); margin-left: 4px; }
+      .se-warn { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.25); color: var(--text-secondary); font-size: 12px; }
+      .se-budget .se-in input { width: 74px; }
+      .se-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .se-del { margin-left: auto; color: var(--text-tertiary); }
+      .se-use { margin: -4px 0 4px; }
+      .se-restore { cursor: pointer; }
+      .se-plist { display: flex; flex-direction: column; }
+      .se-p { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+      .se-p > span:not(.se-pn) { text-align: right; white-space: nowrap; }
+      .se-pn { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
+      .se-pn small, .se-p small { font-size: 11px; color: var(--text-tertiary); }
+      .se-role { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #b45309; color: #fff; }
+      .se-role.v { background: #4f46e5; }
+      .se-new { font-style: normal; font-size: 10px; color: var(--accent); }
+      .se-trade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px; }
+      .se-trade > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .se-trade small { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
+      .se-tnote { margin-top: 4px; }
+      .ta-bankhist { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 16px 12px; font-size: 11.5px; color: var(--text-tertiary); }
+      .ta-bankhist b { color: var(--text-secondary); font-weight: 600; }
+      @media (max-width: 1100px) { .se-wrap { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 760px) {
+        .se-wrap { padding: 12px 12px 90px; gap: 12px; }
+        .se-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .se-tr { grid-template-columns: 44px repeat(3, minmax(0, 1fr)); font-size: 12.5px; padding: 0 4px; }
+        .se-tr > span:nth-child(3), .se-tr > span:nth-child(6) { display: none; }
+        .se-empty { grid-template-columns: 44px 1fr; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    if (!window.SCHOOPS) return;
+    load();
+    css();
+    document.addEventListener("click", onClick);
+    document.addEventListener("change", onChange);
+    window.SCHOOPS.onRender(autosave);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) autosave(); });
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  }
+
+  window.SchoopsSeason = { render, autosave, bankHistoryHtml, buildLink, data: () => data };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

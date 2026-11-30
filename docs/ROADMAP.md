@@ -203,3 +203,9 @@ Import stress test (npm run check:import-stress, 5 hard squads x 4 layouts): pla
 - **Round 6 (final) Trade Advisor replay:** "this round only" advice helped 63% (+23.9 pts avg); default 3-round advice helped 47% on this round alone (it's built for 3 rounds; Rounds 7–8 will judge it). Points ran ~1.7x high and cash ~2.4x high before correction.
 - **Corrections learned (model/advisor_params.json):** points x0.60, cash x0.42 (new; also used when ranking "Balanced"), chance widened (temperature 1.9). In-sample on Round 6 only; Round 7 is the honest test.
 - **Scorecard:** projections 70% within 10 pts, 78% closer than SuperCoach; price direction 95%, breakeven 98%.
+
+## Round 16 (30 Nov 2026, late): Season archive, Team Value, Trade Advisor names
+Owner's answers: 1 yes (save squad, C/VC, bank, prices at each lockout; then score, cash gen, Team Value, trades). 2 yes, a Season tab in My Squad, **plus bank history in it** (and in the Trade Advisor). 3 yes (this device + download backup; sync later if sign-in). 4 yes: fill in past rounds the way the owner listed trades (copy a round, then make the trades), and **rebuild the bank from the starting budget ($164.961M, owner) and the trades**.
+- Verified on the owner's real history: Team Value Rounds 4–6 = SuperCoach's $187.96M / $198.37M / $201.04M exactly; bank rebuilt from one known figure: $5.11M / $3.53M / $5.31M (owner confirmed $3.53M from memory).
+- SuperCoach's Team Value excludes the bank: trades that sell dearer than they buy lower it without losing money. My Squad shows "Team Value after" under cash gen; the Trade Advisor shows each plan's Team Value after the round and the money it moves to/from the bank.
+- Trade Advisor: player names in suggestions open the player profile; games this round shown on each suggestion.

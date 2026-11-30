@@ -267,6 +267,9 @@
       .ta-out { color: var(--neg-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
       .ta-in { color: var(--pos-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
       .ta-arrow { color: var(--text-tertiary); flex-shrink: 0; }
+      .ta-pname { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 120ms ease; }
+      .ta-pname:hover { text-decoration-color: currentColor; }
+      .ta-pname:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
       .ta-sw-meta { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
       .ta-stat { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
       .ta-chance { align-items: flex-start; cursor: default; }
@@ -839,8 +842,8 @@
         return `<div class="ta-sw">
           <span class="ta-faces">${renderAvatar(o, 32)}${renderAvatar(i, 32)}</span>
           <span class="ta-sw-txt">
-            <span class="ta-sw-names"><span class="ta-out">${escapeHtml(o.name)}</span><span class="ta-arrow" aria-hidden="true">→</span><span class="ta-in">${escapeHtml(i.name)}</span></span>
-            <span class="ta-sw-meta">${escapeHtml(i.team)} · ${escapeHtml(i.pos)} · ${money(i.price)} · proj ${o.proj} → ${i.proj}</span>
+            <span class="ta-sw-names"><button type="button" class="ta-out ta-pname" data-ta-profile="${escapeHtml(o.id)}" title="Open ${escapeHtml(o.name)}'s profile">${escapeHtml(o.name)}</button><span class="ta-arrow" aria-hidden="true">→</span><button type="button" class="ta-in ta-pname" data-ta-profile="${escapeHtml(i.id)}" title="Open ${escapeHtml(i.name)}'s profile">${escapeHtml(i.name)}</button></span>
+            <span class="ta-sw-meta">${escapeHtml(i.team)} · ${escapeHtml(i.pos)} · ${money(i.price)} · ${i.games ?? 0} game${i.games === 1 ? "" : "s"} · proj ${o.proj} → ${i.proj}</span>
           </span>
           ${multi ? `<button type="button" class="ta-add sm ${done ? "done" : ""}" data-adv-swap="${idx}:${k}" aria-label="${done ? `Remove ${escapeHtml(o.name)} to ${escapeHtml(i.name)} from ${escapeHtml(plan.name)}` : `Add ${escapeHtml(o.name)} to ${escapeHtml(i.name)} to ${escapeHtml(plan.name)}`}">${done ? "✓" : "+"}</button>` : ""}
         </div>`;
@@ -1264,6 +1267,7 @@
             <div class="ta-tv" data-tip="${escapeHtml(`<div class="tip-h">Team Value after this round</div><div class="tip-dim">What SuperCoach's Team Value should show once this round's prices change, with this plan. Team Value counts your players' prices only, not your bank, so ${ev.toBank ? `the ${money(Math.abs(ev.toBank))} these trades move ${ev.toBank > 0 ? "into" : "out of"} your bank changes it without changing your money.` : "trades that sell dearer players than they buy lower it without changing your money."}</div>`)}">
               <span>Team Value after the round</span><b class="mono">${money(ev.teamValueAfter)}</b>${ev.validCount && Math.abs(ev.toBank) >= 10000 ? `<span class="ta-tv-move">${ev.toBank > 0 ? `${money(ev.toBank)} moves to your bank` : `${money(-ev.toBank)} comes from your bank`}</span>` : ""}
             </div>
+            ${window.SchoopsSeason ? window.SchoopsSeason.bankHistoryHtml() : ""}
             ${!ev.isLegalCap ? `<div class="ta-warn">${bankNote}</div>` : ""}
             <div class="ta-plan-f">
               <button type="button" class="tl-apply ${tlUi.confirmApply ? "confirm" : ""}" id="tlApplyPlanBtn" ${canApply ? "" : "disabled"}>${applyLabel}</button>
