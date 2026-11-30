@@ -263,6 +263,9 @@
       .ta-watchnote::before { content: "⚠ "; }
       .ta-fund { margin-top: -2px; font-size: 11.5px; color: var(--accent); text-wrap: pretty; }
       .ta-fund::before { content: "↳ "; color: var(--text-tertiary); }
+      .ta-swing { margin-top: -2px; font-size: 11.5px; color: var(--text-secondary); text-wrap: pretty; }
+      .ta-swing::before { content: "⇄ "; color: var(--accent); }
+      .ta-swing b { color: var(--text-primary); font-weight: 600; }
       .ta-sw { display: flex; align-items: center; gap: 10px; min-width: 0; }
       .ta-faces { display: inline-flex; flex-shrink: 0; }
       .ta-faces .sc-avatar + .sc-avatar { margin-left: -10px; box-shadow: 0 0 0 2px #111115; }
@@ -466,6 +469,30 @@
 
   const positionsOf = (p) => String(p.pos || "").split("/").map((s) => s.trim()).filter(Boolean);
   const sharesPosition = (a, b) => positionsOf(a).some((x) => positionsOf(b).includes(x));
+  // SuperCoach's real rule: a trade is legal when the whole squad can still fill every slot, sliding dual-position
+  // players with the trade screen's S button (court.js isLegalSquad). The quick position-overlap test is only the
+  // fallback if the solver isn't loaded.
+  const posKey = (p) => positionsOf(p).slice().sort().join("/");
+  function legalSquad(players) {
+    const S = window.SCHOOPS_SOLVER;
+    return S && S.isLegalSquad ? S.isLegalSquad(players) : true;
+  }
+  // Legality of "squad minus outs plus ins" depends only on WHO leaves and the POSITIONS that arrive: memoise on that
+  function legalityChecker(squad) {
+    const memo = new Map();
+    return (outs, ins) => {
+      const key = `${outs.map((p) => p.id).sort().join(",")}>${ins.map(posKey).sort().join(",")}`;
+      let ok = memo.get(key);
+      if (ok === undefined) {
+        const outIds = new Set(outs.map((p) => p.id));
+        ok = window.SCHOOPS_SOLVER && window.SCHOOPS_SOLVER.isLegalSquad
+          ? legalSquad(squad.filter((p) => !outIds.has(p.id)).concat(ins))
+          : outs.length === 1 && ins.length === 1 && sharesPosition(outs[0], ins[0]);
+        memo.set(key, ok);
+      }
+      return ok;
+    };
+  }
   const isOut = (p) => !!p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out");
 
   function evaluateSquadMetrics(players, lockedBenchIds) {
@@ -501,14 +528,19 @@
     const simIds = new Set(sim.map((p) => p.id));
     validPairs.forEach((t) => { if (!simIds.has(t.inId)) { sim.push(byId[t.inId]); simIds.add(t.inId); } });
     const post = evaluateSquadMetrics(sim, state.court.lockedBenchIds);
+    const isLegalSlots = legalSquad(sim);
     // SuperCoach's Team Value = player prices only (no bank): trades shift money between the two
     const teamValueAfter = sim.reduce((t, p) => t + (p.price || 0), 0) + post.cashGen;
 
     return {
-      plan, validPairs, validCount: validPairs.length, remainingBank, isLegalCap: remainingBank >= 0,
+      plan, validPairs, validCount: validPairs.length, remainingBank, isLegalCap: remainingBank >= 0, isLegalSlots,
       toBank: cashOut - cashIn, teamValueAfter,
       optScore: post.optScore, ptsDelta: post.optScore - baseline.optScore,
       cashGen: post.cashGen, cashGenDelta: post.cashGen - baseline.cashGen,
+      // What the plan is expected to really deliver: the same honesty corrections as the suggestion cards, so a
+      // card's "+17 this rd" shows as +17 here too (1 Dec 2026; raw projection kept in the hover)
+      ptsExp: Math.round((post.optScore - baseline.optScore) * (honesty.shrink || 1)),
+      cashExp: Math.round((post.cashGen - baseline.cashGen) * (honesty.cashShrink || 1)),
       gamesDelta: post.threeRdGames - baseline.threeRdGames, captainName: post.captainName
     };
   }
@@ -622,6 +654,26 @@
     return m;
   }
 
+  // The next two rounds, scored like this one: best 9 of 10 + captain x2 on each round's projected points
+  // (h.r1 / h.r2), so a player who'd sit on the bench adds nothing. Before 1 Dec 2026 future rounds just added the
+  // traded players' own points, so bench-for-bench swaps looked like big 3-round gains (Gemini audit).
+  let aheadMemo = { key: "", map: new Map() };
+  function aheadScore(players, state) {
+    const ctx = [state.projSource, state.round, JSON.stringify(state.court.lockedBenchIds || {})].join("|");
+    if (aheadMemo.key !== ctx) aheadMemo = { key: ctx, map: new Map() };
+    const k = players.map((p) => p.id).sort().join(",");
+    let v = aheadMemo.map.get(k);
+    if (v === undefined) {
+      v = 0;
+      [["r1", "gamesNext"], ["r2", "gamesAfter"]].forEach(([r, g]) => {
+        const future = players.map((p) => { const h = horizon(p, state); return { ...p, proj: Math.round(h[r] || 0), games: p[g] ?? p.games }; });
+        v += evaluateSquadMetrics(future, state.court.lockedBenchIds).optScore;
+      });
+      aheadMemo.map.set(k, v);
+    }
+    return v;
+  }
+
   // ---------- looking ahead: the next 3 rounds ----------
   // Points expected this round and the next two (per-game projection x games x injury availability).
   // Shared with the Market's Points mode: horizonOf() in index.html.
@@ -658,12 +710,13 @@
       && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
     const pairs = [];
     const ahead = advisor.horizon === 3;
+    const legal = legalityChecker(squad);
     squad.forEach((o) => {
       if (used.has(o.id)) return;
       if (advisor.focusOut && o.id !== advisor.focusOut && !used.size) return;
       const ho = horizon(o, state);
       pool.forEach((i) => {
-        if (!sharesPosition(i, o) || i.price > bank + o.price) return;
+        if (i.price > bank + o.price || !legal([o], [i])) return;
         if (advisor.focusIn && i.id !== advisor.focusIn && !used.size) return;
         const hi = horizon(i, state);
         const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
@@ -678,7 +731,7 @@
       const dPts = m.optScore - base.optScore;
       const dCash = m.cashGen - base.cashGen;
       const hi = horizon(i, state), ho = horizon(o, state);
-      const dAhead = Math.round((hi.ahead - ho.ahead) * AHEAD_WEIGHT);
+      const dAhead = advisor.horizon === 3 ? Math.round((aheadScore(sim, state) - aheadScore(squad, state)) * AHEAD_WEIGHT) : 0;
       const dCashAhead = Math.round((hi.cashAhead - ho.cashAhead) / 10000) * 10000;
       const dPts3 = dPts + dAhead, dCash3 = dCash + dCashAhead;
       const sd = Math.hypot(sigmaOf(i), sigmaOf(o));
@@ -695,10 +748,11 @@
     const outIds = new Set(trades.map((t) => t.o.id));
     const m = memoMetrics(squad.filter((p) => !outIds.has(p.id)).concat(trades.map((t) => t.i)), state);
     const dPts = m.optScore - base.optScore, dCash = m.cashGen - base.cashGen;
-    let ahead = 0, cashAhead = 0, var2 = 0;
+    const after = squad.filter((p) => !outIds.has(p.id)).concat(trades.map((t) => t.i));
+    const ahead = advisor.horizon === 3 ? (aheadScore(after, state) - aheadScore(squad, state)) * AHEAD_WEIGHT : 0;
+    let cashAhead = 0, var2 = 0;
     trades.forEach(({ o, i }) => {
       const hi = horizon(i, state), ho = horizon(o, state);
-      ahead += (hi.ahead - ho.ahead) * AHEAD_WEIGHT;
       cashAhead += hi.cashAhead - ho.cashAhead;
       var2 += sigmaOf(i) ** 2 + sigmaOf(o) ** 2;
     });
@@ -724,18 +778,24 @@
     const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state);
     // "Find who to sell" on a Hot buy (focusIn): how to afford HIM; "Find replacements" (focusOut): fund from that sale
     const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => S.get(b.id).pts - S.get(a.id).pts).slice(0, 15);
-    const cheap = [...pool].sort((a, b) => val(b) - val(a)).slice(0, 150);
+    // Every candidate downgrade, best first (not just the top 150: in "Most points" mode those are nearly all
+    // mid-pricers and premiums, so the cheap players that free the money were never tried)
+    const cheap = [...pool].sort((a, b) => val(b) - val(a));
+    const legal = legalityChecker(squad);
     const cands = [];
     premiums.forEach((P) => {
       squad.forEach((O) => {
-        if (!sharesPosition(P, O) || (advisor.focusOut && O.id !== advisor.focusOut)) return;
         const gap = P.price - O.price - bank;
         if (gap <= 0 || gap > 12e6) return; // affordable straight up (the normal search has it), or out of reach
         squad.forEach((O2) => {
           if (O2.id === O.id) return;
+          // "Find replacements" for a player: he can be the one sold for the premium OR the one downgraded
+          if (advisor.focusOut && O.id !== advisor.focusOut && O2.id !== advisor.focusOut) return;
           let n = 0;
           for (const C of cheap) {
-            if (C.id === P.id || C.price > O2.price - gap || !sharesPosition(C, O2)) continue;
+            if (C.id === P.id || C.price > O2.price - gap) continue;
+            // legality BEFORE counting, so two unusable picks can't end the search early
+            if (!legal([O, O2], [P, C])) continue;
             cands.push({ trades: [{ o: O, i: P }, { o: O2, i: C }], proxy: proxy(O, P) + proxy(O2, C) });
             if (++n >= 2) break;
           }
@@ -953,6 +1013,23 @@
 
   const confOf = (p) => (p >= 0.75 ? ["strong", "Strong"] : p >= 0.6 ? ["lean", "Lean"] : ["flip", "Coin flip"]);
 
+  // How to make a trade legal on SuperCoach's trade screen when the player coming in doesn't fit the empty slot:
+  // which dual-position players to press S on, in order (court.js planSwings, from your My Squad board).
+  function swingNoteHtml(trades, state) {
+    const S = window.SCHOOPS_SOLVER;
+    if (!S || !S.planSwings || !trades.length) return "";
+    const { escapeHtml } = window.SCHOOPS;
+    const steps = S.planSwings((state.court && state.court.slots) || {}, window.SCHOOPS.getSquadPlayers(), trades);
+    if (!steps) return "";
+    const flipped = trades.length > 1 && steps[0].o.id !== trades[0].o.id;
+    return steps.filter((st) => st.moves.length).map((st) => {
+      const chain = st.moves.map((m, k) => `${k ? "then " : ""}<b>${escapeHtml(m.name)}</b> (${escapeHtml(m.from)} → ${escapeHtml(m.to)})`).join(", ");
+      const opens = st.moves[st.moves.length - 1].from;
+      const tip = `<div class="tip-h">Making room on SuperCoach</div><div class="tip-dim">After trading ${escapeHtml(st.o.name)} out, press S on each player in order: he slides into the empty spot and leaves his own (${escapeHtml(opens)}) for ${escapeHtml(st.i.name)}. Worked out from your My Squad board; if your SuperCoach lineup is set differently, the players to slide may differ.</div>`;
+      return `<div class="ta-swing" data-tip="${escapeHtml(tip)}">${flipped && st === steps[0] ? "Do this trade first. " : ""}For ${escapeHtml(st.i.name)}: press S on ${chain}</div>`;
+    }).join("");
+  }
+
   // Suggestions: a scannable list on computers, cards on phones (same markup, CSS decides)
   function renderSuggestions(state, plan) {
     const { escapeHtml, formatMoney, renderAvatar } = window.SCHOOPS;
@@ -981,7 +1058,7 @@
         </div>`;
       }).join("");
       return `<article class="ta-sug ${allIn ? "inplan" : ""}">
-        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}</div>
+        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}${swingNoteHtml(r.trades, state)}</div>
         ${(() => {
           const three = advisor.horizon === 3;
           const P = three ? r.dPts3 : r.dPts, C = three ? r.dCash3 : r.dCash;
@@ -1166,12 +1243,17 @@
     const q = tlUi.query.trim().toLowerCase();
 
     let list = Object.values(byId).filter((p) => !p.inSquad && !taken.has(p.id));
+    // Who fits: the squad after this plan's OTHER trades, minus this player out (S-button slides allowed)
+    const squadNow = window.SCHOOPS.getSquadPlayers();
+    const others = plan.trades.filter((t, i) => i !== idx && t.outId && t.inId && byId[t.outId] && byId[t.inId]);
+    const legal = legalityChecker(squadNow);
+    const fits = (p) => legal(others.map((t) => byId[t.outId]).concat(out ? [out] : []), others.map((t) => byId[t.inId]).concat([p]));
     if (q) {
       list = list.filter((p) => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q));
       list.sort((a, b) => (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) || b.proj - a.proj);
     } else {
       list = list.filter((p) => !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp && !isOut(p) && p.games > 0);
-      if (out && !tlUi.anyPos) list = list.filter((p) => sharesPosition(p, out));
+      if (out && !tlUi.anyPos) list = list.filter(fits);
       list = list.filter((p) => p.price <= budget);
       list.sort(tlUi.sortIn === "cash" ? (a, b) => b.priceChange - a.priceChange : (a, b) => b.proj - a.proj);
     }
@@ -1314,7 +1396,7 @@
     const applyLabel = tlUi.confirmApply
       ? `Confirm: apply ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}`
       : `Apply to my squad`;
-    const canApply = ev.validCount > 0 && ev.isLegalCap;
+    const canApply = ev.validCount > 0 && ev.isLegalCap && ev.isLegalSlots;
 
     const compareHtml = evals.length > 1 ? (() => {
       const legal = evals.filter((e) => e.validCount && e.isLegalCap);
@@ -1333,7 +1415,7 @@
                   <td><strong style="font-weight:600">${escapeHtml(e.plan.name)}</strong>${!e.isLegalCap ? ` <span class="tl-tag-over">over cap</span>` : ""}</td>
                   <td class="num">${e.validCount}</td>
                   <td class="num">${e.optScore}${e.validCount && e.isLegalCap && e.optScore === bestPts ? `<span class="tl-best">BEST</span>` : ""}</td>
-                  <td class="num ${e.ptsDelta > 0 ? "pos-text" : e.ptsDelta < 0 ? "neg-text" : "muted-text"}">${sign(e.ptsDelta)}${e.ptsDelta}</td>
+                  <td class="num ${e.ptsExp > 0 ? "pos-text" : e.ptsExp < 0 ? "neg-text" : "muted-text"}">${sign(e.ptsExp)}${e.ptsExp}</td>
                   <td class="num">${formatMoney(e.cashGen)}${e.validCount && e.isLegalCap && e.cashGen === bestCash ? `<span class="tl-best">BEST</span>` : ""}</td>
                   <td class="num ${e.isLegalCap ? "" : "neg-text"}">${formatMoney(e.remainingBank)}</td>
                   <td class="num ${e.gamesDelta > 0 ? "pos-text" : e.gamesDelta < 0 ? "neg-text" : "muted-text"}">${sign(e.gamesDelta)}${e.gamesDelta}</td>
@@ -1387,11 +1469,12 @@
               </div>
             </div>
             <div class="ta-score">
-              <div><span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsDelta > 0 ? "pos-text" : ev.ptsDelta < 0 ? "neg-text" : ""}">${ev.validCount ? `${sign(ev.ptsDelta)}${ev.ptsDelta}` : "0"}</span><span class="ta-note">${ev.optScore} total · C ${escapeHtml(ev.captainName)}</span></div>
-              <div><span class="ta-l">Price change</span><span class="ta-big ${ev.cashGenDelta > 0 ? "pos-text" : ev.cashGenDelta < 0 ? "neg-text" : ""}">${ev.validCount ? formatMoney(ev.cashGenDelta) : "$0"}</span><span class="ta-note">squad ${formatMoney(ev.cashGen)} this round</span></div>
+              <div data-tip="${escapeHtml(`<div class="tip-h">Expected gain this round</div><div class="tip-row"><span>Expected (what past advice really delivered)</span><b>${sign(ev.ptsExp)}${ev.ptsExp} pts · ${formatMoney(ev.cashExp)}</b></div><div class="tip-row"><span>If every projection were right</span><b>${sign(ev.ptsDelta)}${ev.ptsDelta} pts · ${formatMoney(ev.cashGenDelta)}</b></div><div class="tip-dim">Same basis as the suggestion cards. Projections run a little high on the trades that look best, so the expected numbers are scaled by what replays of past rounds actually delivered.</div>`)}"><span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsExp > 0 ? "pos-text" : ev.ptsExp < 0 ? "neg-text" : ""}">${ev.validCount ? `${sign(ev.ptsExp)}${ev.ptsExp}` : "0"}</span><span class="ta-note">${ev.optScore} total · C ${escapeHtml(ev.captainName)}</span></div>
+              <div><span class="ta-l">Price change</span><span class="ta-big ${ev.cashExp > 0 ? "pos-text" : ev.cashExp < 0 ? "neg-text" : ""}">${ev.validCount ? formatMoney(ev.cashExp) : "$0"}</span><span class="ta-note">squad ${formatMoney(ev.cashGen)} this round</span></div>
             </div>
             <div class="ta-trades">
               ${plan.trades.map((_, i) => renderTrade(plan, i, squad, state)).join("")}
+              ${ev.validCount && ev.isLegalSlots ? swingNoteHtml(ev.validPairs.map((t) => ({ o: state.computedById[t.outId], i: state.computedById[t.inId] })), state) : ""}
               ${plan.trades.length < MAX_TRADES ? `<button type="button" class="ta-own" id="tlAddTradeBtn">${ICON_PLUS} Add a trade yourself</button>` : ""}
             </div>
             <div class="ta-bankrow">
@@ -1404,6 +1487,7 @@
             </div>
             ${window.SchoopsSeason ? window.SchoopsSeason.bankHistoryHtml() : ""}
             ${!ev.isLegalCap ? `<div class="ta-warn">${bankNote}</div>` : ""}
+            ${ev.validCount && !ev.isLegalSlots ? `<div class="ta-warn"><span class="tl-cap-bad">SuperCoach won't allow this squad: not every player can fill a position slot, even sliding dual-position players. Change a trade.</span></div>` : ""}
             <div class="ta-plan-f">
               <button type="button" class="tl-apply ${tlUi.confirmApply ? "confirm" : ""}" id="tlApplyPlanBtn" ${canApply ? "" : "disabled"}>${applyLabel}</button>
               <div class="ta-sec">
@@ -1418,7 +1502,7 @@
         <!-- Phones: the plan as a tray along the bottom; Review jumps to the full plan -->
         <div class="ta-tray" aria-label="Plan summary">
           <span class="ta-tray-faces">${faces}</span>
-          <span class="ta-tray-txt"><b>${escapeHtml(plan.name)} · ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}</b><span><span class="${ev.ptsDelta >= 0 ? "pos-text" : "neg-text"}">${sign(ev.ptsDelta)}${ev.ptsDelta} pts</span> · ${formatMoney(ev.cashGenDelta)} · bank ${formatMoney(ev.remainingBank).replace("+", "")}</span></span>
+          <span class="ta-tray-txt"><b>${escapeHtml(plan.name)} · ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}</b><span><span class="${ev.ptsExp >= 0 ? "pos-text" : "neg-text"}">${sign(ev.ptsExp)}${ev.ptsExp} pts</span> · ${formatMoney(ev.cashExp)} · bank ${formatMoney(ev.remainingBank).replace("+", "")}</span></span>
           <button type="button" class="ta-tray-btn" data-ta-review>Review</button>
         </div>
       </div>`;

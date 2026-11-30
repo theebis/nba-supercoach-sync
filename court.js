@@ -1137,12 +1137,92 @@
     return { slots: best, captainId, viceCaptainId };
   }
 
+  // ---------- trade legality (SuperCoach's position rule) ----------
+  // A squad is legal when every player can sit in his own slot: 10 starters (2 PG, 2 SG, 1 C, 2 SF, 2 PF, 1 flex) +
+  // a 5-man bench (one per position). On SuperCoach's trade screen the "S" button slides a dual-position player into
+  // the empty slot, so trading a PF/C out for a pure SG works when the squad can be re-arranged (owner checked on the
+  // real trade screen, 1 Dec 2026: Towns out, S on Lendeborg, S on Coward, SG in). So legality = a full matching.
+  function isLegalSquad(players) {
+    return matchPlayersToSlots(players, ALL_SLOTS).matched === players.length;
+  }
+
+  // The S presses that make room for `inP` when `outId` leaves, starting from the board `slots` ({slotKey: id}):
+  // shortest chain of players each sliding into the slot the previous one left, ending in a slot `inP` can fill.
+  // Returns { moves: [{ id, name, from, to }], slot } (moves empty = he fits straight in), or null if there's no way.
+  const slotLabel = (key) => (key.startsWith("B_") ? `bench ${SLOT_BY_KEY[key].label}` : SLOT_BY_KEY[key].label);
+  function swingMoves(slots, squadPlayers, outId, inP) {
+    const byId = {};
+    squadPlayers.forEach((p) => { byId[p.id] = p; });
+    // Start from your board as it is; only players not on it yet are placed (into the empty slots), so the advice
+    // matches your lineup. Only if that's impossible is the whole squad re-arranged.
+    let board = {};
+    ALL_SLOTS.forEach((sl) => { const id = slots && slots[sl.key]; if (id && byId[id] && canFillSlot(byId[id], sl.key) && !Object.values(board).includes(id)) board[sl.key] = id; });
+    const placed = new Set(Object.values(board));
+    const rest = squadPlayers.filter((p) => !placed.has(p.id));
+    if (rest.length) {
+      const fill = matchPlayersToSlots(rest, ALL_SLOTS.filter((sl) => !board[sl.key]));
+      board = fill.matched === rest.length ? { ...board, ...fill.assignment } : matchPlayersToSlots(squadPlayers, ALL_SLOTS).assignment;
+    }
+    const start = ALL_SLOTS.find((sl) => board[sl.key] === outId);
+    if (!start) return null;
+    if (canFillSlot(inP, start.key)) return { moves: [], slot: start.key, board };
+    // Cheapest chain: a slide within the court or within the bench costs 1; moving between bench and court changes
+    // who scores, so it costs 10 (used only when nothing else works)
+    const isBench = (k) => k.startsWith("B_");
+    const dist = { [start.key]: 0 }, prev = { [start.key]: null }, done = new Set();
+    let goal = null;
+    for (;;) {
+      let v = null;
+      Object.keys(dist).forEach((k) => { if (!done.has(k) && (v === null || dist[k] < dist[v])) v = k; });
+      if (v === null) break;
+      done.add(v);
+      if (v !== start.key && canFillSlot(inP, v)) { goal = v; break; }
+      for (const sl of ALL_SLOTS) {
+        const id = board[sl.key];
+        if (!id || id === outId || done.has(sl.key) || !canFillSlot(byId[id], v)) continue;
+        const d = dist[v] + (isBench(sl.key) === isBench(v) ? 1 : 10);
+        if (!(sl.key in dist) || d < dist[sl.key]) { dist[sl.key] = d; prev[sl.key] = { to: v, id }; }
+      }
+    }
+    if (!goal) return null;
+    const moves = [];
+    for (let k = goal; prev[k]; k = prev[k].to) moves.unshift({ id: prev[k].id, name: byId[prev[k].id].name, from: slotLabel(k), to: slotLabel(prev[k].to), fromKey: k, toKey: prev[k].to });
+    return { moves, slot: goal, board };
+  }
+
+  // A whole set of trades, in order: the S presses for each, on the board as the earlier trades leave it.
+  // Tries the trades in the given order, then reversed (a downgrade can free the slot a premium needs).
+  function planSwings(slots, squadPlayers, trades) {
+    const attempt = (order) => {
+      let squad = squadPlayers.slice();
+      let board = slots;
+      const steps = [];
+      for (const t of order) {
+        const r = swingMoves(board, squad, t.o.id, t.i);
+        if (!r) return null;
+        const next = { ...r.board };
+        r.moves.forEach((m) => { next[m.toKey] = m.id; });
+        next[r.slot] = t.i.id;
+        squad = squad.filter((p) => p.id !== t.o.id).concat([t.i]);
+        board = next;
+        steps.push({ o: t.o, i: t.i, moves: r.moves });
+      }
+      return steps;
+    };
+    return attempt(trades) || (trades.length > 1 ? attempt(trades.slice().reverse()) : null);
+  }
+
   window.SCHOOPS_SOLVER = {
     solveWithLocks,
     STARTER_SLOTS,
     BENCH_SLOTS,
+    ALL_SLOTS,
     solveOptimalLineup,
-    evaluateLineup
+    evaluateLineup,
+    matchPlayersToSlots,
+    isLegalSquad,
+    swingMoves,
+    planSwings
   };
 
   function reconcileCourtState(state, squadPlayers) {

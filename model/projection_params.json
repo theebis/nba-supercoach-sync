@@ -50,31 +50,41 @@
       "round": 2,
       "n": 642,
       "ours_mae": 11.29,
-      "sc_mae": 20.0
+      "sc_mae": null,
+      "sc_n": 0,
+      "ours_mae_sc_rows": null
     },
     {
       "round": 3,
       "n": 639,
       "ours_mae": 11.48,
-      "sc_mae": 19.38
+      "sc_mae": null,
+      "sc_n": 0,
+      "ours_mae_sc_rows": null
     },
     {
       "round": 4,
       "n": 638,
       "ours_mae": 10.79,
-      "sc_mae": 19.29
+      "sc_mae": null,
+      "sc_n": 0,
+      "ours_mae_sc_rows": null
     },
     {
       "round": 5,
       "n": 641,
       "ours_mae": 10.98,
-      "sc_mae": 19.1
+      "sc_mae": 15.66,
+      "sc_n": 641,
+      "ours_mae_sc_rows": 11.09
     },
     {
       "round": 6,
       "n": 467,
       "ours_mae": 12.04,
-      "sc_mae": 12.34
+      "sc_mae": 17.5,
+      "sc_n": 466,
+      "ours_mae_sc_rows": 13.5
     }
   ],
   "in_sample_mae": 11.19,
@@ -82,5 +92,6 @@
   "range_coverage_cv": 0.865,
   "range_level": 0.8,
   "ppg_range_coverage_cv": 0.757,
-  "ppg_range_level": 0.8
+  "ppg_range_level": 0.8,
+  "honest_test_note": "1 Dec 2026: SuperCoach compared only on rounds with its real pre-round projection (Rounds 5-6); the earlier sc_mae used a projection re-saved after the round. Params unchanged."
 }

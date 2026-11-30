@@ -2371,7 +2371,7 @@
             <button type="button" class="chip-btn" data-proj-source="schoops">SCHOOPS model</button>
             <button type="button" class="chip-btn" data-proj-source="sc">SuperCoach</button>
           </div>
-          <div class="field-hint">SCHOOPS projects points per game from recent form, price and SuperCoach's projection, then multiplies by the games each player is actually expected to play (injuries, rest). Tested on every finished round, it misses by less than SuperCoach's own projections. Used for projected price changes, the optimiser and the Trade Advisor.</div>
+          <div class="field-hint">SCHOOPS projects points per game from recent form, price and SuperCoach's projection, then multiplies by the games each player is actually expected to play (injuries, rest). Tested on past rounds (fitted without the round being tested), it misses by about 4 points a player less than SuperCoach's own projections. Used for projected price changes, the optimiser and the Trade Advisor.</div>
         </div>
 
         <div class="field-group">
@@ -2613,11 +2613,20 @@
       return `<span class="sc-avatar" style="${style}"><span class="sc-avatar-init">${init}</span></span>`;
     }
 
+    // A round's first and last game day (Sydney), from the saved fixture list when we have it
+    const sydDay = (ms) => new Date(ms + 11 * 3600e3).toISOString().slice(0, 10);
+    function roundFixtureSpan(r) {
+      const t = ((state.fixtures || {})[String(r)] || []).map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x));
+      return t.length ? { start: Math.min(...t), end: Math.max(...t) } : null;
+    }
     function getRoundDateRangeCompact(roundNum) {
       const r = Number(roundNum) || 5;
+      // Weekly Tuesday-Monday rounds, except Round 7: two weeks (Dec 1-14) around the NBA Cup knockouts, so every
+      // later round starts a week later than the plain weekly count
+      const span = roundFixtureSpan(r);
       const anchorStart = new Date(Date.UTC(2026, 10, 17));
-      const start = new Date(anchorStart.getTime() + (r - 5) * 7 * 86400000);
-      const end = new Date(start.getTime() + 6 * 86400000);
+      const start = span ? new Date(`${sydDay(span.start)}T00:00:00Z`) : new Date(anchorStart.getTime() + ((r - 5) + (r >= 8 ? 1 : 0)) * 7 * 86400000);
+      const end = span ? new Date(`${sydDay(span.end)}T00:00:00Z`) : new Date(start.getTime() + (r === 7 ? 13 : 6) * 86400000);
       const sMon = start.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
       const eMon = end.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
       const sDay = start.getUTCDate();
@@ -2894,7 +2903,9 @@
     // his chance of playing (injury return date: out = 0 until he's back, part of a round if he returns mid-round).
     const DAY_MS = 864e5;
     function roundWindow(k) {
-      // Rounds run Tuesday to Monday (Sydney). roundEnd = last day of the live round.
+      // From the fixture list when it has that round; else Tuesday to Monday weeks after the live round's end
+      const span = roundFixtureSpan(Number(state.round) + k);
+      if (span) return { start: Date.parse(`${sydDay(span.start)}T00:00:00+11:00`), end: Date.parse(`${sydDay(span.end)}T23:59:00+11:00`) };
       const end = state.roundEnd ? Date.parse(`${state.roundEnd}T23:59:00+11:00`) : Date.now() + 3 * DAY_MS;
       return { start: end - 7 * DAY_MS + k * 7 * DAY_MS, end: end + k * 7 * DAY_MS };
     }
@@ -2905,6 +2916,10 @@
         const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00+11:00`) : null;
         const w = roundWindow(k);
         if (!ret || Number.isNaN(ret)) return k === 0 ? 0 : 0.5; // out with no date: unknown, assume he misses about half
+        // His team's actual games that round, when the fixture list has them: the share played after his return
+        // (Round 7 has a week with no games, so time alone would mislead)
+        const days = ((state.fixtures || {})[String(Number(state.round) + k)] || []).filter((g) => g.home === p.team || g.away === p.team).map((g) => sydDay(Date.parse(g.t)));
+        if (days.length) return days.filter((d) => d >= p.injuryReturn).length / days.length;
         if (ret > w.end) return 0;
         if (ret > w.start) return Math.max(0, (w.end - ret) / (w.end - w.start));
         return 1;
@@ -4149,11 +4164,13 @@
         if (box.classList.contains("mini")) setMini(false);
       });
       fetch(`model/projection_params.json?cb=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
-        const t = (j && j.honest_test) || [];
+        // Only rounds where SuperCoach's REAL pre-round projection was saved (sc_n): before 1 Dec 2026 this used a
+        // projection SuperCoach re-saved after the round and claimed "7 pts closer"; the honest gap is about 4
+        const t = ((j && j.honest_test) || []).filter((r) => r.sc_n && r.sc_mae != null && r.ours_mae_sc_rows != null);
         if (!t.length) return;
-        const n = t.reduce((s, r) => s + r.n, 0);
-        const ours = t.reduce((s, r) => s + r.ours_mae * r.n, 0) / n;
-        const sc = t.reduce((s, r) => s + r.sc_mae * r.n, 0) / n;
+        const n = t.reduce((s, r) => s + r.sc_n, 0);
+        const ours = t.reduce((s, r) => s + r.ours_mae_sc_rows * r.sc_n, 0) / n;
+        const sc = t.reduce((s, r) => s + r.sc_mae * r.sc_n, 0) / n;
         if (!(ours < sc)) return;
         const first = Math.min(...t.map((r) => r.round)), last = Math.max(...t.map((r) => r.round));
         const brag = document.getElementById("sbAboutBrag");
@@ -4727,8 +4744,8 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=30"></script>
-  <script src="tradelab.js?v=33"></script>
+  <script src="court.js?v=31"></script>
+  <script src="tradelab.js?v=34"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
   <script src="live.js?v=18"></script>

@@ -242,3 +242,30 @@ Owner: "I want this and the screenshot importer to be something you're constantl
   pre-lockout data with injury news) decides.
 - Advisor backlog now: (1) re-learn corrections when Rounds 7-8 are in (look hardest at cash); (2) done; (3) projections:
   games-played misses; (4)-(8) unchanged.
+
+## 1 Dec 2026 (early morning): outside audit (Gemini) follow-up
+- Audit reviewed claim by claim (replies kept outside the repo). Adopted: 3-round bench-points bug, squad legality,
+  funded-deal search, card vs plan numbers. Pushed back: OCR "drops players" (no evidence: 6 real screenshots 15/15),
+  dictionary-off OCR (tested: no change), unknown-return Out players (0 of 71 today), regex reorder (breaks "not expected
+  to play").
+- **Round 7 is two weeks (Dec 1-14), none of the NBA Cup knockout games count** (fixtures confirm). Fixed: round end from
+  the fixture list; Out players get their team's games after the return date (shipped before lockout); round date labels,
+  3-round injury windows (`roundWindow`/`availIn`) from fixtures.
+- **Trade legality = SuperCoach's real rule** (owner tested the S button on the trade screen): a trade is legal when the
+  whole squad can fill every slot, sliding dual-position players (`isLegalSquad`, `swingMoves`, `planSwings` in court.js).
+  Cards and the plan say which players to press S on, in order, from the My Squad board (slides that keep starters on the
+  court preferred). Replaces "must share a position".
+- **3-round advice scores future rounds with the real lineup** (best 9 + captain on projected Round +1/+2), so bench
+  swaps no longer count as gains. Funded deals search every downgrade (not the top 150), legality checked before counting.
+- **Replay A/B, same 30 squads/round, Rounds 2-6** (`advisor_backtest.mjs` now also scores 3 full rounds where final):
+  default advice +11.9 -> +27.0 pts on round 1, helped 57% -> 67%; over 3 rounds (R2-4) +56.7 -> +88.0. Best pair
+  +41.9 -> +60.3 (3 rounds +144 -> +179). "Points this round" +21.4 -> +32.5 (from the legality rule alone). 3-round cash
+  a little lower (pair $2.87M -> $2.41M).
+- **Honesty corrections re-learned on the new advisor (all 5 rounds):** points x0.89 (was 0.60), cash x0.80 (was 0.42),
+  temperature 1.35 (was 1.9). The cards and "Your plan" now show the same expected numbers (raw projection in the hover).
+- Sidebar claim corrected: "4 pts closer than SuperCoach" (was 7, from the leaked comparison).
+- **Pricing finding (to build):** SuperCoach doesn't move a price until the player has 3 games this season (68/68
+  unchanged at 1-2 games, 12/12 changed at 3+). pricing.js doesn't know this yet.
+- ESPN injury report every 15-30 min through the tip-off window (owner's request).
+- Next: injury notes about games already played (22 of 24 day-to-day notes), riskCost this-round-only + symmetric,
+  pricing 3-game rule, "averages X-Y a game this round" wording, simChance antithetic draws + re-clip, bank precision.

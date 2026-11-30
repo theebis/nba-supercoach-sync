@@ -91,6 +91,22 @@ actual.players.forEach((p) => {
     cash: (p.price_after !== undefined && p.price_after !== null) ? Number(p.price_after) - Number(p.price) : (Number(p.actual_price_change) || 0) };
 });
 
+// The next two rounds' real results, when both are final: 3-round advice is then judged over all 3 rounds.
+// Later rounds use the hindsight-best lineup (best 9 + captain on real scores) for BOTH squads, so neither side is
+// favoured; the first round uses the lineup you'd have picked from projections.
+const later = [];
+for (const r of [round + 1, round + 2]) {
+  const f = resolve(ROOT, "history", `round_${r}.json`);
+  if (!existsSync(f) || r >= Number(live.round)) break;
+  const m = {};
+  JSON.parse(readFileSync(f, "utf8")).players.forEach((p) => {
+    m[String(p.id)] = { pts: Number(p.actual_points) || 0,
+      cash: (p.price_after !== undefined && p.price_after !== null) ? Number(p.price_after) - Number(p.price) : (Number(p.actual_price_change) || 0) };
+  });
+  later.push(m);
+}
+const has3 = later.length === 2;
+
 const server = await startServer(PORT);
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 let out;
@@ -107,7 +123,7 @@ try {
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#tableBody tr", { timeout: 30000, state: "attached" });
 
-  out = await page.evaluate(async ({ act, SQUADS, round }) => {
+  out = await page.evaluate(async ({ act, SQUADS, round, later }) => {
     const S = window.SCHOOPS, st = S.getState(), solver = window.SCHOOPS_SOLVER;
     // Deterministic random numbers, so reruns give the same squads
     let seed = 1234 + round;
@@ -137,6 +153,13 @@ try {
       return solver.evaluateLineup(sol.slots, byActual, sol.captainId, sol.viceCaptainId).totalProj;
     };
     const cashOf = (t) => (act[t.inId] || { cash: 0 }).cash - (act[t.outId] || { cash: 0 }).cash;
+    const hindsight = (ids, m) => {
+      const ps = ids.map((id) => st.computedById[id]).filter(Boolean).map((p) => ({ ...p, proj: (m[p.id] || { pts: 0 }).pts }));
+      const sol = solver.solveOptimalLineup(ps, {});
+      const byId = {}; ps.forEach((p) => { byId[p.id] = p; });
+      return solver.evaluateLineup(sol.slots, byId, sol.captainId, sol.viceCaptainId).totalProj;
+    };
+    const laterBase = (ids) => later.map((m) => hindsight(ids, m));
 
     const variants = [
       { key: "default", label: "Default advice (balanced, 3 rounds)", n: 1, goal: "balanced", horizon: 3 },
@@ -151,6 +174,7 @@ try {
       st.tradeLab.bankM = 0.3;
       S.render();
       const base = teamScore(ids);
+      const base3 = laterBase(ids);
       for (const v of variants) {
         const res = await window.SchoopsAdvisor.run(v);
         res.slice(0, 3).forEach((r, rank) => {
@@ -161,12 +185,16 @@ try {
             // chance it helps THIS round (what one round's result can judge; 3-round chances need 3 rounds)
             p1: typeof r.p1Raw === "number" ? r.p1Raw : typeof r.p1 === "number" ? r.p1 : (v.horizon === 1 ? r.pBetter : null),
             gotPts: teamScore(after) - base, gotCash: r.trades.reduce((t, x) => t + cashOf(x), 0),
-            inPlayed: r.trades.every((t) => (act[t.inId] || { games: 0 }).games > 0) });
+            inPlayed: r.trades.every((t) => (act[t.inId] || { games: 0 }).games > 0),
+            ...(later.length === 2 ? {
+              got3Pts: teamScore(after) - base + laterBase(after).reduce((t, x, k) => t + x - base3[k], 0),
+              got3Cash: r.trades.reduce((t, x) => t + cashOf(x) + later.reduce((u, m) => u + (m[x.inId] || { cash: 0 }).cash - (m[x.outId] || { cash: 0 }).cash, 0), 0)
+            } : {}) });
         });
       }
     }
     return { rows, variants };
-  }, { act, SQUADS, round });
+  }, { act, SQUADS, round, later });
 } finally {
   await browser.close();
   server.close();
@@ -190,7 +218,9 @@ for (const v of out.variants) {
     avgPredPtsRaw: mean(top.map((r) => r.predPts)),
     avgGotCash: mean(top.map((r) => r.gotCash)), avgPredCash: mean(top.map((r) => (typeof r.predCashShown === "number" ? r.predCashShown : r.predCash))), avgPredCashRaw: mean(top.map((r) => r.predCash)),
     avgChance: p.length ? mean(p) : null,
-    inDnp: top.filter((r) => !r.inPlayed).length
+    inDnp: top.filter((r) => !r.inPlayed).length,
+    ...(has3 ? { helped3: top.filter((r) => r.got3Pts > 0).length / top.length, avgGot3Pts: mean(top.map((r) => r.got3Pts)),
+      avgPred3Pts: mean(top.map((r) => r.predPts3)), avgGot3Cash: mean(top.map((r) => r.got3Cash)) } : {})
   };
 }
 // Calibration of "chance it helps" (default advice, top 3 suggestions)
@@ -206,13 +236,13 @@ const best = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sor
 // Final once the round is over and the real price changes are in
 const final = !provisional && actual.players.filter((p) => p.price_after !== undefined && p.price_after !== null).length > actual.players.length / 2;
 const result = { round, provisional, final, reconstructed, projection, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
-  note: "3-round advice is judged on its first round only here; later rounds are added as they finish." };
+  note: has3 ? "got3Pts/got3Cash: all 3 rounds (later rounds with the hindsight-best lineup for both squads)." : "3-round advice is judged on its first round only here; later rounds are added as they finish." };
 const outDir = process.env.SCHOOPS_ADVISOR_OUT || resolve(ROOT, ".private");
 mkdirSync(outDir, { recursive: true });
 const file = resolve(outDir, `advisor_backtest_r${round}.json`);
 writeFileSync(file, JSON.stringify(result, null, 1));
 for (const [k, s] of Object.entries(summary)) {
-  console.log(`${s.label}: helped ${(s.helped * 100).toFixed(0)}% · avg ${s.avgGotPts >= 0 ? "+" : ""}${s.avgGotPts.toFixed(1)} pts (predicted ${s.avgPredPts >= 0 ? "+" : ""}${s.avgPredPts.toFixed(1)}) · cash ${(s.avgGotCash / 1000).toFixed(0)}K (predicted ${(s.avgPredCash / 1000).toFixed(0)}K)${s.avgChance !== null ? ` · said ${(s.avgChance * 100).toFixed(0)}% chance` : ""}`);
+  console.log(`${s.label}: helped ${(s.helped * 100).toFixed(0)}% · avg ${s.avgGotPts >= 0 ? "+" : ""}${s.avgGotPts.toFixed(1)} pts (predicted ${s.avgPredPts >= 0 ? "+" : ""}${s.avgPredPts.toFixed(1)}) · cash ${(s.avgGotCash / 1000).toFixed(0)}K (predicted ${(s.avgPredCash / 1000).toFixed(0)}K)${s.avgChance !== null ? ` · said ${(s.avgChance * 100).toFixed(0)}% chance` : ""}${s.avgGot3Pts !== undefined ? ` · over 3 rounds ${s.avgGot3Pts >= 0 ? "+" : ""}${s.avgGot3Pts.toFixed(1)} pts, helped ${(s.helped3 * 100).toFixed(0)}%, cash ${(s.avgGot3Cash / 1000).toFixed(0)}K` : ""}`);
 }
 console.log(`Projections used: ${projection}`);
 console.log(`Calibration: ${cal.map((c) => `${c.band}: ${c.n ? `${(c.helped * 100).toFixed(0)}% helped (${c.n})` : "—"}`).join(" · ")}`);

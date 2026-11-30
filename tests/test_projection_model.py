@@ -42,8 +42,11 @@ def test_saved_model_beats_supercoach_in_honest_test():
     import json
     with open(pm.PARAMS_FILE, encoding="utf-8") as f:
         info = json.load(f)
-    for c in info["honest_test"]:
-        assert c["ours_mae"] < c["sc_mae"], c
+    # Only rounds where SuperCoach's real pre-round projection was saved can be compared (Round 5 on)
+    compared = [c for c in info["honest_test"] if c.get("sc_mae") is not None]
+    assert compared
+    for c in compared:
+        assert c.get("ours_mae_sc_rows", c["ours_mae"]) < c["sc_mae"], c
 
 
 def test_supercoach_projection_only_used_when_saved_before_the_round():
