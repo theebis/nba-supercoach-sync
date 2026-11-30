@@ -11,7 +11,8 @@ const PORT = 8798;
 const BASE = process.env.SCHOOPS_URL || `http://localhost:${PORT}/`;
 const UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0";
 const UA_PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
-const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/];
+// Missing player photos (new signings) fall back to initials, so they aren't errors
+const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/, /headshots\//];
 const SQUAD = ["Brayden Burries", "Devin Booker", "Cedric Coward", "Darryn Peterson", "Nikola Jokic", "Franz Wagner", "Yaxel Lendeborg",
   "Victor Wembanyama", "Karl-Anthony Towns", "Taylor Hendricks", "Darius Acuff Jr.", "Tyrese Proctor", "Mo Bamba", "Sidy Cissoko", "Cameron Boozer"];
 
@@ -39,7 +40,7 @@ async function suite(label, ctxOpts) {
   const page = await (await browser.newContext(ctxOpts)).newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()))) errors.push(m.text()); });
+  page.on("console", (m) => { const where = (m.location() || {}).url || ""; if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()) || re.test(where))) errors.push(m.text()); });
   await page.goto(BASE);
   await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
   const isPhone = (ctxOpts.viewport.width < 760);

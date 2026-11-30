@@ -21,7 +21,8 @@ const HAR_DIR = resolve(OUT, "har");
 const EXTERNAL = /^https:\/\/(?!localhost)[^/]*(espn|espncdn|jsdelivr|googleapis|gstatic|nba)\.(com|net)\//;
 
 // Third-party noise that can't work from localhost (Cloudflare analytics beacon on GitHub Pages)
-const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/];
+// Player photos ESPN/NBA don't have (new signings) fall back to initials on the page, so a missing headshot isn't an error
+const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /headshots\//];
 const ignored = (text) => IGNORE.some((re) => re.test(text));
 
 const VIEWPORTS = {
