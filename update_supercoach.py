@@ -812,11 +812,17 @@ def attach_projections(live_data, target_round):
         return
     hist = pm.load_history()
     params = pm.maybe_refit(hist, target_round)
-    # Rounds run Tuesday to Monday (Sydney time): an injury return date after this Monday means out all round
-    now_syd = datetime.now(timezone.utc) + timedelta(hours=11)
-    round_end = (now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)).strftime("%Y-%m-%d")
+    # Round end + each team's game dates come from the round's fixture list (Sydney dates). Rounds are usually
+    # Tuesday to Monday, but not always: Round 7 runs Dec 1-14 around the NBA Cup knockouts (Dec 5-12, none of
+    # which count). Fallback without fixtures: the coming Monday.
+    game_days = round_game_days(live_data, target_round)
+    if game_days:
+        round_end = max(d for days in game_days.values() for d in days)
+    else:
+        now_syd = datetime.now(timezone.utc) + timedelta(hours=11)
+        round_end = (now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)).strftime("%Y-%m-%d")
     for p in live_data["players"]:
-        p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end))
+        p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team"))))
     # rangeLevel: how much of real outcomes the likely range covers (0.8 = middle 80%), so the site sizes spreads right
     try:
         with open(pm.PARAMS_FILE, encoding="utf-8") as f:
@@ -831,6 +837,22 @@ def attach_projections(live_data, target_round):
 
 LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games": "exp_games", "exp_ppg": "exp_ppg",
                "ppg_lo": "ppg_lo", "ppg_hi": "ppg_hi", "sc_proj": "proj", "injury": "injury_status"}
+
+
+def round_game_days(live_data, round_num):
+    """{team: sorted Sydney dates (YYYY-MM-DD) of its games this round}, from the saved fixtures."""
+    days = {}
+    for g in (live_data.get("fixtures") or {}).get(str(round_num), []) or []:
+        try:
+            t = datetime.fromisoformat(str(g["t"]).replace("Z", "+00:00"))
+            t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        d = (t.astimezone(timezone.utc) + timedelta(hours=11)).strftime("%Y-%m-%d")
+        for team in (g.get("home"), g.get("away")):
+            if team:
+                days.setdefault(team, []).append(d)
+    return {k: sorted(v) for k, v in days.items()}
 
 
 def first_tips(live_data, round_num):

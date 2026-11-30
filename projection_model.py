@@ -50,7 +50,7 @@ def features(pid, rnd, hist):
     }
 
 
-def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None):
+def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None, game_days=None):
     """Returns (projection, expected_games, expected_ppg). `past` = [(points, games_played, games_scheduled), ...] oldest first."""
     if games_sched <= 0:
         return 0.0, 0.0, 0.0
@@ -85,7 +85,14 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
 
     status = str(injury_status or "").lower()
     if status.startswith("out"):
-        exp_games = 0.0 if (not injury_return or not round_end or injury_return > round_end) else max(0.0, exp_games - 1.5)
+        if injury_return and game_days:
+            # His team's games on or after his expected return (ESPN's date; a game on that date counts). "Out" means
+            # out for his next game, so the round's first game never counts, even when the return date has passed
+            # (Cade Cunningham, 1 Dec: still Out with a 30 Nov date)
+            left = sum(1 for d in game_days[1:] if d >= injury_return)
+            exp_games = min(exp_games, left * min(1.0, avail))
+        else:
+            exp_games = 0.0 if (not injury_return or not round_end or injury_return > round_end) else max(0.0, exp_games - 1.5)
     elif "day" in status:
         exp_games = max(0.0, exp_games - 1.0)
     return ppg * exp_games, exp_games, ppg
@@ -207,11 +214,12 @@ def load_params():
         return DEFAULT_PARAMS
 
 
-def project_player(params, live_player, pid, live_round, hist, round_end=None):
-    """Projection for the live round, as dict fields to add to the player."""
+def project_player(params, live_player, pid, live_round, hist, round_end=None, game_days=None):
+    """Projection for the live round, as dict fields to add to the player. game_days = his team's game dates this
+    round (Sydney, YYYY-MM-DD), used to count the games left after an injury return date."""
     f = features(pid, live_round, hist)
     proj, eg, ppg = project(params, live_player["price"], live_player.get("proj", 0), live_player.get("games", 0), f["past"],
-                            live_player.get("injury_status"), live_player.get("injury_return"), round_end)
+                            live_player.get("injury_status"), live_player.get("injury_return"), round_end, game_days)
     lo_r, hi_r = 0.62, 1.30
     for b_lo, q25, q75 in params.get("range_q", DEFAULT_PARAMS["range_q"]):
         if proj >= b_lo:

@@ -75,7 +75,9 @@ if (!pre) { console.error(`No data saved before Round ${round} locked`); process
 // (form from earlier rounds only), so the replay tests today's advisor, as you'd use it now.
 let projection = "SCHOOPS model (as saved before lockout)";
 if (!pre.players.some((p) => p.proj_v2 !== undefined && p.proj_v2 !== null)) {
-  const endSyd = new Date(lockMs + 6 * 864e5 + 11 * 3600e3).toISOString().slice(0, 10);
+  // Round end = its last fixture (Sydney date); Round 7 runs two weeks around the NBA Cup break
+  const lastTip = Math.max(...(((pre.fixtures || actual.fixtures || {})[String(round)] || []).map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x))));
+  const endSyd = new Date((Number.isFinite(lastTip) ? lastTip : lockMs + 6 * 864e5) + 11 * 3600e3).toISOString().slice(0, 10);
   const args = [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd].concat(reconstructed ? ["--sc-pre-only"] : []);
   pre = JSON.parse(execFileSync("python3", args,
     { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));

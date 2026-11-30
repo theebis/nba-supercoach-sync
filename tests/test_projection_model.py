@@ -68,3 +68,19 @@ def test_supercoach_game_scaling_defaults_to_per_game():
     flat = pm.project(dict(P, sc_alpha=0.0), 10_000_000, 90, 2, past)
     assert old == same
     assert flat[2] < old[2]  # a 90-point SuperCoach projection is 30 a game, not 45, when it's a ~3-game number
+
+
+def test_out_player_gets_the_games_after_his_return_date():
+    # Round 7 runs Dec 1-14 (NBA Cup break Dec 5-12): back on Dec 7 = plays the Dec 13 and 14 games
+    days = ["2026-12-02", "2026-12-04", "2026-12-13", "2026-12-14"]
+    past = [(120, 3, 3), (130, 3, 3)]
+    back = pm.project(P, 20_000_000, 100, 4, past, "Out", "2026-12-07", "2026-12-14", days)
+    gone = pm.project(P, 20_000_000, 100, 4, past, "Out", "2026-12-20", "2026-12-14", days)
+    assert gone[0] == 0
+    assert 1.5 < back[1] <= 2.0
+
+
+def test_out_player_misses_his_next_game_even_if_the_return_date_passed():
+    days = ["2026-12-02", "2026-12-04", "2026-12-13"]
+    stale = pm.project(P, 20_000_000, 100, 3, [(120, 3, 3)], "Out", "2026-11-30", "2026-12-14", days)
+    assert stale[1] <= 2.0
