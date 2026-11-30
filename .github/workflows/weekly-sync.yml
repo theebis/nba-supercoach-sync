@@ -6,8 +6,12 @@ on:
     # SuperCoach releases next-round prices Monday afternoon AEDT; the scraper switches round as soon as they exist.
     - cron: '0 4-12 * * 1'
     - cron: '0 15 * * 1'
-    # 8 refreshes a day for injuries and projections, bunched before NBA tip-offs (~11 AM-2:30 PM AEDT).
-    # Times below are UTC; AEDT = UTC+11 (AEST = UTC+10 from April, so they run an hour earlier locally).
+    # SuperCoach itself is read only twice a day, after that day's NBA games are final (so Live snaps to
+    # SuperCoach's official scores the same evening), plus the Monday rollover hours above:
+    - cron: '30 7 * * *'    #  6:30 PM AEDT (3.5 h+ after most tip-offs)
+    - cron: '30 11 * * *'   # 10:30 PM AEDT (late games, corrections)
+    # The rest are ESPN-only refreshes (injuries + projections), bunched before tip-offs (~11 AM-2:30 PM AEDT),
+    # and never contact SuperCoach. Times are UTC; AEDT = UTC+11 (AEST = UTC+10 from April).
     - cron: '0 19 * * *'    #  6:00 AM AEDT
     - cron: '0 21 * * *'    #  8:00 AM AEDT
     - cron: '30 22 * * *'   #  9:30 AM AEDT
@@ -17,6 +21,11 @@ on:
     - cron: '30 3 * * *'    #  2:30 PM AEDT
     - cron: '0 9 * * *'     #  8:00 PM AEDT
   workflow_dispatch: # Allows you to manually click "Run workflow" to test
+    inputs:
+      espn_only:
+        description: ESPN-only refresh (don't contact SuperCoach)
+        type: boolean
+        default: false
   # Refresh the data straight away whenever the scraper itself changes on main
   push:
     branches:
@@ -51,10 +60,19 @@ jobs:
       - name: Install Dependencies
         run: pip install curl_cffi
 
+      - name: Choose the sync type (SuperCoach twice a day + Monday rollover; ESPN-only otherwise)
+        id: mode
+        run: |
+          if [ "${{ inputs.espn_only }}" = "true" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (manual)"; exit 0; fi
+          case "${{ github.event.schedule }}" in
+            "30 7 * * *"|"30 11 * * *"|"0 4-12 * * 1"|"0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
+            *) echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (SuperCoach not contacted)";;
+          esac
+
       - name: Run SuperCoach Scraper
         env:
           SC_BEARER_TOKEN: ${{ secrets.SC_BEARER_TOKEN }}
-        run: python update_supercoach.py
+        run: python update_supercoach.py ${{ steps.mode.outputs.args }}
 
       - name: Check data before publishing (blocks the commit if anything looks wrong)
         run: python scripts/check_data.py

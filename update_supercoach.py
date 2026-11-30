@@ -879,7 +879,55 @@ def attach_locks(live_data, existing_data, round_num, now=None):
     print(f"Locked pre-game projections: {locked} players whose first game of Round {round_num} has started.")
 
 
+def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
+    """ESPN-only refresh (no SuperCoach request): new injury report -> injury fields, SCHOOPS projections and
+    pre-game locks recomputed from the saved data. lastUpdated moves; scUpdated (when SuperCoach was last read,
+    which decides when live scores snap to SuperCoach's official totals) does NOT."""
+    import copy
+    existing = copy.deepcopy(data)
+    now = now or datetime.now(timezone.utc)
+    matched = 0
+    for p in data.get("players", []):
+        name = p.get("name", "")
+        inj = (injury_map or {}).get(normalize_name_key(name)) or (compact_injury_map or {}).get(normalize_compact_key(name))
+        if inj:
+            matched += 1
+        p["injury"] = short_injury_label(inj)
+        p["injury_status"] = (inj or {}).get("status") or (p["injury"] and "Injured") or None
+        p["injury_detail"] = (inj or {}).get("detail")
+        p["injury_return"] = (inj or {}).get("return_date")
+    data["scUpdated"] = existing.get("scUpdated") or existing.get("lastUpdated")
+    data["lastUpdated"] = now.isoformat()
+    data["injurySource"] = "ESPN" if injury_map else data.get("injurySource")
+    rnd = int(data.get("round") or 0)
+    attach_projections(data, rnd)
+    attach_locks(data, existing, rnd, now=now)
+    print(f"ESPN-only refresh for Round {rnd}: {matched} injury reports matched; SuperCoach not contacted.")
+    return data
+
+
+def main_espn_only():
+    if not os.path.exists(DATA_FILE):
+        print("ERROR: no saved data to refresh; run a full sync first.")
+        sys.exit(1)
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    injury_map, compact_injury_map = fetch_injury_map()
+    if not injury_map:
+        print("ESPN injury report unavailable; leaving data untouched.")
+        return
+    refresh_from_espn(data, injury_map, compact_injury_map)
+    rnd = int(data.get("round") or 0)
+    with open(os.path.join(HISTORY_DIR, f"round_{rnd}.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
 def main():
+    if "--espn-only" in sys.argv:
+        main_espn_only()
+        return
     if os.path.exists(DATA_FILE):
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             existing_data = json.load(f)
@@ -1001,6 +1049,9 @@ def main():
     available_rounds.sort()
 
     live_data["availableRounds"] = available_rounds
+    # When SuperCoach itself was last read (ESPN-only refreshes keep this): Live trusts SuperCoach's round
+    # totals as official only if this is 3.5 h+ after a player's last tip-off
+    live_data["scUpdated"] = live_data.get("lastUpdated")
     attach_trends(live_data, available_rounds, target_round)
     attach_snapshot_trends(available_rounds, target_round)
     attach_projections(live_data, target_round)

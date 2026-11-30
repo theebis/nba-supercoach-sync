@@ -52,7 +52,7 @@ Standing brief from the owner: [docs/BRIEF.md](docs/BRIEF.md). Read it. Roadmap/
 
 ## Deploying
 - The live site is GitHub Pages from `main` (https://theebis.github.io/nba-supercoach-sync/). Pushing to `main` = live within ~1 minute. Ask the owner first.
-- Data is refreshed by `.github/workflows/weekly-sync.yml` (daily 22:00 UTC, Mon 08:00 + 15:00 UTC, and on any push that changes the scraper). It runs `scripts/check_data.py` and won't commit failing data.
+- Data is refreshed by `.github/workflows/weekly-sync.yml`. **SuperCoach is read only at 6:30 PM + 10:30 PM AEDT (after games are final) and hourly during the Monday rollover**; the other scheduled syncs run `update_supercoach.py --espn-only` (injuries + projections + locks from the saved data, no SuperCoach request). `scUpdated` = when SuperCoach was last read (Live's "official score" rule uses it); `lastUpdated` = last save of any kind. Manual runs: "Run workflow" (tick ESPN-only to skip SuperCoach). It runs `scripts/check_data.py` and won't commit failing data.
 - `checks.yml` runs tests + data check on every push. Check Actions after pushing: `https://api.github.com/repos/theebis/nba-supercoach-sync/actions/runs`.
 - After going live, check the live site; if broken, `git revert` + push first, then fix.
 - Bump the `?v=N` query on `<script src>` tags in index.html when changing a JS file so browsers don't use a cached copy.

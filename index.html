@@ -3089,6 +3089,7 @@
       state.isHistorical = (state.round < state.liveRound);
 
       state.lastUpdated = data.lastUpdated || data.last_updated || data.timestamp || null;
+      state.scUpdated = data.scUpdated || null;
       const ts = formatFeedTimestamp(state.lastUpdated);
       setSyncStatus(
         "",
@@ -4729,7 +4730,7 @@
   <script src="tradelab.js?v=23"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
-  <script src="live.js?v=16"></script>
+  <script src="live.js?v=17"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=3"></script>
   <script src="importer.js?v=4"></script>

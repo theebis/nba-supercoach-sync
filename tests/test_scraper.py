@@ -88,3 +88,29 @@ def test_data_check_blocks_going_backwards():
     cd.errors.clear()
     cd.check_not_backwards({"round": 7, "availableRounds": [1, 2, 3, 4, 5, 6, 7]}, {"round": 6, "availableRounds": [1, 2, 3, 4, 5, 6]})
     assert cd.errors == []
+
+
+def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores():
+    """ESPN-only syncs (between the twice-daily SuperCoach reads) update injuries + projections but must not
+    touch SuperCoach's numbers or scUpdated: Live uses scUpdated to decide when SuperCoach's totals are final."""
+    import copy
+    import json
+    from datetime import datetime, timezone
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "supercoach_data.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    before = copy.deepcopy(data)
+    p0 = data["players"][0]
+    key = sc.normalize_name_key(p0["name"])
+    inj = {key: {"status": "Out", "detail": "Ankle", "return_date": "2026-12-20"}}
+    now = datetime(2026, 11, 30, 3, 0, tzinfo=timezone.utc)
+    sc.refresh_from_espn(data, inj, {}, now=now)
+    assert data["scUpdated"] == (before.get("scUpdated") or before["lastUpdated"])
+    assert data["lastUpdated"] == now.isoformat()
+    assert data["players"][0]["injury_status"] == "Out" and data["players"][0]["injury_return"] == "2026-12-20"
+    # Everything SuperCoach provides is untouched
+    for a, b in zip(before["players"], data["players"]):
+        for k in ("price", "actual_points", "games_played", "proj", "owned", "price_after"):
+            assert a.get(k) == b.get(k), (a["name"], k)
+    # Players not on the report are cleared (the report is the whole truth)
+    others = [p for p in data["players"][1:] if p.get("injury_status")]
+    assert not others
