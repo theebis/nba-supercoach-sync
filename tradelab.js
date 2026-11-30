@@ -274,6 +274,8 @@
       .ta-v { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
       .ta-v.sm { font-size: 13.5px; }
       .ta-conf { font-size: 11px; font-weight: 600; white-space: nowrap; }
+      .ta-hold { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 196, 0, 0.08); border: 1px solid rgba(255, 196, 0, 0.28); color: #e8c25a; font-size: 12.5px; line-height: 1.5; }
+      .ta-hold b { color: #f5d77e; }
       .ta-conf.strong { color: var(--pos-bright); } .ta-conf.lean { color: #e8c25a; } .ta-conf.flip { color: var(--text-tertiary); }
       .ta-meter { width: 100%; max-width: 120px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
       .ta-meter i { display: block; height: 100%; border-radius: 2px; transform-origin: left; background: var(--text-tertiary); }
@@ -526,6 +528,57 @@
     const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
     return z > 0 ? 1 - p : p;
   }
+  // Honest "chance it helps" (this round): simulate the whole team many times. Each player's round score is drawn
+  // from his likely range; both lineups are set from projections (as you would set them), then the real rule is
+  // applied to the drawn scores: best 9 of 10 starters + captain x2. Players you keep get the same draw on both
+  // sides, so only the trade makes the difference. (The old version only counted the two traded players' ranges,
+  // so it ignored lineup and captain swings and came out overconfident: said 89%, helped 67% in Round 6.)
+  function lineupOf(players, state) {
+    const solver = window.SCHOOPS_SOLVER;
+    const sol = solver && solver.solveOptimalLineup(players, (state.court && state.court.lockedBenchIds) || {});
+    if (!sol) return null;
+    return { starters: solver.STARTER_SLOTS.map((x) => sol.slots[x.key]).filter(Boolean), cap: sol.captainId };
+  }
+  function teamScore(lu, draw) {
+    const v = lu.starters.map((id) => draw[id] || 0);
+    const nonCap = lu.starters.filter((id) => id !== lu.cap).map((id) => draw[id] || 0);
+    const drop = lu.starters.length === 10 && nonCap.length ? Math.min(...nonCap) : 0;
+    return v.reduce((t, x) => t + x, 0) - drop + (draw[lu.cap] || 0);
+  }
+  function simChance(before, after, state, n = 400) {
+    const A = lineupOf(before, state), B = lineupOf(after, state);
+    if (!A || !B) return null;
+    const ps = new Map();
+    before.concat(after).forEach((p) => ps.set(p.id, p));
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(2 * Math.PI * rnd());
+    let wins = 0, sum = 0, sq = 0;
+    for (let k = 0; k < n; k++) {
+      const draw = {};
+      ps.forEach((p, id) => { const m = p.proj || 0; draw[id] = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * gauss()); });
+      const d = teamScore(B, draw) - teamScore(A, draw);
+      sum += d; sq += d * d;
+      wins += d > 0 ? 1 : d === 0 ? 0.5 : 0;
+    }
+    const mean = sum / n;
+    return { p: wins / n, mean, sd: Math.sqrt(Math.max(0, sq / n - mean * mean)) };
+  }
+
+  // Honesty corrections learned from replays of past advice (scripts/fit_advisor.py -> model/advisor_params.json):
+  // shrink = how much of the predicted points past advice really delivered; temperature widens "chance it helps"
+  let honesty = { shrink: 1, temperature: 1 };
+  fetch(`model/advisor_params.json?cb=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (j && j.shrink > 0 && j.temperature > 0) { honesty = j; advisor.key = ""; if (window.SCHOOPS) window.SCHOOPS.render(); }
+  }).catch(() => {});
+  function normInv(p) {
+    let lo = -8, hi = 8;
+    const q = Math.min(Math.max(p, 1e-6), 1 - 1e-6);
+    for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (normCdf(mid) < q) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  const honestChance = (p) => normCdf(normInv(p) / (honesty.temperature || 1));
+
   const goalValue = (dPts, dCash) => (advisor.goal === "points" ? dPts : advisor.goal === "cash" ? dCash / CASH_PER_POINT : dPts + dCash / CASH_PER_POINT);
 
   // Same squad, same answer: the advisor scores many overlapping squads, so remember each one
@@ -625,7 +678,23 @@
       results.sort((a, b) => b.value - a.value);
       results = results.slice(0, 8);
     }
-    results.forEach((r) => { r.pBetter = advisor.horizon === 3 ? normCdf(r.dPts3 / r.sd3) : normCdf(r.dPts / r.sd); });
+    results.forEach((r) => {
+      const after = squad.filter((p) => !r.trades.some((t) => t.o.id === p.id)).concat(r.trades.map((t) => t.i));
+      const sim = simChance(squad, after, state);
+      r.p1 = sim ? sim.p : normCdf(r.dPts / r.sd);          // this round
+      r.sdTeam = sim ? Math.max(1, sim.sd) : r.sd;
+      if (advisor.horizon === 3) {
+        // the next two rounds: the traded players' own ranges, a little wider (lineups and news can change)
+        const ahead = r.dPts3 - r.dPts;
+        r.pBetter = normCdf(((sim ? sim.mean : r.dPts) + ahead) / Math.hypot(r.sdTeam, r.sd * 1.6));
+      } else r.pBetter = r.p1;
+      // Apply what replays of past advice taught us (raw numbers kept for the tooltip)
+      r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3;
+      r.p1 = honestChance(r.p1);
+      r.pBetter = honestChance(r.pBetter);
+      r.dPts = Math.round(r.dPts * honesty.shrink);
+      r.dPts3 = Math.round(r.dPts3 * honesty.shrink);
+    });
     return results;
   }
 
@@ -642,7 +711,9 @@
         const res = await runAdvisor(state, squad);
         return res.map((r) => ({
           trades: r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id, out: o.name, in: i.name })),
-          dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter
+          dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter, p1: r.p1,
+          // before the honesty corrections (what scripts/fit_advisor.py learns from)
+          dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw
         }));
       } finally {
         Object.assign(advisor, saved);
@@ -740,10 +811,13 @@
     const inPlan = (o, i) => plan.trades.some((t) => t.outId === o.id && t.inId === i.id);
     if (!advisor.results) return `<div class="ta-empty">Checking every trade for your squad…</div>`;
     if (!advisor.results.length) return `<div class="ta-empty">No affordable trades improve your squad on this goal. Try another goal, or add bank.</div>`;
-    return advisor.results.map((r, idx) => {
+    // Hold: when even the best idea isn't clearly better than keeping your team, say so (the trade is still listed)
+    const best = advisor.results[0];
+    const hold = best && best.pBetter < 0.6 ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping. Saving the trade is a fine choice.</div>` : "";
+    return hold + advisor.results.map((r, idx) => {
       const [cls, label] = confOf(r.pBetter);
       const pct = Math.min(99, Math.round(r.pBetter * 100)); // never claim certainty
-      const tip = `<div class="tip-h">${label}: ${pct}% chance it helps</div><div class="tip-row"><span>Projected gain</span><b class="${r.dPts >= 0 ? "tip-pos" : "tip-neg"}">${r.dPts > 0 ? "+" : ""}${r.dPts} pts</b></div><div class="tip-row"><span>Typical swing either way</span><b>±${Math.round(r.sd)} pts</b></div><div class="tip-dim" style="margin-top:4px">How often a trade like this scores more this round, allowing for how much projections usually miss. Strong is 75%+, Lean 60%+.</div>`;
+      const tip = `<div class="tip-h">${label}: ${pct}% chance it helps</div><div class="tip-row"><span>Expected gain this round</span><b class="${r.dPts >= 0 ? "tip-pos" : "tip-neg"}">${r.dPts > 0 ? "+" : ""}${r.dPts} pts</b></div>${honesty.shrink < 1 && r.dPtsRaw !== undefined ? `<div class="tip-row"><span>If every projection were right</span><b>${r.dPtsRaw > 0 ? "+" : ""}${r.dPtsRaw} pts</b></div>` : ""}<div class="tip-row"><span>Typical swing either way</span><b>±${Math.round(r.sdTeam || r.sd)} pts</b></div><div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
       const multi = r.trades.length > 1;
       const allIn = r.trades.every(({ o, i }) => inPlan(o, i));
       const swaps = r.trades.map(({ o, i }, k) => {

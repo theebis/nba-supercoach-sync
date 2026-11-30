@@ -223,7 +223,7 @@ def scorecard(rnd, snap, price_stats, adv):
                f"Replayed on the data saved just before lockout ({adv.get('dataAt', '')[:16].replace('T', ' ')} UTC) for {adv.get('squads')} realistic squads, "
                f"scored with what really happened (lineup picked from projections, best 9 + captain). {adv.get('projection', '')}."
                + (" **Provisional: round not finished when this ran.**" if not adv.get("final") else ""), "",
-               "| Advice | Helped | Avg points gained | It predicted | Avg cash gained | It predicted | 'Chance it helps' said |",
+               "| Advice | Helped (this round) | Avg points gained | It predicted | Avg cash gained | It predicted | 'Chance it helps' said for this round |",
                "|---|---|---|---|---|---|---|"]
         for k, v in adv.get("summary", {}).items():
             L_.append(f"| {v['label']} | {pct(v['helped'])} | {v['avgGotPts']:+.1f} | {v['avgPredPts']:+.1f} | {money(v['avgGotCash'])} | {money(v['avgPredCash'])} | "

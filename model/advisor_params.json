@@ -1,0 +1,10 @@
+{
+  "shrink": 0.766,
+  "temperature": 1.75,
+  "rounds": [
+    6
+  ],
+  "suggestions": 90,
+  "fitted": "2026-11-30",
+  "note": "Learned from replays of the advisor's top suggestion on data saved before each lockout. shrink scales predicted points; temperature widens 'chance it helps' (1 = unchanged)."
+}

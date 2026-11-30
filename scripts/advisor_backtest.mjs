@@ -126,7 +126,10 @@ try {
         res.slice(0, 3).forEach((r, rank) => {
           const after = ids.filter((id) => !r.trades.some((t) => t.outId === id)).concat(r.trades.map((t) => t.inId));
           rows.push({ squad: s, variant: v.key, rank, trades: r.trades.map((t) => `${t.out} → ${t.in}`),
-            predPts: Math.round(r.dPts * 10) / 10, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round(r.dCash || 0), pBetter: r.pBetter,
+            // raw = before honesty corrections (fit_advisor.py learns from these); shown = what the site displayed
+            predPts: Math.round((r.dPtsRaw ?? r.dPts) * 10) / 10, predPtsShown: Math.round(r.dPts * 10) / 10, pShown: r.p1, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round(r.dCash || 0), pBetter: r.pBetter,
+            // chance it helps THIS round (what one round's result can judge; 3-round chances need 3 rounds)
+            p1: typeof r.p1Raw === "number" ? r.p1Raw : typeof r.p1 === "number" ? r.p1 : (v.horizon === 1 ? r.pBetter : null),
             gotPts: teamScore(after) - base, gotCash: r.trades.reduce((t, x) => t + cashOf(x), 0),
             inPlayed: r.trades.every((t) => (act[t.inId] || { games: 0 }).games > 0) });
         });
@@ -146,13 +149,15 @@ const summary = {};
 for (const v of out.variants) {
   const top = out.rows.filter((r) => r.variant === v.key && r.rank === 0);
   if (!top.length) continue;
-  const p = top.map((r) => r.pBetter).filter((x) => typeof x === "number");
+  // what the site SHOWED (after corrections) is what has to be honest
+  const p = top.map((r) => (typeof r.pShown === "number" ? r.pShown : r.p1)).filter((x) => typeof x === "number");
   summary[v.key] = {
     label: v.label, n: top.length,
     helped: top.filter((r) => r.gotPts > 0).length / top.length,
     hurt: top.filter((r) => r.gotPts < 0).length / top.length,
     avgGotPts: mean(top.map((r) => r.gotPts)), medGotPts: median(top.map((r) => r.gotPts)),
-    avgPredPts: mean(top.map((r) => r.predPts)),
+    avgPredPts: mean(top.map((r) => (typeof r.predPtsShown === "number" ? r.predPtsShown : r.predPts))),
+    avgPredPtsRaw: mean(top.map((r) => r.predPts)),
     avgGotCash: mean(top.map((r) => r.gotCash)), avgPredCash: mean(top.map((r) => r.predCash)),
     avgChance: p.length ? mean(p) : null,
     inDnp: top.filter((r) => !r.inPlayed).length
@@ -160,7 +165,9 @@ for (const v of out.variants) {
 }
 // Calibration of "chance it helps" (default advice, top 3 suggestions)
 const cal = [[0, 0.6], [0.6, 0.75], [0.75, 0.9], [0.9, 1.01]].map(([lo, hi]) => {
-  const g = out.rows.filter((r) => r.variant === "default" && typeof r.pBetter === "number" && r.pBetter >= lo && r.pBetter < hi);
+  // all advice types, this-round chance vs this-round result
+  const shown = (r) => (typeof r.pShown === "number" ? r.pShown : r.p1);
+  const g = out.rows.filter((r) => typeof shown(r) === "number" && shown(r) >= lo && shown(r) < hi);
   return { band: `${Math.round(lo * 100)}–${Math.min(100, Math.round(hi * 100))}%`, n: g.length, helped: g.length ? g.filter((r) => r.gotPts > 0).length / g.length : null };
 });
 const worst = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sort((a, b) => a.gotPts - b.gotPts).slice(0, 5);
