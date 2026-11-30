@@ -897,7 +897,10 @@ def _note_game_passed(text, updated, now):
         upd = None
     if upd:
         base = (upd.astimezone(timezone.utc) - timedelta(hours=5)).date()
-        game = base + timedelta(days=(wd - base.weekday()) % 7)   # the first such day on or after the note
+        # the named day nearest the note's date: ESPN re-dates notes after the game ("out for Sunday's game", dated
+        # Monday = yesterday; LaMelo Ball, 1 Dec), and notes written ahead name a day in the next few days
+        ahead = (wd - base.weekday()) % 7
+        game = base + timedelta(days=ahead if ahead <= 3 else ahead - 7)
     else:
         game = today_et - timedelta(days=(today_et.weekday() - wd) % 7)  # no date saved: the most recent such day
         if game == today_et:

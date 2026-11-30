@@ -135,6 +135,8 @@ def test_injury_note_about_a_game_already_played_is_past():
     now = datetime(2026, 11, 30, 20, 0, tzinfo=timezone.utc)   # Tue 1 Dec 7 AM Sydney = Mon 30 Nov 3 PM US Eastern
     assert us.injury_note_status("Edey (ankle) has been ruled out for Sunday's game against the Lakers.", None, now) == "past"
     assert us.injury_note_status("Edey (ankle) has been ruled out for Sunday's game.", "2026-11-29T18:00Z", now) == "past"
+    assert us.injury_note_status("Ball (ankle) is out for Sunday's game against the Kings.", "2026-11-30T13:23Z", now) == "past"
+    assert us.injury_note_status("Ball (ankle) is out for Wednesday's game.", "2026-11-30T13:23Z", now) is None
     assert us.injury_note_status("Martin (ankle) is doubtful to play in Monday's game against the Celtics.", "2026-11-30T15:00Z", now) is None
     assert us.injury_note_status("Gafford (shoulder) has been upgraded to probable for Monday's game.", None, now) == "probable"
     assert us.injury_note_status("Reese will be available for New Orleans' game on Monday.", None, now) == "clear"
