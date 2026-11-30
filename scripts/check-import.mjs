@@ -1,9 +1,14 @@
 // End-to-end check of screenshot import: draws fake team screenshots (light + dark, names written
 // SuperCoach-style with initials, prices and scores), uploads them through the real import window,
 // lets Tesseract read them in the browser, and reports how many of the 15 players were found.
+// Three layouts: a plain light list, a dark list, and one drawn like the SuperCoach app (orange board, white names
+// on coloured bars for C/VC, position headings, names cut short) — the real app beat the plain ones on 30 Nov.
 //   npm run check:import
+//   SCHOOPS_OCR_DIR=<folder with tesseract.js, tesseract.js-core, @tesseract.js-data> npm run check:import
+//     (serves the text reader from disk where jsDelivr is blocked, e.g. cloud sessions)
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
+import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { startServer } from "./serve.mjs";
 
@@ -17,6 +22,29 @@ const SQUAD = [
   ["Karl-Anthony Towns", "NYK", "PF/C", "20.38"], ["Brayden Burries", "MIL", "SG/PG", "7.40"], ["Svi Mykhailiuk", "UTA", "SG/SF", "5.52"]
 ];
 const short = (n) => { const [f, ...r] = n.split(" "); return `${f[0]}. ${r.join(" ")}`; };
+
+// The SuperCoach app's team board: position headings, two cards per row, bench column, white names on
+// black bars, the captain's bar orange and the VC's blue, long names cut short with "...".
+// A real opponent for each team this round (the app card shows who he plays, never his own team)
+const DATA = JSON.parse(readFileSync(resolve(import.meta.dirname, "..", "supercoach_data.json"), "utf8"));
+const OPP = {};
+((DATA.fixtures || {})[String(DATA.round)] || []).forEach((g) => { OPP[g.home] ||= `v ${g.away}`; OPP[g.away] ||= `@ ${g.home}`; });
+
+function scAppHtml() {
+  const cut = (n) => { const s = short(n); return s.length > 12 ? `${s.slice(0, 10)}...` : s; };
+  const card = ([n, t], i) => {
+    const bar = i === 0 ? "#F6A31B" : i === 1 ? "#2D7FF9" : "#111";
+    return `<div style="width:126px;border-radius:6px;overflow:hidden;background:#f9dcc4;margin:0 4px 8px 0;display:inline-block;vertical-align:top">
+      <div style="background:${bar};color:#fff;font-weight:700;font-size:13px;padding:4px 6px;display:flex;justify-content:space-between">${cut(n)}<span style="background:#2c3;color:#fff;font-size:9px;padding:1px 3px;border-radius:3px">FINAL</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px;font-size:12px;color:#333"><span>${OPP[t] || "v ---"}</span><b style="color:#a0522d;font-size:17px">${40 + ((i * 17) % 70)}</b></div></div>`;
+  };
+  const head = (h) => `<div style="margin:6px auto;width:140px;text-align:center;background:#d84a1b;color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:4px">${h}</div>`;
+  const starters = [[0, 1, "Point Guards"], [2, 3, "Shooting Guards"], [4, null, "Centre"], [5, 6, "Small Forwards"], [7, 8, "Power Forwards"], [9, null, "Flex"]];
+  const left = starters.map(([a, b, h]) => head(h) + `<div style="text-align:center">${card(SQUAD[a], a)}${b !== null ? card(SQUAD[b], b) : ""}</div>`).join("");
+  const bench = SQUAD.slice(10).map((p, k) => card(p, 10 + k)).join("");
+  return `<html><body style="margin:0;background:#f07a1a;font-family:Arial,Helvetica,sans-serif;width:430px;padding:10px;display:flex;gap:6px">
+    <div style="flex:2">${left}</div><div style="flex:1"><div style="color:#7a3b10;font-weight:700;font-size:15px;margin:8px 0">Bench</div>${bench}</div></body></html>`;
+}
 
 function teamHtml(dark) {
   const bg = dark ? "#121417" : "#f4f5f7", fg = dark ? "#f2f2f2" : "#16181c", sub = dark ? "#8b9099" : "#6b7280", card = dark ? "#1c1f24" : "#ffffff";
@@ -32,20 +60,32 @@ function teamHtml(dark) {
     <div style="color:${sub};font-size:13px;margin-bottom:12px">Round 6 · Bank $0.40M · Trades 2</div>${rows}</body></html>`;
 }
 
+const OCR_DIR = process.env.SCHOOPS_OCR_DIR || "";
+async function serveOcrFromDisk(page) {
+  await page.route(/cdn\.jsdelivr\.net\/npm\//, (r) => {
+    const p = decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\/npm\//, "")).replace(/^(@[^/]+\/[^/@]+|[^/@]+)@[^/]+/, "$1");
+    const f = resolve(OCR_DIR, p);
+    if (!existsSync(f)) return r.fulfill({ status: 404 });
+    const type = f.endsWith(".wasm") ? "application/wasm" : f.endsWith(".js") ? "text/javascript" : "application/octet-stream";
+    return r.fulfill({ status: 200, body: readFileSync(f), contentType: type, headers: { "access-control-allow-origin": "*" } });
+  });
+}
+
 await mkdir(OUT, { recursive: true });
 const server = await startServer(PORT);
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 let failed = false;
 try {
-  for (const dark of [false, true]) {
-    const label = dark ? "dark" : "light";
+  for (const layout of ["light", "dark", "scapp"]) {
+    const label = layout;
     const shot = resolve(OUT, `fake-team-${label}.png`);
     const drawer = await browser.newPage({ viewport: { width: 462, height: 900 }, deviceScaleFactor: 2 });
-    await drawer.setContent(teamHtml(dark));
+    await drawer.setContent(layout === "scapp" ? scAppHtml() : teamHtml(layout === "dark"));
     await drawer.screenshot({ path: shot, fullPage: true });
     await drawer.close();
 
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    if (OCR_DIR) await serveOcrFromDisk(page);
     await page.goto(`http://localhost:${PORT}/`, { waitUntil: "load" });
     await page.waitForSelector("#tableBody tr", { state: "attached" });
     await page.evaluate(() => window.SchoopsImporter.open());

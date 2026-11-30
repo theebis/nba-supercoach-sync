@@ -143,8 +143,10 @@
     return tesseractPromise;
   }
 
-  // Scale up, greyscale, and flip dark screenshots to dark-on-light (what OCR reads best)
-  async function prepareImage(file) {
+  // Scale up, greyscale, and flip dark screenshots to dark-on-light (what OCR reads best).
+  // mode "white": keep only white-ish pixels, as black text on white. The SuperCoach app writes names in white
+  // on coloured bars (orange for the captain, blue for the VC), which the normal pass can't see (30 Nov: Jokic).
+  async function prepareImage(file, mode) {
     const bmp = await createImageBitmap(file);
     const scale = Math.min(3, Math.max(1, 1800 / bmp.width));
     const c = document.createElement("canvas");
@@ -158,6 +160,15 @@
     let sum = 0;
     for (let i = 0; i < d.length; i += 4) sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
     const dark = sum / (d.length / 4) < 128;
+    if (mode === "white") {
+      for (let i = 0; i < d.length; i += 4) {
+        const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]);
+        const g = mn > 185 && mx - mn < 45 ? 0 : 255;
+        d[i] = d[i + 1] = d[i + 2] = g;
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
     for (let i = 0; i < d.length; i += 4) {
       let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
       if (dark) g = 255 - g;
@@ -166,6 +177,60 @@
     }
     ctx.putImageData(img, 0, 0);
     return c;
+  }
+
+  // App screenshots put several player cards side by side, with each card's opponent ("@ LAL") just below its name.
+  // Rebuild one text line per card from where the words sit, so the matcher sees "D. Peterson FINAL @ LAL 48".
+  // Takes both readings of the image (normal + white-text pass): same image size, so positions line up, and a
+  // name found only by one pass still gets the opponent found by the other. Plain text if positions are missing.
+  const OPP_RE = /(?:@|\bv[sev]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
+  const NAME_RE = /\b[A-Z]\.\s?[A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}/g;
+  function cardText(...datas) {
+    const segs = [];
+    let usable = false;
+    datas.forEach((data) => {
+      ((data && data.lines) || []).forEach((ln) => {
+        const ws = (ln.words || []).filter((w) => w.text && w.text.trim() && w.bbox);
+        if (!ws.length) return;
+        usable = true;
+        const h = ws.map((w) => w.bbox.y1 - w.bbox.y0).sort((a, b) => a - b)[ws.length >> 1] || 20;
+        const all = ws.map((w) => w.text).join(" ");
+        const mk = (list) => ({ text: list.map((w) => w.text).join(" "), x0: list[0].bbox.x0, x1: list[list.length - 1].bbox.x1,
+          y0: Math.min(...list.map((w) => w.bbox.y0)), y1: Math.max(...list.map((w) => w.bbox.y1)), h });
+        // One name on the line: keep it whole (its price/team further along are clues). Several: split at wide gaps.
+        if ((all.match(NAME_RE) || []).length <= 1) { segs.push(mk(ws)); return; }
+        let cur = [ws[0]];
+        for (let i = 1; i < ws.length; i++) {
+          if (ws[i].bbox.x0 - ws[i - 1].bbox.x1 < h * 1.6) cur.push(ws[i]);
+          else { segs.push(mk(cur)); cur = [ws[i]]; }
+        }
+        segs.push(mk(cur));
+      });
+    });
+    if (!usable) return datas.map((d) => (d && d.text) || "").join("\n");
+    return segs.map((sg) => {
+      if (!(sg.text.match(NAME_RE) || []).length || OPP_RE.test(sg.text)) return sg.text;
+      // the opponent line printed under this name: starts within ~3 line-heights below, overlapping horizontally
+      let best = null, bestD = Infinity;
+      segs.forEach((o) => {
+        if (o === sg || !OPP_RE.test(o.text)) return;
+        const dy = o.y0 - sg.y0;
+        const ov = Math.min(sg.x1, o.x1) - Math.max(sg.x0, o.x0);
+        if (dy > sg.h * 0.4 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
+      });
+      return best ? `${sg.text} ${(best.text.match(OPP_RE) || [""])[0]}` : sg.text;
+    }).join("\n");
+  }
+
+  // Which teams each team plays (this round and the ones either side), for "@ LAL" on app cards
+  function opponentsMap() {
+    const o = {};
+    Object.values(window.SCHOOPS.getState().fixtures || {}).flat().forEach((g) => {
+      if (!g || !g.home || !g.away) return;
+      (o[g.home] = o[g.home] || new Set()).add(g.away);
+      (o[g.away] = o[g.away] || new Set()).add(g.home);
+    });
+    return o;
   }
 
   async function readScreenshot(file) {
@@ -189,8 +254,19 @@
         }
       });
       const { data } = await worker.recognize(canvas);
+      let text = cardText(data);
+      // Not all 15 found? Read again for white names on coloured bars, and combine both readings
+      const found = window.SchoopsImportMatch.matchText(text, Object.values(window.SCHOOPS.getState().computedById || {}), { opponents: opponentsMap() }).matches.length;
+      if (found < SQUAD_SIZE) {
+        ui.status = "Checking the coloured name bars…";
+        ui.progress = 0.6;
+        render();
+        const second = await worker.recognize(await prepareImage(file, "white"));
+        text = cardText(data, second.data);
+      }
       await worker.terminate();
-      runMatch(data.text);
+      window.__lastOcrText = text;
+      runMatch(text);
     } catch (err) {
       ui.step = "choose";
       ui.error = err.message || "Couldn't read that screenshot. Try a clearer one, or paste names instead.";
@@ -201,7 +277,7 @@
   function runMatch(text) {
     const state = window.SCHOOPS.getState();
     const players = Object.values(state.computedById || {});
-    const res = window.SchoopsImportMatch.matchText(text, players);
+    const res = window.SchoopsImportMatch.matchText(text, players, { opponents: opponentsMap() });
     ui.text = text;
     ui.rows = res.matches.map((m) => ({ ...m, checked: m.confidence === "high" || m.alternatives.length === 0 }));
     ui.unmatched = res.unmatched.slice(0, 12);

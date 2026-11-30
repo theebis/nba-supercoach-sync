@@ -417,6 +417,7 @@
 
       .lc-name-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 
+      .lc-nm-short { display: none; }
       .lc-name {
         font-size: 14px;
         font-weight: 600;
@@ -1445,7 +1446,7 @@
           <div class="lc-id">
             ${renderAvatar(player, avSz)}
             <div class="lc-name-col">
-              <div class="lc-name" title="${escapeHtml(player.name)}">${escapeHtml(player.name)}</div>
+              <div class="lc-name" title="${escapeHtml(player.name)}"><span class="lc-nm-full">${escapeHtml(player.name)}</span><span class="lc-nm-short">${escapeHtml(shortName(player.name))}</span></div>
               <div class="lc-sub">
                 <span>${escapeHtml(player.team)}</span>
                 <span>·</span>
@@ -1478,10 +1479,16 @@
             </div>
           </div>
           ${lv ? `<div class="lc-fin lc-fin-live"><span class="lc-livepips" aria-label="${lv.total - lv.left} of ${lv.total} games">${lv.pips.map((c) => `<i class="${c}"></i>`).join("")}</span>${lv.now ? (lv.onCourt ? `<span class="lc-now oc"><i></i>On court</span>` : `<span class="lc-now ${lv.onBench ? "bench" : ""}"><i></i>${lv.onBench ? "Bench · " : ""}${escapeHtml(lv.now)}</span>`) : (lv.left ? `${lv.left} to play` : "done")}</div>`
-          : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}BE ${player.be === null ? "—" : player.be} · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></div>`}
+          : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}<span class="lc-fin-be">BE ${player.be === null ? "—" : player.be}</span><span class="lc-fin-chg"> · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></span></div>`}
         </div>
       </div>
     `;
+  }
+
+  // "Victor Wembanyama" -> "V. Wembanyama" (phone board, where two cards share a row)
+  function shortName(name) {
+    const w = String(name || "").trim().split(/\s+/);
+    return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(name || "");
   }
 
   function renderOverflowTile(player, ctx) {

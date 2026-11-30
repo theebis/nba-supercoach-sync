@@ -120,38 +120,57 @@
         .imp-banner.partial .imp-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       }
       @media ${PHONE} {
-        /* My Squad: slim rows instead of big cards. Tap a player for his actions (bottom sheet). */
+        /* My Squad as a board (like a team sheet): two starters per position side by side, the bench in its own column,
+           compact cards (short name, score, one line of status). The whole squad fits on about one screen. */
         .lc-svg { display: none; }
-        .lc-board-card, .lc-bench-panel { padding: 12px 10px 12px !important; background: transparent !important; border-color: var(--border-subtle) !important; }
-        .lc-section-head { margin-bottom: 8px !important; }
-        .lc-formation { gap: 6px !important; }
-        .lc-pair-row { display: grid !important; grid-template-columns: 26px minmax(0, 1fr) !important; gap: 6px 4px !important; align-items: center; }
-        .lc-pair-row > .lc-pos-lbl { grid-row: span 2; align-self: stretch; display: flex; align-items: center; justify-content: center;
-          border-right: 1px solid var(--border-subtle); margin-right: 4px; font-size: 10px; }
-        .lc-pair-row > .lc-tile, .lc-pair-row > .lc-tile + .lc-tile { grid-column: 2; }
-        .lc-center-row { display: block !important; }
-        .lc-center-wrap { display: grid !important; grid-template-columns: 26px minmax(0, 1fr); gap: 0 4px; width: 100% !important; min-width: 0 !important; }
-        .lc-center-wrap .lc-pos-lbl { position: static !important; transform: none !important; margin: 0 4px 0 0 !important; display: flex !important; align-items: center;
-          justify-content: center; border-right: 1px solid var(--border-subtle); font-size: 10px; }
-        .lc-tile:not(.is-empty) { min-height: 0 !important; padding: 7px 10px 7px 12px !important; gap: 0 !important; box-shadow: none !important; border-radius: 10px !important; }
-        .lc-tile:not(.is-empty) .lc-top { min-height: 38px; }
-        .lc-tile .lc-id { gap: 10px !important; }
-        .lc-tile .sc-avatar { width: 34px !important; height: 34px !important; }
-        .lc-tile .lc-name { font-size: 14px !important; }
+        .lc-grid { grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr) !important; gap: 8px !important; padding: 8px !important; align-items: start; }
+        .lc-board-card, .lc-bench-panel { padding: 8px 6px 8px !important; background: rgba(255, 255, 255, 0.015) !important; border-color: var(--border-subtle) !important; border-radius: 12px !important; }
+        .lc-section-head { margin: 0 0 4px !important; justify-content: center !important; }
+        .lc-section-hint { display: none !important; }
+        .lc-section-title { font-size: 11.5px !important; background: transparent !important; }
+        .lc-formation { gap: 2px !important; max-width: none !important; }
+        .lc-pair-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 0 5px !important; }
+        .lc-pair-row > .lc-pos-lbl, .lc-center-wrap .lc-pos-lbl { grid-column: 1 / -1; display: block !important; position: static !important; transform: none !important;
+          margin: 5px 0 3px !important; text-align: center !important; font-size: 9.5px !important; letter-spacing: 0.06em; color: var(--text-tertiary); border: none !important; }
+        .lc-center-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 5px; }
+        .lc-center-wrap { grid-column: 1 / -1; display: grid !important; grid-template-columns: minmax(0, 1fr); width: calc(50% - 2.5px) !important; min-width: 0 !important; margin: 0 auto; }
+        .lc-tile { min-height: 0 !important; padding: 6px 7px 6px 9px !important; gap: 2px !important; box-shadow: none !important; border-radius: 8px !important; overflow: visible !important; }
+        .lc-tile::before { border-radius: 8px 0 0 8px; }
+        /* Card = name on line 1 (full width), status + score on line 2 */
+        .lc-tile:not(.is-empty) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "fin score"; align-items: end; column-gap: 4px; }
+        .lc-tile .lc-top { display: contents !important; }
+        .lc-tile .lc-id { grid-area: name; }
+        .lc-tile .lc-score-col { grid-area: score; flex-direction: row !important; align-items: baseline !important; gap: 3px !important; }
+        .lc-tile:not(.is-empty) .lc-foot { grid-area: fin; min-width: 0; }
+        .lc-tile .sc-avatar { display: none !important; }
+        .lc-tile .lc-id { gap: 0 !important; min-width: 0; }
+        .lc-tile .lc-name { font-size: 12.5px !important; font-weight: 650 !important; }
+        .lc-tile .lc-nm-full { display: none; }
+        .lc-tile .lc-nm-short { display: inline; }
         .lc-tile .lc-sub { display: none !important; }
-        .lc-tile .lc-name-col { padding-bottom: 15px; }
-        .lc-tile .lc-foot { position: absolute; left: 56px; right: 64px; bottom: 7px; padding: 0 !important; border: none !important; }
+        .lc-tile .lc-name-col { padding: 0 !important; }
+        .lc-tile .lc-score-col { gap: 0 !important; }
+        .lc-tile .lc-pts { font-size: 14.5px !important; line-height: 1.15; }
+        .lc-tile .lc-g, .lc-tile .lc-live-to { font-size: 9.5px !important; }
+        .lc-tile .lc-foot { position: static !important; padding: 0 !important; border: none !important; margin: 0 !important; }
         .lc-tile .lc-acts, .lc-tile .lc-badges { display: none !important; }
-        .lc-tile .lc-fin { font-size: 10.5px !important; }
-        .lc-tile .lc-pts { font-size: 16px !important; }
-        .lc-tile.is-drop { margin-top: 0 !important; }
+        .lc-tile .lc-fin { font-size: 9.5px !important; }
+        .lc-tile .lc-fin .lc-glock, .lc-tile .lc-fin-chg { display: none; }
+        .lc-tile .lc-livepips i { width: 5px !important; height: 5px !important; }
+        .lc-tile .lc-now { font-size: 9.5px !important; }
         .lc-drop-strip { display: none !important; }
-        .lc-tile.is-cap::after, .lc-tile.is-vc::after { position: absolute; left: 34px; top: 30px; z-index: 2; padding: 0 4px; border-radius: 4px;
-          font-size: 9px; font-weight: 800; line-height: 14px; box-shadow: 0 0 0 2px #141418; }
+        .lc-tile.is-cap::after, .lc-tile.is-vc::after { position: absolute; right: 6px; top: -6px; z-index: 2; padding: 0 4px; border-radius: 4px;
+          font-size: 8.5px; font-weight: 800; line-height: 13px; box-shadow: 0 0 0 2px #0e0e11; }
         .lc-tile.is-cap::after { content: "C"; background: var(--warn); color: #161004; }
         .lc-tile.is-vc::after { content: "VC"; background: var(--accent); color: #fff; }
-        .lc-tile.is-empty { min-height: 50px !important; }
-        .lc-bench-stack { gap: 6px !important; }
+        .lc-tile.is-empty { min-height: 44px !important; padding: 6px !important; }
+        .lc-tile.is-empty .lc-sugg { display: none !important; }
+        .lc-tile.is-empty .lc-empty-main { font-size: 11px; }
+        .lc-bench-stack { gap: 5px !important; }
+        .lc-bench-panel .lc-section-head { margin-bottom: 6px !important; }
+        /* The hero numbers under the score: one line each, never running into the next column */
+        .lc-hsub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+        .lc-hstat { flex: 0 0 150px !important; min-width: 0; }
 
         /* Bottom sheet (player actions) */
         .m-sheet-bg { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 240ms ease; }
@@ -196,6 +215,13 @@
         .ta-list { gap: 8px !important; }
         /* My Squad header buttons: smaller, so the squad starts higher up */
         #moduleHeaderActions .ghost-btn, #moduleHeaderActions .lc-import-btn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+      }
+      @media ${PHONE} {
+        /* "How it works": a full-width panel under the header, scrolls if long (it ran off the right edge on iPhones) */
+        .guide-popover { position: fixed !important; left: 10px !important; right: 10px !important; top: 60px !important; width: auto !important; max-width: none !important;
+          max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; transform-origin: top center !important; z-index: 95 !important; }
+        /* Live alerts don't pop up over the page on phones: they wait in the bell (owner's call, 30 Nov) */
+        .nt-toasts { display: none !important; }
       }
       .m-install { display: none; }
       @media ${PHONE} {

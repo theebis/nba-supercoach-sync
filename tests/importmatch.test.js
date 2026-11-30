@@ -50,3 +50,61 @@ test("noise lines are not matched as players", () => {
   const r = matchText("SUPERCOACH\nMY TEAM\nTrades 2\nBank $0.40M\nRound 6", players);
   assert.equal(r.matches.length, 0, JSON.stringify(names(r)));
 });
+
+// From the owner's real SuperCoach app screenshot (30 Nov): this is what the text reader produced
+const SC_APP_TEXT = `TEAM TOOLS Vv SC PLUS ON
+Check your results to see if you made the cut | SUPERCOACH CUP |
+Point Guards
+D. Booker FINAL® B. Burries FINAL® D. Acuff Jr. (FINALS)
+O° NoP|sG 90 Ve TOR|SG 74 78. v SAS 21
+Shooting Guards
+C. Coward FINALS) D. Peterson (FINALS) T. Proctor FINALS)
+Centre
+N. Jokic LIVE® M. Bamba FINALE
+Small Forwards
+F. Wagner LIVE® Y. Lendeborg (FINALS) S. Cissoko LIVES
+Power Forwards
+V. Wemban... (FINALE) © K. Towns LIVER C. Boozer FINAL®
+T. Hendricks FINALS)
+TAB VIEW ‘A KETS ) COSTING YOU?
+MY TEAM GAMEDAY LEAGUES SC CUP PLAYERS MORE...`;
+
+test("SuperCoach app screenshot: all 15, no false 'Small', cut-short and hyphenated names", () => {
+  const r = matchText(SC_APP_TEXT, players);
+  const want = ["Devin Booker", "Brayden Burries", "Darius Acuff Jr.", "Cedric Coward", "Darryn Peterson", "Tyrese Proctor", "Nikola Jokic", "Mo Bamba",
+    "Franz Wagner", "Yaxel Lendeborg", "Sidy Cissoko", "Victor Wembanyama", "Karl-Anthony Towns", "Cameron Boozer", "Taylor Hendricks"];
+  const got = names(r);
+  for (const n of want) assert.ok(got.includes(n), `missing ${n} (got ${got.join(", ")})`);
+  assert.equal(got.length, 15, `extras: ${got.filter((n) => !want.includes(n)).join(", ")}`);
+  const pet = r.matches.find((m) => m.player.name === "Darryn Peterson");
+  assert.equal(pet.confidence, "high", "Darryn Peterson (48% owned) should not ask about Drew Peterson (0.1%)");
+  assert.deepEqual(pet.alternatives, [], "no 'Did you mean Drew Peterson?'");
+  assert.deepEqual(r.unmatched, [], `menu text listed as unmatched: ${r.unmatched.join(" | ")}`);
+});
+
+// Opponents each team plays, from the saved fixtures (all rounds we know)
+function opponentsFrom(fixtures) {
+  const o = {};
+  Object.values(fixtures || {}).flat().forEach((g) => {
+    (o[g.home] ||= new Set()).add(g.away);
+    (o[g.away] ||= new Set()).add(g.home);
+  });
+  return o;
+}
+
+test("team beats ownership: the opponent on the card decides between two players with the same surname", () => {
+  const opponents = opponentsFrom(data.fixtures);
+  // Make the right player the LESS owned one, so ownership can't be what picks him
+  const tweaked = players.map((p) => (p.name === "Darryn Peterson" ? { ...p, owned: 0.01 } : p.name === "Drew Peterson" ? { ...p, owned: 60 } : p));
+  const r = matchText("D. Peterson (FINALS) @ LAL 48", tweaked, { opponents });
+  assert.equal(r.matches.length, 1);
+  assert.equal(r.matches[0].player.name, "Darryn Peterson");
+  assert.equal(r.matches[0].confidence, "high");
+  assert.deepEqual(r.matches[0].alternatives, []);
+});
+
+test("an initial V. counts as a first name (not the roman numeral), so a cut-short name is still sure", () => {
+  const r = matchText("V. Wemban... (FINALE)", players);
+  assert.equal(r.matches[0].player.name, "Victor Wembanyama");
+  assert.equal(r.matches[0].confidence, "high");
+});

@@ -69,6 +69,14 @@ const VIEWS = {
     });
     await page.waitForTimeout(300);
   },
+  // "How it works" (the ? next to the title): must fit on screen, incl. phones (ran off the right edge on iPhones)
+  guide: async (page) => {
+    await page.locator("#guideBtn").click();
+    await page.waitForTimeout(400);
+    const box = await page.locator("#guidePopover").boundingBox();
+    const vw = page.viewportSize().width;
+    if (box && (box.x < 0 || box.x + box.width > vw + 1)) throw new Error(`How it works box runs off screen (${Math.round(box.x)}..${Math.round(box.x + box.width)} of ${vw})`);
+  },
   // Phones: the More tab opens the side menu (views, settings, Install SCHOOPS)
   more: async (page) => {
     const t = page.locator('[data-m-tab="more"]');

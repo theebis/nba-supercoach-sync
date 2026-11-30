@@ -3,7 +3,9 @@
 //
 // Handles: accents (Jokić), suffixes (Jr.), initials ("N. Jokic"), last-name-only ("Jokic"),
 // small OCR misreads ("Jokie", "Wembanyarna"), several names on one line, and surnames shared
-// by several players (flagged as "check" with the alternatives listed).
+// by several players (flagged as "check" with the alternatives listed, unless one is far more owned).
+// SuperCoach app screenshots (30 Nov, owner's real team): names cut short ("V. Wemban..."), hyphenated
+// first names ("K. Towns" = Karl-Anthony Towns) and position headings ("Small Forwards" is not Javon Small).
 (function (root) {
   const SUFFIX = new Set(["jr", "sr", "ii", "iii", "iv", "v"]);
 
@@ -32,16 +34,22 @@
     return prev[n];
   }
   // 1 = identical; short tokens must match exactly (too many false hits otherwise)
-  function tokSim(a, b) {
+  function tokSim(a, b, truncated) {
     if (a === b) return 1;
+    // "Wemban..." (the app cut the name short): a long enough start of the surname counts
+    if (truncated && b.length >= 4 && a.startsWith(b)) return 0.95;
     if (Math.min(a.length, b.length) < 4) return 0;
     return 1 - lev(a, b) / Math.max(a.length, b.length);
   }
 
   function buildIndex(players) {
+    // First name = the first WORD (so "Karl-Anthony Towns" is first "karl anthony", surname "towns"),
+    // surname = the rest. Initial = first letter.
     const idx = players.map((p) => {
-      const t = tokens(p.name);
-      return { p, first: t[0] || "", last: t.length > 1 ? t.slice(1) : t };
+      const words = String(p.name || "").trim().split(/\s+/);
+      const first = tokens(words[0]).join(" ");
+      const rest = tokens(words.slice(1).join(" "));
+      return { p, first, last: rest.length ? rest : tokens(p.name) };
     });
     // How many players share each surname (for "is a last name alone enough?")
     const lastCount = {};
@@ -51,13 +59,13 @@
   }
 
   // Best match of one player's surname inside a token list; returns {score, start, end} or null
-  function locate(e, lt) {
+  function locate(e, lt, cut) {
     const k = e.last.length;
     let best = null;
     for (let i = 0; i + k <= lt.length; i++) {
       let sum = 0, ok = true;
       for (let j = 0; j < k; j++) {
-        const s = tokSim(e.last[j], lt[i + j]);
+        const s = tokSim(e.last[j], lt[i + j], cut && cut[i + j]);
         if (s < 0.75) { ok = false; break; }
         sum += s;
       }
@@ -66,7 +74,7 @@
       let start = i;
       const before = lt[i - 1];
       if (before) {
-        if (tokSim(e.first, before) >= 0.8) { score += 0.5; start = i - 1; }          // full first name
+        if (tokSim(e.first.split(" ")[0], before) >= 0.8) { score += 0.5; start = i - 1; } // full first name
         else if (before.length === 1 && before === e.first[0]) { score += 0.35; start = i - 1; } // initial
       }
       if (score - (sum / k) === 0 && e.lastShared === 1 && sum / k === 1) score += 0.3; // unique surname, exact
@@ -80,34 +88,76 @@
    *  { matches: [{ player, score, confidence: "high"|"check", line, alternatives: [player...] }],
    *    unmatched: [line, ...] }
    */
-  function matchText(text, players) {
+  // Position headings and app labels that look like names ("Small Forwards" -> Javon Small)
+  const LABELS = /\b(point|shooting)\s+guards?\b|\bsmall\s+forwards?\b|\bpower\s+forwards?\b|\bcent(?:re|er)s?\b|\bflex\b|\bbench\b|\bguards\b|\bforwards\b/gi;
+
+  // Tokens of one line, each marked if the app cut it short ("Wemban..." / "Wemban…")
+  function lineTokens(line) {
+    const out = [], cut = [];
+    String(line).split(/\s+/).forEach((w) => {
+      // An initial like "V." is a first name, not the roman numeral V (30 Nov: "V. Wemban..." lost its V)
+      const t = /^[A-Za-z]\.$/.test(w) ? [w[0].toLowerCase()] : tokens(w);
+      if (!t.length) return;
+      const short = /(\.\.\.|…)$/.test(w);
+      t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); });
+    });
+    return { lt: out, cut };
+  }
+
+  // A name-like bit of an unmatched line ("K. Towns", "Jalen Smith"), or null for app/menu text
+  function nameLike(line) {
+    const m = String(line).match(/\b[A-Z]\.\s?[A-Z][A-Za-z'’-]{2,}(?:\.\.\.|…)?|\b[A-Z][a-z]{2,}\s[A-Z][a-z'’-]{2,}\b/);
+    return m ? m[0] : null;
+  }
+
+  // "@ LAL", "v DAL", "vs DAL" (OCR often reads v as "Ve"/"Vv"): the OPPONENT on a SuperCoach app card
+  const OPP = /(?:@|\bv[sev]?\.?)\s*[-|:]?\s*([A-Za-z]{2,4})\b/g;
+
+  /**
+   * opts.opponents: { TEAM: Set(of teams it plays) } from this round's fixtures. When a line names an opponent,
+   * a player whose team plays that opponent wins over one whose team doesn't, BEFORE ownership is considered
+   * (30 Nov: "D. Peterson @ LAL" is Darryn Peterson of Utah; Drew Peterson's Charlotte didn't play the Lakers).
+   */
+  function matchText(text, players, opts) {
+    const opponents = (opts && opts.opponents) || null;
+    const teams = new Set(players.map((p) => String(p.team).toUpperCase()));
     const idx = buildIndex(players);
-    const lines = String(text || "").split(/\r?\n|,|;|\|/).map((l) => l.trim()).filter(Boolean);
+    const lines = String(text || "").replace(LABELS, " ").split(/\r?\n|,|;|\|/).map((l) => l.trim()).filter(Boolean);
     const found = new Map();
     const unmatched = [];
 
     lines.forEach((line) => {
-      let lt = tokens(line);
+      let { lt, cut } = lineTokens(line);
       let matchedAny = false;
       for (let guard = 0; guard < 4 && lt.some((t) => t.length >= 3 && /[a-z]/.test(t)); guard++) {
         const cands = [];
         idx.forEach((e) => {
-          const hit = locate(e, lt);
+          const hit = locate(e, lt, cut);
           if (hit && hit.score >= 0.85) cands.push({ e, ...hit });
         });
         if (!cands.length) break;
-        // Tie-breakers from the same line: a matching price ($12.51M) or team code (CHI)
+        // Evidence from the same line, strongest first: who he's playing ("@ LAL"), his price ($12.51M), his team (CHI)
         const prices = [...line.matchAll(/(\d{1,2}\.\d{1,2})\s*m?\b/gi)].map((m) => Math.round(parseFloat(m[1]) * 100));
-        const lineTeams = new Set(String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []);
+        const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t)));
+        const lineTeams = new Set((String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []).filter((t) => !opps.has(t)));
         cands.forEach((c) => {
+          const team = String(c.e.p.team).toUpperCase();
+          if (opps.size && opponents) {
+            const plays = opponents[team] && [...opps].some((o) => opponents[team].has(o));
+            // Only ever counts FOR a player: the reader sometimes pins a neighbouring card's opponent on a name
+            if (plays) c.score += 0.5;
+            c.teamCheck = plays ? "yes" : "no";
+          }
           if (prices.includes(Math.round(c.e.p.price / 10000))) c.score += 0.3;
-          if (lineTeams.has(String(c.e.p.team).toUpperCase())) c.score += 0.2;
+          if (lineTeams.has(team)) c.score += 0.2;
         });
         cands.sort((a, b) => b.score - a.score || (b.e.p.owned || 0) - (a.e.p.owned || 0));
         const top = cands[0];
         // Close runners-up on the same words = ambiguous (e.g. "Thompson" alone)
         const rivals = cands.filter((c) => c !== top && c.start <= top.end && c.end >= top.start && top.score - c.score < 0.15);
-        const confidence = top.score >= 1.25 && !rivals.length ? "high" : "check";
+        // One far more owned than the rest (Darryn Peterson 48% vs Drew Peterson 0.1%): that's almost certainly him
+        const dominant = rivals.length && (top.e.p.owned || 0) >= 2 && rivals.every((c) => (top.e.p.owned || 0) >= 10 * Math.max(0.05, c.e.p.owned || 0));
+        const confidence = top.score >= 1.25 && (!rivals.length || dominant) ? "high" : "check";
         const prev = found.get(top.e.p.id);
         if (!prev || prev.score < top.score) {
           found.set(top.e.p.id, {
@@ -115,13 +165,15 @@
             score: Math.round(top.score * 100) / 100,
             confidence,
             line,
-            alternatives: rivals.slice(0, 3).map((c) => c.e.p)
+            alternatives: dominant ? [] : rivals.slice(0, 3).map((c) => c.e.p)
           });
         }
         matchedAny = true;
         lt = [...lt.slice(0, top.start), ...lt.slice(top.end)];
+        cut = [...cut.slice(0, top.start), ...cut.slice(top.end)];
       }
-      if (!matchedAny && /[a-z]{3,}/i.test(line) && line.replace(/[^a-z]/gi, "").length >= 4) unmatched.push(line);
+      // Only report bits that look like a player's name, not menus, adverts or scores
+      if (!matchedAny) { const n = nameLike(line); if (n) unmatched.push(n); }
     });
 
     const matches = [...found.values()].sort((a, b) => (a.confidence === b.confidence ? b.score - a.score : a.confidence === "high" ? -1 : 1));

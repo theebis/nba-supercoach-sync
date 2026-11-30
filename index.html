@@ -2470,6 +2470,14 @@
           "The tiles under the title show your <strong>squad value</strong>, <strong>projected cash generation</strong> and the <strong>top cash cow</strong>. Click one to dig in.",
           "Use <strong>+</strong> to add a player to your squad and <strong>☆</strong> to watch him (left of each row). Click a row (or press <strong>Enter</strong>) for his profile, including his live score this round.",
           "Hover any number with a dotted underline, the games boxes or the Form chart for details. Drag a column header edge to resize it; double-click to reset."
+        ],
+        // Phones (mobile.js shows the Market as cards)
+        phoneBullets: [
+          "<strong>Cash / Points</strong> switches the lens. <strong>Cash</strong>: breakevens and price changes. <strong>Points</strong>: points expected over the next 3 rounds and points per $1M.",
+          "Each card shows three numbers. Cash: <strong>BE</strong> (round total he needs to hold his price; the small number is his projection minus BE), <strong>Proj</strong> (with his games) and projected price <strong>Chg</strong>.",
+          "Tap a column label to sort by it (tap again to flip), or <strong>Sort</strong> for price, ownership and more.",
+          "Tap a player for his profile: live score, schedule, and <strong>Add to Squad</strong>. Your squad players have a ring on their photo.",
+          "Prices move after every round: each game played moves a player 4.15% of the way towards $712k × his points per game over the last two rounds."
         ]
       },
       court: {
@@ -2481,6 +2489,13 @@
           "Click two cards to swap them. Use <strong>C</strong> / <strong>VC</strong> on a card to pick your Captain and Vice-Captain, and the lock to pin an injured player to the bench.",
           "When the green <strong>Optimise lineup</strong> button appears, it shows how many points the best legal lineup would add. Click it to apply that lineup.",
           "<strong>Send to phone</strong> (<strong>Share</strong> on phones) shows a QR code and link that open your squad on another device. The squad travels inside the link, so nothing is uploaded and no sign-in is needed."
+        ],
+        phoneBullets: [
+          "Your <strong>best 9 of 10 starters</strong> count, your <strong>Captain scores double</strong>, and the bench scores nothing.",
+          "Tap a player for his options: <strong>Make captain</strong>, <strong>vice-captain</strong>, <strong>Move or swap</strong> (then tap where he goes), pin to the bench, profile or remove.",
+          "<strong>Projected</strong> is frozen at each player's tip-off; <strong>Live</strong> shows the real scores and what you're heading for, so you can see if you're ahead or behind.",
+          "<strong>Optimise</strong> only moves players who haven't played yet (SuperCoach locks each one at his first game). Once everyone has played it shows <strong>Lineup locked</strong>.",
+          "<strong>Share</strong> opens your squad on another device with a QR code or link. Nothing is uploaded."
         ]
       },
       tradelab: {
@@ -2977,7 +2992,7 @@
       pop.innerHTML = `
         <div class="guide-title">${escapeHtml(info.title)}</div>
         <ul class="guide-list">
-          ${info.bullets.map((b) => `<li><span>${b}</span></li>`).join("")}
+          ${((isPhone() && info.phoneBullets) || info.bullets).map((b) => `<li><span>${b}</span></li>`).join("")}
         </ul>
       `;
     }
@@ -4708,16 +4723,16 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=25"></script>
+  <script src="court.js?v=26"></script>
   <script src="tradelab.js?v=23"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
   <script src="live.js?v=16"></script>
   <script src="notify.js?v=1"></script>
-  <script src="importmatch.js?v=1"></script>
-  <script src="importer.js?v=2"></script>
+  <script src="importmatch.js?v=3"></script>
+  <script src="importer.js?v=4"></script>
   <script src="share.js?v=2"></script>
-  <script src="mobile.js?v=2"></script>
+  <script src="mobile.js?v=3"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {
