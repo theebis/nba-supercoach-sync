@@ -55,7 +55,16 @@ if (!pre && process.env.SCHOOPS_RECONSTRUCT !== "0") {
   if (!lockMs) lockMs = Date.parse("2026-11-24T00:00:00Z") - (6 - round) * 7 * 864e5; // Tuesday 11 AM AEDT lockouts
   const AFTER = ["actual_points", "games_played", "price_after", "actual_price_change", "lock", "proj_v2", "proj_lo", "proj_hi",
     "exp_games", "exp_ppg", "ppg_lo", "ppg_hi", "injury_detail", "injury_return"];
-  snap.players.forEach((p) => { AFTER.forEach((k) => delete p[k]); p.injury = ""; p.injury_status = ""; });
+  snap.players.forEach((p) => {
+    // The snapshot's own `proj` is SuperCoach's projection as it stood when the snapshot was re-saved AFTER the
+    // round (usually next round's, made after these games, for next round's game count): it leaks the result
+    // (Round 4's 30-squad replay sent 21 squads to Jaden McDaniels on a 136-point "projection" for a 2-game round).
+    // Keep only the real pre-round number (sc_pre, or the tip-off lock's sc_proj); project_round.py drops the rest.
+    const L = p.lock && typeof p.lock === "object" ? p.lock : null;
+    const scPre = p.sc_pre ?? (L ? L.sc_proj : null);
+    AFTER.forEach((k) => delete p[k]); p.injury = ""; p.injury_status = "";
+    if (scPre !== null && scPre !== undefined) p.sc_pre = Number(scPre); else delete p.sc_pre;
+  });
   snap.round = round;
   snap.lastUpdated = new Date(lockMs - 3600e3).toISOString();
   delete snap.scUpdated;
@@ -67,7 +76,8 @@ if (!pre) { console.error(`No data saved before Round ${round} locked`); process
 let projection = "SCHOOPS model (as saved before lockout)";
 if (!pre.players.some((p) => p.proj_v2 !== undefined && p.proj_v2 !== null)) {
   const endSyd = new Date(lockMs + 6 * 864e5 + 11 * 3600e3).toISOString().slice(0, 10);
-  pre = JSON.parse(execFileSync("python3", [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd],
+  const args = [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd].concat(reconstructed ? ["--sc-pre-only"] : []);
+  pre = JSON.parse(execFileSync("python3", args,
     { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));
   projection = reconstructed ? "SCHOOPS model, recreated on a RECONSTRUCTED pre-round file (no injury news)" : "SCHOOPS model, recreated (the data then only had SuperCoach's projections)";
 }

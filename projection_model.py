@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 HISTORY = os.path.join(ROOT, "history")
 PARAMS_FILE = os.path.join(ROOT, "model", "projection_params.json")
 MAGIC = 712000
+SC_GAMES = 3          # SuperCoach's projection behaves like a ~3-game number whatever the schedule (see project())
 
 DEFAULT_PARAMS = {"decay": 0.7, "k": 6.0, "w_sc": 0.35, "avail_prior": 0.85, "avail_strength": 3.0,
                   "range_q": [[0, 0.62, 1.30]]}
@@ -65,7 +66,11 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
         w *= params["decay"]
     form_ppg = num / den if den else None
     price_ppg = price / MAGIC
-    sc_ppg = (sc_proj / games_sched) if sc_proj and sc_proj > 0 else None
+    # SuperCoach's round projection barely scales with the number of games (measured on real pre-round numbers:
+    # actual / SC projection is ~0.8 for 2-game rounds and ~1.2 for 4-game rounds), so it isn't "per game x games".
+    # sc_alpha (fitted) says how much it scales: 1 = fully per game, 0 = always a SC_GAMES-game number.
+    alpha = params.get("sc_alpha", 1.0)
+    sc_ppg = (sc_proj / (games_sched ** alpha * SC_GAMES ** (1 - alpha))) if sc_proj and sc_proj > 0 else None
 
     trust = n_games / (n_games + params["k"]) if form_ppg is not None else 0.0
     base = trust * form_ppg + (1 - trust) * price_ppg if form_ppg is not None else price_ppg
@@ -93,9 +98,22 @@ def backtest_rows(hist, rounds):
             if p.get("games", 0) <= 0 or p.get("proj", 0) <= 0 or "actual_points" not in p:
                 continue
             f = features(pid, r, hist)
-            rows.append({"r": r, "price": p["price"], "sc": p["proj"], "g": p["games"], "past": f["past"], "actual": p["actual_points"],
+            rows.append({"r": r, "price": p["price"], "sc": sc_pre(p), "g": p["games"], "past": f["past"], "actual": p["actual_points"],
                          "gp": int(p.get("games_played") or 0)})
     return rows
+
+
+def sc_pre(p):
+    """SuperCoach's projection for THIS round as it stood before the round (None when we don't have it).
+    A finished round's snapshot is rebuilt from SuperCoach after the round, and by then its `proj` field holds a
+    later projection (usually next round's, made after these games): using it would leak the result into the fit.
+    Real pre-round numbers: `sc_pre` (backfilled from data saved during the round) or the tip-off lock's sc_proj."""
+    if p.get("sc_pre") is not None:
+        return p["sc_pre"]
+    lock = p.get("lock")
+    if isinstance(lock, dict) and lock.get("sc_proj") is not None:
+        return lock["sc_proj"]
+    return None
 
 
 def mae(params, rows):
@@ -108,6 +126,7 @@ GRID = {
     "w_sc": [0.0, 0.2, 0.35, 0.5, 0.7],
     "avail_prior": [0.8, 0.9],
     "avail_strength": [2.0, 4.0, 8.0],
+    "sc_alpha": [0.0, 0.25, 0.5, 0.75, 1.0],
 }
 
 
@@ -215,12 +234,18 @@ def train(hist, live_round, verbose=True):
         train_rows = [x for x in all_rows if x["r"] != r]
         test = [x for x in all_rows if x["r"] == r]
         params, _ = fit(train_rows)
+        sc_rows = [x for x in test if x["sc"] is not None]
         cv.append({"round": r, "n": len(test), "ours_mae": round(mae(params, test), 2),
-                   "sc_mae": round(st.mean(abs(x["sc"] - x["actual"]) for x in test), 2)})
+                   # SuperCoach compared only where we have its real pre-round projection
+                   "sc_n": len(sc_rows),
+                   "ours_mae_sc_rows": round(mae(params, sc_rows), 2) if sc_rows else None,
+                   "sc_mae": round(st.mean(abs(x["sc"] - x["actual"]) for x in sc_rows), 2) if sc_rows else None})
     if verbose:
         print("Round-by-round (fitted without the round being tested):")
         for c in cv:
-            print(f"  R{c['round']}: n={c['n']}  ours {c['ours_mae']:.1f}  SuperCoach {c['sc_mae']:.1f}")
+            vs = (f"  (on the {c['sc_n']} with SuperCoach's pre-round projection: ours {c['ours_mae_sc_rows']:.1f}, SuperCoach {c['sc_mae']:.1f})"
+                  if c["sc_mae"] is not None else "  (no pre-round SuperCoach projection saved)")
+            print(f"  R{c['round']}: n={c['n']}  ours {c['ours_mae']:.1f}{vs}")
     return _finish(all_rows, done, cv, verbose)
 
 

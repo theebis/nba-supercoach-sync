@@ -71,8 +71,8 @@ come from ESPN, matched by name); rounds run Tuesday–Tuesday Sydney time.
 - Real pre-lockout data exists only from Round 6 (git history starts 17 Nov). Rounds 2–5 are RECONSTRUCTED from the
   round snapshot with outcomes stripped (scores, games played, price changes, injury notes) and projections
   recreated from earlier rounds (`scripts/project_round.py`). `SCHOOPS_NO_FUNDED=1` replays without funded deals.
-- Result, best pair of trades, Rounds 2–6, 30 squads each: +14.3 → +19.1 points per round, cash $1.27M → $1.38M,
-  helped 59% → 61%; never worse on points in any round. Round 6 replay unchanged by the injury changes.
+- Result, best pair of trades, Rounds 2–6, 30 squads each (honest reconstruction, 1 Dec): without funded deals +26.4
+  points per round, with them +41.9; cash $1.26M → $1.46M; helped 66% → 71%; better on points in every round.
 - Re-learning corrections from Rounds 2–6 (leave-one-round-out) was no better than the Round 6 ones → not adopted.
 
 **Screenshot import (`importer.js`, `importmatch.js`)**
@@ -96,8 +96,9 @@ Trade Advisor
 - 3-round advice is replayed against the first round's results only.
 - Corrections learned from one real round (90 suggestions); Rounds 2–5 replays lack injury news, use approximate
   lockout times, and the projection params are today's (fitted on rounds that include them: mild leakage).
-- Round 4 replay: advice lost 32 points on average (both versions); cause not yet confirmed (suspect missing
-  injury news in the reconstruction).
+- Round 4 replay "lost 32 points": found 1 Dec. Finished-round snapshots hold a SuperCoach projection re-saved AFTER
+  the round; the reconstruction used it as the pre-round one. Fixed (`sc_pre()` in projection_model.py); Rounds 2-6
+  re-replayed: best pair +41.9 pts/round, Round 4 +90. See ROADMAP "1 Dec 2026".
 - Injury probabilities/taxes are judgement, not fitted; they rely on ESPN note wording ("doubtful", "questionable").
 - Positions: `sharesPosition` = any overlap; full lineup legality is left to the solver.
 

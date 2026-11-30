@@ -12,7 +12,7 @@ Goal: pilot now, then the go-to hub for NBA SuperCoach. Anyone can use it with n
 - Fitted price/breakeven model (median miss ~$50K, direction ~95%); round snapshots fixed and chained.
 - ESPN injuries; Round briefing panel; Form & price column; fluid layout for any screen width.
 - Squad import: screenshot OCR in the browser, type-ahead search with a 15-slot tray, paste-a-list.
-- SCHOOPS projection model v2 (form + price + SC blend × expected games, injury-aware, refits each round). Honest test: beats SuperCoach every round (mean miss ~11 vs ~19 pts across all scheduled players; 15 vs 19 median for regulars who played).
+- SCHOOPS projection model v2 (form + price + SC blend × expected games, injury-aware, refits each round). Honest test (corrected 1 Dec, see below): beats SuperCoach's real pre-round projection by about 4 pts a player (Round 5: 11.2 vs 15.7 mean miss; Round 6: 13.4 vs 17.5; what we published at Round 6 tip-off: 11.9). The old "11 vs 19" compared against a SuperCoach number saved after the round.
 - Trade advisor (1–2 trades, points / balanced / cash, chance-it-helps).
 - Private accuracy report, workflow tests, data checks, UI/OCR checks.
 - Hover tooltips (form bars, price dots, projection likely range).
@@ -217,3 +217,28 @@ Owner: "I want this and the screenshot importer to be something you're constantl
 - Tried 1 Dec: re-learning the honesty corrections from Rounds 2-6 (leave-one-round-out): no better than the Round 6 ones (cash slightly better, points/chance slightly worse), so the live corrections stay. Corrections vs none: points miss 41 -> 35, cash miss $570K -> $365K. Re-try once more REAL rounds (with injury news) exist.
 - Advisor backlog (in order): (1) re-learn corrections when Rounds 7-8 are in; (2) find out why Round 4 advice lost points (-32 avg); (3) projections: games-played misses (rest, late outs); (4) plan trades across rounds (when, not just what; bank for a later premium); (5) value of a trade (trades left in the season); (6) cash cow sell timing; (7) reasons you can check (minutes, recent games, team injuries); (8) rival-aware picks.
 - Weekly check-in (Tuesday morning before lockout): replay + refit + import tests + report.
+
+## 1 Dec 2026: why Round 4 advice "lost" points (advisor backlog item 2): a replay bug, plus a data leak
+- **Cause:** a finished round's snapshot is re-saved from SuperCoach after the round, and by then its `proj` field holds a
+  LATER SuperCoach projection (usually next round's, made after these games, for next round's game count). The replay's
+  reconstructed Rounds 2-5 used it as if it were the pre-round projection. Round 4: Jaden McDaniels (2 games) had "136",
+  which our model read as 54 points a game; 21 of 30 replayed squads were sent to him (he scored 50).
+- **Also:** SuperCoach's real round projection barely scales with games (actual / projection: ~0.8 for 2-game rounds,
+  ~1.2 for 4-game rounds, on real pre-round numbers), and the projection model was fitted on the leaked numbers.
+- **Fixed:** `sc_pre(p)` in projection_model.py = SuperCoach's real pre-round projection (Round 5 backfilled as `sc_pre`
+  from data saved during that round; Round 6+ from the tip-off lock), or none. Model fitting, the accuracy report and the
+  replay reconstruction use only that; Rounds 2-4 replay without SuperCoach's input. New fitted setting `sc_alpha` for
+  the game scaling (default = old behaviour). Live projections are unchanged today: the corrected refit was no more
+  accurate (Round 5: 11.1 -> 11.2 mean miss; Round 6: 13.5 -> 13.4, each fitted without the round tested), so the saved
+  settings stay until the automatic refit after Round 7 (which will use the honest inputs).
+- **Replay redone, Rounds 2-6, 30 squads each, best pair of trades** (Rounds 2-4 without SuperCoach's projection or
+  injury news): +41.9 pts/round, helped 71%, cash $1.46M (was reported +19.1 / 61% / $1.38M on the leaky
+  reconstruction). Without bank-funded deals: +26.4 / 66% / $1.26M, so funded deals win in every round (R2 26.6 vs 17.3,
+  R3 58.7 vs 29.1, R4 90.3 vs 63.8, R5 19.7 vs 12.6, R6 14.2 vs 9.4). Round 4 default advice: -22 -> +39.5 pts.
+  The leak flattered some rounds too: "points this round" over Rounds 2-6 is +21.4 (was +27.7).
+- **Honesty corrections re-learned on the honest replays (leave-one-round-out, Rounds 2-5 held out):** cash would be
+  estimated better (cash miss $552K -> $410K; the Round 6 cash correction x0.42 looks too strong for other rounds, ~x0.75),
+  but points (38.1 -> 39.6) and "chance it helps" (log loss 0.585 -> 0.597) slightly worse. Not adopted; Round 7 (real
+  pre-lockout data with injury news) decides.
+- Advisor backlog now: (1) re-learn corrections when Rounds 7-8 are in (look hardest at cash); (2) done; (3) projections:
+  games-played misses; (4)-(8) unchanged.

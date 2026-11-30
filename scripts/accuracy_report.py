@@ -58,14 +58,18 @@ def round_stats(snap, rnd=None, hist=None, params=None):
     played = [p for p in snap["players"] if p.get("games_played", 0) > 0 and "price_after" in p]
     if len(played) < 50:
         return None
-    proj = [p for p in played if p["proj"] > 0]
-    miss = [abs(p["actual_points"] - p["proj"]) for p in proj]
+    base = [p for p in played if p["proj"] > 0]
+    # SuperCoach's projection as it stood BEFORE the round. A finished round's own `proj` field was re-saved after
+    # the round (usually next round's projection, made after these games), so it can't be judged as a forecast.
+    sc_of = (lambda p: pm.sc_pre(p)) if pm else (lambda p: None)
+    proj = [p for p in base if (sc_of(p) or 0) > 0]
+    miss = [abs(p["actual_points"] - sc_of(p)) for p in proj]
     ours = None
     if pm and hist and params and rnd and rnd >= 2:
-        ours = [abs(p["actual_points"] - pm.project(params, p["price"], p["proj"], p["games"], pm.features(p["id"], rnd, hist)["past"])[0]) for p in proj]
-    bias = [p["actual_points"] - p["proj"] for p in proj]
+        ours = [abs(p["actual_points"] - pm.project(params, p["price"], sc_of(p), p["games"], pm.features(p["id"], rnd, hist)["past"])[0]) for p in base]
+    bias = [p["actual_points"] - sc_of(p) for p in proj]
     # Fair baseline: only uses what was known before the round (last round's per-game average x scheduled games)
-    naive = [abs(p["actual_points"] - (p["r_minus_1"] / max(p.get("r_minus_1_games") or 3, 1)) * p["games"]) for p in proj]
+    naive = [abs(p["actual_points"] - (p["r_minus_1"] / max(p.get("r_minus_1_games") or 3, 1)) * p["games"]) for p in base]
     prices_moved = sum(1 for p in played if p["price_after"] != p["price"]) >= 0.1 * len(played)
 
     price_err, dir_ok, dir_n, be_ok, be_n = [], 0, 0, 0, 0
@@ -81,9 +85,9 @@ def round_stats(snap, rnd=None, hist=None, params=None):
             be_n += 1
             be_ok += (p["actual_points"] > be) == (actual > 0)
 
-    worst = sorted(proj, key=lambda p: -abs(p["actual_points"] - p["proj"]))[:5]
+    worst = sorted(proj, key=lambda p: -abs(p["actual_points"] - sc_of(p)))[:5]
     return {
-        "n": len(proj),
+        "n": len(base),
         "proj_median": st.median(miss) if miss else None,
         "ours_median": st.median(ours) if ours else None,
         "proj_within10": sum(m <= 10 for m in miss) / len(miss) if miss else None,
@@ -94,7 +98,7 @@ def round_stats(snap, rnd=None, hist=None, params=None):
         "price_within50k": sum(e <= 50000 for e in price_err) / len(price_err) if prices_moved else None,
         "price_dir": dir_ok / dir_n if dir_n and prices_moved else None,
         "be_right": be_ok / be_n if be_n and prices_moved else None,
-        "worst": [(p["name"], p["proj"], p["actual_points"], p["games_played"]) for p in worst],
+        "worst": [(p["name"], sc_of(p), p["actual_points"], p["games_played"]) for p in worst],
     }
 
 
@@ -341,7 +345,13 @@ def main(out_path):
             "|---|---|---|---|---|",
         ]
         for c in model_info["honest_test"]:
-            lines.append(f"| R{c['round']} | {c['n']} | {c['ours_mae']:.1f} | {c['sc_mae']:.1f} | {(1 - c['ours_mae'] / c['sc_mae']) * 100:.0f}% |")
+            # No pre-round SuperCoach projection for this round, or a params file fitted before 1 Dec 2026, whose
+            # SuperCoach column used a projection re-saved after the round (not a fair forecast)
+            if c.get("sc_mae") is None or "sc_n" not in c:
+                lines.append(f"| R{c['round']} | {c['n']} | {c['ours_mae']:.1f} | not saved | — |")
+                continue
+            ours_c = c.get("ours_mae_sc_rows", c["ours_mae"])
+            lines.append(f"| R{c['round']} | {c.get('sc_n', c['n'])} | {ours_c:.1f} | {c['sc_mae']:.1f} | {(1 - ours_c / c['sc_mae']) * 100:.0f}% |")
         lines += ["", f"Likely ranges held the actual score {model_info.get('range_coverage', 0) * 100:.0f}% of the time.", ""]
     lines += [
         "## Round by round (players who played)",
@@ -353,14 +363,15 @@ def main(out_path):
         fit = " (fitting round)" if 3 <= r <= 5 else (" (opening round, no form yet)" if r == 1 else "")
         ours_txt = "%.0f pts" % s["ours_median"] if s["ours_median"] is not None else "—"
         lines.append(
-            f"| R{r}{fit} | {s['n']} | {s['proj_median']:.0f} pts | {ours_txt} | {pct(s['proj_within10'])} | {s['proj_bias']:+.1f} | "
+            f"| R{r}{fit} | {s['n']} | {'%.0f pts' % s['proj_median'] if s['proj_median'] is not None else 'not saved'} | {ours_txt} | "
+            f"{pct(s['proj_within10']) if s['proj_within10'] is not None else '—'} | {'%+.1f' % s['proj_bias'] if s['proj_bias'] is not None else '—'} | "
             f"{s['naive_median']:.0f} pts | {money(s['price_median']).lstrip('+') if s['price_median'] is not None else 'no price changes'} | "
             f"{pct(s['price_within50k']) if s['price_within50k'] is not None else '—'} | "
             f"{pct(s['price_dir']) if s['price_dir'] is not None else '—'} | {pct(s['be_right']) if s['be_right'] is not None else '—'} |"
         )
     if rows:
         r, s = rows[-1]
-        lines += ["", f"## Biggest projection misses, Round {r}", "", "| Player | Projected | Actual | Games |", "|---|---|---|---|"]
+        lines += ["", f"## Biggest SuperCoach projection misses, Round {r}", "", "| Player | SuperCoach projected | Actual | Games |", "|---|---|---|---|"]
         lines += [f"| {n} | {pj} | {a} | {g} |" for n, pj, a, g in s["worst"]]
     lines += ["", "_The SCHOOPS model refits itself after every finished round. The round-by-round SCHOOPS column uses today's settings, "
               "so earlier rounds are slightly flattering; the honest test table above is the fair comparison, "
