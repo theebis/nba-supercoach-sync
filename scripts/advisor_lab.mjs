@@ -307,7 +307,13 @@ function report(results) {
   lines.push(`| Fully real rounds replayed | 3 (Rounds 7-9) | ${fullyReal.length ? fullyReal.join(", ") : "0"} (only R6+ have real pre-lockout data) |`);
   lines.push(`| Top trade helps (all questions) | 70%+ | ${pct(S.helped)} (points ${pct(S.helpedPts)}) |`);
   lines.push(`| Top trade helps (default: 1 trade, balanced, 3 rounds) | 70%+ | ${pct(def.helped)} |`);
-  lines.push(`| Beats holding on average | > 0 | ${num(S.avgValue)} pts a question (following hold advice: ${num(S.avgFollow)}) |`);
+  // Each goal in its own money: points advice in points, cash advice in dollars, balanced in both
+  const G = Object.fromEntries(GOALS.map((g) => [g, summarise(all.filter((r) => r.goal === g))]));
+  const k = (x) => (x === null ? "-" : `${x >= 0 ? "+" : "-"}$${Math.abs(Math.round(x / 1000))}K`);
+  lines.push(`| Beats holding on average: points advice | > 0 | ${num(G.points.avgPts)} pts (helped ${pct(G.points.helped)}) |`);
+  lines.push(`| Beats holding on average: balanced advice | > 0 | ${num(G.balanced.avgPts)} pts and ${k(G.balanced.avgCash)} (helped ${pct(G.balanced.helped)}) |`);
+  lines.push(`| Beats holding on average: cash advice | > 0 | ${k(G.cash.avgCash)} (${num(G.cash.avgPts)} pts; helped ${pct(G.cash.helped)}) |`);
+  lines.push(`| Following "hold" advice too | > 0 | ${num(S.avgFollow)} goal pts a question vs ${num(S.avgValue)} always trading |`);
   lines.push(`| Illegal trades | 0 | ${S.illegal} |`);
   lines.push(`| "Chance it helps" honest within 10% | every band with 30+ <= 10 pts off | worst band ${Math.round(S.worstBin * 100)} pts off, average ${Math.round((S.ece || 0) * 100)} pts |`, ``);
 
