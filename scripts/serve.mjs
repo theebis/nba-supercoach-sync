@@ -15,13 +15,14 @@ const TYPES = {
   ".png": "image/png",
 };
 
-export function startServer(port = PORT) {
+// root: serve another copy of the site (scripts/advisor_lab.mjs --code <git ref> tests an older advisor on today's data)
+export function startServer(port = PORT, root = ROOT) {
   const server = createServer(async (req, res) => {
     try {
       const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
       const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-      const file = normalize(join(ROOT, rel));
-      if (!file.startsWith(ROOT) || !(await stat(file)).isFile()) throw new Error("not found");
+      const file = normalize(join(root, rel));
+      if (!file.startsWith(root) || !(await stat(file)).isFile()) throw new Error("not found");
       res.writeHead(200, { "Content-Type": TYPES[extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
       res.end(await readFile(file));
     } catch {

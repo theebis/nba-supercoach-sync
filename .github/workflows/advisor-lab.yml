@@ -1,0 +1,51 @@
+name: Advisor lab (weekly, private results)
+
+# The Trade Advisor's weekly exam (scripts/advisor_lab.mjs): ~230 test squads per finished round x 24 questions,
+# scored with real results. Runs after the Monday rollover; only new rounds (or rounds whose 3-round results just
+# became final) are run. Results go ONLY to the private repo theebis/schoops-private (lab/); this public log shows
+# progress counts, never results (SCHOOPS_QUIET).
+on:
+  schedule:
+    - cron: '17 14 * * 1'   # Tuesday 1:17 AM AEDT, after the Monday rollover hours
+  workflow_dispatch:
+
+concurrency:
+  group: advisor-lab
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ACCURACY_TOKEN: ${{ secrets.ACCURACY_TOKEN }}
+      SCHOOPS_QUIET: "1"
+    steps:
+      - name: Checkout (full history: the lab replays data saved before each lockout)
+        if: env.ACCURACY_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: env.ACCURACY_TOKEN != ''
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: env.ACCURACY_TOKEN != ''
+        with:
+          node-version: '22'
+      - name: Run the lab on new rounds and publish to the private repo
+        if: env.ACCURACY_TOKEN != ''
+        run: |
+          git clone --depth 1 "https://x-access-token:${ACCURACY_TOKEN}@github.com/theebis/schoops-private.git" "$RUNNER_TEMP/private"
+          mkdir -p "$RUNNER_TEMP/private/lab"
+          npm ci --silent && npx playwright install --with-deps chromium > /dev/null
+          node scripts/advisor_lab.mjs --needed --out "$RUNNER_TEMP/private/lab"
+          cd "$RUNNER_TEMP/private"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab
+          git diff --staged --quiet || (git commit -q -m "Advisor lab update" && git push -q origin HEAD:main)
