@@ -206,7 +206,7 @@ async function labSquad({ job, act, later, round, configs }) {
       t: r.trades.map((t) => [t.outId, t.inId, t.out, t.in]),
       legal: solver.isLegalSquad(after.map((id) => byId[id])) && bankAfter >= -500 && uniqueIn && r.trades.length <= c.n,
       bankAfter: Math.round(bankAfter / 1000) * 1000,
-      hold: typeof r.pBetter === "number" && r.pBetter < 0.6,
+      hold: typeof r.hold === "boolean" ? r.hold : typeof r.pBetter === "number" && r.pBetter < 0.6,
       pPts: r.dPts, pPtsRaw: r.dPtsRaw, pPts3: r.dPts3, pCash: r.dCash, pCash3: r.dCash3,
       p1: r.p1, p1Raw: r.p1Raw, pB: r.pBetter,
       g1: L.score - base.score,
@@ -303,10 +303,15 @@ function report(results) {
   lines.push(`# Advisor lab`, ``, `${results.length} rounds (${results.map((R) => `R${R.round}${R.data.reconstructed ? "*" : ""}`).join(", ")}; * = reconstructed pre-lockout data, no injury news), ${new Set(all.map((r) => `${r.round}:${r.a}:${r.i}`)).size} test squads, ${all.length} questions. Code: ${results[0].code}. Run ${results[0].ran.slice(0, 16)}.`, ``);
   lines.push(`Judged on each suggestion's own goal (points / balanced: $50K = 1 pt / cash, in points) and horizon (3-round advice over 3 rounds once they're final, otherwise round 1).`, ``);
   lines.push(`## Launch bar`, ``, `| Test | Target | Now |`, `|---|---|---|`);
-  const fullyReal = [...new Set(real.map((r) => r.round))];
-  lines.push(`| Fully real rounds replayed | 3 (Rounds 7-9) | ${fullyReal.length ? fullyReal.join(", ") : "0"} (only R6+ have real pre-lockout data) |`);
-  lines.push(`| Top trade helps (all questions) | 70%+ | ${pct(S.helped)} (points ${pct(S.helpedPts)}) |`);
-  lines.push(`| Top trade helps (default: 1 trade, balanced, 3 rounds) | 70%+ | ${pct(def.helped)} |`);
+  // Fully real = data saved before lockout WITH injury news (Round 7 on: Round 6's save predates the injury model)
+  // and all 3 rounds final
+  const fullyReal = results.filter((R) => !R.data.reconstructed && R.round >= 7 && R.rounds3).map((R) => R.round);
+  const realData = [...new Set(real.map((r) => r.round))];
+  const realistic = summarise(all.filter((r) => r.a === "realistic"));
+  const realDef = summarise(all.filter((r) => r.a === "realistic" && r.n === 1 && r.goal === "balanced" && r.h === 3));
+  lines.push(`| Fully real rounds replayed | 3 (Rounds 7-9) | ${fullyReal.length} of 3${realData.length ? ` (real pre-lockout data so far: R${realData.join(", R")}, judged on round 1 only until its next 2 rounds finish)` : ""} |`);
+  lines.push(`| Top trade helps (all questions) | 70%+ | ${pct(S.helped)} (points ${pct(S.helpedPts)}); realistic squads ${pct(realistic.helped)} |`);
+  lines.push(`| Top trade helps (default: 1 trade, balanced, 3 rounds) | 70%+ | ${pct(def.helped)}; realistic squads ${pct(realDef.helped)} (points ${pct(realDef.helpedPts)}) |`);
   // Each goal in its own money: points advice in points, cash advice in dollars, balanced in both
   const G = Object.fromEntries(GOALS.map((g) => [g, summarise(all.filter((r) => r.goal === g))]));
   const k = (x) => (x === null ? "-" : `${x >= 0 ? "+" : "-"}$${Math.abs(Math.round(x / 1000))}K`);

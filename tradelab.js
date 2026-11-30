@@ -962,7 +962,8 @@
           trades: r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id, out: o.name, in: i.name })),
           dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter, p1: r.p1,
           // before the honesty corrections (what scripts/fit_advisor.py learns from)
-          dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw, dCashRaw: r.dCashRaw
+          dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw, dCashRaw: r.dCashRaw,
+          hold: holdAdvice(r) // the "Holding looks just as good" banner
         }));
       } finally {
         Object.assign(advisor, saved);
@@ -1087,6 +1088,14 @@
   }
 
   // Suggestions: a scannable list on computers, cards on phones (same markup, CSS decides)
+  // "Holding looks just as good": for points / balanced, the best trade's chance of scoring more is under 60%. For the
+  // cash goal that chance (about points) said "hold" on 56% of cash advice that then made money 95% of the time
+  // (advisor lab, Rounds 2-6, 1 Dec 2026), so cash advice holds only when it adds under $50K.
+  function holdAdvice(r) {
+    if (advisor.goal === "cash") return (advisor.horizon === 3 ? r.dCash3 : r.dCash) < 50000;
+    return r.pBetter < 0.6;
+  }
+
   function renderSuggestions(state, plan) {
     const { escapeHtml, formatMoney, renderAvatar } = window.SCHOOPS;
     const money = (v) => `$${(v / 1e6).toFixed(2)}M`;
@@ -1095,7 +1104,9 @@
     if (!advisor.results.length) return `<div class="ta-empty">No affordable trades improve your squad on this goal. Try another goal, or add bank.</div>`;
     // Hold: when even the best idea isn't clearly better than keeping your team, say so (the trade is still listed)
     const best = advisor.results[0];
-    const hold = best && best.pBetter < 0.6 ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping. Saving the trade is a fine choice.</div>` : "";
+    const hold = best && holdAdvice(best) ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> ${advisor.goal === "cash"
+      ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? best.dCash3 : best.dCash))}.`
+      : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
     return hold + advisor.results.map((r, idx) => {
       const [cls, label] = confOf(r.pBetter);
       const pct = Math.min(99, Math.round(r.pBetter * 100)); // never claim certainty
