@@ -32,7 +32,8 @@
     const st = S().getState();
     const good = (ids || []).filter((id) => st.computedById[id]).slice(0, 15);
     if (!good.length) return null;
-    const r = { id: `r${Date.now().toString(36)}`, name: name || `Rival ${rivals.length + 1}`, ids: good,
+    // Unique even when two are added in the same millisecond (they'd share an id and open each other)
+    const r = { id: `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, name: name || `Rival ${rivals.length + 1}`, ids: good,
       c: c && good.includes(c) ? c : null, v: v && good.includes(v) ? v : null, added: new Date().toISOString() };
     rivals.push(r);
     save();

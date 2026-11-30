@@ -100,7 +100,9 @@ const VIEWS = {
       window.SchoopsRivals.add({ name: "Dan", ids: [...all.slice(2, 6), ...all.slice(30, 41)].map((p) => p.id) });
       window.SchoopsRivals.add({ name: "Sam", ids: [...all.slice(0, 3), ...all.slice(60, 72)].map((p) => p.id) });
     });
-    await page.waitForTimeout(500);
+    // Give the live scores (ESPN) time to arrive, so the table shows "so far -> heading for" when games have started
+    await page.waitForFunction(() => window.SchoopsLive && window.SchoopsLive.ready && window.SchoopsLive.ready(), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(1200);
   },
   // Send to phone: QR code dialog from My Squad
   "court-share": async (page) => {
