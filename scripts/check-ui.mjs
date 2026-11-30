@@ -89,6 +89,18 @@ const VIEWS = {
     await tile.click();
     await page.waitForTimeout(450);
   },
+  // My Squad -> Rivals: two friends' teams in the mini-league + the head-to-head
+  rivals: async (page) => {
+    await openNav(page, "court");
+    await page.evaluate(() => {
+      const st = window.SCHOOPS.getState();
+      const all = Object.values(st.computedById).filter((p) => !p.isInactive && p.games > 0).sort((a, b) => b.proj - a.proj);
+      try { localStorage.removeItem("schoops_rivals_v1"); } catch (e) {}
+      window.SchoopsRivals.add({ name: "Dan", ids: [...all.slice(2, 6), ...all.slice(30, 41)].map((p) => p.id) });
+      window.SchoopsRivals.add({ name: "Sam", ids: [...all.slice(0, 3), ...all.slice(60, 72)].map((p) => p.id) });
+    });
+    await page.waitForTimeout(500);
+  },
   // Send to phone: QR code dialog from My Squad
   "court-share": async (page) => {
     await openNav(page, "court");

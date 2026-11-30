@@ -1531,6 +1531,10 @@
     const state = window.SCHOOPS.getState();
     if (state.activeNav !== "court") return;
 
+    // "My team | Rivals" switch: the Rivals view (rivals.js) takes over this page when it's on
+    const RV = window.SchoopsRivals;
+    if (RV && RV.active()) { RV.render(root, headerActions); return; }
+
     const squadPlayers = window.SCHOOPS.getSquadPlayers();
     const lockCount = Object.keys(state.court.lockedBenchIds || {}).filter((k) => state.court.lockedBenchIds[k]).length;
 
@@ -1637,6 +1641,7 @@
     const pips = Array.from({ length: SQUAD_SIZE }, (_, i) => `<span class="lc-pip ${i < squadPlayers.length ? "on" : ""}"></span>`).join("");
 
     root.innerHTML = `
+      ${RV ? RV.switchHtml() : ""}
       <div class="lc-wrap ${liveTeam ? "is-live" : ""}">
         <div class="lc-hero">
           <div class="lc-hero-score">

@@ -152,6 +152,28 @@ async function suite(label, ctxOpts) {
     await makeCap(was);
   });
 
+  await run("My Squad: Rivals ranks you against friends and opens a head-to-head", page, async (p) => {
+    await nav(p, "court");
+    // Two test rivals (the stored list is cleared first so the test starts the same every time)
+    await p.evaluate(() => {
+      const st = window.SCHOOPS.getState();
+      const all = Object.values(st.computedById).filter((x) => !x.isInactive && x.games > 0).sort((a, b) => b.proj - a.proj);
+      localStorage.setItem("schoops_rivals_v1", "[]");
+      window.SchoopsRivals.add({ name: "Dan", ids: all.slice(20, 35).map((x) => x.id) });
+      window.SchoopsRivals.add({ name: "Sam", ids: all.slice(40, 55).map((x) => x.id) });
+    });
+    await p.waitForTimeout(300);
+    expect(await p.locator(".rv-table tbody tr").count() === 3, "table should list You + 2 rivals");
+    await p.locator("[data-rv-open]").filter({ hasText: "Dan" }).click(); await p.waitForTimeout(250);
+    expect((await p.locator(".rv-name").inputValue()) === "Dan", "clicking Dan didn't open his head-to-head");
+    const sel = p.locator("[data-rv-cap]");
+    const other = await sel.evaluate((s) => s.options[s.options.length - 1].value);
+    await sel.selectOption(other); await p.waitForTimeout(250);
+    expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
+    await p.locator('[data-rv-view="team"]').click(); await p.waitForTimeout(250);
+    expect(await p.locator(".lc-hero").count() === 1, "My team didn't come back");
+  });
+
   await run("My Squad: Send to phone shows a QR code, and the link loads the squad on another device", page, async (p) => {
     await nav(p, "court");
     await p.locator("#courtSendPhoneBtn").click();

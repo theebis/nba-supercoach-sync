@@ -377,6 +377,7 @@
     const { escapeHtml, renderAvatar } = window.SCHOOPS;
     const state = window.SCHOOPS.getState();
     const current = Object.values(state.computedById || {}).filter((p) => p.inSquad).length;
+    const rival = ui.target === "rival";
     let body = "";
     let foot = "";
 
@@ -432,10 +433,10 @@
         ${ui.error ? `<div class="im-err" role="alert">${escapeHtml(ui.error)}</div>` : ""}`;
       const ok = picked.length > 0 && picked.length <= SQUAD_SIZE;
       foot = `
-        <span class="im-note">${current ? `Your saved squad has ${current} player${current === 1 ? "" : "s"}.` : "Nothing is saved until you press Save."}</span>
+        <span class="im-note">${rival ? "Your own squad isn't changed." : current ? `Your saved squad has ${current} player${current === 1 ? "" : "s"}.` : "Nothing is saved until you press Save."}</span>
         <span style="display:flex; gap:8px; flex-wrap:wrap">
-          ${current ? `<button type="button" class="ghost-btn" id="imPickAddBtn" ${ok && current + picked.length <= SQUAD_SIZE ? "" : "disabled"}>Add to my squad</button>` : ""}
-          <button type="button" class="primary-btn" id="imPickSaveBtn" ${ok ? "" : "disabled"}>${current ? "Replace my squad" : "Save as my squad"}</button>
+          ${current && !rival ? `<button type="button" class="ghost-btn" id="imPickAddBtn" ${ok && current + picked.length <= SQUAD_SIZE ? "" : "disabled"}>Add to my squad</button>` : ""}
+          <button type="button" class="primary-btn" id="imPickSaveBtn" ${ok ? "" : "disabled"}>${rival ? ui.saveLabel || "Save as rival" : current ? "Replace my squad" : "Save as my squad"}</button>
         </span>`;
     } else if (ui.step === "reading") {
       body = `
@@ -466,8 +467,8 @@
         <span class="im-count"><strong>${chosen.length}/${SQUAD_SIZE}</strong> selected · <strong>$${(value / 1000000).toFixed(2)}M</strong></span>
         <span style="display:flex; gap:8px; flex-wrap:wrap">
           <button type="button" class="ghost-btn" id="imBackBtn">Start over</button>
-          ${current ? `<button type="button" class="ghost-btn" id="imAddToBtn" ${ok && current + chosen.length <= SQUAD_SIZE ? "" : "disabled"}>Add to my squad</button>` : ""}
-          <button type="button" class="primary-btn" id="imReplaceBtn" ${ok ? "" : "disabled"}>${current ? "Replace my squad" : "Save as my squad"}</button>
+          ${current && !rival ? `<button type="button" class="ghost-btn" id="imAddToBtn" ${ok && current + chosen.length <= SQUAD_SIZE ? "" : "disabled"}>Add to my squad</button>` : ""}
+          <button type="button" class="primary-btn" id="imReplaceBtn" ${ok ? "" : "disabled"}>${rival ? ui.saveLabel || "Save as rival" : current ? "Replace my squad" : "Save as my squad"}</button>
         </span>`;
     }
 
@@ -477,7 +478,7 @@
       <div class="im-backdrop" id="imBackdrop">
         <div class="im-dialog" role="dialog" aria-modal="true" aria-labelledby="imTitle">
           <div class="im-head">
-            <div><div class="im-title" id="imTitle">Import your squad</div><div class="im-sub">Screenshot or names. You'll check everything before it's saved.</div></div>
+            <div><div class="im-title" id="imTitle">${escapeHtml(ui.titleText || "Import your squad")}</div><div class="im-sub">${ui.target === "rival" ? "A screenshot of their team (from the round's start), or their names. Your own squad isn't changed." : "Screenshot or names. You'll check everything before it's saved."}</div></div>
             <button type="button" class="insp-close" id="imCloseBtn" aria-label="Close">✕</button>
           </div>
           <div class="im-body">${body}</div>
@@ -493,6 +494,13 @@
   function save(replace) {
     const state = window.SCHOOPS.getState();
     const chosen = ui.rows.filter((r) => r.checked).map((r) => r.player.id);
+    // Rival mode (rivals.js): hand the players over; your own squad is never touched
+    if (ui.target === "rival" && typeof ui.onSave === "function") {
+      const cb = ui.onSave;
+      close();
+      cb(chosen);
+      return;
+    }
     if (replace) {
       state.squadIds = {};
       if (state.court) { state.court.slots = {}; state.court.captainId = null; state.court.viceCaptainId = null; }
@@ -568,7 +576,9 @@
     if (item) { e.preventDefault(); readScreenshot(item.getAsFile()); }
   }
 
-  function open() {
+  function open(opts) {
+    const o = opts || {};
+    Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "" });
     Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "",
       picked: [], query: "", hi: 0, results: [], pasteOpen: false, focusQuery: !window.matchMedia("(pointer: coarse)").matches });
     render();
