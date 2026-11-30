@@ -186,3 +186,13 @@ Owner: "import my friend's team and see how he's going: cash generation and ever
 4. Head-to-head: score, cash gen, squad value (you vs them, ahead/behind), captains (theirs assumed best-projected unless you set it), players only you / only they have, shared players, and ideas for your NEXT trade window (owner: you only see their real team after lockout, when trades are closed).
 Rival lineups are assumed (best by our projections). Saved per browser (localStorage schoops_rivals_v1).
 - 30 Nov, owner testing Rivals with real friends: a rival imported from the SuperCoach WEBSITE list view (small 345px crop, "B Burries" with no full stop, "PG | MIL v OKC") came out 11/15, and a mirrored list 14/15 ("Final Rendle" for J Randle). Fixed: bare initials count as names, "X v Y" puts the player in that game (strong team evidence), rows are no longer split at "|", the whole line under a name is joined to it, comma-misread initials ("D, Acuff"), small screenshots enlarged up to 4x, misread surnames accepted only with team evidence. check:import now has 4 layouts (incl. the website list) and requires 15/15 with no wrong extras on every one. Rivals: "X of 15 players" warning + Add missing players, Edit players (untick to remove, search to add), New screenshot, Delete rival; the importer warns "N missing" before saving.
+
+## Round 15 (30 Nov 2026, Monday afternoon): what's next
+Owner said yes to all. Order:
+1. **Trade Advisor fix** (tonight, after Round 6 is final): final replay numbers; shrink predicted gains by what past advice delivered (best-of-many effect); honest "chance it helps" from whole-team simulation (each player drawn from his likely range, best 9 + captain recalculated), checked against real outcomes; "Hold" as a real option when no trade beats normal noise; ship only what beats the current advisor on rounds it wasn't built from.
+2. **Rivals v2:** read the C/VC badges and the bench from screenshots, so a rival's captain and lineup are real, not assumed.
+3. **Late-out alerts + phone notifications.**
+4. **Projection improvements** (61% of the miss is games played vs expected: back-to-back rest, minutes trends, injury report timing).
+5. Round recap + share image. 6. Player page + compare. 7. Independent mode. 8. **Light mode** (owner: yes).
+Checked 30 Nov: a rival's squad value $209.75M matches SuperCoach's own prices exactly (15/15 screenshot prices identical to the feed; squad value = SuperCoach prices, not our model).
+Import stress test (npm run check:import-stress, 5 hard squads x 4 layouts): players right 100% / 95% / 97% / 93% (plain / website / mirrored / app board), 6 wrong picks in 300 deliberately hard cases; all 3 real screenshots 15/15.
