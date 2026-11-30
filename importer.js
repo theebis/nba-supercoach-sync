@@ -160,21 +160,19 @@
     // readings are lined up afterwards: see toCanvas below.)
     const raw = 2000 / bmp.width;
     const scale = mode === "nocolor" ? (raw >= 2 ? Math.min(6, Math.round(raw)) : Math.max(1, raw)) : Math.min(4, Math.max(1, raw));
-    // A margin of the page's own background around the picture: the reader misses text right at the edge
-    // (owner's Round 2 screenshot: the last row, M Brown Jr., came out as "Brow Jr.")
-    const pad = Math.round(14 * scale);
+    // The light-page pass gets a white margin all round: the reader misses text right at the edge (owner's Round 2
+    // screenshot: the last row, M Brown Jr., came out as "Brow Jr."). The normal pass gets none: a margin there lost
+    // the first (tinted, captain) rows of a small mirrored list. The two readings are combined, so each does its part.
+    const pad = mode === "nocolor" ? Math.round(14 * scale) : 0;
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * scale) + 2 * pad;
     c.height = Math.round(bmp.height * scale) + 2 * pad;
     const ctx = c.getContext("2d", { willReadFrequently: true });
     ctx.imageSmoothingQuality = "high";
+    if (pad) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }
     ctx.drawImage(bmp, pad, pad, c.width - 2 * pad, c.height - 2 * pad);
-    const bg = ctx.getImageData(pad + 1, pad + 1, 1, 1).data;
-    ctx.fillStyle = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
-    ctx.fillRect(0, 0, c.width, pad); ctx.fillRect(0, c.height - pad, c.width, pad);
-    ctx.fillRect(0, 0, pad, c.height); ctx.fillRect(c.width - pad, 0, pad, c.height);
     c.scale = scale;
-    c.pad = pad;
+    c.padX = pad;
     const img = ctx.getImageData(0, 0, c.width, c.height);
     const d = img.data;
     let sum = 0;
@@ -222,16 +220,18 @@
   // Move a reading's word positions from one prepared canvas to another (different enlargement and margin), so two
   // readings can be combined by position in cardText
   function toCanvas(data, from, to) {
-    if (!data || !from || !to || (from.scale === to.scale && from.pad === to.pad)) return data;
+    if (!data || !from || !to || (from.scale === to.scale && from.padX === to.padX)) return data;
     const f = to.scale / from.scale;
-    const X = (v) => (v - from.pad) * f + to.pad;
-    const box = (b) => b && { x0: X(b.x0), x1: X(b.x1), y0: X(b.y0), y1: X(b.y1) };
+    const X = (v) => (v - from.padX) * f + to.padX;
+    const Y = (v) => (v - from.padX) * f + to.padX;
+    const box = (b) => b && { x0: X(b.x0), x1: X(b.x1), y0: Y(b.y0), y1: Y(b.y1) };
     return { ...data, lines: (data.lines || []).map((ln) => ({ ...ln, bbox: box(ln.bbox), words: (ln.words || []).map((w) => ({ ...w, bbox: box(w.bbox) })) })) };
   }
   const OPP_RE = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
   // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
   // (the reader sometimes sees the full stop as a comma: "D, Acuff Jr.")
-  const NAME_RE = /\b[A-Z][.,]?\s[A-Z][A-Za-z'’-]{2,}|\b[A-Z][.,][A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}/g;
+  // (or a surname with Jr./Sr./II/III after it, when the initial in front came out garbled: "bl Brow Jr.")
+  const NAME_RE = /\b[A-Z][.,]?\s[A-Z][A-Za-z'’-]{2,}|\b[A-Z][.,][A-Z][A-Za-z'’-]{2,}|\b[A-Z][a-z]{2,} [A-Z][a-z'’-]{2,}|\b[A-Z][a-z]{2,}\s(?:Jr|Sr|II|III|IV)\b/g;
   function cardText(...datas) {
     const segs = [];
     let usable = false;
@@ -259,7 +259,8 @@
     });
     if (!usable) return datas.map((d) => (d && d.text) || "").join("\n");
     // the game line, also when the reader runs it together ("PGIHOUvOKC")
-    const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t);
+    // ...or as the website's "PG | ATL HOU" with the v lost: a position, then a team
+    const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t) || /(?:^|[^A-Za-z])(?:PG|SG|SF|PF|C|FLX)\s*[|Il\[\]]?\s*[A-Z]{3}\b/.test(t);
     return segs.map((sg) => {
       if (!(sg.text.match(NAME_RE) || []).length || isGame(sg.text)) return sg.text;
       // the opponent line printed under this name: starts within ~3 line-heights below, overlapping horizontally
@@ -342,7 +343,8 @@
       const { data } = await worker.recognize(canvas);
       let text = cardText(data);
       // Not all 15 found? Read again for white names on coloured bars, and combine both readings
-      const found = window.SchoopsImportMatch.matchText(text, Object.values(window.SCHOOPS.getState().computedById || {}), { opponents: opponentsMap() }).matches.length;
+      // Count only the SURE ones: 15 names found with one of them a guess still needs the second reading
+      const found = window.SchoopsImportMatch.matchText(text, Object.values(window.SCHOOPS.getState().computedById || {}), { opponents: opponentsMap() }).matches.filter((m) => m.confidence === "high").length;
       if (found < SQUAD_SIZE) {
         ui.status = "Checking the coloured name bars…";
         ui.progress = 0.6;

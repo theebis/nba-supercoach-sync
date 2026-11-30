@@ -177,7 +177,8 @@
           if (teams.has(a) && teams.has(b)) { inGame.add(a); inGame.add(b); }
         });
         // ...or run together with what's before it ("CIHOUvOKC" = C | HOU v OKC): three capitals each side of the v
-        [...String(line).matchAll(/([A-Z]{3})\s*[vV]\s*([A-Z]{3})/g)].forEach((m) => {
+        // (also "ATL HOU" with the v lost entirely: two real team codes side by side)
+        [...String(line).matchAll(/([A-Z]{3})\s*[vV]\s*([A-Z]{3})|\b([A-Z]{3})\s+([A-Z]{3})\b/g)].map((m) => [m[0], m[1] || m[3], m[2] || m[4]]).forEach((m) => {
           if (teams.has(m[1]) && teams.has(m[2])) { inGame.add(m[1]); inGame.add(m[2]); }
         });
         const lineTeams = new Set((String(line).toUpperCase().match(/\b[A-Z]{3}\b/g) || []).filter((t) => !opps.has(t)));

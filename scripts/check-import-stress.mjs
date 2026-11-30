@@ -128,7 +128,11 @@ try {
         }
       });
       const missed = [...want].filter((n) => !rows.some((r) => r.name === n) && !rows.some((r) => !r.sure && r.alts.includes(n)));
-      missed.forEach((n) => notes.push(`${name} s${s}: missed ${n}`));
+      missed.forEach((n) => {
+        const sur = n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").slice(-1)[0].toLowerCase().slice(0, 4);
+        const seen = ocr.split("\n").filter((l) => l.toLowerCase().includes(sur)).slice(0, 3).join(" ‖ ");
+        notes.push(`${name} s${s}: missed ${n}${seen ? `  [read: ${seen}]` : ""}`);
+      });
       t.right += right; t.wrong += wrong; t.missed += missed.length;
       if (right === 15 && !wrong) t.perfect++;
       console.log(`squad ${s} ${name.padEnd(6)} right ${right}/15  wrong ${wrong}  missed ${missed.length}`);
