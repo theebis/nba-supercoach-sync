@@ -320,6 +320,9 @@
       .ta-own { height: 38px; border-radius: 10px; border: 1px dashed var(--border-default); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: color 120ms ease, border-color 120ms ease; }
       @media (hover: hover) { .ta-own:hover { color: var(--text-primary); border-color: var(--border-strong); } }
       .ta-own svg { width: 12px; height: 12px; }
+      .ta-tv { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 0 16px 12px; font-size: 12px; color: var(--text-tertiary); }
+      .ta-tv b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+      .ta-tv-move { flex-basis: 100%; font-size: 11.5px; }
       .ta-bankrow { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border-subtle); font-size: 12.5px; color: var(--text-secondary); }
       .ta-left { margin-left: auto; font-size: 12px; white-space: nowrap; }
       .ta-left b { font-family: var(--mono); }
@@ -491,9 +494,12 @@
     const simIds = new Set(sim.map((p) => p.id));
     validPairs.forEach((t) => { if (!simIds.has(t.inId)) { sim.push(byId[t.inId]); simIds.add(t.inId); } });
     const post = evaluateSquadMetrics(sim, state.court.lockedBenchIds);
+    // SuperCoach's Team Value = player prices only (no bank): trades shift money between the two
+    const teamValueAfter = sim.reduce((t, p) => t + (p.price || 0), 0) + post.cashGen;
 
     return {
       plan, validPairs, validCount: validPairs.length, remainingBank, isLegalCap: remainingBank >= 0,
+      toBank: cashOut - cashIn, teamValueAfter,
       optScore: post.optScore, ptsDelta: post.optScore - baseline.optScore,
       cashGen: post.cashGen, cashGenDelta: post.cashGen - baseline.cashGen,
       gamesDelta: post.threeRdGames - baseline.threeRdGames, captainName: post.captainName
@@ -1134,6 +1140,7 @@
 
     ensureTradeState(state);
     const { escapeHtml, formatMoney } = window.SCHOOPS;
+    const money = (v) => `$${(v / 1e6).toFixed(2)}M`;
     const squad = window.SCHOOPS.getSquadPlayers().sort((a, b) => b.price - a.price);
     if (headerActions) headerActions.innerHTML = "";
 
@@ -1253,6 +1260,9 @@
               <label for="tlBankInput">Your bank</label>
               <span class="tl-bank-in"><span>$</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${bankM.toFixed(2)}" /><span>M</span></span>
               <span class="ta-left">left after <b class="${ev.isLegalCap ? "pos-text" : "neg-text"}">${formatMoney(ev.remainingBank).replace("+", "")}</b></span>
+            </div>
+            <div class="ta-tv" data-tip="${escapeHtml(`<div class="tip-h">Team Value after this round</div><div class="tip-dim">What SuperCoach's Team Value should show once this round's prices change, with this plan. Team Value counts your players' prices only, not your bank, so ${ev.toBank ? `the ${money(Math.abs(ev.toBank))} these trades move ${ev.toBank > 0 ? "into" : "out of"} your bank changes it without changing your money.` : "trades that sell dearer players than they buy lower it without changing your money."}</div>`)}">
+              <span>Team Value after the round</span><b class="mono">${money(ev.teamValueAfter)}</b>${ev.validCount && Math.abs(ev.toBank) >= 10000 ? `<span class="ta-tv-move">${ev.toBank > 0 ? `${money(ev.toBank)} moves to your bank` : `${money(-ev.toBank)} comes from your bank`}</span>` : ""}
             </div>
             ${!ev.isLegalCap ? `<div class="ta-warn">${bankNote}</div>` : ""}
             <div class="ta-plan-f">
