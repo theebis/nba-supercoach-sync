@@ -190,14 +190,23 @@
         const confidence = top.score >= 1.25 && (!rivals.length || dominant) ? "high" : "check";
         const prev = found.get(top.e.p.id);
         if (!prev || prev.score < top.score) {
+          // Captain / vice-captain badge on his row: ⓒ (read as "©" or "(C)") or ⓥ ("(V)"), but not when
+          // that "©" was his initial ("© Martin" = C Martin). Only trusted on a line with one name.
+          const oneName = (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1;
+          const capMark = oneName && /(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " "));
+          const vcMark = oneName && /(^|\s)(ⓥ|Ⓥ|\(v\))(?=\s|$)/i.test(line);
           found.set(top.e.p.id, {
             player: top.e.p,
             score: Math.round(top.score * 100) / 100,
             confidence,
             line,
+            captain: capMark || !!(prev && prev.captain),
+            vice: (!capMark && vcMark) || !!(prev && prev.vice),
             alternatives: dominant ? [] : rivals.slice(0, 3).map((c) => c.e.p)
           });
         }
+        // a badge seen on a weaker reading of the same player still counts
+        else if (prev) { if (/(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " ")) && (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1) prev.captain = true; }
         matchedAny = true;
         lt = [...lt.slice(0, top.start), ...lt.slice(top.end)];
         cut = [...cut.slice(0, top.start), ...cut.slice(top.end)];

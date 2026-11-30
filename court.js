@@ -1545,7 +1545,9 @@
           <button type="button" class="lc-import-btn" id="courtImportBtn">${ICON_UPLOAD}<span>Import team</span></button>
         `;
       }
+      // Rivals works without your own squad too, so the switch shows here as well
       root.innerHTML = `
+        ${RV ? RV.switchHtml() : ""}
         <div class="lc-empty-page">
           <h3>Import your SuperCoach team</h3>
           <p style="margin-bottom:16px;">Take a screenshot of your team in the SuperCoach app, then choose it here (or paste the names). It takes about 30 seconds and stays on your device. Or add your 15 players one by one.</p>
