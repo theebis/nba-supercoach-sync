@@ -47,7 +47,7 @@ try {
 
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(`http://localhost:${PORT}/`, { waitUntil: "load" });
-    await page.waitForSelector("#tableBody tr");
+    await page.waitForSelector("#tableBody tr", { state: "attached" });
     await page.evaluate(() => window.SchoopsImporter.open());
     await page.setInputFiles("#imFile", shot);
     await page.waitForSelector(".im-section", { timeout: 120000 });

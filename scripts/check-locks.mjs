@@ -16,7 +16,7 @@ try {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => fails.push(`page error: ${e.message}`));
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#tableBody tr", { timeout: 20000 });
+  await page.waitForSelector("#tableBody tr", { timeout: 20000, state: "attached" });
 
   // Pick a moment halfway through the round's tip-offs, and a squad with players on both sides of it
   const setup = await page.evaluate(() => {
@@ -37,7 +37,7 @@ try {
   // The fake clock only takes hold on a fresh load
   await ctx.clock.setFixedTime(setup.mid);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#tableBody tr", { timeout: 20000 });
+  await page.waitForSelector("#tableBody tr", { timeout: 20000, state: "attached" });
   await page.evaluate(({ ids, earlyIds, mid }) => {
     const S = window.SCHOOPS, st = S.getState();
     const tips = S.roundLock.tips();

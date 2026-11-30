@@ -983,6 +983,8 @@
       });
     },
     round: () => live.round,
+    // Any game of this round being played right now (phone tab bar shows a red dot on Live)
+    anyLive: () => live.games.some((g) => g.state === "in"),
     // Your team live, same rules as the Live page: best 9 of 10 starters + captain x2 (VC if the captain plays 0).
     // null until this round's games are loaded or if you have no squad.
     team() {

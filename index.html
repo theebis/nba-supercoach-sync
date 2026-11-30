@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SCHOOPS — NBA SuperCoach</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322C58B'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%230A0A0B'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3812,6 +3812,7 @@
         const limit = state.showAll ? filtered.length : Math.min(100, filtered.length);
         const visible = filtered.slice(0, limit);
         state.visibleRows = visible;
+        state.filteredCount = filtered.length;
         const avatarSz = state.density === "compact" ? 28 : 34;
 
         const tbody = document.getElementById("tableBody");
@@ -4082,7 +4083,10 @@
         el.setAttribute("data-tip", m ? `<div class="tip-h">${esc(m[1])}</div><div>${esc(m[2])}</div>` : `<div>${esc(t)}</div>`);
         return true;
       }
+      // Touch screens fire "mouseover" on every tap, which would pop a box over what you just tapped
+      const touchOnly = window.matchMedia("(hover: none)").matches;
       document.addEventListener("mouseover", (e) => {
+        if (touchOnly) return;
         let el = e.target.closest && e.target.closest("[data-tip], [title]");
         if (el && !el.hasAttribute("data-tip") && !titleToTip(el)) el = null;
         if (el === current) return;
@@ -4701,10 +4705,11 @@
   <script src="tradelab.js?v=23"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=6"></script>
-  <script src="live.js?v=15"></script>
+  <script src="live.js?v=16"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=1"></script>
   <script src="importer.js?v=2"></script>
   <script src="share.js?v=2"></script>
+  <script src="mobile.js?v=1"></script>
 </body>
 </html>
