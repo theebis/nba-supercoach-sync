@@ -1,9 +1,56 @@
 # SCHOOPS: technical handoff for a code audit
 
-Written 1 Dec 2026 for an outside reviewer. SCHOOPS is a free fan-made NBA SuperCoach companion: breakevens, price
+Written 1 Dec 2026 for an outside reviewer; **updated after the Round 4 investigation (see "Update" just below, and
+sections 5–6 for what an auditor should look at first).** SCHOOPS is a free fan-made NBA SuperCoach companion: breakevens, price
 projections, a lineup optimiser, a Trade Advisor, live scores, a season archive and a screenshot squad importer.
 Static site (vanilla JS, no build step) on GitHub Pages; data refreshed by GitHub Actions. For deeper detail read
 `CLAUDE.md` (working notes, data quirks) and `docs/ROADMAP.md` (decisions and backlog).
+
+## Update: what changed since the first version of this handoff
+
+**Public repo (branch `claude/magical-dirac-p0ovnj`, merged to `main`)** — one fix, measurement only; nothing on the
+site looks or behaves differently today:
+- **Data leak found.** When a round finishes, the scraper re-saves that round's snapshot from SuperCoach
+  (`update_supercoach.py`, past-round rebuild + `keep_own_fields()`). By then SuperCoach's `ppts1` (saved as `proj`)
+  holds a *later* projection, usually next round's, made after these games and for next round's game count. Evidence:
+  Round 6 snapshot `proj` equals the Round 7 live `proj` for 469/469 players; SuperCoach's "miss" on Round 6 looked
+  like 12.3 pts with it vs 17.5 with the real pre-round number. `ppts1` itself is frozen during a round (checked across
+  ~40 saved syncs of Round 6), so the number saved *while* a round is live is the honest one.
+- **Effect 1, advisor replay:** the reconstructed Rounds 2–5 used the leaked `proj`. Round 4: Jaden McDaniels (2 games)
+  carried "136", read as 54 pts a game; 21/30 replayed squads were sent to him (scored 50). That was the whole
+  "Round 4 lost 32 points" mystery.
+- **Effect 2, projection model fit + accuracy report:** both used the leaked number as "SuperCoach's projection".
+- **Effect 3, scaling:** SuperCoach's real round projection barely scales with games (actual/projection ≈ 0.8 for
+  2-game rounds, ≈ 1.2 for 4-game rounds), but `project()` divided it by scheduled games.
+- **Fix:** `projection_model.sc_pre(p)` returns SuperCoach's real pre-round projection: `sc_pre` (Round 5, backfilled
+  into `history/round_5.json` from the copy saved during Round 5, git `d67eda0`) or the tip-off lock's `sc_proj`
+  (Round 6+, carried by `keep_own_fields`), else `None` (Rounds 1–4: never saved). Model fitting
+  (`backtest_rows`), the accuracy report and the replay reconstruction (`advisor_backtest.mjs` →
+  `project_round.py --sc-pre-only`) use only that. New fitted parameter `sc_alpha` (divisor = games^α × 3^(1−α));
+  default 1.0 = old behaviour. Tests: `tests/test_projection_model.py` (2 new).
+- **Live numbers deliberately unchanged:** `model/projection_params.json` was NOT refitted. The corrected refit was no
+  more accurate (leave-one-round-out mean miss, Round 5: 11.1 → 11.2; Round 6: 13.5 → 13.4). The scraper's
+  `maybe_refit()` will refit automatically once Round 7 is final, now on honest inputs (expect roughly
+  decay 0.7, k 2, w_sc 0.35, sc_alpha 0.5 instead of decay 1.0, k 6, w_sc 0.7).
+- **Corrected claims:** "beats SuperCoach 11 vs 19" was against the leaked number. Real gap ≈ 4 pts a player
+  (Round 5: 11.2 vs 15.7; Round 6: 13.4 vs 17.5; what the site actually published at Round 6 tip-off: 11.9).
+- **Replays redone (Rounds 2–6, 30 squads each, best pair of trades):** with bank-funded deals +41.9 pts/round,
+  helped 71%, cash $1.46M; without them +26.4 / 66% / $1.26M (funded better in all 5 rounds). Round 4 default advice
+  −22 → +39.5. The leak also flattered some rounds: "points this round only" is +21.4, not +27.7.
+- **Honesty corrections re-tested** on the honest replays (leave-one-round-out): cash correction would improve
+  (miss $552K → $410K on Rounds 2–5; current ×0.42 looks too strong, other rounds want ≈ ×0.75), points and
+  "chance it helps" slightly worse. Not adopted; Round 7 (first new real round) decides.
+
+**Private repo (`theebis/schoops-private`, not readable by auditors)** — holds the owner's real import screenshots +
+expected answers (`import-fixtures/`), the replay result files (`replays/advisor_backtest_rN[_no-funded].json`, now
+replaced by the honest-reconstruction versions), the published accuracy report (`README.md`) and private notes. No code
+lives there; every script that produced those files is in this repo.
+
+**Still caveats on the replay:** Rounds 2–4 replay with no SuperCoach input and no injury news (the live advisor has
+both); Round 5 has SuperCoach's number but no injury news; lockout times for Rounds 2–5 are approximate; the
+projection settings used are today's (mild leakage: fitted on rounds that include the replayed ones); 3-round advice
+is judged on its first round only; snapshot `avg5` and `owned` were also re-saved after the round (`avg5` includes the
+round's own score; only used for a "relevant player" filter; `owned` drives which squads are sampled).
 
 ## 1. Files and how the data flows
 
@@ -96,7 +143,7 @@ Trade Advisor
 - 3-round advice is replayed against the first round's results only.
 - Corrections learned from one real round (90 suggestions); Rounds 2–5 replays lack injury news, use approximate
   lockout times, and the projection params are today's (fitted on rounds that include them: mild leakage).
-- Round 4 replay "lost 32 points": found 1 Dec. Finished-round snapshots hold a SuperCoach projection re-saved AFTER
+- Round 4 replay "lost 32 points": solved (see Update). Finished-round snapshots hold a SuperCoach projection re-saved AFTER
   the round; the reconstruction used it as the pre-round one. Fixed (`sc_pre()` in projection_model.py); Rounds 2-6
   re-replayed: best pair +41.9 pts/round, Round 4 +90. See ROADMAP "1 Dec 2026".
 - Injury probabilities/taxes are judgement, not fitted; they rely on ESPN note wording ("doubtful", "questionable").
@@ -130,3 +177,64 @@ Can't (so treat findings that depend on these as hypotheses to be tested):
 
 How to verify a suggestion: `npm test`, `python -m pytest -q tests`, `npm run check:data`, `npm run check:ui`,
 `npm run check:season`, `node scripts/advisor_backtest.mjs 6` (and `SCHOOPS_NO_FUNDED=1` for an A/B).
+
+## 5. Not yet reviewed by anyone but the author: start here
+
+These have no independent check beyond the tests named. Each item says what it does, what's assumed, and what we'd
+like an auditor to test or challenge.
+
+**`pricing.js` (37 lines; price + breakeven).** `new = price + 0.0415 × games × (712,000 × avg − price)`, avg = points
+per game over last round + this round, rounded to $10K; 0 games = no change. Fitted on 1,231 changes from Rounds 3–5
+only (in-sample); out-of-sample check is the private accuracy report each round (Round 6: direction right 95%,
+breakeven right 98%, median miss ~$55K). Assumptions to challenge: `prevRoundGames()` guesses 3 when last round's games
+are unknown; the rate and magic number are constants (no drift across the season, no price floor/ceiling);
+`calcBreakeven()` ignores the $10K rounding; a player who missed last round entirely (r_minus_1 = 0, 0 games) gets an
+average from this round alone. Tests: `tests/pricing.test.js`. Independent-mode drift (prices rolled forward from
+scores alone): median $80K off after 5 rounds.
+
+**`sharesPosition()` and dual-position (DPP) swaps, `tradelab.js` ~line 468.** A trade is allowed when the player in
+and the player out share ANY position ("PF/SF" ↔ "SF" passes). SuperCoach's squad is 10 starters in fixed slots
+(2 PG, 2 SG, 1 C, 2 SF, 2 PF + 1 flex any position; see `STARTER_SLOTS` in `court.js`) plus a 5-man bench, one per position. Whether the
+squad can still be filled legally after the trade is never checked explicitly: the solver just scores the best lineup
+it can make, and an unfillable slot only shows up as fewer points. Open questions: does SuperCoach's own trade rule
+match "any overlap", or does the incoming player need to fit the exact slot the outgoing one held? Can a chain of two
+DPP trades in a plan produce a squad SuperCoach would reject? Is a bench slot left empty or illegal anywhere?
+
+**`simChance()` — "chance it helps", `tradelab.js` ~line 561.** 400 Monte Carlo draws (fixed seed 7, so
+deterministic). Each player's round score ~ Normal(projection, σ), σ = likely-range width / 2.563 (80% range,
+`SCHOOPS.projSigma`), floored at 4 (6 / 22% of projection when we have no range); scores clipped at −5. Both lineups
+(before/after) are picked once from projections, then best 9 of 10 + captain ×2 is applied to each draw; kept players
+share the same draw. Then `honestChance()` widens it by temperature 1.9 learned from Round 6. Assumptions to
+challenge: draws are independent (no shared team/minutes effects, no game-count uncertainty except injury tags);
+symmetric Normal although the ranges are skewed (e.g. ×0.48 to ×1.25 of projection for big scorers); DNP risk only
+enters through ESPN injury tags; a fixed seed means rankings between near-equal trades can depend on the seed.
+
+**Injury handling: `injuryTag()` / `riskCost()` / `injuryRisk()`, `tradelab.js` ~line 638.** Status + ESPN note
+text → doubtful (misses next game 75%, tax 8%), questionable/game-time (40%, 4%), probable/expected to play (10%, 1%),
+any other day-to-day (25%, 3%); "Out" players are never suggested. The tax is charged on the incoming player's
+projected points AND price rise over the horizon (this round + 2 more × 0.85). In `simChance()` the missed-game risk
+is mean-preserving (wider, not lower), because the projection already counts the likely missed game. All percentages
+are judgement, not fitted; they rely on ESPN's wording; the tax applies only to players coming IN, not to injured
+players you keep; and it can double-count with the projection's own injury handling (`projection_model.project`:
+Out → 0 games or −1.5 games if back in time, Day-To-Day → −1 game).
+
+**Also unreviewed:** the lineup solver (`court.js` `solveOptimalLineup`, prunes to the top 18 by projection);
+greedy multi-trade search and `fundedPairs()` limits (top 15 premiums, gap ≤ $12M, 150 cheap candidates, 40 exact
+evaluations); `horizonOf()` 3-round outlook (`index.html`: future rounds = per-game projection × games × availability,
+cash ahead = this round's change × availability × 0.6); `CASH_PER_POINT` $50K = 1 point for the Balanced goal.
+
+## 6. What's working and what isn't (evidence as of 1 Dec 2026)
+
+| Area | Status | Evidence |
+|---|---|---|
+| Data sync + rollover | Working | All syncs green since 30 Nov fixes; `check_data.py`, `check_rollover.py` alarms |
+| Price model | Working | Round 6: direction 95%, breakeven 98%, median miss ~$55K |
+| Projections | Working, modest edge | ~4 pts a player better than SuperCoach on real pre-round numbers; 70% within 10 pts (Round 6, frozen at tip-off) |
+| Likely ranges | Slightly wide | Round-total range held 86–87% (target 80%); per-game range 75–76% (target 80%) |
+| Trade Advisor, best pair | Working in replay | +41.9 pts/round, helped 71% (Rounds 2–6; only Round 6 is real pre-lockout data) |
+| Trade Advisor, default 3-round single | Weak on round 1 | +11.9 pts, helped 57% on its first round (it's built for 3 rounds; Rounds 7–8 will judge it) |
+| "Chance it helps" | Roughly calibrated | Round 4 replay: said 60–75% → helped 79%; 0–60% → 41% |
+| Predicted cash | Overstated / correction unsure | Raw cash predictions ~2× too high; current ×0.42 may over-correct |
+| Screenshot import | Working on real data | 6 real screenshots 15/15, 0 wrong picks; stress test 91% (app board) – 99% (website) |
+| Live scores | Working | ESPN box scores scored with SC formula: 96% exact vs SuperCoach, 100% within 3 |
+| Not measured yet | — | 3-round advice over 3 rounds; captain picks over several rounds; trade timing; DPP legality |
