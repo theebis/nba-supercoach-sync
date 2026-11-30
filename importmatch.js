@@ -63,6 +63,14 @@
     const k = e.last.length;
     let best = null;
     for (let i = 0; i < lt.length; i++) {
+      // Initial run into the surname ("Kpeat" = K Peat, 30 Nov owner's Round 1 screenshot): one word that is
+      // exactly his initial + surname counts as both
+      const g = lt[i];
+      if (k === 1 && g && e.first && e.last[0].length >= 4 && g.length === e.last[0].length + 1 && g[0] === e.first[0] && g.slice(1) === e.last[0]) {
+        const sc = 1.35;
+        if (!best || sc > best.score) best = { score: sc, start: i, end: i + 1 };
+        continue;
+      }
       let sum = 0, ok = true, used = 0;
       for (let j = 0; j < k; j++) {
         if (i + j >= lt.length) { ok = false; break; }
