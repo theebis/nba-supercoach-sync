@@ -231,7 +231,11 @@
   // Which teams each team plays (this round and the ones either side), for "@ LAL" on app cards
   function opponentsMap() {
     const o = {};
-    Object.values(window.SCHOOPS.getState().fixtures || {}).flat().forEach((g) => {
+    // This round's games only (a screenshot shows this round; three rounds of opponents made it too loose)
+    const st = window.SCHOOPS.getState();
+    const fx = st.fixtures || {};
+    const rnd = String(st.fixturesRound || st.round);
+    (fx[rnd] || Object.values(fx).flat()).forEach((g) => {
       if (!g || !g.home || !g.away) return;
       (o[g.home] = o[g.home] || new Set()).add(g.away);
       (o[g.away] = o[g.away] || new Set()).add(g.home);

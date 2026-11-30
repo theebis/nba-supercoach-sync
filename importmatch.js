@@ -59,26 +59,35 @@
   }
 
   // Best match of one player's surname inside a token list; returns {score, start, end} or null
-  function locate(e, lt, cut) {
+  function locate(e, lt, cut, init) {
     const k = e.last.length;
     let best = null;
-    for (let i = 0; i + k <= lt.length; i++) {
-      let sum = 0, ok = true;
+    for (let i = 0; i < lt.length; i++) {
+      let sum = 0, ok = true, used = 0;
       for (let j = 0; j < k; j++) {
+        if (i + j >= lt.length) { ok = false; break; }
+        // Cut short mid-surname ("Alexander-W...", "Gilgeo..."): the cut piece is the start of the REST of the surname
+        if (cut && cut[i + j] && lt[i + j].length >= 1) {
+          const rest = e.last.slice(j).join("");
+          if (j > 0 ? rest.startsWith(lt[i + j]) : (lt[i + j].length >= 4 && rest.startsWith(lt[i + j]))) { sum += 0.95 * (k - j); used = j + 1; break; }
+        }
         const s = tokSim(e.last[j], lt[i + j], cut && cut[i + j]);
         if (s < 0.75) { ok = false; break; }
         sum += s;
+        used = j + 1;
       }
-      if (!ok) continue;
+      if (!ok || !used) continue;
       let score = sum / k;              // surname similarity, 0.75..1
       let start = i;
       const before = lt[i - 1];
       if (before) {
         if (tokSim(e.first.split(" ")[0], before) >= 0.8) { score += 0.5; start = i - 1; } // full first name
         else if (before.length === 1 && before === e.first[0]) { score += 0.35; start = i - 1; } // initial
+        // A clear initial that ISN'T his ("M. Porter Jr." is not Craig Porter Jr.) rules him out
+        else if (init && init[i - 1] && before.length === 1) score -= 0.6;
       }
       if (score - (sum / k) === 0 && e.lastShared === 1 && sum / k === 1) score += 0.3; // unique surname, exact
-      if (!best || score > best.score) best = { score, start, end: i + k };
+      if (!best || score > best.score) best = { score, start, end: i + used };
     }
     return best;
   }
@@ -93,7 +102,7 @@
 
   // Tokens of one line, each marked if the app cut it short ("Wemban..." / "Wemban…")
   function lineTokens(line) {
-    const out = [], cut = [];
+    const out = [], cut = [], init = [];
     const words = String(line).split(/\s+/);
     words.forEach((w, i) => {
       // An initial like "V." or a bare "V" before a capitalised name is a first name, not the roman numeral V
@@ -101,12 +110,13 @@
       const bareInitial = /^[A-Z]$/.test(w) && /^[A-Z][a-z]/.test(words[i + 1] || "");
       // The reader often sees a C as © and an R as ® ("© Martin" = C Martin), but only right before a surname
       const symbolInitial = /^[©®]$/.test(w) && /^[A-Z][a-z]/.test(words[i + 1] || "");
-      const t = symbolInitial ? [w === "©" ? "c" : "r"] : /^[A-Za-z]\.$/.test(w) || bareInitial ? [w[0].toLowerCase()] : tokens(w);
+      const isInit = symbolInitial || /^[A-Za-z][.,]$/.test(w) || bareInitial;
+      const t = symbolInitial ? [w === "©" ? "c" : "r"] : isInit ? [w[0].toLowerCase()] : tokens(w);
       if (!t.length) return;
       const short = /(\.\.\.|…)$/.test(w);
-      t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); });
+      t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); init.push(isInit); });
     });
-    return { lt: out, cut };
+    return { lt: out, cut, init };
   }
 
   // A name-like bit of an unmatched line ("K. Towns", "Jalen Smith"), or null for app/menu text
@@ -133,12 +143,12 @@
     const unmatched = [];
 
     lines.forEach((line) => {
-      let { lt, cut } = lineTokens(line);
+      let { lt, cut, init } = lineTokens(line);
       let matchedAny = false;
       for (let guard = 0; guard < 4 && lt.some((t) => t.length >= 3 && /[a-z]/.test(t)); guard++) {
         const cands = [];
         idx.forEach((e) => {
-          const hit = locate(e, lt, cut);
+          const hit = locate(e, lt, cut, init);
           // Near misses ("Rendle" for Randle) are kept for now, but only survive with team evidence below
           if (hit && hit.score >= 0.75) cands.push({ e, ...hit, base: hit.score });
         });
@@ -170,9 +180,12 @@
         for (let i = cands.length - 1; i >= 0; i--) if (cands[i].base < 0.85 && !(cands[i].evidence && cands[i].score >= 1.25)) cands.splice(i, 1);
         if (!cands.length) break;
         cands.sort((a, b) => b.score - a.score || (b.e.p.owned || 0) - (a.e.p.owned || 0));
-        const top = cands[0];
+        // Two players in one squad can share an initial and surname (Jalen and James Johnson): if the best match is
+        // already taken by another line, this line is the other one
+        const taken = (c) => { const f = found.get(c.e.p.id); return f && f.line !== line; };
+        const top = cands.find((c) => !taken(c) && cands[0].score - c.score < 0.4) || cands[0];
         // Close runners-up on the same words = ambiguous (e.g. "Thompson" alone)
-        const rivals = cands.filter((c) => c !== top && c.start <= top.end && c.end >= top.start && top.score - c.score < 0.15);
+        const rivals = cands.filter((c) => c !== top && !taken(c) && c.start <= top.end && c.end >= top.start && Math.abs(top.score - c.score) < 0.15);
         // One far more owned than the rest (Darryn Peterson 48% vs Drew Peterson 0.1%): that's almost certainly him
         const dominant = rivals.length && (top.e.p.owned || 0) >= 2 && rivals.every((c) => (top.e.p.owned || 0) >= 10 * Math.max(0.05, c.e.p.owned || 0));
         const confidence = top.score >= 1.25 && (!rivals.length || dominant) ? "high" : "check";
@@ -189,6 +202,7 @@
         matchedAny = true;
         lt = [...lt.slice(0, top.start), ...lt.slice(top.end)];
         cut = [...cut.slice(0, top.start), ...cut.slice(top.end)];
+        init = [...init.slice(0, top.start), ...init.slice(top.end)];
       }
       // Only report bits that look like a player's name, not menus, adverts or scores
       if (!matchedAny) { const n = nameLike(line); if (n) unmatched.push(n); }
