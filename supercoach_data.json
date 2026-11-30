@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-11-30T12:33:00.663481+00:00",
+  "lastUpdated": "2026-11-30T13:04:16.318327+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -3546,10 +3546,10 @@
           7090000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 11,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 22,
+      "exp_games": 1.2,
       "exp_ppg": 9.7,
       "ppg_lo": 5,
       "ppg_hi": 19
@@ -7196,10 +7196,10 @@
           12340000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 8,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 16,
+      "exp_games": 0.6,
       "exp_ppg": 14.3,
       "ppg_lo": 7,
       "ppg_hi": 28
@@ -8291,10 +8291,10 @@
           16870000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 9,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 17,
+      "exp_games": 0.4,
       "exp_ppg": 24.3,
       "ppg_lo": 16,
       "ppg_hi": 36
@@ -19898,10 +19898,10 @@
           13250000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 22,
+      "exp_games": 0.8,
       "exp_ppg": 14.5,
       "ppg_lo": 8,
       "ppg_hi": 25
@@ -23913,10 +23913,10 @@
           11140000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 20,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 39,
+      "exp_games": 1.2,
       "exp_ppg": 16.9,
       "ppg_lo": 12,
       "ppg_hi": 24
@@ -24059,10 +24059,10 @@
           13380000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 19,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 37,
+      "exp_games": 1.2,
       "exp_ppg": 16.2,
       "ppg_lo": 11,
       "ppg_hi": 24
@@ -27344,10 +27344,10 @@
           8220000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 23,
+      "exp_games": 1.2,
       "exp_ppg": 10.3,
       "ppg_lo": 6,
       "ppg_hi": 18
@@ -27417,10 +27417,10 @@
           11480000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 13,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 24,
+      "exp_games": 0.9,
       "exp_ppg": 13.9,
       "ppg_lo": 7,
       "ppg_hi": 27
@@ -28366,10 +28366,10 @@
           8750000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 19,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 37,
+      "exp_games": 0.9,
       "exp_ppg": 21.4,
       "ppg_lo": 12,
       "ppg_hi": 39
@@ -33841,10 +33841,10 @@
           13180000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 22,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 42,
+      "exp_games": 1.2,
       "exp_ppg": 18.5,
       "ppg_lo": 13,
       "ppg_hi": 27
@@ -34279,10 +34279,10 @@
           10610000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 24,
+      "exp_games": 0.9,
       "exp_ppg": 13.8,
       "ppg_lo": 8,
       "ppg_hi": 23
@@ -39243,10 +39243,10 @@
           6280000
         ]
       ],
-      "proj_v2": 0,
+      "proj_v2": 15,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 29,
+      "exp_games": 1.3,
       "exp_ppg": 11.4,
       "ppg_lo": 5,
       "ppg_hi": 27
@@ -47906,10 +47906,10 @@
     6,
     7
   ],
-  "scUpdated": "2026-11-30T12:33:00.663481+00:00",
+  "scUpdated": "2026-11-30T13:04:16.318327+00:00",
   "projectionModel": {
     "version": 2,
-    "roundEnd": "2026-11-30",
+    "roundEnd": "2026-12-07",
     "rangeLevel": 0.8,
     "rangeCoverage": 0.865,
     "ppgRangeCoverage": 0.757
