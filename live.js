@@ -210,8 +210,7 @@
       .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 2px 4px; }
       .lv-pts b { display: block; font-size: 16px; font-weight: 600; }
       .lv-pts small { display: block; font-size: 11px; color: var(--text-secondary); }
-      .vsp { display: block; font-style: normal; font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
-      .vsp.up { color: var(--pos); } .vsp.down { color: var(--neg-soft); }
+      .lv-pts .vsx { font-size: 10.5px; }
       .lv-pts.cap b { color: var(--warn-bright); }
       /* This game's score (beside the round total) and who's on the floor */
       .lv-gsc { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 3px 6px 2px; border-radius: 6px;
@@ -563,8 +562,12 @@
     const left = tg.filter((g) => g.state === "pre");
     const nowLine = now ? e.lines.find((l) => l.game.key === now.key) : null;
     const ppg = (p.proj && (p.expGames || p.games)) ? p.proj / (p.expGames || p.games) : 0;
-    // Projected finish: what he has + the rest of tonight's game + his remaining games
-    let rest = left.length * ppg;
+    // Projected finish: what he has + the rest of tonight's game + his remaining games. Games still to come count at
+    // his chance of playing them (expected games / scheduled, as the projection does): before 1 Dec this assumed he
+    // plays every game left, so "heading for" ran above the projection and disagreed with the chance you win
+    // (owner's H2H: 949 vs 939 "heading for" but 31% to win)
+    const share = p.games > 0 && p.expGames !== null && p.expGames !== undefined ? Math.min(1, p.expGames / p.games) : 1;
+    let rest = left.length * ppg * share;
     if (now) {
       const elapsed = Math.min(48, (Math.min(now.period, 4) - 1) * 12 + (12 - clockMins(now.clock)));
       rest += ppg * Math.max(0, (48 - elapsed) / 48);
@@ -613,7 +616,7 @@
 
   /* ---------- Views ---------- */
 
-  function lineup(state, squad) {
+  function lineup(state, squad, perPlayer) {
     const solver = window.SCHOOPS_SOLVER;
     if (!solver || !squad.length) return null;
     const byId = {};
@@ -622,13 +625,25 @@
     let cap = state.court && state.court.captainId, vc = state.court && state.court.viceCaptainId;
     const filled = solver.STARTER_SLOTS.filter((s) => slots[s.key] && byId[slots[s.key]]).length;
     if (filled < 5) { const sol = solver.solveOptimalLineup(squad, {}); if (!sol) return null; slots = sol.slots; cap = sol.captainId; vc = sol.viceCaptainId; }
+    // Emergencies: a starter who won't play a game this round is replaced by the bench player in his position
+    // (SuperCoach's rule, court.js applyEmergencies)
+    let subs = [];
+    if (perPlayer && solver.applyEmergencies) {
+      const zero = (p) => {
+        const out = String(p.injuryStatus || "").toLowerCase().startsWith("out") && Number(p.expGames ?? 1) === 0;
+        const s = playerStatus(p, perPlayer);
+        if (s.total > 0) return s.played === 0 && !s.now && (s.left === 0 || out);
+        return (Number(p.games) || 0) === 0 || out;
+      };
+      ({ slots, subs } = solver.applyEmergencies(slots, byId, zero, cap));
+    }
     const ev = solver.evaluateLineup(slots, byId, cap, vc);
     // The projection to beat: each player's number frozen at his first tip-off (same as My Squad's Projected tab)
     const RL = window.SCHOOPS.roundLock;
     const fById = {};
     squad.forEach((p) => { fById[p.id] = RL ? RL.frozen(p) : p; });
     const frozenProj = solver.evaluateLineup(slots, fById, cap, vc).totalProj;
-    return { ev, fromCourt: filled >= 5, frozenProj };
+    return { ev, fromCourt: filled >= 5, frozenProj, subs };
   }
 
   // His projection frozen at his first tip-off and how far he's running over / under it (owner, 1 Dec: projections
@@ -640,10 +655,7 @@
     const f = RL ? RL.frozen(p) : p;
     const proj = Math.round((f.proj || 0) * (mult || 1));
     if (!proj && !finish) return "";
-    if (!started) return `<em class="vsp" title="Projected ${proj} when his first game started">proj ${proj}</em>`;
-    const d = finish - proj;
-    const cls = d >= 3 ? "up" : d <= -3 ? "down" : "";
-    return `<em class="vsp ${cls}" title="Projected ${proj} when his first game started; heading for ${finish}">proj ${proj} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>`;
+    return window.SCHOOPS.vsHtml(proj, finish, started);
   }
 
   function renderMyTeam(state, perPlayer) {
@@ -653,7 +665,7 @@
         <div class="lv-empty">Add your players and this panel follows them live: each one's score so far, games left and your team total against the projection.<br>
         <button type="button" class="lv-btn" data-lv-go="court">Add my players</button></div></section>`;
     }
-    const lu = lineup(state, squad);
+    const lu = lineup(state, squad, perPlayer);
     if (!lu) return "";
     const { ev } = lu;
     const st = {};
@@ -712,7 +724,7 @@
         <span style="min-width:0"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line">${line}</span></span>
         <span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>
         ${gamePill || `<span aria-hidden="true"></span>`}
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small>→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now)}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
       </button>`;
     };
     // Sort by what each player actually adds: the captain counts double
@@ -1009,10 +1021,10 @@
       const state = window.SCHOOPS.getState();
       if (!live.games.length) return null;
       const squad = Object.values(state.computedById || {}).filter((p) => p.inSquad);
-      const lu = squad.length ? lineup(state, squad) : null;
+      const { perPlayer } = compute(state);
+      const lu = squad.length ? lineup(state, squad, perPlayer) : null;
       if (!lu) return null;
       const { ev } = lu;
-      const { perPlayer } = compute(state);
       const players = {};
       [...ev.starters, ...ev.bench].forEach((p) => {
         const s = playerStatus(p, perPlayer);

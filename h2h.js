@@ -62,9 +62,16 @@
         <button type="button" class="${vc ? "on v" : ""}" data-hh-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
     const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
-        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${ctx.drop ? " · lowest, doesn't count" : ""}</small></span>`;
+        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
     return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+  }
+  // Emergencies (rivals.js teamStats -> court.js applyEmergencies): who came in for a starter who won't play
+  function subNote(p, t) {
+    const sub = (t.subs || []).find((x) => x.in.id === p.id || x.out.id === p.id);
+    if (!sub) return "";
+    const last = (n) => esc(String(n).split(" ").slice(-1)[0]);
+    return sub.in.id === p.id ? ` · <span class="hh-emg">emergency for ${last(sub.out.name)}</span>` : ` · <span class="hh-emg">no games, ${last(sub.in.name)} in</span>`;
   }
   function scoreOf(p, t) {
     if (!p) return `<span class="hh-sc empty"></span>`;
@@ -74,9 +81,10 @@
     const hot = lp && lp.inGame ? "live" : "";
     const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0, d = fin - fp;
     const begun = lp && (lp.played > 0 || lp.now || lp.inGame);
-    const vs = lp && !begun ? `<em class="hh-vsp" title="Projected ${fp} (frozen at his first tip-off)">${fp}<span> proj</span></em>` : lp && (fp || fin) ? `<em class="hh-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">${fp}<span>·</span>${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>` : "";
+    const vs = lp && (fp || fin) ? S().vsHtml(fp, fin, begun) : "";
+    const vc = lp ? S().vsCls(fp, fin, begun) : "";
     return lp
-      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small>${vs}</span>`
+      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small class="${vc}">→ ${lp.finish * mult}</small>${vs}</span>`
       : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
   }
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
@@ -409,6 +417,7 @@
       .hh-full, .hh-short { overflow: hidden; text-overflow: ellipsis; }
       .hh-short { display: none; }
       .hh-pn small { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hh-emg { color: var(--warn-bright); font-weight: 600; }
       .hh-st.on { color: var(--pos); font-weight: 600; } .hh-st.inbench { color: var(--warn-bright); } .hh-st.done { color: var(--text-secondary); } .hh-st.out { color: var(--neg-soft); font-weight: 600; }
       .hh-c, .hh-vc { flex-shrink: 0; font-style: normal; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 15px; }
       .hh-c { background: var(--warn); color: #161004; } .hh-vc { background: var(--accent); color: #fff; }

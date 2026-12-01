@@ -705,8 +705,7 @@
       .lc-pts.live.cap { color: var(--warn-bright); }
       .lc-livepips { display: inline-flex; gap: 3px; margin-right: 7px; vertical-align: 0; }
       .lc-live-to { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
-      .lc-vsp { font-family: var(--mono); font-size: 9.5px; color: var(--text-tertiary); white-space: nowrap; }
-      .lc-vsp.up { color: var(--pos); } .lc-vsp.down { color: var(--neg-soft); }
+      .lc-score-col .vsx { font-size: 9.5px; }
       .lc-fin-live { display: inline-flex; align-items: center; white-space: nowrap; }
       .lc-livepips i { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
       .lc-livepips i.done { background: var(--text-secondary); }
@@ -1166,6 +1165,30 @@
     return { slots: best, captainId, viceCaptainId };
   }
 
+  // ---------- emergencies ----------
+  // SuperCoach (owner, 1 Dec 2026): a starter who plays 0 games in the round is replaced by the bench player in his
+  // position, the "emergency" (a FLX starter by the bench player at one of his own positions). Only when the starter
+  // can't play at all this round (out for every game left, or the round over for him without a game): a player out
+  // for one day but back for later games stays. The captain isn't swapped (his vice-captain doubles instead).
+  // zero(p) = true when p will play 0 games this round. Returns { slots, subs: [{ out, in, slot }] }.
+  function applyEmergencies(slots, byId, zero, capId) {
+    const out = { ...slots };
+    const subs = [];
+    STARTER_SLOTS.forEach((s) => {
+      const id = out[s.key], p = id && byId[id];
+      if (!p || id === capId || !zero(p)) return;
+      for (const pos of (s.req === "ANY" ? getPositions(p) : [s.req])) {
+        const bk = `B_${pos}`, bid = out[bk], b = bid && byId[bid];
+        if (b && !zero(b) && !subs.some((x) => x.bench === bk)) {
+          out[s.key] = bid; out[bk] = id;
+          subs.push({ out: p, in: b, slot: s.key, bench: bk });
+          break;
+        }
+      }
+    });
+    return { slots: out, subs };
+  }
+
   // ---------- trade legality (SuperCoach's position rule) ----------
   // A squad is legal when every player can sit in his own slot: 10 starters (2 PG, 2 SG, 1 C, 2 SF, 2 PF, 1 flex) +
   // a 5-man bench (one per position). On SuperCoach's trade screen the "S" button slides a dual-position player into
@@ -1306,6 +1329,7 @@
     evaluateLineup,
     matchPlayersToSlots,
     isLegalSquad,
+    applyEmergencies,
     swingMoves,
     planSwings
   };
@@ -1628,8 +1652,8 @@
           <div class="lc-score-col">
             ${lv ? `
             <span class="lc-pts live ${isCap ? "cap" : (isDrop ? "struck" : "")}">${isCap ? lv.sc * 2 : lv.sc}</span>
-            <span class="lc-live-to" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
-            ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; const d = fin - fp; if (!(lv.played > 0 || lv.now)) return fp ? `<span class="lc-vsp" title="Projected ${fp} (frozen at his first tip-off)">proj ${fp}</span>` : ""; return fp || fin ? `<span class="lc-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">proj ${fp} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</span>` : ""; })()}`
+            <span class="lc-live-to ${(() => { const RL = window.SCHOOPS.roundLock; return window.SCHOOPS.vsCls(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1), isCap ? lv.finish * 2 : lv.finish, lv.played > 0 || !!lv.now); })()}" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
+            ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; return fp || fin ? window.SCHOOPS.vsHtml(fp, fin, lv.played > 0 || !!lv.now) : ""; })()}`
             : `
             <span class="lc-pts ${isCap ? "cap" : (isDrop ? "struck" : "")}">${displayPts}</span>
             <span class="lc-g ${gCls}">${player.games}G</span>`}

@@ -78,9 +78,19 @@
       if (!cap || !byId[cap]) cap = sol.captainId;
       if (!vc || !byId[vc]) vc = sol.viceCaptainId;
     }
-    const ev = solver.evaluateLineup(slots, byId, cap, vc);
     const L = window.SchoopsLive;
     const live = L && L.ready && L.ready() && L.players ? L.players(players.map((p) => p.id)) : null;
+    // Emergencies: a starter who won't play a game this round (out for every game left, or his games done without
+    // playing) is replaced by the bench player in his position, as SuperCoach does (owner, 1 Dec: Boozer)
+    const zero = (p) => {
+      const cur = st.computedById[p.id] || p, lp = live && live[p.id];
+      const out = String(cur.injuryStatus || "").toLowerCase().startsWith("out") && Number(cur.expGames ?? 1) === 0;
+      if (lp && lp.total > 0) return lp.played === 0 && !lp.inGame && !lp.now && (lp.left === 0 || out);
+      return (Number(cur.games) || 0) === 0 || out;
+    };
+    let subs = [];
+    if (solver.applyEmergencies && slots) ({ slots, subs } = solver.applyEmergencies(slots, byId, zero, cap));
+    const ev = solver.evaluateLineup(slots, byId, cap, vc);
     const started = !!live && players.some((p) => live[p.id] && (live[p.id].played > 0 || live[p.id].inGame));
     const total = (key) => {
       if (!live) return null;
@@ -110,7 +120,7 @@
       players, frozen, byId, ev, assumed, live, started,
       proj: ev.totalProj, soFar: started ? total("sc") : null, finish: started ? total("finish") : null,
       cash: started ? cashLive : cashProj, cashProj, value: players.reduce((t, p) => t + p.price, 0),
-      starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain, benchNote
+      starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain, subs, benchNote
     };
   }
 
