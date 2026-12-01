@@ -414,7 +414,7 @@
 
     const t = res.total;
     const ex = (state.tradeLab.planExclude || []).length;
-    return `<div class="pl">
+    return `<div class="plan-v">
       <div class="pl-sum" role="status">
         <div><span class="pl-l">Planned trades</span><b class="mono">${t.trades}</b><span class="pl-sub">over ${res.windows.length} windows${state.tradeLab.tradesLeft !== undefined && state.tradeLab.tradesLeft !== null && state.tradeLab.tradesLeft !== "" ? ` · ${state.tradeLab.tradesLeft} left` : ""}</span></div>
         <div><span class="pl-l">Points vs holding</span><b class="mono ${t.pts > 0 ? "pos-text" : t.pts < 0 ? "neg-text" : ""}">${pts(t.pts * (honesty.shrink || 1))}</b><span class="pl-sub">Rounds ${res.rounds[0]}–${res.last}, expected</span></div>
@@ -447,7 +447,7 @@
   }
 
   const css = `
-    .pl { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
+    .plan-v { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
     .pl-loading { padding: 28px 4px; color: var(--text-secondary); font-size: 13px; }
     .pl-sum { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 32px; padding: 14px 16px; border-radius: 12px; background: #0D0D10; border: 1px solid var(--border-subtle); }
     .pl-sum > div { display: flex; flex-direction: column; gap: 2px; }
