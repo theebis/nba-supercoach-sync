@@ -4237,6 +4237,8 @@
       getState: () => state,
       historyUrl: (r) => getHistoryUrl(r),
       horizon: (p) => (p && p.horizon) || horizonOf(p),
+      // His chance of playing k rounds after the live one (injury return dates, usual availability): planner.js
+      availIn: (p, k) => availIn(p, k),
       // Trade window: trades lock at the first tip-off of a round. If the live round hasn't tipped off yet,
       // the window is open now; otherwise it reopens when this round ends (Monday afternoon AEDT).
       tradeWindow() {
@@ -4752,7 +4754,8 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=35"></script>
-  <script src="tradelab.js?v=38"></script>
+  <script src="tradelab.js?v=39"></script>
+  <script src="planner.js?v=4"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
   <script src="live.js?v=18"></script>

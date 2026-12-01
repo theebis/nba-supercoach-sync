@@ -99,7 +99,7 @@ async function runRound(round, siteRoot) {
   const rows = parts.flatMap((p) => p.rows), squads = parts.flatMap((p) => p.squads);
   const key = (x) => `${x.arch}:${x.i}`;
   squads.sort((a, b) => key(a).localeCompare(key(b)));
-  return { round, code: CODE || "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection },
+  return { round, code: CODE || "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection, injuries: R.injuries },
     rounds3: R.later.length === 2, ran: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), squads, rows };
 }
 
@@ -300,7 +300,8 @@ function report(results) {
   const S = summarise(all);
   const def = summarise(all.filter((r) => r.n === 1 && r.goal === "balanced" && r.h === 3));
   const real = all.filter((r) => results.find((R) => R.round === r.round && !R.data.reconstructed));
-  lines.push(`# Advisor lab`, ``, `${results.length} rounds (${results.map((R) => `R${R.round}${R.data.reconstructed ? "*" : ""}`).join(", ")}; * = reconstructed pre-lockout data, no injury news), ${new Set(all.map((r) => `${r.round}:${r.a}:${r.i}`)).size} test squads, ${all.length} questions. Code: ${results[0].code}. Run ${results[0].ran.slice(0, 16)}.`, ``);
+  lines.push(`# Advisor lab`, ``, `${results.length} rounds (${results.map((R) => `R${R.round}${R.data.reconstructed ? "*" : ""}`).join(", ")}; * = pre-lockout data rebuilt from the round snapshot), ${new Set(all.map((r) => `${r.round}:${r.a}:${r.i}`)).size} test squads, ${all.length} questions. Code: ${results[0].code}. Run ${results[0].ran.slice(0, 16)}.`, ``);
+  lines.push(`Injury news at lockout: ${results.map((R) => `R${R.round}: ${R.data.injuries || "none"}`).join("; ")}.`, ``);
   lines.push(`Judged on each suggestion's own goal (points / balanced: $50K = 1 pt / cash, in points) and horizon (3-round advice over 3 rounds once they're final, otherwise round 1).`, ``);
   lines.push(`## Launch bar`, ``, `| Test | Target | Now |`, `|---|---|---|`);
   // Fully real = data saved before lockout WITH injury news (Round 7 on: Round 6's save predates the injury model)

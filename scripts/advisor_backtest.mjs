@@ -20,7 +20,7 @@ const live = JSON.parse(readFileSync(resolve(ROOT, "supercoach_data.json"), "utf
 const round = Number(process.argv[2]) || Number(live.round) - 1;
 let R;
 try { R = loadReplay(round); } catch (e) { console.error(e.message); process.exit(1); }
-const { pre, preSha, lockMs, reconstructed, projection, provisional, act, later } = R;
+const { pre, preSha, lockMs, reconstructed, projection, injuries, provisional, act, later } = R;
 console.log(`Round ${round}: advisor replayed on data saved ${pre.lastUpdated} (${preSha}), lockout ${new Date(lockMs).toISOString()}${provisional ? " · round not finished, results provisional" : ""}`);
 const has3 = later.length === 2;
 
@@ -152,7 +152,7 @@ const best = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sor
 
 // Final once the round is over and the real price changes are in
 const final = R.final;
-const result = { round, provisional, final, reconstructed, projection, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
+const result = { round, provisional, final, reconstructed, projection, injuries, dataAt: pre.lastUpdated, dataSha: preSha, squads: SQUADS, summary, calibration: cal, worst, best, rows: out.rows,
   note: has3 ? "got3Pts/got3Cash: all 3 rounds (later rounds with the hindsight-best lineup for both squads)." : "3-round advice is judged on its first round only here; later rounds are added as they finish." };
 const outDir = process.env.SCHOOPS_ADVISOR_OUT || resolve(ROOT, ".private");
 mkdirSync(outDir, { recursive: true });
@@ -161,6 +161,6 @@ writeFileSync(file, JSON.stringify(result, null, 1));
 for (const [k, s] of Object.entries(summary)) {
   console.log(`${s.label}: helped ${(s.helped * 100).toFixed(0)}% · avg ${s.avgGotPts >= 0 ? "+" : ""}${s.avgGotPts.toFixed(1)} pts (predicted ${s.avgPredPts >= 0 ? "+" : ""}${s.avgPredPts.toFixed(1)}) · cash ${(s.avgGotCash / 1000).toFixed(0)}K (predicted ${(s.avgPredCash / 1000).toFixed(0)}K)${s.avgChance !== null ? ` · said ${(s.avgChance * 100).toFixed(0)}% chance` : ""}${s.avgGot3Pts !== undefined ? ` · over 3 rounds ${s.avgGot3Pts >= 0 ? "+" : ""}${s.avgGot3Pts.toFixed(1)} pts, helped ${(s.helped3 * 100).toFixed(0)}%, cash ${(s.avgGot3Cash / 1000).toFixed(0)}K` : ""}`);
 }
-console.log(`Projections used: ${projection}`);
+console.log(`Projections used: ${projection}; injury news: ${injuries}`);
 console.log(`Calibration: ${cal.map((c) => `${c.band}: ${c.n ? `${(c.helped * 100).toFixed(0)}% helped (${c.n})` : "—"}`).join(" · ")}`);
 console.log(`Wrote ${file}`);

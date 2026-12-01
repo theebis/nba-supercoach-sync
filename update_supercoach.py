@@ -497,6 +497,11 @@ def fetch_round_scores(base_url, round_num, cache):
         return {}
 
 
+# Rounds of fixtures saved beyond the live one (team_schedule + fixtures): the season trade planner looks 4 trade
+# windows ahead, plus a round to see the last window's games
+SCHEDULE_AHEAD = 5
+
+
 def fetch_team_game_counts(base_url, round_num, fixture_cache):
     """Counts how many NBA games each team plays in the target round (cached)."""
     if not round_num or round_num < 1:
@@ -714,6 +719,9 @@ def build_round_dataset(
     team_games = fetch_team_game_counts(base_url, round_num, fixture_cache)
     team_games_next = fetch_team_game_counts(base_url, round_num + 1, fixture_cache)
     team_games_after = fetch_team_game_counts(base_url, round_num + 2, fixture_cache)
+    # Further ahead for the season trade planner (game counts per team, 1 Dec 2026): 3 small requests a SuperCoach read
+    for k in range(3, SCHEDULE_AHEAD + 1):
+        fetch_team_game_counts(base_url, round_num + k, fixture_cache)
 
     parsed = [
         parse_player(
@@ -748,6 +756,9 @@ def build_round_dataset(
             str(round_num + 1): team_games_next.get(abbrev) if team_games_next else None,
             str(round_num + 2): team_games_after.get(abbrev) if team_games_after else None,
         }
+        for k in range(3, SCHEDULE_AHEAD + 1):
+            counts = fixture_cache.get(round_num + k) or {}
+            team_schedule[abbrev][str(round_num + k)] = counts.get(abbrev) if counts else None
 
     return {
         "round": int(round_num),
@@ -757,8 +768,8 @@ def build_round_dataset(
         "lastUpdated": datetime.now(timezone.utc).isoformat(),
         "injurySource": "ESPN" if injury_map else None,
         "team_schedule": team_schedule,
-        # Each round's games (tip-off time, teams) for this round and the next two
-        "fixtures": {str(r): fixture_cache.get("_games", {}).get(r, []) for r in (round_num, round_num + 1, round_num + 2)},
+        # Each round's games (tip-off time, teams) for this round and the next SCHEDULE_AHEAD (rounds not out yet: empty)
+        "fixtures": {str(r): fixture_cache.get("_games", {}).get(r, []) for r in range(round_num, round_num + SCHEDULE_AHEAD + 1)},
         "players": parsed,
     }
 

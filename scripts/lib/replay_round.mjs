@@ -77,6 +77,22 @@ export function loadReplay(round) {
     pre = snap; preSha = "snapshot"; reconstructed = true;
   }
   if (!pre) throw new Error(`No data saved before Round ${round} locked`);
+  // Injury news: SCHOOPS only saved ESPN's injury report from 25 Nov (Round 7 is the first round with it at lockout).
+  // Earlier rounds get it rebuilt from what was public then: players missing from their team's latest games before
+  // lockout (scripts/injury_proxy.py, box scores only, nothing after lockout). Tested on Rounds 2-6: projections
+  // 14.6 -> 14.2 pts mean miss, flagged players 19 -> 15 (1 Dec 2026). SCHOOPS_INJURY_PROXY=0 turns it off.
+  let injuries = "ESPN injury report as saved before lockout";
+  if (!pre.players.some((p) => p.injury_status) && process.env.SCHOOPS_INJURY_PROXY !== "0") {
+    const fl = JSON.parse(execFileSync("python3", [resolve(ROOT, "scripts", "injury_proxy.py"), String(round), new Date(lockMs).toISOString()],
+      { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+    let n = 0;
+    pre.players.forEach((p) => {
+      const f = fl[String(p.id)];
+      if (!f) return;
+      p.injury_status = f.status; p.injury_detail = f.detail; p.injury = f.status; n++;
+    });
+    injuries = `rebuilt from box scores before lockout (${n} players flagged)`;
+  }
   // Data saved before 25 Nov has only SuperCoach's projections. Recreate what the SCHOOPS model would have said
   // (form from earlier rounds only), so the replay tests today's advisor, as you'd use it now.
   let projection = "SCHOOPS model (as saved before lockout)";
@@ -105,5 +121,5 @@ export function loadReplay(round) {
   }
   // Final once the round is over and the real price changes are in
   const final = !provisional && actual.players.filter((p) => p.price_after !== undefined && p.price_after !== null).length > actual.players.length / 2;
-  return { round, live, actual, pre, preSha, lockMs, reconstructed, projection, provisional, final, act, later };
+  return { round, live, actual, pre, preSha, lockMs, reconstructed, projection, injuries, provisional, final, act, later };
 }

@@ -950,6 +950,8 @@
   // Used by scripts/advisor_backtest.mjs: run the advisor on the current squad with given settings and return
   // plain suggestions, so its advice can be replayed on old data and scored against what really happened.
   window.SchoopsAdvisor = {
+    // planner.js: "Add these to my plan"
+    addSwaps(swaps) { addSwapsToPlan(swaps); window.SCHOOPS.getState().tradeLab.view = "trades"; save(); },
     async run({ n = 1, goal = "balanced", horizon = 3 } = {}) {
       const state = window.SCHOOPS.getState();
       ensureTradeState(state);
@@ -1492,8 +1494,35 @@
         </div>`;
     })() : "";
 
-    ensureAdvisor(state, squad);
     const chip = (attr, val, label, on) => `<button type="button" class="${on ? "on" : ""}" ${attr}="${val}" aria-pressed="${on}">${label}</button>`;
+    // This round's trades | Season plan (planner.js: the next 4 trade windows, boosts, cash cow timing)
+    const view = state.tradeLab.view === "season" && window.SchoopsPlanner ? "season" : "trades";
+    const viewSwitch = window.SchoopsPlanner ? `<div class="ta-view" role="group" aria-label="View">${chip("data-ta-view", "trades", "This round's trades", view === "trades")}${chip("data-ta-view", "season", "Season plan", view === "season")}</div>` : "";
+    if (view === "season") {
+      root.innerHTML = `
+      <div class="ta">
+        <div class="ta-top">
+          <div>
+            <h2 class="ta-title">Trade Advisor</h2>
+            <div class="ta-sub">Your next trade windows planned together: which trades in which round, when to use a boost, when to sell your rising players. Uses your squad, bank and trades left.</div>
+            ${viewSwitch}
+          </div>
+          ${renderLockPill()}
+        </div>
+        <div class="ta-ctrls">
+          <div class="ta-seg" role="group" aria-label="Goal">
+            ${chip("data-adv-goal", "points", "Most points", advisor.goal === "points")}
+            ${chip("data-adv-goal", "balanced", "Balanced", advisor.goal === "balanced")}
+            ${chip("data-adv-goal", "cash", "Most cash", advisor.goal === "cash")}
+          </div>
+          <span class="tl-bank-in" style="margin-left:4px"><span>Bank $</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${Number(bankM.toFixed(3))}" /><span>M</span></span>
+        </div>
+        ${renderBudget(state)}
+        ${window.SchoopsPlanner.html(state, squad, advisor.goal)}
+      </div>`;
+      return;
+    }
+    ensureAdvisor(state, squad);
     const sign = (v) => (v > 0 ? "+" : "");
     const filled = plan.trades.filter((t) => t.outId && t.inId);
     const faces = filled.map((t) => state.computedById[t.inId]).filter(Boolean).slice(0, 4).map((p) => window.SCHOOPS.renderAvatar(p, 28)).join("");
@@ -1504,6 +1533,7 @@
           <div>
             <h2 class="ta-title">Trade Advisor</h2>
             <div class="ta-sub">The best trades for your squad, looking ${advisor.horizon === 3 ? "3 rounds ahead (injury return dates and upcoming games included)" : "at this round only"}, using ${state.projSource === "sc" ? "SuperCoach's" : "SCHOOPS"} projections. Add the ones you like; your plan adds them up and checks your bank.</div>
+            ${viewSwitch}
           </div>
           ${renderLockPill()}
         </div>
@@ -1619,6 +1649,9 @@
 
   function handleClick(e) {
     const state = window.SCHOOPS.getState();
+    if (window.SchoopsPlanner && window.SchoopsPlanner.click(e)) return;
+    const vBtn = e.target.closest("[data-ta-view]");
+    if (vBtn) { state.tradeLab.view = vBtn.dataset.taView; save(); return; }
     if (e.target.closest("[data-go-court]")) { window.SCHOOPS.setActiveNav("court"); return; }
     const prof = e.target.closest("[data-ta-profile]");
     if (prof) { window.SCHOOPS.openInspector(prof.dataset.taProfile); return; }
