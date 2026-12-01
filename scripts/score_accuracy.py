@@ -1,0 +1,116 @@
+"""How close are SCHOOPS's own scores (ESPN box scores + the SuperCoach formula) to SuperCoach's official round scores?
+
+For every finished round: each player's round total from the box scores in data/games.json, scored as
+pts + reb + ast + 2 stl + 2 blk - turnovers - missed FG - missed FT, against `actual_points` in history/round_N.json.
+Prints exact / within 1 / within 3 hit rates, the average miss, and the biggest misses. Only players whose game count
+agrees with SuperCoach's are scored for points (a different count means a round-boundary or name-matching problem,
+reported separately).
+
+    python scripts/score_accuracy.py            # all finished rounds
+    python scripts/score_accuracy.py --json out.json
+"""
+import json
+import os
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ESPN_TO_SC = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
+SYD = timezone(timedelta(hours=11))  # AEDT all season
+
+
+def norm(name):
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", s)
+    return re.sub(r"[^a-z]", "", s)
+
+
+def sc_score(r):
+    return (r["pts"] + r["reb"] + r["ast"] + 2 * r["stl"] + 2 * r["blk"] - r["to"]
+            - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"]))
+
+
+def round_of(t, starts):
+    """Round number for a tip-off time: rounds run Tuesday to Tuesday, Sydney time."""
+    day = datetime.strptime(t, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(SYD).date()
+    rnd = None
+    for n, s in sorted(starts.items()):
+        if day >= s:
+            rnd = n
+    return rnd
+
+
+def main():
+    data = json.load(open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8"))
+    live = int(data["round"])
+    games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
+    # Round 7 started Tuesday 1 Dec 2026; earlier rounds are one week each
+    r7 = datetime(2026, 12, 1).date()
+    starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
+    ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
+    for r in games["rows"]:
+        if r.get("dnp") or not r.get("min"):
+            continue
+        rnd = round_of(r["t"], starts)
+        if not rnd or rnd >= live:
+            continue
+        key = (rnd, ESPN_TO_SC.get(r["team"], r["team"]), norm(r["name"]))
+        ours[key][0] += sc_score(r)
+        ours[key][1] += 1
+    out = {"rounds": {}, "worst": []}
+    tot = defaultdict(int)
+    for rnd in range(1, live):
+        path = os.path.join(ROOT, "history", f"round_{rnd}.json")
+        if not os.path.exists(path):
+            continue
+        snap = json.load(open(path, encoding="utf-8"))
+        st = defaultdict(int)
+        for p in snap["players"]:
+            gp = int(p.get("games_played") or 0)
+            if gp == 0:
+                continue
+            sc = p.get("actual_points")
+            if sc is None:
+                continue
+            mine = ours.get((rnd, p["team"], norm(p["name"])))
+            st["players"] += 1
+            if not mine:
+                st["unmatched"] += 1
+                continue
+            if mine[1] != gp:
+                st["games_differ"] += 1
+                continue
+            diff = mine[0] - int(sc)
+            st["scored"] += 1
+            st["exact"] += diff == 0
+            st["within1"] += abs(diff) <= 1
+            st["within3"] += abs(diff) <= 3
+            st["abs"] += abs(diff)
+            if diff:
+                out["worst"].append({"round": rnd, "name": p["name"], "ours": mine[0], "sc": int(sc), "games": gp})
+        out["rounds"][rnd] = dict(st)
+        for k, v in st.items():
+            tot[k] += v
+    out["total"] = dict(tot)
+    out["worst"].sort(key=lambda x: -abs(x["ours"] - x["sc"]))
+    out["worst"] = out["worst"][:15]
+
+    pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "-"
+    print("Round  players  scored  exact   within 1  within 3  avg miss  (games differ / unmatched)")
+    for rnd, st in list(out["rounds"].items()) + [("All", out["total"])]:
+        n = st.get("scored", 0)
+        print(f"{str(rnd):>5}  {st.get('players', 0):>7}  {n:>6}  {pct(st.get('exact', 0), n):>6}  {pct(st.get('within1', 0), n):>8}  "
+              f"{pct(st.get('within3', 0), n):>8}  {st.get('abs', 0) / n if n else 0:>8.2f}  ({st.get('games_differ', 0)} / {st.get('unmatched', 0)})")
+    if out["worst"]:
+        print("\nBiggest differences (ours vs SuperCoach):")
+        for w in out["worst"][:10]:
+            print(f"  R{w['round']} {w['name']}: {w['ours']} vs {w['sc']} ({w['games']} games)")
+    if "--json" in sys.argv:
+        json.dump(out, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1, default=str)
+
+
+if __name__ == "__main__":
+    main()
