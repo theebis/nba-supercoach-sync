@@ -1629,7 +1629,7 @@
             ${lv ? `
             <span class="lc-pts live ${isCap ? "cap" : (isDrop ? "struck" : "")}">${isCap ? lv.sc * 2 : lv.sc}</span>
             <span class="lc-live-to" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
-            ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; const d = fin - fp; return fp || fin ? `<span class="lc-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">proj ${fp} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</span>` : ""; })()}`
+            ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; const d = fin - fp; if (!(lv.played > 0 || lv.now)) return fp ? `<span class="lc-vsp" title="Projected ${fp} (frozen at his first tip-off)">proj ${fp}</span>` : ""; return fp || fin ? `<span class="lc-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">proj ${fp} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</span>` : ""; })()}`
             : `
             <span class="lc-pts ${isCap ? "cap" : (isDrop ? "struck" : "")}">${displayPts}</span>
             <span class="lc-g ${gCls}">${player.games}G</span>`}

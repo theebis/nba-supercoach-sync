@@ -73,7 +73,8 @@
     const mult = t.captain && t.captain.id === p.id ? 2 : 1;
     const hot = lp && lp.inGame ? "live" : "";
     const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0, d = fin - fp;
-    const vs = lp && (fp || fin) ? `<em class="hh-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">${fp}<span> · </span>${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>` : "";
+    const begun = lp && (lp.played > 0 || lp.now || lp.inGame);
+    const vs = lp && !begun ? `<em class="hh-vsp" title="Projected ${fp} (frozen at his first tip-off)">${fp}<span> proj</span></em>` : lp && (fp || fin) ? `<em class="hh-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">${fp}<span>·</span>${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>` : "";
     return lp
       ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small>${vs}</span>`
       : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
@@ -143,6 +144,22 @@
     }
     return h;
   }
+  // How far a team's players who have started are running over / under their projections frozen at tip-off
+  // (scoring starters, captain doubled): the owner's "how much my team under- or over-performed"
+  function overUnder(t) {
+    if (!t.live) return "";
+    const sp = split(t);
+    let d = 0, n = 0;
+    sp.scoring.forEach((p) => {
+      const lp = t.live[p.id];
+      if (!lp || !(lp.played > 0 || lp.now || lp.inGame)) return;
+      const mult = t.captain && t.captain.id === p.id ? 2 : 1;
+      d += (lp.finish - Math.round((t.byId[p.id] || p).proj || 0)) * mult; n++;
+    });
+    if (!n) return "";
+    return ` <span class="hh-vsp ${d >= 5 ? "up" : d <= -5 ? "down" : ""}" title="Players who have started: heading for vs their projections frozen at tip-off">${d >= 0 ? "+" : "−"}${Math.abs(d)} vs projected<span class="hh-ns"> (${n} started)</span></span>`;
+  }
+
   function leagueHtml(me, l, i) {
     const rv = R();
     const round = S().getState().round;
@@ -192,7 +209,7 @@
     const tip = `<div class="tip-h">Chance ${esc(who)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
     const sideTop = (label, t, cls) => `<div class="hh-side ${cls}">
         <span class="hh-who">${esc(label)}</span>
-        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b> <span class="hh-vsp ${t.finish - t.proj >= 5 ? "up" : t.finish - t.proj <= -5 ? "down" : ""}" title="Projected ${t.proj} (each player frozen at his first tip-off)">vs ${t.proj} projected (${t.finish - t.proj >= 0 ? "+" : "−"}${Math.abs(t.finish - t.proj)})</span></span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
+        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b>${overUnder(t)}</span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
         ${gamesHtml(t, label)}
       </div>`;
     const sa = split(A), sb = split(B);
@@ -402,6 +419,7 @@
       .hh-sc.live b { color: var(--warn-bright); }
       .hh-vsp { font-style: normal; font-size: 10px; color: var(--text-tertiary); white-space: nowrap; }
       .hh-vsp.up { color: var(--pos); } .hh-vsp.down { color: var(--neg-soft); }
+      .hh-vsp span { margin: 0 3px; }
       .hh-sc.pre b { font-size: 15px; color: var(--text-secondary); font-weight: 600; }
       .hh-sc.pre small { font-size: 10.5px; color: var(--text-tertiary); }
       .hh-sc.empty, .hh-cell.empty { background: transparent; }
@@ -432,7 +450,8 @@
         .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-head4 { font-size: 11.5px; } .hh-head4 b { font-size: 14px; }
         .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
         .hh-row { grid-template-columns: minmax(0, 1fr) 50px 50px minmax(0, 1fr); min-height: 46px; }
-        .hh-vsp { font-size: 9px; } .hh-vsp span { display: none; }
+        .hh-vsp { font-size: 9px; letter-spacing: -0.02em; } .hh-vsp span { margin: 0 1px; }
+        .hh-side { min-width: 0; } .hh-head4 { white-space: normal; } .hh-head4 > .hh-vsp { display: block; font-size: 10px; white-space: normal; } .hh-ns { display: none; }
         .hh-vsp::before { content: ""; }
         .hh-cell { gap: 6px; padding: 4px 4px; }
         .hh-av img, .hh-av > * { width: 24px !important; height: 24px !important; }

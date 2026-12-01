@@ -188,7 +188,7 @@
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
       .lv-sec.bench { margin-top: 10px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto 58px; gap: 10px; align-items: center; padding: 8px 14px;
+      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto minmax(58px, auto); gap: 10px; align-items: center; padding: 8px 14px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
@@ -277,7 +277,7 @@
         .lv-game { width: 136px; }
         .lv-sum-v { font-size: 18px; }
         .lv-sum > div { padding: 10px 10px; }
-        .lv-row { grid-template-columns: 30px minmax(0, 1fr) auto 52px; padding: 8px 12px; }
+        .lv-row { grid-template-columns: 30px minmax(0, 1fr) auto minmax(52px, auto); padding: 8px 12px; }
         .lv-row .lv-pips { display: none; }
         .lv-prow { padding: 5px 10px; font-size: 12px; }
         .lv-prow .min { display: none; }
@@ -633,11 +633,14 @@
 
   // His projection frozen at his first tip-off and how far he's running over / under it (owner, 1 Dec: projections
   // locked once they play, so you can see who over- or under-performed). Heading for minus projected.
-  function vsProj(p, finish, mult) {
+  // Over / under only once he has started playing: before that "heading for" assumes he plays every game left while
+  // the projection allows for the games he may miss, so a gap there isn't a performance (Wembanyama "+39" unplayed).
+  function vsProj(p, finish, mult, started) {
     const RL = window.SCHOOPS.roundLock;
     const f = RL ? RL.frozen(p) : p;
     const proj = Math.round((f.proj || 0) * (mult || 1));
     if (!proj && !finish) return "";
+    if (!started) return `<em class="vsp" title="Projected ${proj} when his first game started">proj ${proj}</em>`;
     const d = finish - proj;
     const cls = d >= 3 ? "up" : d <= -3 ? "down" : "";
     return `<em class="vsp ${cls}" title="Projected ${proj} when his first game started; heading for ${finish}">proj ${proj} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>`;
@@ -709,7 +712,7 @@
         <span style="min-width:0"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line">${line}</span></span>
         <span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>
         ${gamePill || `<span aria-hidden="true"></span>`}
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small>→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult)}</span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small>→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
       </button>`;
     };
     // Sort by what each player actually adds: the captain counts double
