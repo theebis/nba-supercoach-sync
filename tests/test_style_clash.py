@@ -7,7 +7,7 @@ import re
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED = {"chip-btn", "insp-close", "lc-empty-page", "pill-row", "sb-live-dot", "ta-empty", "ta-view"}
+SHARED = {"sb-account", "chip-btn", "insp-close", "lc-empty-page", "pill-row", "sb-live-dot", "ta-empty", "ta-view"}
 SHARED_PREFIXES = ("sc-", "pos-", "neg-", "muted", "warn", "mono", "dim-", "primary", "ghost", "lc-import", "linklike",
                    "sr-only", "tip-", "micro-tag")
 
