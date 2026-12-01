@@ -56,6 +56,7 @@
         outline: 1px solid rgba(255, 255, 255, 0.08); outline-offset: -1px; }
       .im-row { display: grid; grid-template-columns: 22px 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; }
       .im-row:has(input:not(:checked)) { opacity: 0.5; }
+      .im-row:has(.im-lu) { grid-template-columns: 22px 32px minmax(0, 1fr) auto auto; } /* Starter/Bench switch + Matched on one line */
       @media (hover: hover) { .im-row:hover { background: var(--bg-hover); } }
       .im-row input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--pos); }
       .im-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -85,6 +86,9 @@
         font: 600 11px var(--sans); cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease; }
       .im-lu-note { margin: 6px 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); font-size: 12px; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty; }
       .im-lu-note.warn { background: rgba(255, 196, 0, 0.08); color: #e8c25a; }
+      .im-group { display: flex; align-items: baseline; gap: 6px; margin: 12px 0 2px; font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-tertiary); }
+      .im-group:first-child { margin-top: 0; }
+      .im-group span { font-family: var(--mono); font-weight: 600; color: var(--text-secondary); }
       .im-lu.bench { background: rgba(255, 255, 255, 0.02); color: var(--text-tertiary); border-style: dashed; }
       @media (hover: hover) { .im-lu:hover { color: var(--text-primary); } }
       .im-lu:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -632,7 +636,16 @@
         ${ui.hasLineup ? (() => { const nb = ui.rows.filter((r) => r.checked && r.bench).length; return `<div class="im-lu-note ${nb === 5 ? "" : "warn"}" role="status">${nb === 5 ? "Lineup read from the screenshot: 10 starters, 5 on the bench. Tap Starter / Bench to fix one."
           : nb === 6 ? "6 players are in SuperCoach's non-scoring group: the 5 on the bench plus the starter who isn't counting right now. Tap the one who started to make him a Starter."
           : `${nb} on the bench: a lineup has 5. Tap Starter / Bench to fix it.`}</div>`; })() : ""}
-        <div>${ui.rows.map(rowHtml).join("") || `<div class="im-note">No players found. Try a clearer screenshot or type the names.</div>`}</div>
+        <div>${(() => {
+          if (!ui.rows.length) return `<div class="im-note">No players found. Try a clearer screenshot or type the names.</div>`;
+          if (!ui.hasLineup) return ui.rows.map(rowHtml).join("");
+          // Starters on top, bench underneath (owner, 2 Dec: with 6 in the non-scoring group, the starter is easy to spot)
+          const idx = ui.rows.map((r, i) => i);
+          const st = idx.filter((i) => !ui.rows[i].bench), be = idx.filter((i) => ui.rows[i].bench);
+          const head = (txt, n) => `<div class="im-group">${txt} <span>${n}</span></div>`;
+          return head("Starters", st.filter((i) => ui.rows[i].checked).length) + st.map((i) => rowHtml(ui.rows[i], i)).join("")
+            + head(be.filter((i) => ui.rows[i].checked).length === 6 ? "Bench + the starter not counting" : "Bench", be.filter((i) => ui.rows[i].checked).length) + be.map((i) => rowHtml(ui.rows[i], i)).join("");
+        })()}</div>
         ${ui.unmatched.length ? `<div><div class="im-section" style="margin-bottom:6px">Couldn't match <span>add them below if they're players</span></div>
           <div class="im-chips">${ui.unmatched.map((l) => `<span class="im-chip">${escapeHtml(l.slice(0, 40))}</span>`).join("")}</div></div>` : ""}
         <div>

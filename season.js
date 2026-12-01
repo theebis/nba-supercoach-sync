@@ -156,9 +156,78 @@
   }
 
   // ---------- view ----------
+  // ---------- a tracked coach's season (owner, 2 Dec: "Season should also have a Tracked button") ----------
+  let who = "me";
+  function whoSwitch() {
+    const RV = window.SchoopsRivals;
+    const list = RV && RV.list ? RV.list() : [];
+    if (!list.length) return "";
+    if (who !== "me" && !list.some((r) => r.id === who)) who = "me";
+    return `<div class="se-who" role="tablist" aria-label="Whose season">
+      <button type="button" role="tab" aria-selected="${who === "me"}" class="${who === "me" ? "on" : ""}" data-ss-who="me">You</button>
+      ${list.map((r) => `<button type="button" role="tab" aria-selected="${who === r.id}" class="${who === r.id ? "on" : ""}" data-ss-who="${esc(r.id)}">${esc(r.name)}</button>`).join("")}
+    </div>`;
+  }
+  // Their points from the saved lineup: starters = the 15 minus their bench; best 9 of 10 + captain doubled
+  function rivalPoints(h, s) {
+    if (!h.bench || !h.bench.length) return null;
+    const bench = new Set(h.bench.map(String));
+    const starters = h.ids.map(String).filter((id) => !bench.has(id)).map((id) => s.byId[id]).filter(Boolean);
+    if (starters.length < 9) return null;
+    const pts = (p) => Number(p.actual_points) || 0;
+    const counted = [...starters].sort((a, b) => pts(b) - pts(a)).slice(0, 9);
+    const cap = h.c && s.byId[String(h.c)], vc = h.v && s.byId[String(h.v)];
+    if (cap && starters.includes(cap) && !counted.includes(cap)) { counted.pop(); counted.push(cap); }
+    let total = counted.reduce((t, p) => t + pts(p), 0);
+    const doubled = cap && Number(cap.games_played) > 0 ? cap : vc;
+    if (doubled && counted.includes(doubled)) total += pts(doubled);
+    return Math.round(total);
+  }
+  function rivalHtml(id) {
+    const RV = window.SchoopsRivals;
+    const se = RV && RV.seasonOf ? RV.seasonOf(id) : null;
+    if (!se) return "";
+    const nm = (pid) => { const p = S().getState().computedById[pid]; return p ? p.name : "?"; };
+    const rows = se.rows.map((h) => {
+      const s = snap(h.round);
+      if (!s) return `<div class="se-tr" role="row"><span>R${h.round}</span><span class="se-dim">loading…</span></div>`;
+      const ps = h.ids.map((pid) => s.byId[String(pid)]).filter(Boolean);
+      const tv = ps.reduce((t, p) => t + (p.price || 0), 0);
+      const pts = rivalPoints(h, s);
+      const b = h.bank;
+      const bank = b && b.amount !== undefined ? M(b.amount) : b && b.gap ? `<small class="se-dim">needs R${b.gap}</small>` : `<small class="se-dim">—</small>`;
+      const t = Array.isArray(h.trades) ? h.trades : null;
+      const tlist = t && t.length ? `<span class="se-rtrades">${t.map((x) => `${esc(x.out ? nm(x.out) : "—")} → ${esc(x.in ? nm(x.in) : "—")}`).join("<br>")}</span>` : "";
+      const isLive = h.round === se.now;
+      return `<div class="se-tr se-rrow" role="row">
+        <span>R${h.round}${isLive ? ` <em class="se-now">now</em>` : ""}</span>
+        <span class="mono">${pts !== null ? `${pts.toLocaleString()}${isLive ? "<small> so far</small>" : ""}` : `<small class="se-dim" title="Needs their bench (import a screenshot that shows it)">—</small>`}</span>
+        <span class="mono">${M(tv)}</span>
+        <span class="mono">${bank}</span>
+        <span class="mono">${t ? t.length : `<small class="se-dim" title="Needs their squad from the round before">—</small>`}${tlist}</span>
+      </div>`;
+    }).join("");
+    const first = se.rows.length ? se.rows[0].round : se.now;
+    const missing = [];
+    for (let k = 1; k < first; k++) missing.push(k);
+    return `<section class="se-card se-main">
+      <div class="se-h"><h3>${esc(se.name)}'s season</h3><span class="se-dim">From the screenshots you've imported of their team, one per round. Trades are worked out from the difference between rounds; prices are SuperCoach's.</span></div>
+      <div class="se-table se-rtable" role="table" aria-label="${esc(se.name)}'s season, round by round">
+        <div class="se-tr se-th" role="row"><span>Round</span><span>Points</span><span>Team Value</span><span>Bank</span><span>Trades</span></div>
+        ${rows}
+      </div>
+      ${missing.length ? `<div class="se-radd"><label>Add an earlier round <select data-ss-raddround="${esc(id)}"><option value="">Round…</option>${missing.reverse().map((k) => `<option value="${k}">Round ${k}</option>`).join("")}</select></label><span class="se-dim">From a screenshot of their team that round (SuperCoach keeps past rounds on their team page).</span></div>` : ""}
+    </section>`;
+  }
+
   function render(root, headerActions) {
     const st = S().getState();
     const RV = window.SchoopsRivals;
+    if (who !== "me" && RV && RV.list && RV.list().some((r) => r.id === who)) {
+      if (headerActions) headerActions.innerHTML = "";
+      root.innerHTML = `${RV.switchHtml()}<div class="se-wrap se-one">${whoSwitch()}${rivalHtml(who)}</div>`;
+      return;
+    }
     autosave();
     const maxR = Math.max(st.liveRound || 1, ...Object.keys(data.rounds).map(Number));
     const rows = [];
@@ -209,7 +278,7 @@
 
     const warn = conflicts.length ? `<div class="se-warn">Round ${conflicts.join(", ")}: the bank you entered doesn't match what your trades add up to (${conflicts.map((r) => `calculated ${M(B.conflict[r])}`).join(", ")}). One of the squads, a bank figure or the starting budget is probably off.</div>` : "";
 
-    root.innerHTML = `${RV ? RV.switchHtml() : ""}<div class="se-wrap">
+    root.innerHTML = `${RV ? RV.switchHtml() : ""}<div class="se-wrap">${whoSwitch()}
       <section class="se-card se-main">
         <div class="se-h"><h3>Your season</h3><span class="se-dim">Tap a round to see that week's squad. Prices and scores are SuperCoach's.</span></div>
         ${summary}${warn}
@@ -335,6 +404,8 @@
   function onClick(e) {
     const t = e.target;
     if (!t.closest || !t.closest(".se-wrap, [data-se-backup], .se-restore")) return;
+    const w = t.closest("[data-ss-who]");
+    if (w) { who = w.dataset.ssWho; openRound = null; S().render(); return; }
     const o = t.closest("[data-se-open]");
     if (o) {
       const r = Number(o.dataset.seOpen);
@@ -370,6 +441,11 @@
   }
   function onChange(e) {
     const t = e.target;
+    if (t.matches("[data-ss-raddround]")) {
+      const k = Number(t.value); t.value = "";
+      if (k && window.SchoopsRivals && window.SchoopsRivals.addRound) window.SchoopsRivals.addRound(t.dataset.ssRaddround, k);
+      return;
+    }
     if (t.matches("[data-se-restore]")) {
       const f = t.files && t.files[0];
       if (!f) return;
@@ -437,6 +513,16 @@
       .se-th { cursor: default; min-height: 32px; font-size: 11px; color: var(--text-tertiary); }
       .se-th:hover { background: transparent; }
       .se-empty { grid-template-columns: 70px 1fr; }
+      .se-wrap.se-one { grid-template-columns: minmax(0, 1fr); max-width: 1100px; }
+      .se-who { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: -4px; }
+      .se-who button { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
+      .se-who button.on { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-default); }
+      .se-who button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .se-rtable .se-tr { grid-template-columns: 70px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); cursor: default; padding-top: 6px; padding-bottom: 6px; }
+      .se-rtable .se-tr:hover { background: transparent; }
+      .se-rtrades { display: block; margin-top: 2px; font-family: var(--sans); font-size: 11.5px; color: var(--text-tertiary); line-height: 1.45; }
+      .se-radd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
+      .se-radd select { height: 30px; margin-left: 6px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: inherit; }
       .se-add { color: var(--accent); font-size: 12.5px; font-weight: 600; }
       .se-now { font-style: normal; font-size: 10.5px; color: var(--accent); margin-left: 4px; }
       .se-warn { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.25); color: var(--text-secondary); font-size: 12px; }
@@ -486,7 +572,8 @@
 
   // Bank during round r (rebuilt from trades): used by My Squad's "start of this round" restore point
   const bankFor = (r) => { try { const b = banks(r).bank[r]; return b === undefined ? null : b; } catch (e) { return null; } };
-  window.SchoopsSeason = { render, autosave, bankHistoryHtml, buildLink, bankFor, data: () => data };
+  const tradeCount = (r) => { try { const t = trades(r); return t ? t.out.length : null; } catch (e) { return null; } };
+  window.SchoopsSeason = { render, autosave, bankHistoryHtml, buildLink, bankFor, tradeCount, data: () => data };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

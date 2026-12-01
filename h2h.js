@@ -59,9 +59,11 @@
     const locked = S().roundLock && S().roundLock.isLocked ? S().roundLock.isLocked(f) : false;
     const capLocked = t.captain && S().roundLock && S().roundLock.isLocked(t.byId[t.captain.id] || t.captain);
     const vcLocked = t.vice && S().roundLock && S().roundLock.isLocked(t.byId[t.vice.id] || t.vice);
+    // Always clickable (owner, 2 Dec): a screenshot can be misread, so their real captain can be set even after tip-off
+    const fixTip = locked || capLocked || vcLocked ? "Set their real captain / vice-captain (e.g. if the screenshot was read wrong)" : "Make captain / vice-captain";
     const cv = ctx.editable && ctx.starter ? `<span class="hh-cv" role="group" aria-label="Captain or vice-captain">
-        <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !cap) || (capLocked && !cap) ? "disabled" : ""} aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain">C</button>
-        <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
+        <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain" title="${fixTip}">C</button>
+        <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain" title="${fixTip}">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
     const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
         <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
@@ -272,8 +274,7 @@
     }
     if (headerActions) headerActions.innerHTML = `<button type="button" class="ghost-btn" data-hh-addwatch>+ Watch two friends</button><button type="button" class="lc-import-btn" data-hh-add>+ Add a league</button>`;
     const me = rv.mine();
-    root.innerHTML = `${rv.switchHtml()}<div class="hh-wrap">${leagues.map((l, i) => leagueHtml(me, l, i)).join("")}
-      <div class="hh-addrow"><button type="button" class="hh-addl" data-hh-add>+ Add another league</button><button type="button" class="hh-addl" data-hh-addwatch>+ Watch two friends</button></div></div>`;
+    root.innerHTML = `${rv.switchHtml()}<div class="hh-wrap">${leagues.map((l, i) => leagueHtml(me, l, i)).join("")}</div>`; // owner, 2 Dec: the header's "+ Watch two friends" / "+ Add a league" are enough (phones too)
   }
 
   // ---------- events ----------
@@ -460,9 +461,6 @@
       .hh-sbtn { display: inline-flex; align-items: center; gap: 6px; }
       .hh-sbl { font-size: 11.5px; color: var(--text-tertiary); }
       .hh-pick { height: 30px; max-width: 160px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-default); font: 12px var(--sans); }
-      .hh-addrow { display: flex; gap: 8px; flex-wrap: wrap; }
-      .hh-addl { align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 9px; border: 1px dashed var(--border-default); background: transparent; color: var(--text-secondary); font: 600 12.5px var(--sans); cursor: pointer; }
-      @media (hover: hover) { .hh-addl:hover { color: var(--text-primary); border-style: solid; } }
       @media (max-width: 760px) {
         .hh-wrap { padding: 10px; gap: 10px; }
         .hh-league { padding: 4px 10px 12px; }

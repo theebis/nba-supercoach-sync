@@ -1049,7 +1049,7 @@
       const soFar = total("sc"), finish = total("finish");
       const doneGames = ev.starters.reduce((s, p) => s + (players[p.id].total - players[p.id].left - (players[p.id].now ? 1 : 0)), 0);
       const allGames = ev.starters.reduce((s, p) => s + players[p.id].total, 0);
-      return { soFar: soFar.sum, finish: finish.sum, drop: finish.drop, capId: cap ? cap.id : null, players,
+      return { soFar: soFar.sum, finish: finish.sum, drop: finish.drop, capId: cap ? cap.id : null, players, starterIds: ev.starters.map((p) => p.id), subs: lu.subs || [],
         doneGames, allGames, onCourt: ev.starters.filter((p) => players[p.id].onCourt).length, playing: ev.starters.filter((p) => players[p.id].now).length, started: doneGames > 0 || ev.starters.some((p) => players[p.id].now) };
     },
     // Open the Live page on one game (from the player profile)

@@ -375,3 +375,13 @@ Owner's answers:
 - Phone pass (hero numbers wrap, controls wrap). **Optional sign-in + sync** live (account.js, Supabase).
 - Next: phone push notifications (needs one GitHub secret from the owner), late-out alerts, projection tests from box
   scores after Round 7 (minutes trends, back-to-back rest, teammate-out minutes), importer: cut-off app names, speed.
+
+## 2 Dec 2026 (overnight): owner feedback round, shipped with the owner's go-ahead
+- **Fixed: My Squad went blank on the H2H tab** as soon as a league had an opponent (a helper was removed with the old Rivals card). The click check now opens H2H with an opponent, so this can't slip through again.
+- Phone notifications (late-out alerts) are in the account panel. They start sending once the `SUPABASE_SERVICE_KEY` secret and the `alerts_sent` table exist.
+- H2H: the extra "+ Add another league / + Watch two friends" row is gone; the header buttons are enough.
+- Tracked: your own bank (Season, else the bank typed in Trade Advisor) and trades this round (from Season) now show. C/VC buttons on tracked/opponent teams always work, even after tip-off, so a misread captain can be fixed. A team whose captain wasn't read defaults to its highest projection.
+- Trade Advisor: "Your plan" is shorter: no Out/In words (the red/green edge says it), smaller photos, short chips (+13 pts · +$840K price · frees $270K; full meaning on hover), bank + trades left + boosts in one row, Apply/Copy/Clear in one row. The list shows 4 ideas (was 3).
+- My Squad Live: hovering "Heading for" lists where the gap to the projection comes from, player by player (adds up exactly).
+- Season: a You / tracked coach switch shows each tracked coach's season (points, Team Value, bank, trades by round), built from the imported screenshots; "Add an earlier round" fills gaps.
+- Importer review: Starters on top, Bench underneath ("Bench + the starter not counting" when there are 6).

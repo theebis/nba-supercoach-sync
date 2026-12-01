@@ -125,6 +125,19 @@
     };
   }
 
+  // Your own bank and trades this round (owner, 2 Dec: they showed "—"): from My Squad → Season (bank carried by your
+  // trades, worked out from the squad saved each round), else the bank you typed in Trade Advisor.
+  function myBank() {
+    const SS = window.SchoopsSeason, R = curRound();
+    let b = SS && SS.bankFor ? SS.bankFor(R) : null;
+    if (b === null || b === undefined) { const tl = S().getState().tradeLab; const m = tl && Number(tl.bankM); if (m > 0) b = m * 1e6; }
+    return b === null || b === undefined ? `<span class="muted" title="Type your bank in Trade Advisor (or My Squad → Season)">?</span>` : `$${(b / 1e6).toFixed(2)}M`;
+  }
+  function myTrades() {
+    const SS = window.SchoopsSeason;
+    const n = SS && SS.tradeCount ? SS.tradeCount(curRound()) : null;
+    return n === null || n === undefined ? `<span class="muted" title="Shows once last round's squad is in My Squad → Season">–</span>` : String(n);
+  }
   function mine() {
     const st = S().getState();
     const ids = S().getSquadPlayers().map((p) => p.id);
@@ -418,8 +431,8 @@
         <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num">$${(x.t.value / 1e6).toFixed(1)}M</td>
-        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const b2 = bankAt(x.r, curRound()); return b2 && b2.amount !== undefined ? `$${(b2.amount / 1e6).toFixed(2)}M` : "?"; })()}</td>
-        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { ensureHistory(x.r); const tt = tradesFor(x.r, curRound()); return Array.isArray(tt) ? tt.length : "–"; })()}</td></tr>`).join("")}</tbody></table>
+        <td class="num rv-hide-s">${x.r.id === "me" ? myBank() : (() => { const b2 = bankAt(x.r, curRound()); return b2 && b2.amount !== undefined ? `$${(b2.amount / 1e6).toFixed(2)}M` : "?"; })()}</td>
+        <td class="num rv-hide-s">${x.r.id === "me" ? myTrades() : (() => { ensureHistory(x.r); const tt = tradesFor(x.r, curRound()); return Array.isArray(tt) ? tt.length : "–"; })()}</td></tr>`).join("")}</tbody></table>
     </section>`;
     const open = rivals.find((r) => r.id === openId);
     const round = S().getState().round;
@@ -704,8 +717,17 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
+    // One tracked coach's season for My Squad → Season → Tracked (owner, 2 Dec): every round saved from his screenshots,
+    // trades = difference from his previous saved round, bank carried by those trades (null = can't tell yet)
+    const seasonOf = (id) => {
+      const r = rivals.find((x) => x.id === id);
+      if (!r) return null;
+      ensureHistory(r);
+      const rounds = Object.keys(r.history).map(Number).sort((a, b) => a - b);
+      return { name: r.name, now: curRound(), rows: rounds.map((k) => ({ round: k, ...r.history[k], trades: tradesFor(r, k), bank: bankAt(r, k) })) };
+    };
     window.SchoopsRivals = { active: () => view === "rivals", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats,
-      winChance, deciders, playerOutlook, mine };
+      winChance, deciders, playerOutlook, mine, seasonOf, addRound: (id, k) => openRoundImporter(id, k) };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

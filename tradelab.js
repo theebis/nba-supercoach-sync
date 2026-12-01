@@ -336,18 +336,37 @@
       .ta-tab-x { display: inline-flex; opacity: 0.5; } .ta-tab-x svg { width: 9px; height: 9px; }
       .ta-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .ta-score { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-subtle); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-      .ta-score > div { background: #15151b; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .ta-score > div { background: #15151b; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .ta-score .ta-l { display: block; }
       .ta-big { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
       .ta-note { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .ta-trades { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+      .ta-trades { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; }
       .ta-plan .tl-trade { grid-template-columns: minmax(0, 1fr) 26px; gap: 6px; padding: 8px; border-radius: 10px; }
       .ta-plan .tl-num, .ta-plan .tl-arrow { display: none; }
       .ta-plan .tl-slot.out { grid-column: 1; grid-row: 1; }
       .ta-plan .tl-slot.in { grid-column: 1; grid-row: 2; }
       .ta-plan .tl-trade-rm { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
       .ta-plan .tl-trade-deltas { grid-column: 1 / -1; }
-      .ta-plan .tl-slot-btn { min-height: 46px; padding: 6px 8px; }
+      .ta-plan .tl-slot-btn { min-height: 38px; padding: 3px 8px; }
+      /* Plan panel (owner, 2 Dec: line up with the list): the red / green edge says Out / In, so the word goes */
+      .ta-plan .tl-slot-btn:not(.empty) .tl-slot-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .ta-plan .tl-slot-btn .sc-avatar { width: 28px !important; height: 28px !important; }
+      .ta-plan .tl-p-main { gap: 0; }
+      .ta-plan .tl-p-right { gap: 0; }
+      .ta-plan .tl-trade { gap: 4px 6px; padding: 6px; }
+      .ta-plan .tl-trade-deltas { gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+      .ta-plan .tl-chip { white-space: nowrap; }
+      .ta-money { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 16px 6px; border-top: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-secondary); }
+      .ta-money label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+      .ta-money input[type="number"] { width: 42px; height: 30px; padding: 0 4px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: inherit; font-variant-numeric: tabular-nums; text-align: center; }
+      .ta-money input[type="number"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .ta-mline { display: flex; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; padding: 0 16px 10px; font-size: 11.5px; color: var(--text-tertiary); }
+      .ta-mline b { font-family: var(--mono); color: var(--text-primary); font-weight: 600; }
+      .ta-mline .ta-tv { padding: 0; display: inline; font-size: inherit; }
+      .ta-mnote { margin: -4px 16px 10px; font-size: 11.5px; color: var(--text-tertiary); text-wrap: pretty; }
+      .ta-mnote.tight, .ta-mnote .ta-bud-warn { color: #f5b14c; }
+      .ta-plan-f .ta-fbtn { flex: 0 0 auto; height: 40px; }
+      .ta-fbtn svg { width: 13px; height: 13px; }
       .ta-plan .tl-p-right span:nth-child(2) { display: none; }
       .ta-own { height: 38px; border-radius: 10px; border: 1px dashed var(--border-default); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: color 120ms ease, border-color 120ms ease; }
       @media (hover: hover) { .ta-own:hover { color: var(--text-primary); border-color: var(--border-strong); } }
@@ -359,8 +378,8 @@
       .ta-left { margin-left: auto; font-size: 12px; white-space: nowrap; }
       .ta-left b { font-family: var(--mono); }
       .ta-warn { margin: 0 16px 10px; padding: 8px 10px; border-radius: 8px; background: var(--neg-bg); font-size: 12px; }
-      .ta-plan-f { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--border-subtle); }
-      .ta-plan-f .tl-apply { width: 100%; }
+      .ta-plan-f { display: flex; align-items: center; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--border-subtle); }
+      .ta-plan-f .tl-apply { flex: 1 1 auto; width: auto; min-width: 0; }
       .ta-sec { display: flex; gap: 8px; } .ta-sec .ghost-btn { flex: 1; justify-content: center; }
       .ta + .tl-compare, .ta .tl-compare { margin: 4px 0 0; }
       .ta-tray { display: none; }
@@ -586,6 +605,7 @@
   // 7); ?threerounds=1 shows it. scripts/advisor_lab.mjs still tests both horizons (it passes horizon explicitly).
   const THREE_ON = /[?&]threerounds=1/.test(location.search);
   const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
+  const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
   function sigmaOf(p) {
     if (window.SCHOOPS.projSigma) return window.SCHOOPS.projSigma(p);
@@ -1035,7 +1055,7 @@
   }
 
   // Trades and boosts left (typed in by the user, remembered): tells the advisor how picky to be
-  function renderBudget(state) {
+  function renderBudget(state, compact) {
     const { escapeHtml } = window.SCHOOPS;
     const b = tradeBudget(state);
     const tl = state.tradeLab || {};
@@ -1044,6 +1064,13 @@
       : `Tight: ${b.left} for ${b.windows} rounds (${b.perRound.toFixed(1)} a round). A trade has to add about ${Math.round(b.hurdle)} pts${advisor.goal === "points" ? "" : ` (or ${window.SCHOOPS.formatMoney(Math.round(b.hurdle * 50) * 1000).replace("+", "")} of price rise)`} to be worth using.`;
     const needBoost = advisor.n === 4 ? `<span class="ta-bud-warn">4 trades needs a boost${b.set && !b.boosts ? " (none left)" : ""}</span>` : "";
     const tip = `<div class="tip-h">Your trade budget</div><div class="tip-dim">SuperCoach NBA: 23 rounds, up to 3 trades a round, or 4 with a boost. ${b.windows} trade windows left including this one. When you have more trades than you can use, the advisor suggests every trade that helps; when trades are tight, each one has to beat a bar that rises the tighter it gets.</div>`;
+    if (compact) {
+      // Plenty = nothing to say (it's in the hover); tight / not set = one short line
+      const short = !b.set ? "Add trades left so the advice fits your season." : b.scarcity === 0 ? "" : note;
+      return { fields: `<label data-tip="${escapeHtml(tip + `<div class="tip-dim" style="margin-top:6px">${escapeHtml(note)}</div>`)}">Trades left <input type="number" min="0" max="99" inputmode="numeric" id="taTradesLeft" value="${tl.tradesLeft ?? ""}" placeholder="?" aria-label="Trades left this season" /></label>
+        <label>Boosts <input type="number" min="0" max="5" inputmode="numeric" id="taBoostsLeft" value="${tl.boostsLeft ?? ""}" placeholder="?" aria-label="Boosts left this season" /></label>`,
+        note: short || needBoost ? `<div class="ta-mnote ${b.scarcity > 0 ? "tight" : ""}">${escapeHtml(short)}${needBoost}</div>` : "" };
+    }
     return `<div class="ta-bud" data-tip="${escapeHtml(tip)}">
       <label>Trades left <input type="number" min="0" max="99" inputmode="numeric" id="taTradesLeft" value="${tl.tradesLeft ?? ""}" placeholder="?" aria-label="Trades left this season" /></label>
       <label>Boosts <input type="number" min="0" max="5" inputmode="numeric" id="taBoostsLeft" value="${tl.boostsLeft ?? ""}" placeholder="?" aria-label="Boosts left this season" /></label>
@@ -1128,7 +1155,7 @@
     const hold = best && holdAdvice(best) ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> ${advisor.goal === "cash"
       ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? best.dCash3 : best.dCash))}.`
       : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
-    const shown = advisor.showAll ? advisor.results : advisor.results.slice(0, 3);
+    const shown = advisor.showAll ? advisor.results : advisor.results.slice(0, TOP_IDEAS);
     const more = advisor.results.length - shown.length;
     return hold + shown.map((r, idx) => {
       const [cls, label] = confOf(r.pBetter);
@@ -1171,7 +1198,7 @@
         </div>` : ""}
       </article>`;
     }).join("") + (more > 0 ? `<button type="button" class="ta-showmore" data-adv-showall>Show ${more} more idea${more === 1 ? "" : "s"}</button>`
-      : advisor.showAll && advisor.results.length > 3 ? `<button type="button" class="ta-showmore" data-adv-showall>Show the top 3 only</button>` : "");
+      : advisor.showAll && advisor.results.length > TOP_IDEAS ? `<button type="button" class="ta-showmore" data-adv-showall>Show the top ${TOP_IDEAS} only</button>` : "");
   }
 
   // ---------- priorities: who to sell first, who's hot to buy ----------
@@ -1399,11 +1426,11 @@
       const cash = pOut.price - pIn.price;
       const pts = Math.round(pIn.proj - pOut.proj);
       const gen = pIn.priceChange - pOut.priceChange;
-      const chip = (v, txt) => `<span class="tl-chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${txt}</span>`;
+      const chip = (v, txt, tip) => `<span class="tl-chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}" title="${tip}">${txt}</span>`;
       deltas = `<div class="tl-trade-deltas">
-        ${chip(pts, `${pts > 0 ? "+" : ""}${pts} pts this round`)}
-        ${chip(gen, `${formatMoney(gen)} price change`)}
-        ${chip(cash, cash >= 0 ? `frees ${formatMoney(cash).replace("+", "")}` : `costs ${formatMoney(-cash).replace("+", "")}`)}
+        ${chip(pts, `${pts > 0 ? "+" : ""}${pts} pts`, "Projected points this round: player in minus player out")}
+        ${chip(gen, `${formatMoney(gen)} price`, "Projected price change after this round: player in minus player out")}
+        ${chip(cash, cash >= 0 ? `frees ${formatMoney(cash).replace("+", "")}` : `costs ${formatMoney(-cash).replace("+", "")}`, "Money this trade adds to (frees) or takes from (costs) your bank")}
       </div>`;
     }
 
@@ -1610,23 +1637,20 @@
               ${ev.validCount && ev.isLegalSlots ? swingNoteHtml(ev.validPairs.map((t) => ({ o: state.computedById[t.outId], i: state.computedById[t.inId] })), state) : ""}
               ${plan.trades.length < MAX_TRADES ? `<button type="button" class="ta-own" id="tlAddTradeBtn">${ICON_PLUS} Add a trade yourself</button>` : ""}
             </div>
-            <div class="ta-bankrow">
-              <label for="tlBankInput">Your bank</label>
-              <span class="tl-bank-in"><span>$</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${Number(bankM.toFixed(3))}" /><span>M</span></span>
-              <span class="ta-left">left after <b class="${ev.isLegalCap ? "pos-text" : "neg-text"}">${formatMoney(ev.remainingBank).replace("+", "")}</b></span>
+            ${(() => { const bud = renderBudget(state, true); return `<div class="ta-money">
+              <label class="ta-mbank" for="tlBankInput">Bank <span class="tl-bank-in"><span>$</span><input type="text" id="tlBankInput" inputmode="decimal" autocomplete="off" aria-label="Your bank in millions of dollars" value="${Number(bankM.toFixed(3))}" /><span>M</span></span></label>
+              ${bud.fields}
             </div>
-            <div class="ta-tv" data-tip="${escapeHtml(`<div class="tip-h">Team Value after this round</div><div class="tip-dim">What SuperCoach's Team Value should show once this round's prices change, with this plan. Team Value counts your players' prices only, not your bank, so ${ev.toBank ? `the ${money(Math.abs(ev.toBank))} these trades move ${ev.toBank > 0 ? "into" : "out of"} your bank changes it without changing your money.` : "trades that sell dearer players than they buy lower it without changing your money."}</div>`)}">
-              <span>Team Value after the round</span><b class="mono">${money(ev.teamValueAfter)}</b>${ev.validCount && Math.abs(ev.toBank) >= 10000 ? `<span class="ta-tv-move">${ev.toBank > 0 ? `${money(ev.toBank)} moves to your bank` : `${money(-ev.toBank)} comes from your bank`}</span>` : ""}
-            </div>
-            ${renderBudget(state)}
+            <div class="ta-mline">
+              <span>Left after <b class="${ev.isLegalCap ? "pos-text" : "neg-text"}">${formatMoney(ev.remainingBank).replace("+", "")}</b></span>
+              <span class="ta-tv" data-tip="${escapeHtml(`<div class="tip-h">Team Value after this round</div><div class="tip-dim">What SuperCoach's Team Value should show once this round's prices change, with this plan. Team Value counts your players' prices only, not your bank, so ${ev.toBank ? `the ${money(Math.abs(ev.toBank))} these trades move ${ev.toBank > 0 ? "into" : "out of"} your bank changes it without changing your money.` : "trades that sell dearer players than they buy lower it without changing your money."}</div>`)}">Team Value after <b class="mono">${money(ev.teamValueAfter)}</b></span>
+            </div>${bud.note}`; })()}
             ${!ev.isLegalCap ? `<div class="ta-warn">${bankNote}</div>` : ""}
             ${ev.validCount && !ev.isLegalSlots ? `<div class="ta-warn"><span class="tl-cap-bad">SuperCoach won't allow this squad: not every player can fill a position slot, even sliding dual-position players. Change a trade.</span></div>` : ""}
             <div class="ta-plan-f">
               <button type="button" class="tl-apply ${tlUi.confirmApply ? "confirm" : ""}" id="tlApplyPlanBtn" ${canApply ? "" : "disabled"}>${applyLabel}</button>
-              <div class="ta-sec">
-                <button type="button" class="ghost-btn" id="tlClonePlanBtn">${ICON_COPY} Copy to compare</button>
-                <button type="button" class="ghost-btn" id="tlClearPlanBtn">Clear</button>
-              </div>
+              <button type="button" class="ghost-btn ta-fbtn" id="tlClonePlanBtn" title="Copy this plan to compare it with another">${ICON_COPY}<span>Copy</span></button>
+              <button type="button" class="ghost-btn ta-fbtn" id="tlClearPlanBtn" title="Empty this plan">Clear</button>
             </div>
           </aside>
         </div>

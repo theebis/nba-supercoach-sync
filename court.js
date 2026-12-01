@@ -763,6 +763,9 @@
       .lc-hstat-cash .lc-hv { font-size: 22px; }
       .lc-hstat-cash.pos .lc-hv { color: var(--pos-bright); }
       .lc-hstat-cash.neg .lc-hv { color: var(--neg-soft); }
+      .lc-hstat-head { cursor: help; }
+      .hd-row { display: flex; justify-content: space-between; gap: 14px; line-height: 1.55; }
+      .hd-row > span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
       .lc-hero-squad { gap: 4px; }
       .lc-pips { display: flex; gap: 3px; }
       .lc-pip { width: 11px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
@@ -1577,6 +1580,38 @@
       ${mv ? `<div class="tip-dim" style="margin-top:6px">Biggest differences</div>${mv}` : ""}
       <div class="tip-dim" style="margin-top:6px">Price change if each player finishes on his "heading for" score: his live score so far plus his projection for the games he has left. Projected = frozen at each player's tip-off.</div>${teamValueNote(teamAfter)}`;
   }
+  // "Heading for" hover (owner, 2 Dec): where the gap to the frozen projection comes from, player by player. Each
+  // player's part = what he adds to the live total (heading-for score, x2 as captain, 0 if he's the starter not
+  // counting) minus what he added to the projected total. The parts add up to the gap exactly.
+  function headingTip(liveTeam, evalRes) {
+    const { escapeHtml } = window.SCHOOPS;
+    const st = window.SCHOOPS.getState();
+    const projPart = {}, livePart = {}, notes = {};
+    const projCap = evalRes.captain && evalRes.captain.id, projDrop = evalRes.droppedPlayer && evalRes.droppedPlayer.id;
+    evalRes.starters.forEach((p) => { projPart[p.id] = p.id === projDrop ? 0 : (p.proj || 0) * (p.id === projCap ? 2 : 1); });
+    (liveTeam.starterIds || []).forEach((id) => {
+      const lp = liveTeam.players[id];
+      livePart[id] = !lp || id === liveTeam.drop ? 0 : lp.finish * (id === liveTeam.capId ? 2 : 1);
+    });
+    const ids = [...new Set([...Object.keys(projPart), ...Object.keys(livePart)])];
+    (liveTeam.subs || []).forEach((x) => { if (x && x.in) notes[x.in.id || x.in] = "emergency in"; if (x && x.out) notes[x.out.id || x.out] = "out, replaced"; });
+    const rows = ids.map((id) => {
+      const p = st.computedById[id];
+      const d = (livePart[id] || 0) - (projPart[id] || 0);
+      const lp = liveTeam.players[id];
+      const tags = [];
+      if (id === liveTeam.capId) tags.push("C ×2");
+      if (id === liveTeam.drop) tags.push("not counting");
+      if (notes[id]) tags.push(notes[id]);
+      return { name: p ? p.name : id, d, heading: lp ? Math.round(lp.finish) : 0, proj: Math.round(projPart[id] || 0), tags };
+    }).filter((r) => Math.round(r.d) !== 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const total = liveTeam.finish - evalRes.totalProj;
+    const line = (r) => `<div class="hd-row"><span>${escapeHtml(r.name)}${r.tags.length ? ` <span class="tip-dim">(${r.tags.join(", ")})</span>` : ""}</span><span class="${r.d >= 0 ? "tip-pos" : "tip-neg"}">${r.d >= 0 ? "+" : "−"}${Math.abs(Math.round(r.d))}</span></div>`;
+    return `<div class="tip-h">Heading for ${liveTeam.finish} · projected ${evalRes.totalProj} (${total >= 0 ? "+" : "−"}${Math.abs(total)})</div>
+      ${rows.length ? `<div class="tip-dim" style="margin:4px 0 2px">Where the ${total >= 0 ? "+" : "−"}${Math.abs(total)} comes from</div>${rows.map(line).join("")}` : `<div class="tip-dim">Everyone is heading for exactly his projection so far.</div>`}
+      <div class="tip-dim" style="margin-top:6px">Each player: his "heading for" score (live so far + projection for games left, ×2 for the captain) minus his projection frozen at tip-off. The lowest starter doesn't count.</div>`;
+  }
+
   function courtMode() {
     const state = window.SCHOOPS.getState();
     const L = window.SchoopsLive;
@@ -1852,7 +1887,7 @@
           </div>
           ${(() => {
             // Five fixed slots in both views: cash gen and squad stay put, the middle three swap meaning
-            const slot = (label, value, sub, extra = "") => `<div class="lc-hstat ${extra}"><span class="lc-hero-label">${label}</span><span class="lc-hv">${value}</span><span class="lc-hsub">${sub}</span></div>`;
+            const slot = (label, value, sub, extra = "", attrs = "") => `<div class="lc-hstat ${extra}" ${attrs}><span class="lc-hero-label">${label}</span><span class="lc-hv">${value}</span><span class="lc-hsub">${sub}</span></div>`;
             const lc = liveTeam ? liveCash(frozenSquad, liveTeam, state) : null;
             const cashV = lc ? lc.total : squadCash;
             const cashSub = lc
@@ -1870,7 +1905,7 @@
             if (liveTeam) {
               const d = liveTeam.finish - evalRes.totalProj;
               const frac = liveTeam.allGames ? liveTeam.doneGames / liveTeam.allGames : 0;
-              mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs projected ${evalRes.totalProj}`)
+              mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs projected ${evalRes.totalProj}`, "lc-hstat-head", `data-tip="${escapeHtml(headingTip(liveTeam, evalRes))}"`)
                 + slot("Starter games played", `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}</small></span>`, `<span class="lc-hprog"><i style="transform:scaleX(${frac.toFixed(3)})"></i></span>`)
                 + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` · ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
             } else {
