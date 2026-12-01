@@ -36,15 +36,18 @@ def test_data_sync_schedule_and_concurrency():
     assert doc["concurrency"]["group"] == "data-sync"
 
 
-def test_supercoach_read_only_twice_a_day_plus_rollover():
-    """SuperCoach is contacted only by the two evening syncs and the Monday rollover; the rest are ESPN-only."""
+def test_supercoach_read_only_at_the_weekly_rollover():
+    """Owner, 2 Dec 2026: SuperCoach is contacted only at the weekly rollover (Monday hourly checks while it's due,
+    plus 2 AM Tuesday); every other sync is ESPN-only."""
     path = os.path.join(ROOT, ".github", "workflows", "weekly-sync.yml")
     doc = load(path)
     crons = [c["cron"] for c in doc["on"]["schedule"]]
     for c in ("30 7 * * *", "30 11 * * *", "0 4-12 * * 1"):
         assert c in crons
     text = open(path, encoding="utf-8").read()
-    assert '"30 7 * * *"|"30 11 * * *"|"0 4-12 * * 1"|"0 15 * * 1"|"") echo "args="' in text
+    assert '"0 15 * * 1"|"") echo "args="' in text
+    assert "python scripts/rollover_due.py" in text
+    assert '"30 7 * * *"|' not in text  # the evening syncs no longer read SuperCoach
     assert "--espn-only" in text
 
 

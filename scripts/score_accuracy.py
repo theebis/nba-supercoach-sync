@@ -43,7 +43,7 @@ def round_of(t, starts):
     return rnd
 
 
-def main():
+def compute():
     data = json.load(open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8"))
     live = int(data["round"])
     games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
@@ -52,14 +52,14 @@ def main():
     starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
     ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
     for r in games["rows"]:
-        if r.get("dnp") or not r.get("min"):
+        if r.get("dnp"):  # SuperCoach counts 0-minute appearances (20 of 22), not sit-outs (731 of 740)
             continue
         rnd = round_of(r["t"], starts)
         if not rnd or rnd >= live:
             continue
-        key = (rnd, ESPN_TO_SC.get(r["team"], r["team"]), norm(r["name"]))
-        ours[key][0] += sc_score(r)
-        ours[key][1] += 1
+        for key in ((rnd, ESPN_TO_SC.get(r["team"], r["team"]), norm(r["name"])), (rnd, "id", str(r.get("id")))):
+            ours[key][0] += sc_score(r)
+            ours[key][1] += 1
     out = {"rounds": {}, "worst": []}
     tot = defaultdict(int)
     for rnd in range(1, live):
@@ -75,7 +75,8 @@ def main():
             sc = p.get("actual_points")
             if sc is None:
                 continue
-            mine = ours.get((rnd, p["team"], norm(p["name"])))
+            m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link
+            mine = (ours.get((rnd, "id", m.group(1))) if m else None) or ours.get((rnd, p["team"], norm(p["name"])))
             st["players"] += 1
             if not mine:
                 st["unmatched"] += 1
@@ -97,7 +98,11 @@ def main():
     out["total"] = dict(tot)
     out["worst"].sort(key=lambda x: -abs(x["ours"] - x["sc"]))
     out["worst"] = out["worst"][:15]
+    return out
 
+
+def main():
+    out = compute()
     pct = lambda a, b: f"{100 * a / b:.1f}%" if b else "-"
     print("Round  players  scored  exact   within 1  within 3  avg miss  (games differ / unmatched)")
     for rnd, st in list(out["rounds"].items()) + [("All", out["total"])]:

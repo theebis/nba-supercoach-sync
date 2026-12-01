@@ -1,13 +1,20 @@
-name: Box scores (daily)
+name: Box scores (twice a day)
 
 # Every finished NBA game's box score from ESPN's public API (scripts/fetch_games.py -> data/games.json): who played,
 # minutes, stats, who sat out and why. Used to rebuild injury news for old rounds (scripts/injury_proxy.py) and for
-# projection research (minutes trends, back-to-backs). Cached: only new games are downloaded. Runs after the day's
-# games are final; shares the data-sync queue so it never races a SuperCoach sync.
+# projection research (minutes trends, back-to-backs) and the score-accuracy check (scripts/score_accuracy.py). New
+# games are downloaded, and games from the last 4 days are downloaded again so the NBA's stat corrections replace the
+# first version (owner, 2 Dec). Shares the data-sync queue so it never races a SuperCoach sync.
 on:
   schedule:
-    - cron: '17 6 * * *'   # 5:17 PM AEDT
+    - cron: '17 6 * * *'    # 5:17 PM AEDT: the day's games are final
+    - cron: '47 22 * * *'   # 9:47 AM AEDT: overnight stat corrections, before the day's games
   workflow_dispatch:
+    inputs:
+      refresh_all:
+        description: 'Re-download every game of the season once (picks up all stat corrections)'
+        type: boolean
+        default: false
 
 concurrency:
   group: data-sync
@@ -25,8 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install curl_cffi
-      - name: Download new box scores
-        run: python scripts/fetch_games.py
+      - name: Download new box scores (and re-check the last 4 days for stat corrections)
+        run: python scripts/fetch_games.py ${{ inputs.refresh_all && '--refresh-all' || '' }}
       - name: Save
         run: |
           git config --global user.name "github-actions[bot]"

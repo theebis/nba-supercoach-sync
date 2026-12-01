@@ -1009,8 +1009,62 @@ def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
     rnd = int(data.get("round") or 0)
     attach_projections(data, rnd)
     attach_locks(data, existing, rnd, now=now)
-    print(f"ESPN-only refresh for Round {rnd}: {matched} injury reports matched; SuperCoach not contacted.")
+    try:
+        filled = espn_round_scores(data, rnd)
+    except Exception as e:  # never let the score top-up block an injury refresh
+        filled = 0
+        print(f"ESPN round scores skipped: {e}")
+    print(f"ESPN-only refresh for Round {rnd}: {matched} injury reports matched; {filled} players' round scores "
+          f"updated from ESPN box scores; SuperCoach not contacted.")
     return data
+
+
+ESPN_TO_SC_TEAM = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
+
+
+def espn_round_scores(data, rnd, games_path=None):
+    """Owner, 2 Dec 2026: SuperCoach is read once a week, so this round's scores so far come from ESPN's box scores
+    (data/games.json, refreshed twice a day with stat corrections) between SuperCoach reads. Only the round's own
+    games count (matched to the saved fixtures by both teams and tip-off time, so NBA Cup knockouts don't), scored
+    with SuperCoach's formula. A player's SuperCoach numbers are only replaced when ESPN has MORE games for him
+    (newer); with the same games SuperCoach's official total stays. Rounds 1-6: 96% exact, 98.7% within 1 point."""
+    games_path = games_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "games.json")
+    fixtures = (data.get("fixtures") or {}).get(str(rnd)) or []
+    if not fixtures or not os.path.exists(games_path):
+        return 0
+    with open(games_path, encoding="utf-8") as f:
+        box = json.load(f)
+    def ts(t):
+        t = datetime.fromisoformat(t.replace("Z", "+00:00"))
+        return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp()
+    fx = [(ts(g["t"]), {g.get("home"), g.get("away")}) for g in fixtures if g.get("t")]
+    in_round = {}
+    for eid, g in (box.get("games") or {}).items():
+        try:
+            t = ts(g["t"])
+        except Exception:
+            continue
+        teams = {ESPN_TO_SC_TEAM.get(x, x) for x in g.get("teams") or []}
+        in_round[eid] = any(abs(t - ft) <= 3 * 3600 and teams == fteams for ft, fteams in fx)
+    tot = {}
+    for r in box.get("rows") or []:
+        if not in_round.get(r.get("e")) or r.get("dnp"):  # SuperCoach counts 0-minute appearances, not sit-outs
+            continue
+        key = ("id", str(r.get("id"))) if r.get("id") else (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), normalize_compact_key(r.get("name")))
+        sc = (r["pts"] + r["reb"] + r["ast"] + 2 * r["stl"] + 2 * r["blk"] - r["to"]
+              - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"]))
+        for k in (key, (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), normalize_compact_key(r.get("name")))):
+            a = tot.setdefault(k, [0, 0])
+            a[0] += sc
+            a[1] += 1
+    changed = 0
+    for p in data.get("players", []):
+        m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link (names differ)
+        e = (tot.get(("id", m.group(1))) if m else None) or tot.get((p.get("team"), normalize_compact_key(p.get("name"))))
+        if e and e[1] > int(p.get("games_played") or 0):
+            p["actual_points"], p["games_played"], p["score_src"] = e[0], e[1], "espn"
+            changed += 1
+    return changed
 
 
 def main_espn_only():

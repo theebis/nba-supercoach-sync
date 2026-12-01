@@ -6,10 +6,13 @@ on:
     # SuperCoach releases next-round prices Monday afternoon AEDT; the scraper switches round as soon as they exist.
     - cron: '0 4-12 * * 1'
     - cron: '0 15 * * 1'
-    # SuperCoach itself is read only twice a day, after that day's NBA games are final (so Live snaps to
-    # SuperCoach's official scores the same evening), plus the Monday rollover hours above:
-    - cron: '30 7 * * *'    #  6:30 PM AEDT (3.5 h+ after most tip-offs)
-    - cron: '30 11 * * *'   # 10:30 PM AEDT (late games, corrections)
+    # Owner, 2 Dec 2026: SuperCoach is read ONCE A WEEK, at the rollover only (prices change once a round). The Monday
+    # hourly checks read it only while the rollover is due (the round's last game has finished and the new round isn't
+    # saved yet: scripts/rollover_due.py), and 2 AM Tuesday always reads once more for late score corrections. Round
+    # scores during the week come from ESPN's box scores (96% exact vs SuperCoach, 98.7% within a point, Rounds 1-6).
+    # These two evening runs are ESPN-only now:
+    - cron: '30 7 * * *'    #  6:30 PM AEDT
+    - cron: '30 11 * * *'   # 10:30 PM AEDT
     # The rest are ESPN-only refreshes (injury report + projections + tip-off locks) and never contact SuperCoach.
     # Owner, 1 Dec 2026: check ESPN's injury report constantly in the hours before games, last check as close to
     # tip-off as possible, less often once the day's games are done. Tip-offs run ~7 AM-3 PM AEDT, most at
@@ -64,12 +67,15 @@ jobs:
       - name: Install Dependencies
         run: pip install curl_cffi
 
-      - name: Choose the sync type (SuperCoach twice a day + Monday rollover; ESPN-only otherwise)
+      - name: Choose the sync type (SuperCoach at the weekly rollover only; ESPN-only otherwise)
         id: mode
         run: |
           if [ "${{ inputs.espn_only }}" = "true" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (manual)"; exit 0; fi
           case "${{ github.event.schedule }}" in
-            "30 7 * * *"|"30 11 * * *"|"0 4-12 * * 1"|"0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
+            "0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
+            "0 4-12 * * 1")
+              if python scripts/rollover_due.py; then echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync: rollover due (reads SuperCoach)";
+              else echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only: no rollover due (SuperCoach not contacted)"; fi;;
             *) echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (SuperCoach not contacted)";;
           esac
 
@@ -141,6 +147,8 @@ jobs:
             for N in $NEED; do SCHOOPS_ADVISOR_OUT="$ADV" node scripts/advisor_backtest.mjs "$N" > /dev/null || echo "Trade Advisor replay for Round $N failed"; done
           fi
           SCHOOPS_ADVISOR_DIR="$ADV" python scripts/accuracy_report.py "$RUNNER_TEMP/private/README.md"
+          # Owner, 2 Dec: scores (ours vs SuperCoach, per player) and prices (our model vs official), round by round
+          python scripts/tracking_report.py "$RUNNER_TEMP/private/tracking.md" || echo "Tracking page failed"
           cd "$RUNNER_TEMP/private"
-          git add README.md advisor
+          git add README.md advisor tracking.md
           git diff --staged --quiet || (git commit -m "Accuracy report update" && git push origin HEAD:main)

@@ -2,9 +2,12 @@
 """
 Game-by-game data for projection v3: every finished NBA game's box score from ESPN's public API.
 Saves data/games.json: one compact row per player per game, plus the schedule (for back-to-backs).
-Cached: games already saved are never re-downloaded. Polite: one request at a time with a short pause.
+Games from the last REFRESH_DAYS days are downloaded again on every run, so the NBA's stat corrections (usually
+made within a day or two of the game) replace the first version. Older games are never re-downloaded. Polite: one
+request at a time with a short pause. Each run prints how many players' scores a correction changed.
 
-Run: python scripts/fetch_games.py [YYYYMMDD start]   (default: season start)
+Run: python scripts/fetch_games.py [YYYYMMDD start] [--refresh-all]
+     (default start: a few days before the newest saved game; --refresh-all re-downloads every game once)
 """
 import json
 import os
@@ -67,16 +70,35 @@ def parse_box(summary, event_id, tip_utc):
     return rows
 
 
+REFRESH_DAYS = 4
+
+
+def sc(r):
+    return r["pts"] + r["reb"] + r["ast"] + 2 * r["stl"] + 2 * r["blk"] - r["to"] - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"])
+
+
 def main():
-    start = datetime.strptime(sys.argv[1], "%Y%m%d").date() if len(sys.argv) > 1 else SEASON_START
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    refresh_all = "--refresh-all" in sys.argv
     data = {"games": {}, "rows": []}
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             data = json.load(f)
-    have = set(data["games"])
     today = datetime.now(timezone.utc).date()
+    newest = max((datetime.strptime(g["t"][:10], "%Y-%m-%d").date() for g in data["games"].values() if g.get("t")), default=None)
+    if args:
+        start = datetime.strptime(args[0], "%Y%m%d").date()
+    elif refresh_all or not newest:
+        start = SEASON_START
+    else:
+        start = min(newest, today) - timedelta(days=REFRESH_DAYS + 1)
+    recheck_from = SEASON_START if refresh_all else today - timedelta(days=REFRESH_DAYS)
+    have = set(data["games"])
+    by_event = {}
+    for r in data["rows"]:
+        by_event.setdefault(r["e"], []).append(r)
     d = start
-    new = 0
+    new = refreshed = changed_rows = changed_games = 0
     while d <= today:
         sb = get(SCOREBOARD.format(d=d.strftime("%Y%m%d")))
         for ev in (sb or {}).get("events", []):
@@ -84,22 +106,34 @@ def main():
             done = ((ev.get("status") or {}).get("type") or {}).get("completed")
             comp = (ev.get("competitions") or [{}])[0]
             teams = [c.get("team", {}).get("abbreviation") for c in comp.get("competitors", [])]
-            if not eid or not done or eid in have:
+            if not eid or not done:
+                continue
+            again = eid in have
+            if again and d < recheck_from:
                 continue
             summ = get(SUMMARY.format(e=eid))
             rows = parse_box(summ, eid, ev.get("date"))
             if rows:
                 data["games"][eid] = {"t": ev.get("date"), "teams": teams}
-                data["rows"].extend(rows)
+                if again:
+                    old = {r["id"]: sc(r) for r in by_event.get(eid, [])}
+                    diff = sum(1 for r in rows if old.get(r["id"]) != sc(r) and not (r["dnp"] and r["id"] not in old))
+                    changed_rows += diff
+                    changed_games += 1 if diff else 0
+                    refreshed += 1
+                by_event[eid] = rows
                 have.add(eid)
-                new += 1
+                new += 0 if again else 1
             time.sleep(0.25)
         d += timedelta(days=1)
         time.sleep(0.2)
+    data["rows"] = [r for e in sorted(by_event, key=lambda e: (data["games"].get(e, {}).get("t") or "", e)) for r in by_event[e]]
+    data.pop("corrections", None)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
-    print(f"Saved {len(data['games'])} games ({new} new), {len(data['rows'])} player-game rows -> {OUT}")
+    print(f"Saved {len(data['games'])} games ({new} new, {refreshed} re-checked for stat corrections: "
+          f"{changed_rows} player scores changed in {changed_games} games), {len(data['rows'])} player-game rows -> {OUT}")
 
 
 if __name__ == "__main__":
