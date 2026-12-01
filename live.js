@@ -64,8 +64,10 @@
       /* Games strip */
       .lv-strip-wrap { position: relative; }
       .lv-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scroll-snap-type: x proximity; }
-      .lv-day { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-      .lv-day-label { font-size: 11px; color: var(--text-tertiary); padding-left: 2px; white-space: nowrap; }
+      .lv-day { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; padding: 6px 6px 7px; border-radius: 12px;
+        border: 1px solid rgba(var(--day), 0.38); background: rgba(var(--day), 0.06); }
+      .lv-day-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 600; color: rgb(var(--day)); padding: 0 4px; white-space: nowrap; }
+      .lv-day-label span { font-weight: 400; color: var(--text-tertiary); }
       .lv-day-games { display: flex; gap: 6px; }
       .lv-game { width: 148px; flex-shrink: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border-subtle); background: var(--bg-elevated);
         color: var(--text-primary); text-align: left; cursor: pointer; scroll-snap-align: start;
@@ -749,6 +751,7 @@
     </section>`;
   }
 
+  const DAY_HUES = ["110, 123, 242", "45, 190, 150", "232, 170, 60", "200, 110, 230", "70, 170, 230"];
   function renderStrip(perEvent, squadIds) {
     if (!live.games.length) return "";
     const days = [];
@@ -769,7 +772,8 @@
         ${team(g.away, g.awayLogo, as, hs)}${team(g.home, g.homeLogo, hs, as)}
       </button>`;
     };
-    return `<div class="lv-strip-wrap"><div class="lv-strip" id="lvStrip">${days.map((day) => `<div class="lv-day"><div class="lv-day-label">${esc(day.d)}</div><div class="lv-day-games">${day.games.map(card).join("")}</div></div>`).join("")}</div></div>`;
+    // Each day's games sit in their own outlined box, a different colour per day (owner, 1 Dec)
+    return `<div class="lv-strip-wrap"><div class="lv-strip" id="lvStrip">${days.map((day, k) => `<div class="lv-day" style="--day:${DAY_HUES[k % DAY_HUES.length]}"><div class="lv-day-label">${esc(day.d)}<span>${day.games.length} game${day.games.length === 1 ? "" : "s"}</span></div><div class="lv-day-games">${day.games.map(card).join("")}</div></div>`).join("")}</div></div>`;
   }
 
   // Small round photo: SuperCoach player's photo if we know him, else ESPN's headshot, else initials
@@ -1079,7 +1083,9 @@
       if (!s.total) return null;
       return { sc: s.sc, official: s.official, played: s.played, total: s.total, left: s.left, finish: s.finish,
         now: s.now ? s.now.detail : null, nowLine: s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : null,
-        done: s.total - s.left - (s.now ? 1 : 0), onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc };
+        done: s.total - s.left - (s.now ? 1 : 0), onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc,
+        // this game's numbers, for the player profile's stat strip
+        nowRow: s.nowLine && !s.nowLine.row.dnp ? (({ min, pts, reb, ast, stl, blk, to }) => ({ min, pts, reb, ast, stl, blk, to }))(s.nowLine.row) : null };
     }
   };
 

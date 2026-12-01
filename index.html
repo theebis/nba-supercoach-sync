@@ -1746,7 +1746,13 @@
     .insp-live-top > div { display: flex; flex-direction: column; gap: 2px; }
     .insp-live-l { font-size: 11px; color: var(--text-tertiary); }
     .insp-live-big { font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
-    .insp-live-status { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; }
+    .insp-live-status { display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; }
+    .insp-live-line { display: flex; align-items: center; gap: 6px; }
+    .insp-clock { color: var(--neg-soft); font-weight: 600; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .insp-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 6px 4px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+    .insp-strip span { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .insp-strip b { font-family: var(--mono); font-size: 13px; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .insp-strip small { font-size: 9.5px; letter-spacing: 0.04em; color: var(--text-tertiary); }
     .insp-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neg); flex-shrink: 0; }
     .insp-live-tag { margin-left: 6px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; background: var(--neg-bg); color: var(--neg-soft); vertical-align: 1px; }
     .insp-live-tag.off { background: var(--pos-bg); color: var(--pos-bright); }
@@ -3673,7 +3679,14 @@
       const liveCash = liveNewPrice - p.price;
       let liveStatus;
       if (!lv) liveStatus = isLiveRound ? "Live scores appear here once his games tip off. Until then these use his projection." : "";
-      else if (lv.now) liveStatus = `<span class="insp-live-dot"></span>${lv.onCourt ? `<b class="pos-text">On court</b> · ` : lv.onBench ? "Bench · " : ""}${escapeHtml(lv.now)}${lv.nowLine ? ` · ${escapeHtml(lv.nowLine)}${lv.gameSc !== null && lv.gameSc !== undefined ? ` · <b>${lv.gameSc} SC this game</b>` : ""}` : " · yet to check in"}`;
+      // Playing now: where he is + the game clock on one line, this game's box score as a tidy strip under it (owner,
+      // 1 Dec: the run-on "17 pts · 7 reb · ..." line read badly, and "29 SC this game" repeated "so far")
+      else if (lv.now) {
+        const n = lv.nowRow;
+        const strip = n ? `<div class="insp-strip">${[["MIN", n.min], ["PTS", n.pts], ["REB", n.reb], ["AST", n.ast], ["STL", n.stl], ["BLK", n.blk], ["TO", n.to]]
+          .map(([k, v]) => `<span><b>${Number(v) || 0}</b><small>${k}</small></span>`).join("")}</div>` : "";
+        liveStatus = `<div class="insp-live-line"><span class="insp-live-dot"></span>${lv.onCourt ? `<b class="pos-text">On court</b>` : lv.onBench ? "On the bench" : "Yet to check in"}<span class="insp-clock">${escapeHtml(lv.now)}</span></div>${strip}`;
+      }
       else liveStatus = "";
       const r = state.round;
 
@@ -4771,14 +4784,14 @@
   <script src="planner.js?v=5"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
-  <script src="live.js?v=26"></script>
+  <script src="live.js?v=28"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=18"></script>
   <script src="share.js?v=3"></script>
   <script src="rivals.js?v=9"></script>
   <script src="h2h.js?v=13"></script>
-  <script src="season.js?v=4"></script>
+  <script src="season.js?v=5"></script>
   <script src="mobile.js?v=5"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.

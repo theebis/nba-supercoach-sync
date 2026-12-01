@@ -14,7 +14,7 @@
      link adds rounds on another device (nothing is uploaded: the link carries the data). */
 (function () {
   const KEY = "schoops_season_v1";
-  const DEFAULT_BUDGET = 164961000; // SuperCoach NBA 2026-27 starting budget (owner, 30 Nov; editable)
+  const DEFAULT_BUDGET = 164961000; // SuperCoach NBA 2026-27 starting budget (owner, 30 Nov; fixed since 1 Dec)
   const S = () => window.SCHOOPS;
   const esc = (t) => S().escapeHtml(t);
   const M = (v) => `$${(v / 1e6).toFixed(2)}M`;
@@ -29,7 +29,8 @@
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (d && typeof d === "object" && d.rounds) data = { budget: Number(d.budget) || DEFAULT_BUDGET, rounds: d.rounds };
+      // The starting budget is fixed (owner, 1 Dec: confirmed, everything adds up); an old edited value is ignored
+      if (d && typeof d === "object" && d.rounds) data = { budget: DEFAULT_BUDGET, rounds: d.rounds };
     } catch (e) {}
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
@@ -203,7 +204,7 @@
       <div><span class="se-l">Bank now</span><b class="mono">${latestBank ? M(B.bank[latestBank.r]) : "—"}</b><small>${latestBank ? `after Round ${latestBank.r} trades` : "add a bank you remember"}</small></div>
       <div><span class="se-l">Team Value</span><b class="mono">${latestTv ? M(latestTv.end !== null ? latestTv.end : latestTv.start) : "—"}</b><small>${latestTv ? `Round ${latestTv.r}${latestTv.end === null ? ", start" : ""}` : ""}</small></div>
       <div><span class="se-l">Rounds saved</span><b class="mono">${have.length}</b><small>of ${maxR}</small></div>
-      <div class="se-budget"><label for="seBudget" class="se-l">Starting budget</label><span class="se-in">$<input id="seBudget" inputmode="decimal" value="${(data.budget / 1e6).toFixed(3)}" data-se-budget aria-label="Starting budget in millions" />M</span><small>used with your Round 1 squad</small></div>
+      <div class="se-budget"><span class="se-l">Starting budget</span><span class="se-fixed">$${(data.budget / 1e6).toFixed(3)}M</span><small>SuperCoach's starting budget, used with your Round 1 squad</small></div>
     </div>`;
 
     const warn = conflicts.length ? `<div class="se-warn">Round ${conflicts.join(", ")}: the bank you entered doesn't match what your trades add up to (${conflicts.map((r) => `calculated ${M(B.conflict[r])}`).join(", ")}). One of the squads, a bank figure or the starting budget is probably off.</div>` : "";
@@ -377,7 +378,6 @@
       return;
     }
     const num = (v) => { const s = String(v).replace(/[^0-9.\-]/g, ""); return s === "" ? null : Number(s); };
-    if (t.matches("[data-se-budget]")) { const v = num(t.value); if (v && v > 50) { data.budget = Math.round(v * 1e6); save(); S().render(); } return; }
     if (t.matches("[data-se-bank]")) {
       const r = Number(t.dataset.seBank), v = num(t.value);
       if (data.rounds[r]) { if (v === null) delete data.rounds[r].bank; else data.rounds[r].bank = Math.round(v * 1e6); save(); S().render(); }
@@ -440,6 +440,7 @@
       .se-add { color: var(--accent); font-size: 12.5px; font-weight: 600; }
       .se-now { font-style: normal; font-size: 10.5px; color: var(--accent); margin-left: 4px; }
       .se-warn { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.25); color: var(--text-secondary); font-size: 12px; }
+      .se-fixed { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text-primary); }
       .se-budget .se-in input { width: 74px; }
       .se-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
       .se-del { margin-left: auto; color: var(--text-tertiary); }
