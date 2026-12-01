@@ -1,0 +1,41 @@
+name: Box scores (daily)
+
+# Every finished NBA game's box score from ESPN's public API (scripts/fetch_games.py -> data/games.json): who played,
+# minutes, stats, who sat out and why. Used to rebuild injury news for old rounds (scripts/injury_proxy.py) and for
+# projection research (minutes trends, back-to-backs). Cached: only new games are downloaded. Runs after the day's
+# games are final; shares the data-sync queue so it never races a SuperCoach sync.
+on:
+  schedule:
+    - cron: '17 6 * * *'   # 5:17 PM AEDT
+  workflow_dispatch:
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install curl_cffi
+      - name: Download new box scores
+        run: python scripts/fetch_games.py
+      - name: Save
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/games.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: box scores refresh"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "Save attempt $i failed; retrying in $((i * 15))s"; sleep $((i * 15))
+          done
+          exit 1

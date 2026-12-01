@@ -724,7 +724,7 @@
         <span style="min-width:0"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line">${line}</span></span>
         <span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>
         ${gamePill || `<span aria-hidden="true"></span>`}
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now)}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now)}" title="${esc(window.SCHOOPS.vsTitle((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
       </button>`;
     };
     // Sort by what each player actually adds: the captain counts double
@@ -1066,7 +1066,7 @@
         if (!p) return;
         const s = playerStatus(p, perPlayer);
         out[id] = { sc: s.sc, finish: s.finish, played: s.played, total: s.total, left: s.left, now: !!s.now,
-          inGame: !!(s.nowLine && !s.nowLine.row.dnp), onCourt: s.onCourt };
+          inGame: !!(s.nowLine && !s.nowLine.row.dnp), onCourt: s.onCourt, clock: s.now ? s.now.detail : null };
       });
       return out;
     },

@@ -356,3 +356,10 @@ Owner's answers:
   haven't played; phones: "Change C/VC"), "Watch two friends" matchups (both teams imported or from saved Rivals),
   "players who decide it" and the dropdowns removed. Idea for later: import BOTH teams from one SuperCoach matchup
   screenshot.
+
+## 1 Dec 2026 (evening): shipped
+- Owner said "push everything live": H2H v2 (+ game clock, emergencies, "Watch two friends"), frozen projection as a
+  green/red "heading for" with a hover (owner picked option 2 of 4), "heading for" counts games at his chance of playing
+  (fixes "949 vs 939 but 31%"), cash-advice hold fix, import fixes (bench marks, misread initials, captain/VC from
+  colour), accuracy-report table tidy, scraper saves fixtures 5 rounds ahead, daily box-score workflow, weekly advisor
+  lab workflow. Season planner shipped hidden (?planner=1) until its replay test passes.

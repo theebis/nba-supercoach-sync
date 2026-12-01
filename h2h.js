@@ -37,7 +37,9 @@
   function status(p, t) {
     const lp = t.live && t.live[p.id];
     const f = t.byId[p.id] || p;
-    if (lp && lp.inGame) return lp.onCourt ? { cls: "on", txt: "On court" } : { cls: "inbench", txt: "Bench" };
+    // game clock in red beside it, as on the Live page (owner, 1 Dec)
+    if (lp && lp.inGame) return lp.onCourt ? { cls: "on", txt: "On court", clock: lp.clock } : { cls: "inbench", txt: "Bench", clock: lp.clock };
+    if (lp && lp.now && lp.clock) return { cls: "", txt: "Yet to check in", clock: lp.clock };
     if (lp && lp.left === 0 && lp.played > 0 && !lp.now) return { cls: "done", txt: "Done" };
     if (isOut(S().getState().computedById[p.id] || f) && (f.proj || 0) <= 0) return { cls: "out", txt: "Out" };
     if (lp && lp.total) return { cls: "", txt: `${lp.left} left` };
@@ -62,7 +64,7 @@
         <button type="button" class="${vc ? "on v" : ""}" data-hh-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
     const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
-        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
+        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
     return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
   }
@@ -84,7 +86,7 @@
     const vs = lp && (fp || fin) ? S().vsHtml(fp, fin, begun) : "";
     const vc = lp ? S().vsCls(fp, fin, begun) : "";
     return lp
-      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small class="${vc}">→ ${lp.finish * mult}</small>${vs}</span>`
+      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small class="${vc}" title="${esc(S().vsTitle(fp, fin, begun))}">→ ${lp.finish * mult}</small>${vs}</span>`
       : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
   }
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
@@ -418,6 +420,7 @@
       .hh-short { display: none; }
       .hh-pn small { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .hh-emg { color: var(--warn-bright); font-weight: 600; }
+      .hh-clock { color: var(--neg-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
       .hh-st.on { color: var(--pos); font-weight: 600; } .hh-st.inbench { color: var(--warn-bright); } .hh-st.done { color: var(--text-secondary); } .hh-st.out { color: var(--neg-soft); font-weight: 600; }
       .hh-c, .hh-vc { flex-shrink: 0; font-style: normal; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 15px; }
       .hh-c { background: var(--warn); color: #161004; } .hh-vc { background: var(--accent); color: #fff; }

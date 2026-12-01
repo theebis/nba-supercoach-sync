@@ -1652,7 +1652,7 @@
           <div class="lc-score-col">
             ${lv ? `
             <span class="lc-pts live ${isCap ? "cap" : (isDrop ? "struck" : "")}">${isCap ? lv.sc * 2 : lv.sc}</span>
-            <span class="lc-live-to ${(() => { const RL = window.SCHOOPS.roundLock; return window.SCHOOPS.vsCls(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1), isCap ? lv.finish * 2 : lv.finish, lv.played > 0 || !!lv.now); })()}" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
+            <span class="lc-live-to ${(() => { const RL = window.SCHOOPS.roundLock; return window.SCHOOPS.vsCls(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1), isCap ? lv.finish * 2 : lv.finish, lv.played > 0 || !!lv.now); })()}" title="${escapeHtml((() => { const RL = window.SCHOOPS.roundLock; return window.SCHOOPS.vsTitle(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1), isCap ? lv.finish * 2 : lv.finish, lv.played > 0 || !!lv.now); })())}">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
             ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; return fp || fin ? window.SCHOOPS.vsHtml(fp, fin, lv.played > 0 || !!lv.now) : ""; })()}`
             : `
             <span class="lc-pts ${isCap ? "cap" : (isDrop ? "struck" : "")}">${displayPts}</span>

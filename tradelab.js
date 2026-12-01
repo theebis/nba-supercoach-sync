@@ -1496,8 +1496,11 @@
 
     const chip = (attr, val, label, on) => `<button type="button" class="${on ? "on" : ""}" ${attr}="${val}" aria-pressed="${on}">${label}</button>`;
     // This round's trades | Season plan (planner.js: the next 4 trade windows, boosts, cash cow timing)
-    const view = state.tradeLab.view === "season" && window.SchoopsPlanner ? "season" : "trades";
-    const viewSwitch = window.SchoopsPlanner ? `<div class="ta-view" role="group" aria-label="View">${chip("data-ta-view", "trades", "This round's trades", view === "trades")}${chip("data-ta-view", "season", "Season plan", view === "season")}</div>` : "";
+    // The season planner stays hidden until it passes its replay test (1 Dec: points helped 43-50%, promised far
+    // more); ?planner=1 shows it for testing
+    const plannerOn = !!window.SchoopsPlanner && /[?&]planner=1/.test(location.search);
+    const view = state.tradeLab.view === "season" && plannerOn ? "season" : "trades";
+    const viewSwitch = plannerOn ? `<div class="ta-view" role="group" aria-label="View">${chip("data-ta-view", "trades", "This round's trades", view === "trades")}${chip("data-ta-view", "season", "Season plan", view === "season")}</div>` : "";
     if (view === "season") {
       root.innerHTML = `
       <div class="ta">
