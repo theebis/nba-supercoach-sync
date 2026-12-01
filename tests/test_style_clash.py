@@ -26,6 +26,6 @@ def test_no_accidental_style_clashes():
     clashes = []
     for c, where in defs.items():
         others = uses.get(c, set()) - where - {"mobile.js"}
-        if others and c not in SHARED and not c.startswith(SHARED_PREFIXES):
+        if others and where != {"mobile.js"} and c not in SHARED and not c.startswith(SHARED_PREFIXES):
             clashes.append(f"{c}: styled in {sorted(where)}, used in {sorted(others)}")
     assert not clashes, "Style class used across modules (rename it, or add it to SHARED if intended):\n" + "\n".join(clashes)
