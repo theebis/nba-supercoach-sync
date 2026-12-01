@@ -204,7 +204,7 @@
         .ta-sug .ta-l { display: none !important; }
         .ta-sug .ta-v { font-size: 16px !important; line-height: 1.1; }
         .ta-sug .ta-v.sm { font-size: 13.5px !important; }
-        .ta-sug .ta-pts .ta-v::after { content: " pts"; font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0; }
+        /* (the "pts" unit is in the markup since 1 Dec) */
         .ta-sug .ta-this { font-size: 10.5px !important; }
         .ta-sug .ta-chance { align-items: flex-start !important; min-width: 0 !important; }
         .ta-sug .ta-conf { white-space: normal !important; font-size: 11.5px !important; line-height: 1.25; }
