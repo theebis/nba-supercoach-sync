@@ -19,6 +19,10 @@
   const SITE = "https://theebis.github.io/nba-supercoach-sync/";
 
   let sb = null, user = null, status = "", busy = false, choice = null;
+  // Sign-in by code (owner, 2 Dec): on iPhone the Home Screen app, Safari and the Gmail app's browser each keep their
+  // own storage, so an emailed LINK signs in whichever browser opens it, not the app. The email also carries a code,
+  // typed into the app that asked for it. pendingEmail = the address a code was just sent to.
+  let pendingEmail = "";
   const S = () => window.SCHOOPS;
   const esc = (t) => (S() ? S().escapeHtml(t) : String(t));
 
@@ -191,15 +195,22 @@
         <p class="acc-note">${esc(status || "")}</p>
         ${pushHtml()}
         <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-out>Sign out</button></div>`
+      : pendingEmail ? `<h3 id="accTitle">Enter your code</h3>
+        <p>We emailed a sign-in code to <b>${esc(pendingEmail)}</b>. Type it here (on iPhone, this works inside the Home Screen app).</p>
+        <form data-acc-code><label class="acc-l" for="accCode">Code from the email</label>
+        <input id="accCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required />
+        <button type="submit" class="lc-import-btn">Sign in</button></form>
+        <p class="acc-note">${msg ? esc(msg) : "The link in the email works too, but only if it opens in this same browser."}</p>
+        <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-resend>Send a new code</button><button type="button" class="ghost-btn" data-acc-other>Use another email</button></div>`
       : `<h3 id="accTitle">Sign in to sync (optional)</h3>
         <p>Everything in SCHOOPS works without an account. Sign in only if you want your squad, H2H matchups, tracked coaches and season on every device.</p>
         <form data-acc-form><label class="acc-l" for="accEmail">Email</label>
         <input id="accEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
-        <button type="submit" class="lc-import-btn">Email me a sign-in link</button></form>
-        <p class="acc-note">${msg ? esc(msg) : "No password: we email you a link. Your email is only used to sign you in."}</p>`}
+        <button type="submit" class="lc-import-btn">Email me a sign-in code</button></form>
+        <p class="acc-note">${msg ? esc(msg) : "No password: we email you a code. Your email is only used to sign you in."}</p>`}
     </div>`;
     document.body.appendChild(m);
-    const f = m.querySelector("#accEmail"); if (f) f.focus();
+    const f = m.querySelector("#accCode") || m.querySelector("#accEmail"); if (f) f.focus();
   }
   document.addEventListener("click", async (e) => {
     const t = e.target;
@@ -221,6 +232,8 @@
       openPanel();
       return;
     }
+    if (t.closest("[data-acc-resend]")) { try { await sendCode(pendingEmail); openPanel("New code sent. Use the newest email."); } catch (err) { openPanel(err.message); } return; }
+    if (t.closest("[data-acc-other]")) { pendingEmail = ""; openPanel(); return; }
     if (t.closest("[data-acc-out]")) { await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
     const keep = t.closest("[data-acc-keep]");
     if (keep && choice) {
@@ -229,16 +242,35 @@
       else { try { await push(); status = "Synced"; } catch (err) { status = syncError(err); } closePanel(); renderButton(); }
     }
   });
+  async function sendCode(email) {
+    const c = await client();
+    const here = location.hostname === "localhost" ? location.origin + location.pathname : SITE;
+    const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: here } });
+    if (error) { pendingEmail = ""; openPanel(`Couldn't send the code: ${error.message}`); return; }
+    pendingEmail = email;
+    openPanel();
+  }
   document.addEventListener("submit", async (e) => {
-    if (!e.target.matches || !e.target.matches("[data-acc-form]")) return;
-    e.preventDefault();
-    const email = (document.getElementById("accEmail") || {}).value || "";
-    try {
-      const c = await client();
-      const here = location.hostname === "localhost" ? location.origin + location.pathname : SITE;
-      const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: here } });
-      openPanel(error ? `Couldn't send the link: ${error.message}` : `Check ${email}: open the link on this device to finish signing in.`);
-    } catch (err) { openPanel(err.message); }
+    if (!e.target.matches) return;
+    if (e.target.matches("[data-acc-form]")) {
+      e.preventDefault();
+      const email = ((document.getElementById("accEmail") || {}).value || "").trim();
+      try { await sendCode(email); } catch (err) { openPanel(err.message); }
+      return;
+    }
+    if (e.target.matches("[data-acc-code]")) {
+      e.preventDefault();
+      const token = ((document.getElementById("accCode") || {}).value || "").replace(/\D/g, "");
+      const btn = e.target.querySelector("button"); if (btn) { btn.disabled = true; btn.textContent = "Signing in…"; }
+      try {
+        const c = await client();
+        const { data, error } = await c.auth.verifyOtp({ email: pendingEmail, token, type: "email" });
+        if (error) { openPanel(/expired|invalid/i.test(error.message) ? "That code didn't work (wrong, or older than an hour). Check it, or send a new one." : `Couldn't sign in: ${error.message}`); return; }
+        pendingEmail = "";
+        if (data && data.session) { const was = user && user.id; user = data.session.user; if (user.id !== was) firstSync(); renderButton(); }
+        if (!choice) { await checkPush().catch(() => {}); openPanel(); }
+      } catch (err) { openPanel(err.message); }
+    }
   });
 
   function css() {
@@ -258,6 +290,8 @@
       .acc-l { font-size: 12px; color: var(--text-tertiary); }
       .acc-card input { height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-input); color: var(--text-primary); font: 14px var(--sans); }
       .acc-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      #accCode { font-family: var(--mono); font-size: 20px; letter-spacing: 0.25em; }
+      @media (max-width: 760px) { .acc-card input { font-size: 16px; } #accCode { font-size: 20px; } } /* iPhone zooms into inputs under 16px */
       .acc-card .lc-import-btn, .acc-card .ghost-btn { height: 38px; }
       .acc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
       .acc-push { margin: 4px 0 14px; padding: 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
