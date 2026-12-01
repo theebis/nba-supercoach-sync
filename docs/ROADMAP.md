@@ -342,3 +342,17 @@ Owner's answers:
   screenshots). Fixed: OCR junk in the "Completed" band ("0 / 5S") put 8 players on the bench; a misread initial
   ("Cc Anderson") lost the game line and bench mark. Now all 8 pass, the friend's list 15/15 all sure.
 - Owner (1 Dec): hold pushing live until told; resume at 12:10 PM after usage limits.
+- **Season planner replay (honest, first test):** following the 4-window plan blindly from Round 2 / Round 3 (30
+  squads each, real prices): points helped 43% / 50% (+17 / +37 pts over 4 rounds vs +210 / +291 predicted), cash
+  +$2.2M / +$3.3M (predicted ~$1.9M); ~20% of later trades impossible with real prices. Not going live until fixed:
+  next = re-plan each window on that week's data (how it'd really be used), much stronger shrink on later rounds,
+  and judge it against the advisor's own week-by-week advice.
+- **Late-out alerts: owner said yes to all 4** (starter ruled Out/Doubtful before his tip-off; bell + pop-up + phone
+  notification while SCHOOPS is open/installed, real push later only with a free server sign-up; suggest the best
+  bench player who hasn't played with one-tap swap + reminder to do it in SuperCoach; while open, re-check ESPN every
+  5 min in the 2 h before each of your players' games).
+- **H2H v2 (owner's feedback, built on the branch):** SuperCoach-style board (Unique / Common / Not counting incl. the
+  lowest starter), live score big with the projection readable under it, C/VC buttons beside the photo (players who
+  haven't played; phones: "Change C/VC"), "Watch two friends" matchups (both teams imported or from saved Rivals),
+  "players who decide it" and the dropdowns removed. Idea for later: import BOTH teams from one SuperCoach matchup
+  screenshot.
