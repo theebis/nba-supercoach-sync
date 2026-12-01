@@ -22,9 +22,11 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ leagues })); } catch (e) {} }
   const uid = () => `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  function addLeague() {
+  function addLeague(kind) {
     const n = leagues.length + 1;
-    const l = { id: uid(), name: `League ${n}`, open: true, opp: null, oppName: `Opponent ${n}` };
+    const l = kind === "watch"
+      ? { id: uid(), kind: "watch", name: `Friends ${leagues.filter((x) => x.kind === "watch").length + 1}`, open: true, a: null, aName: "Team A", opp: null, oppName: "Team B" }
+      : { id: uid(), name: `League ${n}`, open: true, opp: null, oppName: `Opponent ${n}` };
     leagues.push(l);
     save();
     return l;
@@ -42,19 +44,39 @@
     const g = Number(f.games) || 0;
     return { cls: "", txt: `${g} game${g === 1 ? "" : "s"}` };
   }
-  function row(p, t, roles) {
+  // One player's cell. side "a" = left column (photo first), "b" = right column (mirrored, photo last). Score goes in the
+  // middle columns: live score big, the projection (or where he's heading) readable right under it (owner, 1 Dec:
+  // "keep it like the Live section: projected noticeable, live score stands out more").
+  function cell(p, t, side, ctx) {
+    if (!p) return `<span class="hh-cell ${side} empty"></span>`;
+    const f = t.byId[p.id] || p;
+    const st = status(p, t);
+    const cap = t.captain && t.captain.id === p.id, vc = t.vice && t.vice.id === p.id;
+    const badge = cap ? `<i class="hh-c">C</i>` : vc ? `<i class="hh-vc">VC</i>` : "";
+    // C / VC buttons beside the photo on teams you set yourself (opponents, friends): only players who haven't played
+    const locked = S().roundLock && S().roundLock.isLocked ? S().roundLock.isLocked(f) : false;
+    const capLocked = t.captain && S().roundLock && S().roundLock.isLocked(t.byId[t.captain.id] || t.captain);
+    const vcLocked = t.vice && S().roundLock && S().roundLock.isLocked(t.byId[t.vice.id] || t.vice);
+    const cv = ctx.editable && ctx.starter ? `<span class="hh-cv" role="group" aria-label="Captain or vice-captain">
+        <button type="button" class="${cap ? "on c" : ""}" data-hh-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !cap) || (capLocked && !cap) ? "disabled" : ""} aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain">C</button>
+        <button type="button" class="${vc ? "on v" : ""}" data-hh-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
+      </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
+    const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
+        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${ctx.drop ? " · lowest, doesn't count" : ""}</small></span>`;
+    const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
+    return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+  }
+  function scoreOf(p, t) {
+    if (!p) return `<span class="hh-sc empty"></span>`;
     const f = t.byId[p.id] || p;
     const lp = t.started && t.live && t.live[p.id];
-    const mult = roles.cap === p.id ? 2 : 1;
-    const st = status(p, t);
-    const score = lp ? `<b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small>` : `<b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small>`;
-    return `<button type="button" class="hh-p ${roles.bench ? "bench" : ""} ${roles.drop ? "drop" : ""} ${roles.both ? "both" : ""}" data-hh-player="${esc(p.id)}">
-      ${S().renderAvatar(p, 28)}
-      <span class="hh-pn"><span>${esc(p.name)}${roles.cap === p.id ? ` <i class="hh-c">C</i>` : roles.vc === p.id ? ` <i class="hh-vc">VC</i>` : ""}</span>
-        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${roles.drop ? " · not counting" : ""}${roles.both ? " · you both have him" : ""}</small></span>
-      <span class="hh-ps">${score}</span>
-    </button>`;
+    const mult = t.captain && t.captain.id === p.id ? 2 : 1;
+    const hot = lp && lp.inGame ? "live" : "";
+    return lp
+      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small></span>`
+      : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
   }
+  const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
 
   // Games still to come for a side's starters, leaving out players who are out (and how many that costs)
   function gamesInfo(t) {
@@ -86,94 +108,118 @@
   }
 
   // ---------- a league ----------
+  // Two kinds (owner, 1 Dec): "mine" = you vs this round's opponent; "watch" = two friends playing each other (both
+  // teams imported, or taken from saved Rivals). Shown like SuperCoach's matchup screen: the two teams side by side in
+  // Unique / Common / Not counting sections, scores in the middle.
+  const isWatch = (l) => l.kind === "watch";
+  const sideStats = (o) => o && R().teamStats(o.ids, { c: o.c, v: o.v, bench: o.bench });
+  // scoring players (best 9 of 10: the lowest non-captain starter doesn't count) and the rest
+  function split(t) {
+    const cap = t.captain && t.captain.id;
+    const val = (p) => (t.started && t.live && t.live[p.id] ? t.live[p.id].finish : (t.byId[p.id] || p).proj || 0);
+    const st = t.ev.starters.slice();
+    const drop = st.length === 10 ? (st.filter((p) => p.id !== cap).sort((a, b) => val(a) - val(b))[0] || {}).id : null;
+    const byVal = (a, b) => val(b) - val(a);
+    return { val, drop, scoring: st.filter((p) => p.id !== drop).sort(byVal),
+      non: t.players.filter((p) => !t.starterIds.has(p.id)).sort(byVal).concat(drop ? [t.byId[drop] || st.find((p) => p.id === drop)] : []) };
+  }
+  function band(label, n, a, b, A, B) {
+    const cnt = (t, list) => {
+      if (!t.started || !t.live) return "";
+      const on = list.filter((p) => t.live[p.id] && t.live[p.id].inGame).length;
+      const done = list.filter((p) => t.live[p.id] && t.live[p.id].left === 0 && t.live[p.id].played > 0 && !t.live[p.id].now).length;
+      return `${on ? `<b>${on} live</b> · ` : ""}${done}/${list.length} done`;
+    };
+    return `<div class="hh-band" role="presentation"><span class="hh-bc a">${cnt(A, a)}</span><span class="hh-bl">${esc(label)} <i>${n}</i></span><span class="hh-bc b">${cnt(B, b)}</span></div>`;
+  }
+  function rows(listA, listB, A, B, ctxA, ctxB) {
+    const n = Math.max(listA.length, listB.length);
+    let h = "";
+    for (let k = 0; k < n; k++) {
+      const pa = listA[k], pb = listB[k];
+      h += `<div class="hh-row">${cell(pa, A, "a", { ...ctxA, drop: pa && pa.id === ctxA.dropId, starter: pa && A.starterIds.has(pa.id) })}${scoreOf(pa, A)}${scoreOf(pb, B)}${cell(pb, B, "b", { ...ctxB, drop: pb && pb.id === ctxB.dropId, starter: pb && B.starterIds.has(pb.id) })}</div>`;
+    }
+    return h;
+  }
   function leagueHtml(me, l, i) {
     const rv = R();
     const round = S().getState().round;
-    const o = l.opp;
-    const them = o && rv.teamStats(o.ids, { c: o.c, v: o.v, bench: o.bench });
+    const watch = isWatch(l);
+    const A = watch ? sideStats(l.a) : me, B = sideStats(l.opp);
+    const aName = watch ? (l.aName || "Team A") : "You", bName = l.oppName || (watch ? "Team B" : "Opponent");
     let sim = null, summary = "";
-    if (me && them) {
-      sim = rv.winChance(me, them);
-      const started = me.started || them.started;
-      const a = started ? me.finish : me.proj, b = started ? them.finish : them.proj;
+    if (A && B) {
+      sim = rv.winChance(A, B);
+      const started = A.started || B.started;
+      const a = started ? A.finish : A.proj, b = started ? B.finish : B.proj;
       summary = `<span class="hh-sum"><span>${a}</span><span class="hh-sum-v">–</span><span>${b}</span><span class="hh-sum-p ${sim.p >= 0.6 ? "win" : sim.p <= 0.4 ? "lose" : "even"}">${Math.min(99, Math.max(1, Math.round(sim.p * 100)))}%</span></span>`;
     }
     const head = `<div class="hh-head">
       <button type="button" class="hh-fold" data-hh-fold="${esc(l.id)}" aria-expanded="${!!l.open}">
         <svg class="hh-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        <span class="hh-ln">${esc(l.name)}</span><span class="hh-vs">vs ${esc(o ? (l.oppName || "Opponent") : "no opponent yet")}</span>
+        <span class="hh-ln">${esc(l.name)}</span><span class="hh-vs">${watch ? `${esc(aName)} vs ${esc(bName)}` : `vs ${esc(l.opp ? bName : "no opponent yet")}`}</span>
       </button>${summary}</div>`;
     if (!l.open) return `<section class="hh-league closed">${head}</section>`;
-    if (!me) return `<section class="hh-league">${head}<div class="hh-empty">Add your own squad in My team first.</div></section>`;
+    if (!watch && !me) return `<section class="hh-league">${head}<div class="hh-empty">Add your own squad in My team first.</div></section>`;
+    const sideBtns = (key, o, label) => `<span class="hh-sbtn">${watch ? `<span class="hh-sbl">${esc(label)}</span>` : ""}
+        <button type="button" class="${o ? "ghost-btn" : "lc-import-btn"}" data-hh-import="${esc(`${l.id}:${key}`)}">${o ? "New screenshot" : "Import screenshot"}</button>
+        ${o ? `<button type="button" class="ghost-btn" data-hh-lineup="${esc(`${l.id}:${key}`)}">Edit lineup</button>` : ""}
+        ${!o && rv.list().length ? `<select class="hh-pick" data-hh-rival="${esc(`${l.id}:${key}`)}" aria-label="Use a saved rival"><option value="">or a saved rival…</option>${rv.list().map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>` : ""}
+      </span>`;
     const names = `<div class="hh-names">
       <label>League <input data-hh-lname="${esc(l.id)}" value="${esc(l.name)}" maxlength="24" /></label>
-      <label>Opponent <input data-hh-oname="${esc(l.id)}" value="${esc(l.oppName || "")}" maxlength="24" /></label>
+      ${watch ? `<label>Team A <input data-hh-aname="${esc(l.id)}" value="${esc(aName)}" maxlength="24" /></label>` : ""}
+      <label>${watch ? "Team B" : "Opponent"} <input data-hh-oname="${esc(l.id)}" value="${esc(bName)}" maxlength="24" /></label>
       <span class="hh-acts">
-        <button type="button" class="lc-import-btn" data-hh-import="${esc(l.id)}">${o ? "New screenshot" : "Import opponent"}</button>
-        ${o ? `<button type="button" class="ghost-btn" data-hh-lineup="${esc(l.id)}">Edit lineup</button>` : ""}
-        ${leagues.length > 1 ? `<button type="button" class="ghost-btn hh-del" data-hh-del="${esc(l.id)}">Remove league</button>` : ""}
+        ${watch ? sideBtns("a", l.a, aName) : ""}${sideBtns("b", l.opp, bName)}
+        <button type="button" class="ghost-btn hh-cvtoggle" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button>
+        ${leagues.length > 1 ? `<button type="button" class="ghost-btn hh-del" data-hh-del="${esc(l.id)}">Remove</button>` : ""}
       </span></div>`;
-    if (!them) {
-      return `<section class="hh-league">${head}${names}<div class="hh-empty">
-        <b>Import this round's opponent.</b> Once the round locks, open their team in the SuperCoach app or website, screenshot it and import it here. Their lineup, captain and bench are read from the screenshot.</div></section>`;
+    if (!A || !B) {
+      const need = watch ? [!A && aName, !B && bName].filter(Boolean).join(" and ") : "this round's opponent";
+      return `<section class="hh-league edit-on">${head}${names}<div class="hh-empty">
+        <b>Import ${esc(need)}.</b> Once the round locks, open the team in the SuperCoach app or website, screenshot it and import it here${rv.list().length ? ", or pick a saved rival" : ""}. The lineup, captain and bench are read from the screenshot.</div></section>`;
     }
-    const started = me.started || them.started;
+    const started = A.started || B.started;
     const pct = Math.min(99, Math.max(1, Math.round(sim.p * 100))); // never claim certainty while games are left
-    const gl = [gamesInfo(me), gamesInfo(them)];
+    const gl = [gamesInfo(A), gamesInfo(B)];
     const over = started && gl[0].left === 0 && gl[1].left === 0;
-    const tone = over ? (me.finish > them.finish ? "win" : me.finish < them.finish ? "lose" : "even") : pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
-    const old = o.round && o.round !== round;
-    const tip = `<div class="tip-h">Chance you win: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player you both have scores the same for both, so only the differences decide it.</div>`;
+    const tone = over ? (A.finish > B.finish ? "win" : A.finish < B.finish ? "lose" : "even") : pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
+    const oldA = watch && l.a && l.a.round && l.a.round !== round, oldB = l.opp && l.opp.round && l.opp.round !== round;
+    const who = watch ? `${aName} wins` : "you win";
+    const tip = `<div class="tip-h">Chance ${esc(who)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
     const sideTop = (label, t, cls) => `<div class="hh-side ${cls}">
         <span class="hh-who">${esc(label)}</span>
-        <span class="hh-score">${started ? `<b>${t.soFar}</b><small>→ ${t.finish}</small>` : `<b>${t.proj}</b><small>projected</small>`}</span>
+        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b></span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
         ${gamesHtml(t, label)}
       </div>`;
-    // Every player, both sides: starters (the one not counting marked), then the bench
-    const both = new Set(me.players.filter((p) => them.players.some((q) => q.id === p.id)).map((p) => p.id));
-    const dropOf = (t) => {
-      const vals = t.ev.starters.map((p) => ({ id: p.id, v: t.started && t.live && t.live[p.id] ? t.live[p.id].finish : (t.byId[p.id] || p).proj || 0 }));
-      if (vals.length < 10) return null;
-      const cap = t.captain && t.captain.id;
-      return (vals.filter((x) => x.id !== cap).sort((a, b) => a.v - b.v)[0] || {}).id || null;
-    };
-    const col = (t, label, cls) => {
-      const cap = t.captain && t.captain.id, vc = t.vice && t.vice.id, drop = dropOf(t);
-      const order = (list) => list.slice().sort((a, b) => ((t.byId[b.id] || b).proj || 0) - ((t.byId[a.id] || a).proj || 0));
-      const starters = order(t.ev.starters), bench = order(t.players.filter((p) => !t.starterIds.has(p.id)));
-      return `<div class="hh-col ${cls}"><div class="hh-colh">${esc(label)}</div>
-        ${starters.map((p) => row(p, t, { cap, vc, drop: p.id === drop, both: both.has(p.id) })).join("")}
-        <div class="hh-benchh">Bench · doesn't count</div>
-        ${bench.map((p) => row(p, t, { cap, vc, bench: true, both: both.has(p.id) })).join("")}
-      </div>`;
-    };
-    const [dMe, dThem] = rv.deciders(sim);
-    const watch = dMe.concat(dThem).sort((a, b) => b.w - a.w).slice(0, 5)
-      .map((x) => `<button type="button" class="linklike" data-hh-player="${esc(x.p.id)}">${esc(x.p.name.split(" ").slice(-1)[0])}</button>${x.cap ? " (C)" : ""}`).join(", ");
-    return `<section class="hh-league">${head}${names}
-      ${old ? `<div class="hh-old" role="status">This is your Round ${o.round} opponent. Import this round's opponent to see Round ${round}.</div>` : ""}
-      ${them.assumed ? `<div class="hh-old" role="status">${esc(l.oppName || "Their")} lineup is assumed (the screenshot didn't show their bench). <button type="button" class="linklike" data-hh-lineup="${esc(l.id)}">Set it</button></div>` : ""}
+    const sa = split(A), sb = split(B);
+    const inB = new Set(sb.scoring.map((p) => p.id)), inA = new Set(sa.scoring.map((p) => p.id));
+    const common = sa.scoring.filter((p) => inB.has(p.id));
+    const uA = sa.scoring.filter((p) => !inB.has(p.id)), uB = sb.scoring.filter((p) => !inA.has(p.id));
+    const commonB = common.map((p) => B.byId[p.id] || p);
+    const ctxA = { lid: l.id, key: "a", editable: watch, dropId: sa.drop }, ctxB = { lid: l.id, key: "b", editable: true, dropId: sb.drop };
+    const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
+    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-editmode="${esc(l.id)}" aria-pressed="${!!l.edit}">${l.edit ? "Hide teams" : "Teams & screenshots"}</button><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button></div>`;
+    return `<section class="hh-league ${l.cvEdit ? "cv-on" : ""} ${l.edit ? "edit-on" : ""}">${head}${tools}${names}
+      ${warn.length ? `<div class="hh-old" role="status">${warn.join(" ")} Import this round's team${warn.length > 1 ? "s" : ""} to see Round ${round}.</div>` : ""}
+      ${B.assumed || (watch && A.assumed) ? `<div class="hh-old" role="status">A lineup is assumed (the screenshot didn't show the bench). Use Edit lineup to set it.</div>` : ""}
       <div class="hh-board">
-        ${sideTop("You", me, "me")}
+        ${sideTop(aName, A, "me")}
         <div class="hh-mid ${tone}" data-tip="${esc(tip)}">
-          <span class="hh-pct">${over ? (tone === "win" ? "Won" : tone === "lose" ? "Lost" : "Draw") : `${pct}%`}</span>
-          <span class="hh-pl">${over ? "final" : "chance you win"}</span>
+          <span class="hh-pct">${over ? (tone === "win" ? (watch ? `${esc(aName)} won` : "Won") : tone === "lose" ? (watch ? `${esc(bName)} won` : "Lost") : "Draw") : `${pct}%`}</span>
+          <span class="hh-pl">${over ? "final" : `chance ${esc(who)}`}</span>
           <span class="hh-bar" aria-hidden="true"><i style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></span>
         </div>
-        ${sideTop(l.oppName || "Opponent", them, "them")}
+        ${sideTop(bName, B, "them")}
       </div>
-      ${!over && watch ? `<div class="hh-watch">Players who decide it: ${watch}</div>` : ""}
-      <div class="hh-capedit">
-        <span>Their lineup can still change for players who haven't played yet:</span>
-        <label>C <select data-hh-cap="${esc(l.id)}" aria-label="${esc(l.oppName || "Opponent")}'s captain">${them.ev.starters.map((p) => `<option value="${esc(p.id)}" ${them.captain && them.captain.id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
-        <label>VC <select data-hh-vc="${esc(l.id)}" aria-label="${esc(l.oppName || "Opponent")}'s vice-captain">${them.ev.starters.map((p) => `<option value="${esc(p.id)}" ${them.vice && them.vice.id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
-        <button type="button" class="linklike" data-hh-lineup="${esc(l.id)}">Edit starters / bench</button>
+      <div class="hh-grid" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
+        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span></span><span></span><span class="hh-cell b">${esc(bName)}</span></div>
+        ${band("Unique", Math.max(uA.length, uB.length), uA, uB, A, B)}${rows(uA, uB, A, B, ctxA, ctxB)}
+        ${common.length ? band("Common", common.length, common, commonB, A, B) + rows(common, commonB, A, B, ctxA, ctxB) : ""}
+        ${band("Not counting", Math.max(sa.non.length, sb.non.length), sa.non, sb.non, A, B)}${rows(sa.non, sb.non, A, B, ctxA, ctxB)}
       </div>
-      <div class="hh-sidesw" role="tablist" aria-label="Which team to show">
-        <button type="button" role="tab" aria-selected="${l.side !== "them"}" class="${l.side !== "them" ? "on" : ""}" data-hh-side="${esc(l.id)}:me">Your team</button>
-        <button type="button" role="tab" aria-selected="${l.side === "them"}" class="${l.side === "them" ? "on" : ""}" data-hh-side="${esc(l.id)}:them">${esc(l.oppName || "Opponent")}</button>
-      </div>
-      <div class="hh-cols" data-side="${l.side === "them" ? "them" : "me"}">${col(me, "Your team", "me")}${col(them, l.oppName || "Opponent", "them")}</div>
+      <p class="hh-foot">${watch ? "" : "Your lineup and captain come from My team. "}${esc(watch ? "Captains" : `${bName}'s captain`)} can still change for players who haven't played: use the C / VC buttons${l.cvEdit ? "" : " (phones: Change C/VC)"}. Not counting = the bench plus each team's lowest starter (best 9 of 10).</p>
     </section>`;
   }
 
@@ -188,25 +234,29 @@
       const was = rv.list().find((r) => r.oppRound === st.round);
       if (was) { l.opp = { ids: was.ids, c: was.c, v: was.v, bench: was.bench || null, round: st.round }; l.oppName = was.name; if (was.league) l.name = was.league; save(); }
     }
-    if (headerActions) headerActions.innerHTML = `<button type="button" class="lc-import-btn" data-hh-add>+ Add a league</button>`;
+    if (headerActions) headerActions.innerHTML = `<button type="button" class="ghost-btn" data-hh-addwatch>+ Watch two friends</button><button type="button" class="lc-import-btn" data-hh-add>+ Add a league</button>`;
     const me = rv.mine();
     root.innerHTML = `${rv.switchHtml()}<div class="hh-wrap">${leagues.map((l, i) => leagueHtml(me, l, i)).join("")}
-      <button type="button" class="hh-addl" data-hh-add>+ Add another league</button></div>`;
+      <div class="hh-addrow"><button type="button" class="hh-addl" data-hh-add>+ Add another league</button><button type="button" class="hh-addl" data-hh-addwatch>+ Watch two friends</button></div></div>`;
   }
 
   // ---------- events ----------
   const find = (id) => leagues.find((l) => l.id === id);
-  function openImporter(l, lineupOnly) {
+  // key "a" = team A (watch two friends), "b" = the opponent / team B
+  const sideOf = (l, key) => (key === "a" ? l.a : l.opp);
+  function setSide(l, key, v) { if (key === "a") l.a = v; else l.opp = v; }
+  function openImporter(l, key, lineupOnly) {
     const I = window.SchoopsImporter;
     if (!I || !l) return;
-    const o = l.opp;
+    const o = sideOf(l, key);
     const st = S().getState();
+    const label = key === "a" ? (l.aName || "Team A") : (l.oppName || "your opponent");
     const opts = lineupOnly && o ? { presetIds: o.ids, presetBench: o.bench || (() => { const t = R().teamStats(o.ids, { c: o.c, v: o.v }); return t ? t.players.filter((p) => !t.starterIds.has(p.id)).map((p) => p.id) : []; })() } : {};
-    I.open({ target: "rival", title: lineupOnly ? `${l.oppName || "Opponent"}'s lineup` : `${l.name}: import ${l.oppName || "your opponent"}'s team`, saveLabel: lineupOnly ? "Save lineup" : "Save opponent", ...opts,
+    I.open({ target: "rival", title: lineupOnly ? `${label}'s lineup` : `${l.name}: import ${label}'s team`, saveLabel: lineupOnly ? "Save lineup" : "Save team", ...opts,
       onSave(ids, roles) {
-        const prev = l.opp || {};
-        l.opp = { ids: ids.slice(0, 15), c: (roles && roles.c) || (lineupOnly ? prev.c : null) || null, v: (roles && roles.v) || (lineupOnly ? prev.v : null) || null,
-          bench: roles && Array.isArray(roles.bench) ? roles.bench : (lineupOnly ? prev.bench : null) || null, round: lineupOnly ? prev.round || st.round : st.round };
+        const prev = o || {};
+        setSide(l, key, { ids: ids.slice(0, 15), c: (roles && roles.c) || (lineupOnly ? prev.c : null) || null, v: (roles && roles.v) || (lineupOnly ? prev.v : null) || null,
+          bench: roles && Array.isArray(roles.bench) ? roles.bench : (lineupOnly ? prev.bench : null) || null, round: lineupOnly ? prev.round || st.round : st.round });
         l.open = true;
         save();
         R().setView("h2h");
@@ -215,18 +265,32 @@
   }
   function onClick(e) {
     const t = e.target;
-    if (!t.closest || !document.querySelector(".hh-wrap") && !t.closest("[data-hh-add]")) return;
+    if (!t.closest || !document.querySelector(".hh-wrap") && !t.closest("[data-hh-add], [data-hh-addwatch]")) return;
     if (t.closest("[data-hh-add]")) { addLeague(); S().render(); return; }
+    if (t.closest("[data-hh-addwatch]")) { addLeague("watch"); S().render(); return; }
+    const edm = t.closest("[data-hh-editmode]");
+    if (edm) { const l = find(edm.dataset.hhEditmode); if (l) { l.edit = !l.edit; S().render(); } return; }
+    const cvm = t.closest("[data-hh-cvmode]");
+    if (cvm) { const l = find(cvm.dataset.hhCvmode); if (l) { l.cvEdit = !l.cvEdit; S().render(); } return; }
+    const setc = t.closest("[data-hh-setc], [data-hh-setv]");
+    if (setc && !setc.disabled) {
+      const isC = !!setc.dataset.hhSetc;
+      const [id, key, pid] = (setc.dataset.hhSetc || setc.dataset.hhSetv).split(":");
+      const l = find(id), o = l && sideOf(l, key);
+      if (o) {
+        if (isC) { if (o.v === pid) o.v = o.c || null; o.c = pid; } else { if (o.c === pid) o.c = o.v || null; o.v = pid; }
+        save(); S().render();
+      }
+      return;
+    }
     const fold = t.closest("[data-hh-fold]");
     if (fold) { const l = find(fold.dataset.hhFold); if (l) { l.open = !l.open; save(); S().render(); } return; }
     const imp = t.closest("[data-hh-import]");
-    if (imp) { openImporter(find(imp.dataset.hhImport), false); return; }
+    if (imp) { const [id, key] = imp.dataset.hhImport.split(":"); openImporter(find(id), key || "b", false); return; }
     const lu = t.closest("[data-hh-lineup]");
-    if (lu) { openImporter(find(lu.dataset.hhLineup), true); return; }
+    if (lu) { const [id, key] = lu.dataset.hhLineup.split(":"); openImporter(find(id), key || "b", true); return; }
     const del = t.closest("[data-hh-del]");
     if (del) { const l = find(del.dataset.hhDel); if (l && window.confirm(`Remove ${l.name}? This can't be undone.`)) { leagues = leagues.filter((x) => x !== l); save(); S().render(); } return; }
-    const sd = t.closest("[data-hh-side]");
-    if (sd) { const [id, side] = sd.dataset.hhSide.split(":"); const l = find(id); if (l) { l.side = side; save(); S().render(); } return; }
     const pl = t.closest("[data-hh-player]");
     if (pl) { S().openInspector(pl.dataset.hhPlayer); }
   }
@@ -242,11 +306,24 @@
       }
       return;
     }
+    const pk = e.target.closest && e.target.closest("[data-hh-rival]");
+    if (pk && pk.value) {
+      const [id, key] = pk.dataset.hhRival.split(":");
+      const l = find(id), r = R().list().find((x) => x.id === pk.value);
+      if (l && r) {
+        setSide(l, key, { ids: r.ids.slice(0, 15), c: r.c || null, v: r.v || null, bench: r.bench || null, round: S().getState().round });
+        if (key === "a") l.aName = r.name; else l.oppName = r.name;
+        save(); S().render();
+      }
+      return;
+    }
+    const an = e.target.closest && e.target.closest("[data-hh-aname]");
+    if (an) { const l = find(an.dataset.hhAname); if (l) { l.aName = an.value.trim() || l.aName; save(); S().render(); } return; }
     const on = e.target.closest && e.target.closest("[data-hh-oname]");
     if (on) { const l = find(on.dataset.hhOname); if (l) { l.oppName = on.value.trim() || l.oppName; save(); S().render(); } }
   }
   function onKey(e) {
-    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-hh-lname], [data-hh-oname]")) e.target.blur();
+    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-hh-lname], [data-hh-oname], [data-hh-aname]")) e.target.blur();
   }
 
   function css() {
@@ -293,45 +370,87 @@
       .hh-pl { font-size: 10.5px; color: var(--text-tertiary); }
       .hh-bar { width: 90px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 4px; }
       .hh-bar i { display: block; height: 100%; background: currentColor; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
-      .hh-capedit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 4px 12px; font-size: 12px; color: var(--text-tertiary); }
-      .hh-capedit label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-weight: 600; }
-      .hh-capedit select { height: 28px; max-width: 170px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font: 12.5px var(--sans); }
-      .hh-watch { margin: 0 4px 10px; font-size: 12px; color: var(--text-tertiary); text-wrap: pretty; }
-      .hh-watch .linklike { color: var(--text-secondary); }
-      .hh-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      .hh-colh { font-size: 11.5px; font-weight: 600; color: #A5AEFF; margin: 0 0 4px 4px; }
-      .hh-col.them .hh-colh { color: var(--warn-bright); }
-      .hh-benchh { margin: 8px 4px 2px; font-size: 11px; color: var(--text-tertiary); }
-      .hh-p { width: 100%; display: flex; align-items: center; gap: 9px; padding: 5px 4px; border: none; border-top: 1px solid rgba(255, 255, 255, 0.04); background: transparent; color: var(--text-primary); text-align: left; font-family: var(--sans); cursor: pointer; border-radius: 6px; }
-      @media (hover: hover) { .hh-p:hover { background: var(--bg-hover); } }
-      .hh-p.bench, .hh-p.drop { opacity: 0.62; }
-      .hh-pn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-      .hh-pn > span { font-size: 13px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hh-score { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+      .hh-head4 { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+      .hh-head4 b { font-size: 18px; font-weight: 650; color: var(--text-primary); }
+      .hh-side.them .hh-score { flex-direction: row-reverse; }
+      /* Player by player, like SuperCoach's matchup screen: [A player][A score][B score][B player] */
+      .hh-grid { display: flex; flex-direction: column; margin-top: 4px; }
+      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px minmax(0, 1fr); align-items: stretch; min-height: 46px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+      .hh-row.hh-colh { min-height: 0; border: none; font-size: 11.5px; font-weight: 600; padding-bottom: 4px; }
+      .hh-row.hh-colh .hh-cell.a { color: #A5AEFF; } .hh-row.hh-colh .hh-cell.b { color: var(--warn-bright); }
+      .hh-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; }
+      .hh-cell.b { justify-content: flex-end; text-align: right; }
+      .hh-cell.is-cap { background: rgba(255, 176, 32, 0.06); }
+      .hh-av { flex-shrink: 0; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; }
+      .hh-av:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .hh-pn { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+      .hh-nm { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 550; white-space: nowrap; min-width: 0; }
+      .hh-cell.b .hh-nm { justify-content: flex-end; }
+      .hh-full, .hh-short { overflow: hidden; text-overflow: ellipsis; }
+      .hh-short { display: none; }
       .hh-pn small { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .hh-st.on { color: var(--pos); font-weight: 600; } .hh-st.inbench { color: var(--warn-bright); } .hh-st.done { color: var(--text-secondary); } .hh-st.out { color: var(--neg-soft); font-weight: 600; }
-      .hh-c, .hh-vc { font-style: normal; font-size: 9px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 14px; }
+      .hh-c, .hh-vc { flex-shrink: 0; font-style: normal; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 15px; }
       .hh-c { background: var(--warn); color: #161004; } .hh-vc { background: var(--accent); color: #fff; }
-      .hh-ps { font-family: var(--mono); text-align: right; display: flex; flex-direction: column; line-height: 1.1; flex-shrink: 0; }
-      .hh-ps b { font-size: 14px; } .hh-ps small { font-size: 10px; color: var(--text-tertiary); }
-      .hh-sidesw { display: none; }
+      .hh-sc { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.15; background: rgba(255, 255, 255, 0.02); }
+      .hh-sc + .hh-sc { border-left: 1px solid rgba(255, 255, 255, 0.06); }
+      .hh-sc b { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+      .hh-sc small { font-size: 12px; color: var(--text-secondary); }
+      .hh-sc.live b { color: var(--warn-bright); }
+      .hh-sc.pre b { font-size: 15px; color: var(--text-secondary); font-weight: 600; }
+      .hh-sc.pre small { font-size: 10.5px; color: var(--text-tertiary); }
+      .hh-sc.empty, .hh-cell.empty { background: transparent; }
+      .hh-band { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 10px; padding: 5px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.045); font-size: 11px; color: var(--text-tertiary); }
+      .hh-bl { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
+      .hh-bl i { font-style: normal; font-weight: 500; color: var(--text-tertiary); margin-left: 4px; letter-spacing: 0; }
+      .hh-bc.b { text-align: right; } .hh-bc b { color: var(--warn-bright); font-weight: 600; }
+      /* C / VC beside the photo (owner, 1 Dec: replaces the dropdowns) */
+      .hh-cv { display: inline-flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+      .hh-cv.ghost { width: 26px; }
+      .hh-cv button { width: 26px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 800 9.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+      .hh-cv button.on.c { background: var(--warn); border-color: var(--warn); color: #161004; }
+      .hh-cv button.on.v { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .hh-cv button:disabled { opacity: 0.3; cursor: default; }
+      @media (hover: hover) { .hh-cv button:not(:disabled):not(.on):hover { border-color: var(--border-strong); color: var(--text-primary); } }
+      .hh-cv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .hh-cvtoggle, .hh-tools { display: none; }
+      .hh-foot { margin: 10px 4px 0; font-size: 11.5px; color: var(--text-tertiary); line-height: 1.5; text-wrap: pretty; }
+      .hh-sbtn { display: inline-flex; align-items: center; gap: 6px; }
+      .hh-sbl { font-size: 11.5px; color: var(--text-tertiary); }
+      .hh-pick { height: 30px; max-width: 160px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-default); font: 12px var(--sans); }
+      .hh-addrow { display: flex; gap: 8px; flex-wrap: wrap; }
       .hh-addl { align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 9px; border: 1px dashed var(--border-default); background: transparent; color: var(--text-secondary); font: 600 12.5px var(--sans); cursor: pointer; }
       @media (hover: hover) { .hh-addl:hover { color: var(--text-primary); border-style: solid; } }
       @media (max-width: 760px) {
         .hh-wrap { padding: 10px; gap: 10px; }
-        .hh-league { padding: 4px 12px 12px; }
-        .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
-        .hh-cols { grid-template-columns: 1fr; }
-        .hh-cols[data-side="me"] .hh-col.them, .hh-cols[data-side="them"] .hh-col.me { display: none; }
-        .hh-colh { display: none; }
-        .hh-sidesw { display: flex; gap: 2px; margin: 0 0 8px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); }
-        .hh-sidesw button { flex: 1; height: 32px; border: none; border-radius: 7px; background: transparent; color: var(--text-secondary); font: 600 13px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hh-sidesw button.on { background: var(--bg-active); color: var(--text-primary); }
+        .hh-league { padding: 4px 10px 12px; }
+        .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-head4 { font-size: 11.5px; } .hh-head4 b { font-size: 14px; }
+        .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
+        .hh-row { grid-template-columns: minmax(0, 1fr) 46px 46px minmax(0, 1fr); min-height: 44px; }
+        .hh-cell { gap: 6px; padding: 4px 4px; }
+        .hh-av img, .hh-av > * { width: 24px !important; height: 24px !important; }
+        .hh-full { display: none; } .hh-short { display: inline; }
+        .hh-nm { font-size: 12px; }
+        .hh-pn small { font-size: 10px; }
+        .hh-sc b { font-size: 15px; } .hh-sc small { font-size: 10.5px; } .hh-sc.pre b { font-size: 13px; }
+        .hh-cv { display: none; }
+        .hh-league.cv-on .hh-cv { display: inline-flex; }
+        .hh-league.cv-on .hh-pn small, .hh-league.cv-on .hh-nm .hh-c, .hh-league.cv-on .hh-nm .hh-vc { display: none; }
+        .hh-cv.ghost { width: 28px; }
+        .hh-names { display: none !important; }
+        .hh-league.edit-on .hh-names { display: grid !important; }
+        .hh-tools { display: flex; gap: 6px; margin: 0 0 6px; }
+        .hh-tools button { height: 30px; font-size: 12px; }
+        .hh-cvtoggle { display: none; }
+        .hh-cv button { width: 28px; height: 22px; }
         .hh-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .hh-names label { flex-direction: column; align-items: stretch; gap: 3px; font-size: 11px; }
         .hh-names input { width: 100%; }
         .hh-acts { grid-column: 1 / -1; margin-left: 0; }
         .hh-gw { display: none; }
         .hh-sum { font-size: 12.5px; }
+        .hh-band { gap: 4px; padding: 4px 6px; font-size: 10px; }
       }`;
     document.head.appendChild(s);
   }
