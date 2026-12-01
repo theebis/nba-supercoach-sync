@@ -167,10 +167,14 @@ async function suite(label, ctxOpts) {
     expect(await p.locator(".rv-table tbody tr").count() === 3, "table should list You + 2 rivals");
     await p.locator("[data-rv-open]").filter({ hasText: "Dan" }).click(); await p.waitForTimeout(250);
     expect((await p.locator(".rv-name").inputValue()) === "Dan", "clicking Dan didn't open his head-to-head");
-    const sel = p.locator("[data-rv-cap]");
-    const other = await sel.evaluate((s) => s.options[s.options.length - 1].value);
-    await sel.selectOption(other); await p.waitForTimeout(250);
-    expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
+    // Tracked (1 Dec): their captain is set with the C button beside a player who hasn't played yet (none mid-round
+    // on phones / when everyone has tipped off: then there's nothing to click)
+    const cBtn = p.locator("[data-rv-setc]:not([disabled]):visible").first();
+    if (await cBtn.count()) {
+      const other = (await cBtn.getAttribute("data-rv-setc")).split(":")[2];
+      await cBtn.click(); await p.waitForTimeout(250);
+      expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
+    }
     // Edit players: untick one (remove), search and add another, save
     await p.locator("[data-rv-fill]").first().click(); await p.waitForTimeout(300);
     expect(await p.locator(".im-row").count() === 15, "Edit players should list his 15");

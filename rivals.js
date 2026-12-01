@@ -41,6 +41,7 @@
     const r = { id: `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, name: name || `Rival ${rivals.length + 1}`, ids: good,
       c: c && good.includes(c) ? c : null, v: v && good.includes(v) ? v : null, added: new Date().toISOString() };
     rivals.push(r);
+    ensureHistory(r);
     save();
     openId = r.id;
     view = "rivals";
@@ -136,7 +137,7 @@
     return `<div class="rv-switch" role="tablist" aria-label="My team, head-to-head matchups, rivals or season">
       <button type="button" role="tab" aria-selected="${view === "team"}" class="${view === "team" ? "on" : ""}" data-rv-view="team">My team</button>
       ${window.SchoopsH2H ? `<button type="button" role="tab" aria-selected="${view === "h2h"}" class="${view === "h2h" ? "on" : ""}" data-rv-view="h2h"><span class="rv-long">H2H Matchups</span><span class="rv-short-l">H2H</span>${window.SchoopsH2H.count() ? ` <b>${window.SchoopsH2H.count()}</b>` : ""}</button>` : ""}
-      <button type="button" role="tab" aria-selected="${view === "rivals"}" class="${view === "rivals" ? "on" : ""}" data-rv-view="rivals">Rivals${rivals.length ? ` <b>${rivals.length}</b>` : ""}</button>
+      <button type="button" role="tab" aria-selected="${view === "rivals"}" class="${view === "rivals" ? "on" : ""}" data-rv-view="rivals">Tracked${rivals.length ? ` <b>${rivals.length}</b>` : ""}</button>
       ${window.SchoopsSeason ? `<button type="button" role="tab" aria-selected="${view === "season"}" class="${view === "season" ? "on" : ""}" data-rv-view="season">Season</button>` : ""}
     </div>`;
   }
@@ -159,72 +160,82 @@
     </button>`;
   }
 
+  // ---------- Tracked coaches (owner, 1 Dec: "track player": team value, bank, this week's trades, carried over) ----------
+  // r.history = { round: { ids, c, v, bench, trades: [{ out, in, sell, buy }] } }: one squad per round, from the
+  // screenshots you import. Trades = the difference from his previous round's squad, at the prices when you import
+  // (= this round's prices: SuperCoach trades at the price during the round). r.bank = { round, amount }: one bank
+  // figure (after that round's trades) you type in; every other round is worked out from the trades both ways.
+  const curRound = () => Number(S().getState().liveRound || S().getState().round);
+  function ensureHistory(r) {
+    if (r.history && typeof r.history === "object") return;
+    r.history = { [curRound()]: { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null, trades: [] } };
+  }
+  function recordSquad(r) {
+    ensureHistory(r);
+    const R = curRound(), st = S().getState();
+    const prevR = Object.keys(r.history).map(Number).filter((x) => x < R).sort((x, y) => x - y).pop();
+    const prev = prevR !== undefined ? r.history[prevR].ids : null;
+    const price = (id) => ((st.computedById[id] || {}).price || 0);
+    const outs = prev ? prev.filter((id) => !r.ids.includes(id)) : [], ins = prev ? r.ids.filter((id) => !prev.includes(id)) : [];
+    const trades = outs.map((o, k) => ({ out: o, in: ins[k] || null, sell: price(o), buy: ins[k] ? price(ins[k]) : 0 }));
+    ins.slice(outs.length).forEach((i) => trades.push({ out: null, in: i, sell: 0, buy: price(i) }));
+    r.history[R] = { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null, trades, from: prevR ?? null };
+  }
+  const netOf = (h) => (h && h.trades ? h.trades.reduce((t, x) => t + (x.sell || 0) - (x.buy || 0), 0) : 0);
+  function bankAt(r, R) {
+    if (!r.bank || !Number.isFinite(Number(r.bank.amount))) return null;
+    let b = Number(r.bank.amount);
+    const K = Number(r.bank.round);
+    if (R >= K) { for (let k = K + 1; k <= R; k++) b += netOf(r.history[k]); }
+    else { for (let k = K; k > R; k--) b -= netOf(r.history[k]); }
+    return b;
+  }
+
   function h2h(me, r) {
+    ensureHistory(r);
     const them = teamStats(r.ids, { c: r.c, v: r.v, bench: r.bench });
     if (!them) return "";
-    const myIds = new Set(me ? me.players.map((p) => p.id) : []);
-    const theirIds = new Set(them.players.map((p) => p.id));
-    const onlyMe = me ? me.players.filter((p) => !theirIds.has(p.id)) : [];
-    const onlyThem = them.players.filter((p) => !myIds.has(p.id));
-    const shared = them.players.filter((p) => myIds.has(p.id));
-    const sortBy = (t) => (a, b) => (t.byId[b.id] || b).proj - (t.byId[a.id] || a).proj;
-    const num = (v) => String(Math.round(v));
-    const dollars = (v) => `$${(Math.abs(v) / 1e6).toFixed(2)}M`;
-    const big = (label, a, b, fmt, note) => {
-      const d = a - b;
-      const dTxt = fmt === num ? signed(d) : `${d > 0 ? "+" : "−"}${fmt === money ? money(Math.abs(d)).replace(/^[+-]/, "") : dollars(d)}`;
-      return `<div class="rv-big"><span class="rv-l">${label}</span>
-        <span class="rv-v"><b>${fmt(a)}</b><span class="rv-vs">vs</span><b class="rv-them">${fmt(b)}</b></span>
-        <span class="rv-d ${cls(d)}">${d === 0 ? "level" : `${dTxt} ${d > 0 ? "ahead" : "behind"}`}</span>
-        ${note ? `<span class="rv-note">${note}</span>` : ""}</div>`;
-    };
+    const R = curRound(), st = S().getState();
+    const nm = (id) => { const n = (st.computedById[id] || {}).name || "?"; const w = n.split(" "); return esc(w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : n); };
+    const M = (v) => `$${(v / 1e6).toFixed(2)}M`;
     const started = me && (me.started || them.started);
-    const capOpts = them.ev.starters.map((p) => `<option value="${esc(p.id)}" ${them.captain && them.captain.id === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
-    // Ideas for the next trade window: their best players you don't own, by points over the next 3 rounds
-    const H = S().horizon;
-    const ideas = onlyThem.map((p) => ({ p, pts: H ? Math.round((H(p).r1 || 0) + (H(p).r2 || 0)) : p.proj }))
-      .sort((a, b) => b.pts - a.pts).slice(0, 3);
+    const bank = bankAt(r, R);
+    const h = r.history[R];
+    const trades = h && h.from !== null && h.from !== undefined ? h.trades || [] : null;
+    const tile = (label, body, sub) => `<div class="rv-big"><span class="rv-l">${label}</span><span class="rv-v">${body}</span>${sub ? `<span class="rv-note">${sub}</span>` : ""}</div>`;
+    const vs = (a, b2) => `<b>${a}</b><span class="rv-vs">vs</span><b class="rv-them">${b2}</b>`;
+    const score = me ? (started ? tile("Score", vs(me.soFar, them.soFar), `heading for ${me.finish} vs ${them.finish}`) : tile("Projected", vs(me.proj, them.proj), "frozen at each player's tip-off"))
+      : tile(started ? "Score" : "Projected", `<b>${started ? them.soFar : them.proj}</b>`, started ? `heading for ${them.finish}` : "");
+    const tv = tile("Team value", me ? vs(M(me.value), M(them.value)) : `<b>${M(them.value)}</b>`, "players' prices, as SuperCoach shows it");
+    const bankTile = bank !== null
+      ? tile("Bank", `<b class="${bank < 0 ? "neg-text" : ""}">${M(bank)}</b>`, `after Round ${R} trades · <button type="button" class="linklike" data-rv-bankedit="${esc(r.id)}">change</button>`)
+      : tile("Bank", `<span class="rv-bankin"><span>$</span><input inputmode="decimal" placeholder="e.g. 1.25" data-rv-bank="${esc(r.id)}" aria-label="${esc(r.name)}'s bank in millions" /><span>M</span></span>`, `type it once if you know it (after Round ${R} trades); every other round follows from the trades`);
+    const tradeList = trades === null ? `<span class="rv-note">First screenshot: trades show from the next one</span>`
+      : !trades.length ? `<span class="rv-note">No trades since Round ${h.from}</span>`
+      : trades.map((t) => `<div class="rv-trade"><span class="neg-text">${t.out ? nm(t.out) : "—"}</span><span class="rv-arr">→</span><span class="pos-text">${t.in ? nm(t.in) : "—"}</span><span class="rv-tp">${M(t.sell)} → ${M(t.buy)}</span></div>`).join("");
+    const tradesTile = `<div class="rv-big rv-trades"><span class="rv-l">Trades this round${trades && trades.length ? ` <b>${trades.length}</b>` : ""}</span>${tradeList}</div>`;
+    const rounds = Object.keys(r.history).map(Number).sort((x, y) => x - y);
+    const grid = me && window.SchoopsH2H && window.SchoopsH2H.gridHtml ? window.SchoopsH2H.gridHtml(me, them, "You", r.name, { lid: r.id, editB: true, attr: "rv" }) : "";
     return `<section class="rv-card rv-h2h" aria-label="You versus ${esc(r.name)}">
       <div class="rv-h2h-head">
-        <label class="rv-namefield"><span class="sr-only">Rival's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
+        <label class="rv-namefield"><span class="sr-only">Coach's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
         <span class="rv-head-acts">
+          <button type="button" class="lc-import-btn" data-rv-update="${esc(r.id)}" title="Import this round's screenshot of their team">${h && h.from === undefined && rounds.length === 1 && rounds[0] === R ? "New screenshot" : `Round ${R} screenshot`}</button>
           <button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}" title="Who starts and who's on the bench">Edit lineup</button>
           <button type="button" class="ghost-btn" data-rv-fill="${esc(r.id)}" title="Add or remove players by hand">Edit players</button>
-          <button type="button" class="ghost-btn" data-rv-update="${esc(r.id)}" title="Import a new screenshot of their team">New screenshot</button>
-          <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Delete rival</button>
+          <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Stop tracking</button>
         </span>
       </div>
-      ${r.ids.length < 15 ? `<div class="rv-missing" role="status"><span><b>${r.ids.length} of 15 players.</b> ${15 - r.ids.length} weren't picked up from the screenshot, so ${esc(r.name)}'s score and cash gen are short.</span>
+      ${r.ids.length < 15 ? `<div class="rv-missing" role="status"><span><b>${r.ids.length} of 15 players.</b> ${15 - r.ids.length} weren't picked up from the screenshot.</span>
         <button type="button" class="lc-import-btn" data-rv-fill="${esc(r.id)}">Add missing players</button></div>` : ""}
-      ${me ? `<div class="rv-bigs">
-        ${started ? big("Scored so far", me.soFar, them.soFar, num) + big("Heading for", me.finish, them.finish, num, `projected ${me.proj} vs ${them.proj}`)
-          : big("Projected score", me.proj, them.proj, num, "frozen at each player's tip-off")}
-        ${big(started ? "Cash gen, heading for" : "Projected cash gen", me.cash, them.cash, money)}
-        ${big("Squad value", me.value, them.value, dollars)}
-      </div>` : `<div class="rv-empty">Add your own squad in My team to compare.</div>`}
-      <div class="rv-caps">
-        <span>Your captain <b>${me && me.captain ? esc(me.captain.name) : "—"}</b></span>
-        <label class="${!r.c ? "rv-capwarn" : ""}">Their captain <select data-rv-cap="${esc(r.id)}" aria-label="${esc(r.name)}'s captain">${capOpts}</select>${!r.c ? `<span class="rv-assumed" title="We couldn't see their captain, so we assume their best-projected starter. A wrong captain can move their score by 50+ points: set it if you know.">assumed: check this</span>` : ""}</label>
-      </div>
-      <div class="rv-cols">
-        <div><div class="rv-colh">Only you have <b>${onlyMe.length}</b></div>${onlyMe.sort(sortBy(me)).map((p) => playerRow(p, me, me.captain && me.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
-        <div><div class="rv-colh them">Only ${esc(r.name)} has <b>${onlyThem.length}</b></div>${onlyThem.sort(sortBy(them)).map((p) => playerRow(p, them, them.captain && them.captain.id === p.id)).join("") || `<div class="rv-none">Same players</div>`}</div>
-      </div>
-      <div class="rv-shared">${shared.length} player${shared.length === 1 ? "" : "s"} in common${shared.length ? `: ${shared.slice(0, 6).map((p) => esc(surname(p.name))).join(", ")}${shared.length > 6 ? "…" : ""}` : ""}. ${them.assumed ? "Their lineup is assumed to be their best by our projections (their screenshot didn't show the bench): use Edit lineup if you know it." : `Their lineup is as in their screenshot${them.benchNote ? ` (${esc(them.benchNote)} taken as the starter not counting at the time)` : ""}.`}</div>
-      ${ideas.length ? `<div class="rv-ideas">
-        <div class="rv-colh">Ideas for your next trade window <span>their players you don't own, by points over the next 2 rounds</span></div>
-        ${ideas.map(({ p, pts }) => `<div class="rv-idea">${S().renderAvatar(p, 28)}<span class="rv-pn"><span>${esc(p.name)}</span><small>${esc(p.team)} · ${esc(p.pos)} · $${(p.price / 1e6).toFixed(2)}M · ${pts} pts next 2 rds</small></span>
-          <button type="button" class="ghost-btn" data-rv-trade="${esc(p.id)}">Try in Trade Advisor</button></div>`).join("")}
-        <div class="rv-note">You can only see a rival's real team after lockout, when trades are closed, so these are for next week.</div>
-      </div>` : ""}
+      ${!h || (rounds[rounds.length - 1] < R) ? `<div class="rv-missing" role="status"><span>This is ${esc(r.name)}'s Round ${rounds[rounds.length - 1]} team. Import this round's screenshot to see their trades and Round ${R}.</span></div>` : ""}
+      <div class="rv-bigs rv-bigs4">${score}${tv}${bankTile}${tradesTile}</div>
+      ${them.assumed ? `<div class="rv-note">Their lineup is assumed (the screenshot didn't show the bench): use Edit lineup if you know it.</div>` : ""}
+      ${grid || `<div class="rv-empty">Add your own squad in My team to compare player by player.</div>`}
+      <p class="rv-note">Tracked since Round ${rounds[0]}${rounds.length > 1 ? ` · ${rounds.length} rounds saved` : ""}. Saved in this browser.</p>
     </section>`;
   }
 
-
-  // ---------- head-to-head matchup (Rivals v2) ----------
-  // One player's round: what he has (so far) + what's still to come (mean, spread, games left). Before his games,
-  // his frozen projection and its likely range; during the round, the live box scores plus the rest of his games.
-  const sigmaOf = (p) => (S().projSigma ? S().projSigma(p) : Math.max(6, (p.proj || 0) * 0.22));
   function playerOutlook(p, t) {
     const f = t.byId[p.id] || p;
     const lp = t.live && t.live[p.id];
@@ -323,17 +334,17 @@
 
   function render(root, headerActions) {
     const me = mine();
-    if (headerActions) headerActions.innerHTML = `<button type="button" class="lc-import-btn" data-rv-add>${"+ Add a rival"}</button>`;
+    if (headerActions) headerActions.innerHTML = `<button type="button" class="lc-import-btn" data-rv-add>+ Track a coach</button>`;
     if (!rivals.length) {
       root.innerHTML = `${switchHtml()}<div class="rv-wrap"><section class="rv-card rv-intro">
-        <h3>Race your friends</h3>
-        <p>Add a friend's team and see who's ahead this round, live as games happen: score, cash generation, squad value, and the players that decide it.</p>
+        <h3>Track a coach</h3>
+        <p>Follow a friend or rival all season: their score against yours, team value, bank and the trades they make each round, kept round to round.</p>
         <ol>
           <li><b>Screenshot:</b> once the round starts, open their team in the SuperCoach app, screenshot it and import it here.</li>
           <li><b>Their link:</b> if they use SCHOOPS, they tap <b>Share</b> in My Squad and send you the link; open it and choose <b>Add as rival</b>.</li>
         </ol>
-        <button type="button" class="lc-import-btn big" data-rv-add>+ Add a rival</button>
-        <p class="rv-note">Rivals are saved in this browser only.</p>
+        <button type="button" class="lc-import-btn big" data-rv-add>+ Track a coach</button>
+        <p class="rv-note">Saved in this browser only. Import their screenshot once a round (after lockout) and their trades are worked out for you.</p>
       </section></div>`;
       return;
     }
@@ -344,14 +355,15 @@
     const key = (x) => (started ? x.t.finish : x.t.proj);
     all.sort((a, b) => key(b) - key(a));
     const table = `<section class="rv-card rv-league" aria-label="Mini-league">
-      <div class="rv-lh"><span>Mini-league · Round ${S().getState().round}</span><span>${started ? "live: so far → heading for" : "projected (frozen at tip-off)"}</span></div>
-      <table class="rv-table"><thead><tr><th>#</th><th>Team</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Cash gen</th><th class="num rv-hide-s">Value</th></tr></thead>
+      <div class="rv-lh"><span>Tracked coaches · Round ${S().getState().round}</span><span>${started ? "live: so far → heading for" : "projected (frozen at tip-off)"}</span></div>
+      <table class="rv-table"><thead><tr><th>#</th><th>Coach</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Team value</th><th class="num rv-hide-s">Bank</th><th class="num rv-hide-s">Trades</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>
         <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
-        <td class="num ${cls(x.t.cash)}">${money(x.t.cash)}</td>
-        <td class="num rv-hide-s">$${(x.t.value / 1e6).toFixed(1)}M</td></tr>`).join("")}</tbody></table>
+        <td class="num">$${(x.t.value / 1e6).toFixed(1)}M</td>
+        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const b2 = bankAt(x.r, curRound()); return b2 === null ? "?" : `$${(b2 / 1e6).toFixed(2)}M`; })()}</td>
+        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const hh = x.r.history && x.r.history[curRound()]; return hh && hh.from !== null && hh.from !== undefined ? (hh.trades || []).length : "–"; })()}</td></tr>`).join("")}</tbody></table>
     </section>`;
     const open = rivals.find((r) => r.id === openId);
     const round = S().getState().round;
@@ -374,7 +386,7 @@
     const rm = t.closest("[data-rv-remove]");
     if (rm) {
       const r = rivals.find((x) => x.id === rm.dataset.rvRemove);
-      if (r && window.confirm(`Delete ${r.name} from your rivals? This can't be undone.`)) { rivals = rivals.filter((x) => x !== r); save(); openId = null; S().render(); }
+      if (r && window.confirm(`Stop tracking ${r.name}? Their saved rounds are deleted. This can't be undone.`)) { rivals = rivals.filter((x) => x !== r); save(); openId = null; S().render(); }
       return;
     }
     const opp = t.closest("[data-rv-opp]");
@@ -384,6 +396,20 @@
       if (r) { r.oppRound = r.oppRound === round ? null : round; save(); S().render(); }
       return;
     }
+    const sc = t.closest("[data-rv-setc], [data-rv-setv]");
+    if (sc && !sc.disabled) {
+      const isC = !!sc.dataset.rvSetc;
+      const [id, , pid] = (sc.dataset.rvSetc || sc.dataset.rvSetv).split(":");
+      const r = rivals.find((x) => x.id === id);
+      if (r) {
+        if (isC) { if (r.v === pid) r.v = r.c || null; r.c = pid; } else { if (r.c === pid) r.c = r.v || null; r.v = pid; }
+        ensureHistory(r); const hh = r.history[curRound()]; if (hh) { hh.c = r.c; hh.v = r.v; }
+        save(); S().render();
+      }
+      return;
+    }
+    const be = t.closest("[data-rv-bankedit]");
+    if (be) { const r = rivals.find((x) => x.id === be.dataset.rvBankedit); if (r) { r.bank = null; save(); S().render(); } return; }
     const lu = t.closest("[data-rv-lineup]");
     if (lu) { openLineup(lu.dataset.rvLineup); return; }
     const op = t.closest("[data-rv-open]");
@@ -396,6 +422,12 @@
   function onChange(e) {
     const c = e.target.closest("[data-rv-cap]");
     if (c) { const r = rivals.find((x) => x.id === c.dataset.rvCap); if (r) { r.c = c.value; save(); S().render(); } return; }
+    const bk = e.target.closest("[data-rv-bank]");
+    if (bk) {
+      const r = rivals.find((x) => x.id === bk.dataset.rvBank), v = Number(String(bk.value).replace(/[$,m\s]/gi, ""));
+      if (r && Number.isFinite(v) && v > -50 && v < 100) { r.bank = { round: curRound(), amount: Math.round(v * 1e6) }; save(); S().render(); }
+      return;
+    }
     const lg = e.target.closest("[data-rv-league]");
     if (lg) { const r = rivals.find((x) => x.id === lg.dataset.rvLeague); if (r) { r.league = lg.value.trim(); save(); S().render(); } return; }
     const n = e.target.closest("[data-rv-rename]");
@@ -413,8 +445,8 @@
     const r = updateId && rivals.find((x) => x.id === updateId);
     I.open({
       target: "rival",
-      title: r ? (keep ? `Edit ${r.name}'s players` : `New screenshot of ${r.name}'s team`) : "Import a rival's team",
-      saveLabel: r ? "Save changes" : "Save as rival",
+      title: r ? (keep ? `Edit ${r.name}'s players` : `This round's screenshot of ${r.name}'s team`) : "Track a coach: import their team",
+      saveLabel: r ? "Save changes" : "Track this coach",
       // "Add missing players": start from the players we already have, so you only add the rest
       presetIds: keep && r ? r.ids : null,
       // roles: captain / vice-captain read from the screenshot's badges (ⓒ ⓥ), when it shows them
@@ -425,6 +457,7 @@
           if (roles && Array.isArray(roles.bench)) r.bench = roles.bench.filter((id) => r.ids.includes(id));
           if (c) r.c = c; else if (r.c && !r.ids.includes(r.c)) r.c = null;
           if (v) r.v = v; else if (r.v && !r.ids.includes(r.v)) r.v = null;
+          recordSquad(r);
           save(); openId = r.id; setView("rivals");
         } else { const nr = add({ ids, c, v }); if (nr && roles && Array.isArray(roles.bench)) { nr.bench = roles.bench.filter((id) => nr.ids.includes(id)); save(); S().render(); } }
       }
@@ -442,6 +475,7 @@
       onSave(ids, roles) {
         r.ids = ids.slice(0, 15);
         if (roles && Array.isArray(roles.bench)) r.bench = roles.bench.filter((x) => r.ids.includes(x));
+        recordSquad(r);
         save(); openId = r.id; setView("rivals");
       } });
   }
@@ -456,7 +490,20 @@
       .rv-switch b { margin-left: 3px; font-size: 11px; color: var(--accent); }
       .rv-short-l { display: none; }
       .rv-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .rv-wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 16px; padding: 14px 18px 24px; align-items: start; }
+      .rv-bigs4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+      @media (max-width: 760px) {
+        .rv-h2h-head { flex-wrap: wrap; } .rv-h2h .rv-head-acts { flex-wrap: wrap; gap: 6px; flex-shrink: 1; min-width: 0; width: 100%; }
+        .rv-bigs4 .rv-v { flex-wrap: wrap; row-gap: 2px; } .rv-bigs4 .rv-v b { font-size: 17px; }
+        .rv-trade { font-size: 12px; }
+      }
+      @media (max-width: 1100px) { .rv-bigs4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+      .rv-trade { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+      .rv-arr { color: var(--text-tertiary); }
+      .rv-tp { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
+      .rv-trades .rv-l b { color: var(--text-primary); }
+      .rv-bankin { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); }
+      .rv-bankin input { width: 80px; height: 28px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border-default); background: var(--bg-input); color: var(--text-primary); font: 13px var(--mono); }
+      .rv-wrap { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1500px; gap: 16px; padding: 14px 18px 24px; align-items: start; }
       .rv-card { background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; min-width: 0; }
       .rv-intro { grid-column: 1 / -1; max-width: 620px; }
       .rv-intro h3 { margin: 0 0 6px; font-size: 17px; }

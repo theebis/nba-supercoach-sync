@@ -60,8 +60,8 @@
     const capLocked = t.captain && S().roundLock && S().roundLock.isLocked(t.byId[t.captain.id] || t.captain);
     const vcLocked = t.vice && S().roundLock && S().roundLock.isLocked(t.byId[t.vice.id] || t.vice);
     const cv = ctx.editable && ctx.starter ? `<span class="hh-cv" role="group" aria-label="Captain or vice-captain">
-        <button type="button" class="${cap ? "on c" : ""}" data-hh-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !cap) || (capLocked && !cap) ? "disabled" : ""} aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain">C</button>
-        <button type="button" class="${vc ? "on v" : ""}" data-hh-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
+        <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !cap) || (capLocked && !cap) ? "disabled" : ""} aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain">C</button>
+        <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" ${(locked && !vc) || (vcLocked && !vc) ? "disabled" : ""} aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
     const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
         <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
@@ -170,6 +170,24 @@
     return ` <span class="hh-vsp ${d >= 5 ? "up" : d <= -5 ? "down" : ""}" title="Players who have started: heading for vs their projections frozen at tip-off">${d >= 0 ? "+" : "−"}${Math.abs(d)} vs projected<span class="hh-ns"> (${n} started)</span></span>`;
   }
 
+  // Both teams player by player: Unique / Common / Not counting (also used by Tracked, rivals.js)
+  // opts: { lid, editA, editB, attr ("hh" | "rv": which click handler owns the C/VC buttons) }
+  function gridHtml(A, B, aName, bName, opts) {
+    const o = opts || {};
+    const sa = split(A), sb = split(B);
+    const inB = new Set(sb.scoring.map((p) => p.id)), inA = new Set(sa.scoring.map((p) => p.id));
+    const common = sa.scoring.filter((p) => inB.has(p.id));
+    const uA = sa.scoring.filter((p) => !inB.has(p.id)), uB = sb.scoring.filter((p) => !inA.has(p.id));
+    const commonB = common.map((p) => B.byId[p.id] || p);
+    const ctxA = { lid: o.lid, key: "a", editable: !!o.editA, dropId: sa.drop, attr: o.attr }, ctxB = { lid: o.lid, key: "b", editable: !!o.editB, dropId: sb.drop, attr: o.attr };
+    return `<div class="hh-grid" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
+        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span></span><span></span><span class="hh-cell b">${esc(bName)}</span></div>
+        ${band("Unique", Math.max(uA.length, uB.length), uA, uB, A, B)}${rows(uA, uB, A, B, ctxA, ctxB)}
+        ${common.length ? band("Common", common.length, common, commonB, A, B) + rows(common, commonB, A, B, ctxA, ctxB) : ""}
+        ${band("Not counting", Math.max(sa.non.length, sb.non.length), sa.non, sb.non, A, B)}${rows(sa.non, sb.non, A, B, ctxA, ctxB)}
+      </div>`;
+  }
+
   function leagueHtml(me, l, i) {
     const rv = R();
     const round = S().getState().round;
@@ -222,12 +240,6 @@
         ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b>${overUnder(t)}</span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
         ${gamesHtml(t, label)}
       </div>`;
-    const sa = split(A), sb = split(B);
-    const inB = new Set(sb.scoring.map((p) => p.id)), inA = new Set(sa.scoring.map((p) => p.id));
-    const common = sa.scoring.filter((p) => inB.has(p.id));
-    const uA = sa.scoring.filter((p) => !inB.has(p.id)), uB = sb.scoring.filter((p) => !inA.has(p.id));
-    const commonB = common.map((p) => B.byId[p.id] || p);
-    const ctxA = { lid: l.id, key: "a", editable: watch, dropId: sa.drop }, ctxB = { lid: l.id, key: "b", editable: true, dropId: sb.drop };
     const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
     const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-editmode="${esc(l.id)}" aria-pressed="${!!l.edit}">${l.edit ? "Hide teams" : "Teams & screenshots"}</button><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button></div>`;
     return `<section class="hh-league ${l.cvEdit ? "cv-on" : ""} ${l.edit ? "edit-on" : ""}">${head}${tools}${names}
@@ -242,12 +254,7 @@
         </div>
         ${sideTop(bName, B, "them")}
       </div>
-      <div class="hh-grid" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
-        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span></span><span></span><span class="hh-cell b">${esc(bName)}</span></div>
-        ${band("Unique", Math.max(uA.length, uB.length), uA, uB, A, B)}${rows(uA, uB, A, B, ctxA, ctxB)}
-        ${common.length ? band("Common", common.length, common, commonB, A, B) + rows(common, commonB, A, B, ctxA, ctxB) : ""}
-        ${band("Not counting", Math.max(sa.non.length, sb.non.length), sa.non, sb.non, A, B)}${rows(sa.non, sb.non, A, B, ctxA, ctxB)}
-      </div>
+      ${gridHtml(A, B, aName, bName, { lid: l.id, editA: watch, editB: true })}
       <p class="hh-foot">${watch ? "" : "Your lineup and captain come from My team. "}${esc(watch ? "Captains" : `${bName}'s captain`)} can still change for players who haven't played: use the C / VC buttons${l.cvEdit ? "" : " (phones: Change C/VC)"}. Not counting = the bench plus each team's lowest starter (best 9 of 10).</p>
     </section>`;
   }
@@ -499,7 +506,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsH2H = { render, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
+    window.SchoopsH2H = { render, gridHtml, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
