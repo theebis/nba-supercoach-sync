@@ -72,8 +72,10 @@
     const lp = t.started && t.live && t.live[p.id];
     const mult = t.captain && t.captain.id === p.id ? 2 : 1;
     const hot = lp && lp.inGame ? "live" : "";
+    const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0, d = fin - fp;
+    const vs = lp && (fp || fin) ? `<em class="hh-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">${fp}<span> · </span>${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>` : "";
     return lp
-      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small></span>`
+      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small>→ ${lp.finish * mult}</small>${vs}</span>`
       : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
   }
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
@@ -190,7 +192,7 @@
     const tip = `<div class="tip-h">Chance ${esc(who)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
     const sideTop = (label, t, cls) => `<div class="hh-side ${cls}">
         <span class="hh-who">${esc(label)}</span>
-        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b></span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
+        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b> <span class="hh-vsp ${t.finish - t.proj >= 5 ? "up" : t.finish - t.proj <= -5 ? "down" : ""}" title="Projected ${t.proj} (each player frozen at his first tip-off)">vs ${t.proj} projected (${t.finish - t.proj >= 0 ? "+" : "−"}${Math.abs(t.finish - t.proj)})</span></span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
         ${gamesHtml(t, label)}
       </div>`;
     const sa = split(A), sb = split(B);
@@ -376,7 +378,7 @@
       .hh-side.them .hh-score { flex-direction: row-reverse; }
       /* Player by player, like SuperCoach's matchup screen: [A player][A score][B score][B player] */
       .hh-grid { display: flex; flex-direction: column; margin-top: 4px; }
-      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px minmax(0, 1fr); align-items: stretch; min-height: 46px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 70px 70px minmax(0, 1fr); align-items: stretch; min-height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
       .hh-row.hh-colh { min-height: 0; border: none; font-size: 11.5px; font-weight: 600; padding-bottom: 4px; }
       .hh-row.hh-colh .hh-cell.a { color: #A5AEFF; } .hh-row.hh-colh .hh-cell.b { color: var(--warn-bright); }
       .hh-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; }
@@ -398,6 +400,8 @@
       .hh-sc b { font-size: 17px; font-weight: 700; color: var(--text-primary); }
       .hh-sc small { font-size: 12px; color: var(--text-secondary); }
       .hh-sc.live b { color: var(--warn-bright); }
+      .hh-vsp { font-style: normal; font-size: 10px; color: var(--text-tertiary); white-space: nowrap; }
+      .hh-vsp.up { color: var(--pos); } .hh-vsp.down { color: var(--neg-soft); }
       .hh-sc.pre b { font-size: 15px; color: var(--text-secondary); font-weight: 600; }
       .hh-sc.pre small { font-size: 10.5px; color: var(--text-tertiary); }
       .hh-sc.empty, .hh-cell.empty { background: transparent; }
@@ -427,7 +431,9 @@
         .hh-league { padding: 4px 10px 12px; }
         .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-head4 { font-size: 11.5px; } .hh-head4 b { font-size: 14px; }
         .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
-        .hh-row { grid-template-columns: minmax(0, 1fr) 46px 46px minmax(0, 1fr); min-height: 44px; }
+        .hh-row { grid-template-columns: minmax(0, 1fr) 50px 50px minmax(0, 1fr); min-height: 46px; }
+        .hh-vsp { font-size: 9px; } .hh-vsp span { display: none; }
+        .hh-vsp::before { content: ""; }
         .hh-cell { gap: 6px; padding: 4px 4px; }
         .hh-av img, .hh-av > * { width: 24px !important; height: 24px !important; }
         .hh-full { display: none; } .hh-short { display: inline; }

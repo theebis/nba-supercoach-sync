@@ -209,7 +209,9 @@
       .lv-pip.now { background: var(--neg-soft); }
       .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 2px 4px; }
       .lv-pts b { display: block; font-size: 16px; font-weight: 600; }
-      .lv-pts small { display: block; font-size: 10.5px; color: var(--text-tertiary); }
+      .lv-pts small { display: block; font-size: 11px; color: var(--text-secondary); }
+      .vsp { display: block; font-style: normal; font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
+      .vsp.up { color: var(--pos); } .vsp.down { color: var(--neg-soft); }
       .lv-pts.cap b { color: var(--warn-bright); }
       /* This game's score (beside the round total) and who's on the floor */
       .lv-gsc { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 3px 6px 2px; border-radius: 6px;
@@ -629,6 +631,18 @@
     return { ev, fromCourt: filled >= 5, frozenProj };
   }
 
+  // His projection frozen at his first tip-off and how far he's running over / under it (owner, 1 Dec: projections
+  // locked once they play, so you can see who over- or under-performed). Heading for minus projected.
+  function vsProj(p, finish, mult) {
+    const RL = window.SCHOOPS.roundLock;
+    const f = RL ? RL.frozen(p) : p;
+    const proj = Math.round((f.proj || 0) * (mult || 1));
+    if (!proj && !finish) return "";
+    const d = finish - proj;
+    const cls = d >= 3 ? "up" : d <= -3 ? "down" : "";
+    return `<em class="vsp ${cls}" title="Projected ${proj} when his first game started; heading for ${finish}">proj ${proj} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</em>`;
+  }
+
   function renderMyTeam(state, perPlayer) {
     const squad = Object.values(state.computedById).filter((p) => p.inSquad);
     if (!squad.length) {
@@ -695,7 +709,7 @@
         <span style="min-width:0"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line">${line}</span></span>
         <span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>
         ${gamePill || `<span aria-hidden="true"></span>`}
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small>→ ${isCapRow ? s.finish * 2 : s.finish}</small></span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small>→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult)}</span>
       </button>`;
     };
     // Sort by what each player actually adds: the captain counts double

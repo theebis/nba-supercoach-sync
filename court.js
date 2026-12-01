@@ -704,7 +704,9 @@
       .lc-pts.live { }
       .lc-pts.live.cap { color: var(--warn-bright); }
       .lc-livepips { display: inline-flex; gap: 3px; margin-right: 7px; vertical-align: 0; }
-      .lc-live-to { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; }
+      .lc-live-to { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+      .lc-vsp { font-family: var(--mono); font-size: 9.5px; color: var(--text-tertiary); white-space: nowrap; }
+      .lc-vsp.up { color: var(--pos); } .lc-vsp.down { color: var(--neg-soft); }
       .lc-fin-live { display: inline-flex; align-items: center; white-space: nowrap; }
       .lc-livepips i { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
       .lc-livepips i.done { background: var(--text-secondary); }
@@ -1626,7 +1628,8 @@
           <div class="lc-score-col">
             ${lv ? `
             <span class="lc-pts live ${isCap ? "cap" : (isDrop ? "struck" : "")}">${isCap ? lv.sc * 2 : lv.sc}</span>
-            <span class="lc-live-to" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>`
+            <span class="lc-live-to" title="Heading for: his score so far plus his projection for the games he has left">→ ${isCap ? lv.finish * 2 : lv.finish}</span>
+            ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; const d = fin - fp; return fp || fin ? `<span class="lc-vsp ${d >= 3 ? "up" : d <= -3 ? "down" : ""}" title="Projected ${fp} when his first game started (frozen); heading for ${fin}">proj ${fp} · ${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</span>` : ""; })()}`
             : `
             <span class="lc-pts ${isCap ? "cap" : (isDrop ? "struck" : "")}">${displayPts}</span>
             <span class="lc-g ${gCls}">${player.games}G</span>`}
