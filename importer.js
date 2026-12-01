@@ -234,6 +234,42 @@
     const box = (b) => b && { x0: X(b.x0), x1: X(b.x1), y0: Y(b.y0), y1: Y(b.y1) };
     return { ...data, lines: (data.lines || []).map((ln) => ({ ...ln, bbox: box(ln.bbox), words: (ln.words || []).map((w) => ({ ...w, bbox: box(w.bbox) })) })) };
   }
+  // Captain / vice-captain on the SuperCoach APP board: the captain's name bar is orange-yellow, the VC's blue, everyone
+  // else's black (owner, 1 Dec). The court behind is a redder orange (green channel well under 135), so the bar colour is
+  // told apart by its green channel. colorProbe(seg) -> "c" | "v" | null, from the screenshot's real colours at the
+  // reading's size (normal pass: no margin). Website lists use their circled ⓒ / ⓥ badges instead (matcher).
+  let colorProbe = null;
+  async function makeColorProbe(file, canvas, light) {
+    try {
+      const bmp = await createImageBitmap(file);
+      const c = document.createElement("canvas");
+      c.width = canvas.width; c.height = canvas.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(bmp, canvas.padX || 0, canvas.padX || 0, c.width - 2 * (canvas.padX || 0), c.height - 2 * (canvas.padX || 0));
+      const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data, W = c.width, H = c.height;
+      return (sg) => {
+        const x0 = Math.max(0, Math.floor(sg.x0)), x1 = Math.min(W - 1, Math.ceil(sg.x1)), y0 = Math.max(0, Math.floor(sg.y0)), y1 = Math.min(H - 1, Math.ceil(sg.y1));
+        let n = 0, org = 0, blu = 0;
+        const near = (r, g, b, R, G, B) => Math.abs(r - R) <= 8 && Math.abs(g - G) <= 8 && Math.abs(b - B) <= 8;
+        for (let y = y0; y <= y1; y += 2) {
+          for (let x = x0; x <= x1; x += 2) {
+            const i = (y * W + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+            n++;
+            if (light) {
+              // Website list: the captain's whole row is tinted peach (246,235,223), the VC's pale blue (223,232,238);
+              // the bench rows are grey (224,225,225) and everyone else's white (owner's and friends' screenshots)
+              if (near(r, g, b, 246, 235, 223)) org++;
+              else if (near(r, g, b, 223, 232, 238) && b - r >= 9) blu++;
+            } else if (r > 210 && g > 135 && g < 215 && b < 120 && r - g > 25) org++;
+            else if (b > 165 && r < 120 && g > 80 && g < 205 && b - r > 70) blu++;
+          }
+        }
+        if (!n) return null;
+        const need = light ? 0.2 : 0.22; // exact row colours on a website list, so a smaller share is enough (logos and badges sit inside the name box)
+        return org / n > need && org > blu * 2 ? "c" : blu / n > need && blu > org * 2 ? "v" : null;
+      };
+    } catch (e) { return null; }
+  }
   const OPP_RE = /(?:@|\b[vV][sSeEvV]?\.?)\s*[-|:]?\s*[A-Za-z]{2,4}\b/;
   const BENCH_MARK = "\u27e6nsc\u27e7";
   // "N. Jokic" (app) or "N Jokic" (website: no full stop) or "Nikola Jokic"
@@ -305,7 +341,14 @@
         if (dy > sg.h * 0.15 && dy < sg.h * 3.5 && ov > Math.min(sg.x1 - sg.x0, o.x1 - o.x0) * 0.3 && dy < bestD) { bestD = dy; best = o; }
       });
       // the whole line under the name ("SF | CHI v CLE Final 55"): his own team is there too, not just the opponent
-      const out = best ? `${sg.text} ${best.text}` : sg.text;
+      let out = best ? `${sg.text} ${best.text}` : sg.text;
+      // App board: captain / VC from the colour of his name bar (read as the badges the matcher already knows)
+      // ...and on a website list from the tint of his row. The colour beats a misread badge ("ⓥ" read as "©" made a
+      // friend's VC the captain), so read badges are dropped when the colour is clear.
+      if ((posHead || benchCol || lastBand) && colorProbe) {
+        const role = colorProbe(sg);
+        if (role) out = `${out.replace(/(^|\s)(©|ⓒ|Ⓒ|ⓥ|Ⓥ|\(c\)|\(v\))(?=\s|$)/gi, " ").trim()} ${role === "c" ? "ⓒ" : "ⓥ"}`;
+      }
       return onBench(sg) ? `${out} ${BENCH_MARK}` : out;
     }).join("\n");
   }
@@ -366,6 +409,7 @@
     try {
       const T = await loadTesseract();
       const canvas = await prepareImage(file);
+      colorProbe = await makeColorProbe(file, canvas, !!canvas.light);
       ui.status = "Reading names from your screenshot…";
       render();
       const worker = await T.createWorker("eng", 1, {

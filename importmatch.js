@@ -257,7 +257,13 @@
         }
         // a badge or the bench mark seen on a weaker reading of the same player still counts (1 Dec: three real
         // screenshots each lost one bench player because the clearer reading of his name came first)
-        else if (prev) { if (bench) prev.bench = true; if (/(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " ")) && (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1) prev.captain = true; }
+        else if (prev) {
+          if (bench) prev.bench = true;
+          const one = (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1;
+          if (one && /(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " "))) { prev.captain = true; prev.vice = false; }
+          // the vice-captain mark too (owner's app board: Towns's blue bar was only on the weaker reading)
+          else if (one && /(^|\s)(ⓥ|Ⓥ|\(v\))(?=\s|$)/i.test(line) && !prev.captain) prev.vice = true;
+        }
         matchedAny = true;
         lt = [...lt.slice(0, top.start), ...lt.slice(top.end)];
         cut = [...cut.slice(0, top.start), ...cut.slice(top.end)];

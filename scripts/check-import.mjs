@@ -178,7 +178,7 @@ try {
       await page.evaluate(() => window.SchoopsImporter.open());
       await page.setInputFiles("#imFile", resolve(FIX, file));
       await page.waitForSelector(".im-section", { timeout: 180000 });
-      const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), bench: !!e.querySelector(".im-lu.bench") })));
+      const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), bench: !!e.querySelector(".im-lu.bench"), c: !!e.querySelector(".im-role.c"), v: !!e.querySelector(".im-role.vc") })));
       if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${file}:\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
       const got = rows.map((r) => r.name);
       const missed = want.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
@@ -191,6 +191,15 @@ try {
         const bad = wantBench.filter((n) => !gotBench.includes(n)).concat(gotBench.filter((n) => !wantBench.includes(n)));
         console.log(`   bench ${bad.length ? `WRONG (${bad.join(", ")})` : "right"}`);
         if (bad.length) failed = true;
+      }
+      // Captain / vice-captain as shown (private expected_roles.json: { file: { c, v } }, when listed)
+      const rolesFile = resolve(FIX, "expected_roles.json");
+      const wantRoles = existsSync(rolesFile) ? JSON.parse(readFileSync(rolesFile, "utf8"))[file] : null;
+      if (wantRoles) {
+        const gc = rows.filter((r) => r.c).map((r) => r.name), gv = rows.filter((r) => r.v).map((r) => r.name);
+        const ok = gc.length === 1 && gc[0] === wantRoles.c && (!wantRoles.v || (gv.length === 1 && gv[0] === wantRoles.v));
+        console.log(`   captain ${gc.join("+") || "none"}, VC ${gv.join("+") || "none"}: ${ok ? "right" : `WRONG (want C ${wantRoles.c}${wantRoles.v ? `, VC ${wantRoles.v}` : ""})`}`);
+        if (!ok) failed = true;
       }
       if (missed.length || extra.length) failed = true;
       await page.close();
