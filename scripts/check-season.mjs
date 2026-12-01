@@ -60,14 +60,7 @@ try {
     await page.screenshot({ path: `.checks/season@${vp}.png`, fullPage: vp === "phone" });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (over > 1) problems.push(`${vp}: page scrolls sideways by ${over}px`);
-    if (vp === "desktop") {
-      // Trade Advisor shows the bank history (it needs a squad to show the plan panel)
-      await page.evaluate((ids) => { state.squadIds = {}; ids.forEach((i) => { if (state.computedById[i]) state.squadIds[i] = true; }); savePrefs(); render(); }, rounds[6].ids);
-      await page.locator('[data-nav="tradelab"]').click();
-      await page.waitForTimeout(800);
-      const tl = await page.locator("body").innerText();
-      if (!/Bank history/.test(tl)) problems.push("Trade Advisor should show the bank history");
-    }
+    // (Bank history lives in the Season tab itself since 1 Dec: the Trade Advisor's plan panel was slimmed, owner's call)
     await ctx.close();
   }
 } finally {

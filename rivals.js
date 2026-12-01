@@ -161,34 +161,81 @@
   }
 
   // ---------- Tracked coaches (owner, 1 Dec: "track player": team value, bank, this week's trades, carried over) ----------
-  // r.history = { round: { ids, c, v, bench, trades: [{ out, in, sell, buy }] } }: one squad per round, from the
-  // screenshots you import. Trades = the difference from his previous round's squad, at the prices when you import
-  // (= this round's prices: SuperCoach trades at the price during the round). r.bank = { round, amount }: one bank
-  // figure (after that round's trades) you type in; every other round is worked out from the trades both ways.
+  // r.history = { round: { ids, c, v, bench } }: his squad each round, from the screenshots you import (this round's,
+  // or an earlier round's via "Add an earlier round"). Trades in round k = the difference from round k-1, at round k's
+  // prices (the saved round file's price during the round; this round: today's). His bank (owner: you can't know a
+  // rival's bank) is rebuilt like your Season tab: from SuperCoach's starting budget and his Round 1 team, then every
+  // round's trades. A round missing in between stops the chain there (you can't tell when those trades happened).
+  // r.bank = { round, amount } is an optional figure typed in, used when Round 1 isn't saved.
+  const BUDGET = 164961000; // SuperCoach NBA 2026-27 starting budget (season.js)
   const curRound = () => Number(S().getState().liveRound || S().getState().round);
+  const snaps = {}, loadingSnap = {};
+  function snapPrices(k) {
+    if (k === curRound()) return null; // today's prices
+    if (snaps[k]) return snaps[k];
+    if (!loadingSnap[k]) {
+      loadingSnap[k] = fetch(S().historyUrl(k)).then((res) => (res.ok ? res.json() : Promise.reject(res.status))).then((d) => {
+        const m = {}; (d.players || []).forEach((p) => { m[String(p.id)] = Number(p.price) || 0; });
+        snaps[k] = m; S().render();
+      }).catch(() => { snaps[k] = {}; S().render(); });
+    }
+    return undefined; // loading
+  }
+  // Price during round k (undefined while that round's file is loading)
+  function priceAt(k, id) {
+    if (k === curRound()) return ((S().getState().computedById[id] || {}).price) || 0;
+    const m = snapPrices(k);
+    if (m === undefined) return undefined;
+    return m[String(id)] || ((S().getState().computedById[id] || {}).price) || 0;
+  }
   function ensureHistory(r) {
     if (r.history && typeof r.history === "object") return;
-    r.history = { [curRound()]: { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null, trades: [] } };
+    r.history = { [curRound()]: { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null } };
   }
-  function recordSquad(r) {
+  function recordSquad(r, round) {
     ensureHistory(r);
-    const R = curRound(), st = S().getState();
-    const prevR = Object.keys(r.history).map(Number).filter((x) => x < R).sort((x, y) => x - y).pop();
-    const prev = prevR !== undefined ? r.history[prevR].ids : null;
-    const price = (id) => ((st.computedById[id] || {}).price || 0);
-    const outs = prev ? prev.filter((id) => !r.ids.includes(id)) : [], ins = prev ? r.ids.filter((id) => !prev.includes(id)) : [];
-    const trades = outs.map((o, k) => ({ out: o, in: ins[k] || null, sell: price(o), buy: ins[k] ? price(ins[k]) : 0 }));
-    ins.slice(outs.length).forEach((i) => trades.push({ out: null, in: i, sell: 0, buy: price(i) }));
-    r.history[R] = { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null, trades, from: prevR ?? null };
+    r.history[round || curRound()] = { ids: r.ids.slice(), c: r.c || null, v: r.v || null, bench: r.bench || null };
   }
-  const netOf = (h) => (h && h.trades ? h.trades.reduce((t, x) => t + (x.sell || 0) - (x.buy || 0), 0) : 0);
+  // Trades in round k: null = round k-1 not saved; undefined = prices still loading
+  function tradesFor(r, k) {
+    const h = r.history[k], prev = r.history[k - 1];
+    if (!h || !prev) return null;
+    const outs = prev.ids.filter((id) => !h.ids.includes(id)), ins = h.ids.filter((id) => !prev.ids.includes(id));
+    const list = [];
+    for (let j = 0; j < Math.max(outs.length, ins.length); j++) {
+      const sell = outs[j] ? priceAt(k, outs[j]) : 0, buy = ins[j] ? priceAt(k, ins[j]) : 0;
+      if (sell === undefined || buy === undefined) return undefined;
+      list.push({ out: outs[j] || null, in: ins[j] || null, sell, buy });
+    }
+    return list;
+  }
+  // { amount } | { gap: round } | { loading: true } | null (nothing to start from)
   function bankAt(r, R) {
-    if (!r.bank || !Number.isFinite(Number(r.bank.amount))) return null;
-    let b = Number(r.bank.amount);
-    const K = Number(r.bank.round);
-    if (R >= K) { for (let k = K + 1; k <= R; k++) b += netOf(r.history[k]); }
-    else { for (let k = K; k > R; k--) b -= netOf(r.history[k]); }
-    return b;
+    ensureHistory(r);
+    let start = null;
+    if (r.history[1]) {
+      let v = 0;
+      for (const id of r.history[1].ids) { const pr = priceAt(1, id); if (pr === undefined) return { loading: true }; v += pr; }
+      start = { round: 1, amount: BUDGET - v };
+    } else if (r.bank && Number.isFinite(Number(r.bank.amount))) start = { round: Number(r.bank.round), amount: Number(r.bank.amount) };
+    if (!start) return null;
+    let b = start.amount;
+    if (R >= start.round) {
+      for (let k = start.round + 1; k <= R; k++) {
+        const t = tradesFor(r, k);
+        if (t === undefined) return { loading: true };
+        if (t === null) return { gap: !r.history[k] ? k : k - 1 };
+        b += t.reduce((x, y) => x + y.sell - y.buy, 0);
+      }
+    } else {
+      for (let k = start.round; k > R; k--) {
+        const t = tradesFor(r, k);
+        if (t === undefined) return { loading: true };
+        if (t === null) return { gap: k - 1 };
+        b -= t.reduce((x, y) => x + y.sell - y.buy, 0);
+      }
+    }
+    return { amount: b };
   }
 
   function h2h(me, r) {
@@ -199,19 +246,26 @@
     const nm = (id) => { const n = (st.computedById[id] || {}).name || "?"; const w = n.split(" "); return esc(w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : n); };
     const M = (v) => `$${(v / 1e6).toFixed(2)}M`;
     const started = me && (me.started || them.started);
-    const bank = bankAt(r, R);
+    const B = bankAt(r, R);
     const h = r.history[R];
-    const trades = h && h.from !== null && h.from !== undefined ? h.trades || [] : null;
+    const trades = h ? tradesFor(r, R) : null;
     const tile = (label, body, sub) => `<div class="rv-big"><span class="rv-l">${label}</span><span class="rv-v">${body}</span>${sub ? `<span class="rv-note">${sub}</span>` : ""}</div>`;
     const vs = (a, b2) => `<b>${a}</b><span class="rv-vs">vs</span><b class="rv-them">${b2}</b>`;
     const score = me ? (started ? tile("Score", vs(me.soFar, them.soFar), `heading for ${me.finish} vs ${them.finish}`) : tile("Projected", vs(me.proj, them.proj), "frozen at each player's tip-off"))
       : tile(started ? "Score" : "Projected", `<b>${started ? them.soFar : them.proj}</b>`, started ? `heading for ${them.finish}` : "");
     const tv = tile("Team value", me ? vs(M(me.value), M(them.value)) : `<b>${M(them.value)}</b>`, "players' prices, as SuperCoach shows it");
-    const bankTile = bank !== null
-      ? tile("Bank", `<b class="${bank < 0 ? "neg-text" : ""}">${M(bank)}</b>`, `after Round ${R} trades · <button type="button" class="linklike" data-rv-bankedit="${esc(r.id)}">change</button>`)
-      : tile("Bank", `<span class="rv-bankin"><span>$</span><input inputmode="decimal" placeholder="e.g. 1.25" data-rv-bank="${esc(r.id)}" aria-label="${esc(r.name)}'s bank in millions" /><span>M</span></span>`, `type it once if you know it (after Round ${R} trades); every other round follows from the trades`);
-    const tradeList = trades === null ? `<span class="rv-note">First screenshot: trades show from the next one</span>`
-      : !trades.length ? `<span class="rv-note">No trades since Round ${h.from}</span>`
+    const savedRounds = Object.keys(r.history).map(Number).sort((x, y) => x - y);
+    const missing = [];
+    for (let k = 1; k < R; k++) if (!r.history[k]) missing.push(k);
+    const addEarlier = missing.length ? `<label class="rv-addr">Add an earlier round <select data-rv-addround="${esc(r.id)}" aria-label="Import ${esc(r.name)}'s team for an earlier round"><option value="">Round…</option>${missing.slice().reverse().map((k) => `<option value="${k}">Round ${k}</option>`).join("")}</select></label>` : "";
+    const bankTile = B && B.amount !== undefined
+      ? tile("Bank", `<b class="${B.amount < 0 ? "neg-text" : ""}">${M(B.amount)}</b>`, `after Round ${R} trades${r.history[1] ? ", from the starting budget and every trade since Round 1" : ""}`)
+      : B && B.loading ? tile("Bank", `<b class="muted-text">…</b>`, "working it out")
+      : tile("Bank", `<b class="muted-text">?</b>`, B && B.gap ? `Round ${B.gap} isn't saved, so trades can't be followed past it. Add it below.`
+        : `Add their Round 1 team (and each round since) and it's worked out from the starting budget and their trades, like your Season tab.`);
+    const tradeList = trades === null ? `<span class="rv-note">Add their Round ${R - 1} team to see this round's trades</span>`
+      : trades === undefined ? `<span class="rv-note">…</span>`
+      : !trades.length ? `<span class="rv-note">No trades this round</span>`
       : trades.map((t) => `<div class="rv-trade"><span class="neg-text">${t.out ? nm(t.out) : "—"}</span><span class="rv-arr">→</span><span class="pos-text">${t.in ? nm(t.in) : "—"}</span><span class="rv-tp">${M(t.sell)} → ${M(t.buy)}</span></div>`).join("");
     const tradesTile = `<div class="rv-big rv-trades"><span class="rv-l">Trades this round${trades && trades.length ? ` <b>${trades.length}</b>` : ""}</span>${tradeList}</div>`;
     const rounds = Object.keys(r.history).map(Number).sort((x, y) => x - y);
@@ -232,7 +286,7 @@
       <div class="rv-bigs rv-bigs4">${score}${tv}${bankTile}${tradesTile}</div>
       ${them.assumed ? `<div class="rv-note">Their lineup is assumed (the screenshot didn't show the bench): use Edit lineup if you know it.</div>` : ""}
       ${grid || `<div class="rv-empty">Add your own squad in My team to compare player by player.</div>`}
-      <p class="rv-note">Tracked since Round ${rounds[0]}${rounds.length > 1 ? ` · ${rounds.length} rounds saved` : ""}. Saved in this browser.</p>
+      <div class="rv-rounds"><span class="rv-note">Rounds saved: ${savedRounds.map((k) => `R${k}`).join(" · ")}. Saved in this browser.</span>${addEarlier}</div>
     </section>`;
   }
 
@@ -362,8 +416,8 @@
         <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num">$${(x.t.value / 1e6).toFixed(1)}M</td>
-        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const b2 = bankAt(x.r, curRound()); return b2 === null ? "?" : `$${(b2 / 1e6).toFixed(2)}M`; })()}</td>
-        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const hh = x.r.history && x.r.history[curRound()]; return hh && hh.from !== null && hh.from !== undefined ? (hh.trades || []).length : "–"; })()}</td></tr>`).join("")}</tbody></table>
+        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { const b2 = bankAt(x.r, curRound()); return b2 && b2.amount !== undefined ? `$${(b2.amount / 1e6).toFixed(2)}M` : "?"; })()}</td>
+        <td class="num rv-hide-s">${x.r.id === "me" ? "—" : (() => { ensureHistory(x.r); const tt = tradesFor(x.r, curRound()); return Array.isArray(tt) ? tt.length : "–"; })()}</td></tr>`).join("")}</tbody></table>
     </section>`;
     const open = rivals.find((r) => r.id === openId);
     const round = S().getState().round;
@@ -422,6 +476,8 @@
   function onChange(e) {
     const c = e.target.closest("[data-rv-cap]");
     if (c) { const r = rivals.find((x) => x.id === c.dataset.rvCap); if (r) { r.c = c.value; save(); S().render(); } return; }
+    const ar = e.target.closest("[data-rv-addround]");
+    if (ar && ar.value) { const k = Number(ar.value); ar.value = ""; openRoundImporter(ar.dataset.rvAddround, k); return; }
     const bk = e.target.closest("[data-rv-bank]");
     if (bk) {
       const r = rivals.find((x) => x.id === bk.dataset.rvBank), v = Number(String(bk.value).replace(/[$,m\s]/gi, ""));
@@ -457,11 +513,26 @@
           if (roles && Array.isArray(roles.bench)) r.bench = roles.bench.filter((id) => r.ids.includes(id));
           if (c) r.c = c; else if (r.c && !r.ids.includes(r.c)) r.c = null;
           if (v) r.v = v; else if (r.v && !r.ids.includes(r.v)) r.v = null;
-          recordSquad(r);
+          recordSquad(r, curRound());
           save(); openId = r.id; setView("rivals");
         } else { const nr = add({ ids, c, v }); if (nr && roles && Array.isArray(roles.bench)) { nr.bench = roles.bench.filter((id) => nr.ids.includes(id)); save(); S().render(); } }
       }
     });
+  }
+
+  // An earlier round's screenshot for a tracked coach (SuperCoach website: his team, past round). Copies his nearest
+  // saved round as a start, so you can also just edit the players by hand.
+  function openRoundImporter(id, k) {
+    const I = window.SchoopsImporter;
+    const r = rivals.find((x) => x.id === id);
+    if (!I || !r) return;
+    ensureHistory(r);
+    I.open({ target: "rival", title: `${r.name}'s Round ${k} team`, saveLabel: `Save Round ${k}`, round: k,
+      onSave(ids, roles) {
+        r.history[k] = { ids: ids.slice(0, 15), c: (roles && roles.c) || null, v: (roles && roles.v) || null,
+          bench: roles && Array.isArray(roles.bench) ? roles.bench : null };
+        save(); openId = r.id; setView("rivals");
+      } });
   }
 
   // Who starts and who's on the bench: the importer's review step with starter / bench switches
@@ -501,6 +572,9 @@
       .rv-arr { color: var(--text-tertiary); }
       .rv-tp { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
       .rv-trades .rv-l b { color: var(--text-primary); }
+      .rv-rounds { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+      .rv-addr { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+      .rv-addr select { height: 30px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font: 12px var(--sans); }
       .rv-bankin { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); }
       .rv-bankin input { width: 80px; height: 28px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border-default); background: var(--bg-input); color: var(--text-primary); font: 13px var(--mono); }
       .rv-wrap { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1500px; gap: 16px; padding: 14px 18px 24px; align-items: start; }
