@@ -30,7 +30,7 @@ export function vapidFrom(secret) {
 
 async function rest(path, opts = {}) {
   const res = await fetch(`${SB}/rest/v1/${path}`, { ...opts, headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", ...(opts.headers || {}) } });
-  if (!res.ok) { const t = await res.text(); const e = new Error(`${res.status} ${t.slice(0, 120)}`); e.status = res.status; throw e; }
+  if (!res.ok) { const t = await res.text(); const e = new Error(`${res.status} on ${path.split("?")[0]}: ${(t.match(/"message":"([^"]{0,140})/) || [])[1] || t.slice(0, 140)}`); e.status = res.status; throw e; }
   return res.status === 204 ? null : res.json().catch(() => null);
 }
 
