@@ -272,7 +272,9 @@
     // Marked with BENCH_MARK for the matcher; the review step lets you fix it.
     const W = Math.max(...segs.map((s2) => s2.x1));
     const benchCol = segs.find((s2) => /^\W*bench\W*$/i.test(s2.text.trim()) && s2.x0 > W * 0.5);
-    const bands = segs.filter((s2) => /\d\s*live\b[^a-z]{0,12}\d+\s*\/\s*\d+\s*complet|non[\s-]*scor/i.test(s2.text)).sort((a, b) => a.cy - b.cy);
+    // "Completed" only appears in these bands; OCR adds junk next to the count ("0 / 5S Completed", "1 #5 Completad":
+    // a friend's mirrored list, 1 Dec 2026, took the FIRST band as the last and put 8 on the bench)
+    const bands = segs.filter((s2) => /\d\s*live\b[^a-z]{0,12}\d+\s*\/\s*\d+\S{0,2}\s*complet|\d\S{0,2}\s*complet[ea]d|non[\s-]*scor/i.test(s2.text)).sort((a, b) => a.cy - b.cy);
     const lastBand = bands.length ? bands[bands.length - 1] : null;
     // The app board's "Bench" heading is often not read (brown on orange), but its position headings are: then the
     // bench is the column of cards in the right third (owner's app board: bench cards start at 70% of the width,
@@ -287,7 +289,11 @@
     const isGame = (t) => OPP_RE.test(t) || /[A-Z]{3}\s*[vV]\s*[A-Z]{3}/.test(t) || /(?:^|[^A-Za-z])(?:PG|SG|SF|PF|C|FLX)\s*[|Il\[\]]?\s*[A-Z]{3}\b/.test(t)
       || /^\W*[A-Z]{3}\s*[-·•|]\s*(?:PG|SG|SF|PF|C)\b/.test(t);
     return segs.map((sg) => {
-      if (!(sg.text.match(NAME_RE) || []).length || isGame(sg.text)) return sg.text;
+      // a name line: "A Dybantsa", or a surname behind a misread initial ("Cc Anderson", "= Anderson": a friend's
+      // mirrored list, 1 Dec 2026, lost Anderson's bench mark and game line that way)
+      // website lists only (their bands found): on the app board this caught headings and added a wrong player
+      const loose = !!lastBand && !posHead && !benchCol && /(?:^|[\s(=&@~*-])[A-Z][a-z'’-]{3,}/.test(sg.text) && !/pre-?game|complet|\blive\b|\b(?:mon|tue|wed|thu|fri|sat|sun)\b|final|\d{1,2}:\d{2}/i.test(sg.text);
+      if ((!(sg.text.match(NAME_RE) || []).length && !loose) || isGame(sg.text)) return sg.text;
       // the opponent line printed under this name: starts within ~3 line-heights below, overlapping horizontally
       let best = null, bestD = Infinity;
       segs.forEach((o) => {
