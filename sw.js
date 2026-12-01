@@ -5,7 +5,7 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "schoops-v2";
+const VERSION = "schoops-v3";
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -54,4 +54,22 @@ self.addEventListener("fetch", (e) => {
   if (isPage(req, u) || isData(u)) { e.respondWith(networkFirst(req, u)); return; }
   if (isVersioned(u)) { e.respondWith(cacheFirst(req)); return; }
   // everything else (ESPN live data, photos, analytics): normal network
+});
+
+// Phone notifications (late-out alerts, scripts/send_alerts.mjs via the data sync): show them, and open SCHOOPS on tap
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "SCHOOPS", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "SCHOOPS", {
+    body: d.body || "", tag: d.tag || undefined, data: { url: d.url || "./" }, icon: "icons/icon-192.png", badge: "icons/icon-192.png"
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.startsWith(self.registration.scope));
+    if (open) { open.focus(); return open.navigate ? open.navigate(url) : null; }
+    return self.clients.openWindow(url);
+  }));
 });

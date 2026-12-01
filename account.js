@@ -102,6 +102,69 @@
     busy = false; renderButton();
   }, 5000);
 
+  // ---------- phone notifications (late-out alerts) ----------
+  // Needs: signed in, a browser that can receive push (on iPhone: SCHOOPS added to the Home Screen and opened from the
+  // icon, Apple's rule), the offline layer (sw.js, live site), and the public key the data sync publishes once the
+  // owner has added the SUPABASE_SERVICE_KEY secret (push_key.json). The subscription is stored in
+  // public.push_subscriptions (only you can read yours); scripts/send_alerts.mjs sends the alerts.
+  let pushState = { state: "unknown" };
+  const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  async function pushKey() {
+    try { const r = await fetch(`push_key.json?cb=${Date.now()}`); if (!r.ok) return null; return (await r.json()).publicKey || null; } catch (e) { return null; }
+  }
+  const toBytes = (b64) => { const pad = "=".repeat((4 - (b64.length % 4)) % 4); const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
+  async function checkPush() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      pushState = { state: isIos() && !standalone() ? "ios-home" : "unsupported" }; return pushState;
+    }
+    if (isIos() && !standalone()) { pushState = { state: "ios-home" }; return pushState; }
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) { pushState = { state: "no-sw" }; return pushState; }
+    const sub = await reg.pushManager.getSubscription();
+    pushState = { state: sub ? "on" : Notification.permission === "denied" ? "blocked" : "off" };
+    return pushState;
+  }
+  async function turnOn() {
+    const key = await pushKey();
+    if (!key) { pushState = { state: "not-ready" }; return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { pushState = { state: perm === "denied" ? "blocked" : "off" }; return; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toBytes(key) });
+    const json = sub.toJSON();
+    const { error } = await (await client()).from("push_subscriptions").upsert({ user_id: user.id, endpoint: json.endpoint, subscription: json }, { onConflict: "endpoint" });
+    if (error) { pushState = { state: "error", msg: error.message }; return; }
+    pushState = { state: "on" };
+    reg.showNotification("Late-out alerts are on", { body: "We'll tell you here if one of your starters is ruled out before his game.", icon: "icons/icon-192.png" }).catch(() => {});
+  }
+  async function turnOff() {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && (await reg.pushManager.getSubscription());
+    if (sub) {
+      await (await client()).from("push_subscriptions").delete().eq("endpoint", sub.endpoint);
+      await sub.unsubscribe().catch(() => {});
+    }
+    pushState = { state: "off" };
+  }
+  function pushHtml() {
+    const st = pushState.state;
+    const msg = {
+      on: "On for this device: you'll get a notification if one of your starters is ruled out (or listed doubtful) before his game, with who to swap in.",
+      off: "Get a phone notification when one of your starters is ruled out before his game, with the bench player to swap in.",
+      blocked: "Notifications are blocked for SCHOOPS in this browser's settings. Allow them there, then try again.",
+      "ios-home": "On iPhone, notifications need SCHOOPS on your Home Screen: in Safari tap Share, then Add to Home Screen, open SCHOOPS from the new icon, sign in, and turn them on here.",
+      unsupported: "This browser can't receive notifications. Try Chrome or Safari (iPhone: from the Home Screen icon).",
+      "no-sw": "Open SCHOOPS from its live address (or the Home Screen icon) to turn notifications on.",
+      "not-ready": "Notifications are almost ready: they switch on once the last setting is in place. Try again later.",
+      error: `Couldn't turn them on: ${pushState.msg || "try again"}.`,
+      unknown: "Checking this device…"
+    }[st] || "";
+    const btn = st === "on" ? `<button type="button" class="ghost-btn" data-acc-push="off">Turn off on this device</button>`
+      : ["off", "not-ready", "error"].includes(st) ? `<button type="button" class="lc-import-btn" data-acc-push="on">Turn on late-out alerts</button>` : "";
+    return `<div class="acc-push"><h4>Phone notifications</h4><p>${esc(msg)}</p>${btn ? `<div class="acc-acts">${btn}</div>` : ""}</div>`;
+  }
+
   // ---------- UI ----------
   function renderButton() {
     const b = document.getElementById("accountBtn");
@@ -126,6 +189,7 @@
       : user ? `<h3 id="accTitle">Signed in</h3>
         <p>${esc(user.email || "")}<br>Your squad, H2H matchups, tracked coaches, season and history sync to every device you sign in on.</p>
         <p class="acc-note">${esc(status || "")}</p>
+        ${pushHtml()}
         <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-out>Sign out</button></div>`
       : `<h3 id="accTitle">Sign in to sync (optional)</h3>
         <p>Everything in SCHOOPS works without an account. Sign in only if you want your squad, H2H matchups, tracked coaches and season on every device.</p>
@@ -139,9 +203,24 @@
   }
   document.addEventListener("click", async (e) => {
     const t = e.target;
-    if (t.closest && t.closest("#accountBtn")) { e.preventDefault(); openPanel(); try { await client(); } catch (err) { openPanel(err.message); } return; }
+    if (t.closest && t.closest("#accountBtn")) {
+      e.preventDefault(); openPanel();
+      try {
+        const c = await client();
+        if (!user) { const { data } = await c.auth.getSession(); if (data && data.session) user = data.session.user; }
+        if (user) { openPanel(); await checkPush(); openPanel(); }
+      } catch (err) { openPanel(err.message); }
+      return;
+    }
     if (!t.closest || !t.closest("#accModal")) return;
     if (t.closest("[data-acc-close]") || t.id === "accModal") { if (!choice) closePanel(); return; }
+    const pb = t.closest("[data-acc-push]");
+    if (pb) {
+      pb.disabled = true;
+      try { if (pb.dataset.accPush === "on") await turnOn(); else await turnOff(); } catch (err) { pushState = { state: "error", msg: String(err.message || err) }; }
+      openPanel();
+      return;
+    }
     if (t.closest("[data-acc-out]")) { await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
     const keep = t.closest("[data-acc-keep]");
     if (keep && choice) {
@@ -181,6 +260,10 @@
       .acc-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .acc-card .lc-import-btn, .acc-card .ghost-btn { height: 38px; }
       .acc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .acc-push { margin: 4px 0 14px; padding: 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
+      .acc-push h4 { margin: 0 0 6px; font-size: 13px; }
+      .acc-push p { margin: 0 0 10px !important; font-size: 12.5px !important; }
+      .acc-push .acc-acts { margin-bottom: 0; }
       .acc-note { font-size: 12px !important; color: var(--text-tertiary) !important; }
       .acc-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: none; border-radius: 7px; background: transparent; color: var(--text-tertiary); font-size: 18px; cursor: pointer; }
       @media (hover: hover) { .acc-x:hover { background: var(--bg-hover); color: var(--text-primary); } }`;

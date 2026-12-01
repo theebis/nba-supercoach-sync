@@ -51,6 +51,7 @@ jobs:
       # Optional: a fine-grained token that can write ONLY to the private repo theebis/schoops-private.
       # When it's set, the private accuracy report is published there after each sync.
       ACCURACY_TOKEN: ${{ secrets.ACCURACY_TOKEN }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -103,11 +104,23 @@ jobs:
           CHECK_PUBLISHED: "1"
         run: python scripts/check_rollover.py
 
-      - name: Setup Node (Trade Advisor replay for the private scorecard)
-        if: env.ACCURACY_TOKEN != ''
+      - name: Setup Node (phone alerts + Trade Advisor replay for the private scorecard)
+        if: env.ACCURACY_TOKEN != '' || env.SUPABASE_SERVICE_KEY != ''
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Phone notifications - late-out alerts (skipped until the SUPABASE_SERVICE_KEY secret exists)
+        if: env.SUPABASE_SERVICE_KEY != ''
+        continue-on-error: true
+        run: |
+          npm i --no-save --silent --no-audit --no-fund web-push@3.6.7 > /dev/null
+          node scripts/send_alerts.mjs
+          # The public half of the push key goes on the site (first run only, or if the secret changes)
+          git add push_key.json 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: publish phone notification key"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep $((i * 10)); done
 
       - name: Publish private accuracy report + round scorecard (skipped until the ACCURACY_TOKEN secret exists)
         if: env.ACCURACY_TOKEN != ''
