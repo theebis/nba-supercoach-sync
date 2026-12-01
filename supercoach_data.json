@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-11-30T21:49:32.184040+00:00",
+  "lastUpdated": "2026-12-01T01:24:59.690631+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -1774,9 +1774,9 @@
       "owned": 0.2,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Landale (toe) has been ruled out for Sunday's game against the Knicks.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-29T02:13Z",
+      "injury_detail": "Landale (toe) is out for Tuesday's game against Miami.",
+      "injury_return": "2026-12-04",
+      "injury_updated": "2026-11-30T22:13Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3146557.png",
       "status": "watchlist",
       "trend": [
@@ -1817,11 +1817,11 @@
           8640000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 10,
+      "injury_note": null,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 19,
-      "exp_games": 1.0,
+      "proj_hi": 10,
+      "exp_games": 0.5,
       "exp_ppg": 10.0,
       "ppg_lo": 6,
       "ppg_hi": 18
@@ -1974,7 +1974,20 @@
       "exp_games": 1.0,
       "exp_ppg": 2.4,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 1.0,
+        "exp_ppg": 2.4,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 3,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "15",
@@ -2424,7 +2437,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "21",
@@ -2499,7 +2525,20 @@
       "exp_games": 2.4,
       "exp_ppg": 8.9,
       "ppg_lo": 5,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 21,
+        "lo": 0,
+        "hi": 41,
+        "exp_games": 2.4,
+        "exp_ppg": 8.9,
+        "ppg_lo": 5,
+        "ppg_hi": 15,
+        "sc_proj": 26,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "22",
@@ -2574,7 +2613,20 @@
       "exp_games": 2.9,
       "exp_ppg": 12.2,
       "ppg_lo": 6,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 36,
+        "lo": 0,
+        "hi": 69,
+        "exp_games": 2.9,
+        "exp_ppg": 12.2,
+        "ppg_lo": 6,
+        "ppg_hi": 24,
+        "sc_proj": 39,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "23",
@@ -2649,7 +2701,20 @@
       "exp_games": 2.1,
       "exp_ppg": 10.4,
       "ppg_lo": 5,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 22,
+        "lo": 0,
+        "hi": 42,
+        "exp_games": 2.1,
+        "exp_ppg": 10.4,
+        "ppg_lo": 5,
+        "ppg_hi": 20,
+        "sc_proj": 32,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "24",
@@ -2724,7 +2789,20 @@
       "exp_games": 2.8,
       "exp_ppg": 7.8,
       "ppg_lo": 4,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 22,
+        "lo": 0,
+        "hi": 42,
+        "exp_games": 2.8,
+        "exp_ppg": 7.8,
+        "ppg_lo": 4,
+        "ppg_hi": 14,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "25",
@@ -2799,7 +2877,20 @@
       "exp_games": 0.4,
       "exp_ppg": 4.1,
       "ppg_lo": 2,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.4,
+        "exp_ppg": 4.1,
+        "ppg_lo": 2,
+        "ppg_hi": 9,
+        "sc_proj": -4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "26",
@@ -2874,7 +2965,20 @@
       "exp_games": 2.4,
       "exp_ppg": 4.3,
       "ppg_lo": 2,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 10,
+        "lo": 0,
+        "hi": 20,
+        "exp_games": 2.4,
+        "exp_ppg": 4.3,
+        "ppg_lo": 2,
+        "ppg_hi": 8,
+        "sc_proj": 10,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "27",
@@ -2949,7 +3053,20 @@
       "exp_games": 1.8,
       "exp_ppg": 2.4,
       "ppg_lo": 1,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 1.8,
+        "exp_ppg": 2.4,
+        "ppg_lo": 1,
+        "ppg_hi": 7,
+        "sc_proj": 5,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "28",
@@ -3024,7 +3141,20 @@
       "exp_games": 1.9,
       "exp_ppg": 1.6,
       "ppg_lo": 0,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 6,
+        "exp_games": 1.9,
+        "exp_ppg": 1.6,
+        "ppg_lo": 0,
+        "ppg_hi": 5,
+        "sc_proj": 1,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "29",
@@ -3099,7 +3229,20 @@
       "exp_games": 0.8,
       "exp_ppg": 9.3,
       "ppg_lo": 4,
-      "ppg_hi": 21
+      "ppg_hi": 21,
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 0.8,
+        "exp_ppg": 9.3,
+        "ppg_lo": 4,
+        "ppg_hi": 21,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "30",
@@ -3174,7 +3317,20 @@
       "exp_games": 2.8,
       "exp_ppg": 17.0,
       "ppg_lo": 12,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 47,
+        "lo": 21,
+        "hi": 69,
+        "exp_games": 2.8,
+        "exp_ppg": 17.0,
+        "ppg_lo": 12,
+        "ppg_hi": 23,
+        "sc_proj": 47,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "31",
@@ -3249,7 +3405,20 @@
       "exp_games": 0.9,
       "exp_ppg": 2.0,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.9,
+        "exp_ppg": 2.0,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 3,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "32",
@@ -3324,7 +3493,20 @@
       "exp_games": 2.9,
       "exp_ppg": 23.7,
       "ppg_lo": 17,
-      "ppg_hi": 33
+      "ppg_hi": 33,
+      "lock": {
+        "proj": 70,
+        "lo": 30,
+        "hi": 102,
+        "exp_games": 2.9,
+        "exp_ppg": 23.7,
+        "ppg_lo": 17,
+        "ppg_hi": 33,
+        "sc_proj": 73,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "33",
@@ -3399,7 +3581,20 @@
       "exp_games": 0.5,
       "exp_ppg": 3.3,
       "ppg_lo": 2,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.5,
+        "exp_ppg": 3.3,
+        "ppg_lo": 2,
+        "ppg_hi": 7,
+        "sc_proj": 5,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "34",
@@ -3474,7 +3669,20 @@
       "exp_games": 2.9,
       "exp_ppg": 23.0,
       "ppg_lo": 16,
-      "ppg_hi": 34
+      "ppg_hi": 34,
+      "lock": {
+        "proj": 68,
+        "lo": 29,
+        "hi": 99,
+        "exp_games": 2.9,
+        "exp_ppg": 23.0,
+        "ppg_lo": 16,
+        "ppg_hi": 34,
+        "sc_proj": 73,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "35",
@@ -3549,7 +3757,20 @@
       "exp_games": 0.0,
       "exp_ppg": 13.7,
       "ppg_lo": 7,
-      "ppg_hi": 27
+      "ppg_hi": 27,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 13.7,
+        "ppg_lo": 7,
+        "ppg_hi": 27,
+        "sc_proj": 42,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "36",
@@ -3574,9 +3795,9 @@
       "owned": 14.23,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Wagner (knee) has been ruled out for Monday's game against the Thunder.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-29T22:13Z",
+      "injury_detail": "Wagner (knee) has been ruled out for Wednesday's game against the Thunder, Erik Slater of ClutchPoints.com reports.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-11-30T23:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3150844.png",
       "status": "watchlist",
       "trend": [
@@ -3618,13 +3839,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 17,
+      "proj_v2": 9,
       "proj_lo": 0,
-      "proj_hi": 33,
-      "exp_games": 1.8,
+      "proj_hi": 17,
+      "exp_games": 0.9,
       "exp_ppg": 9.7,
       "ppg_lo": 5,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 0.9,
+        "exp_ppg": 9.7,
+        "ppg_lo": 5,
+        "ppg_hi": 19,
+        "sc_proj": 27,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "37",
@@ -3699,7 +3933,20 @@
       "exp_games": 2.2,
       "exp_ppg": 10.5,
       "ppg_lo": 5,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 23,
+        "lo": 0,
+        "hi": 45,
+        "exp_games": 2.2,
+        "exp_ppg": 10.5,
+        "ppg_lo": 5,
+        "ppg_hi": 20,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "38",
@@ -3774,7 +4021,20 @@
       "exp_games": 1.6,
       "exp_ppg": 3.6,
       "ppg_lo": 2,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 1.6,
+        "exp_ppg": 3.6,
+        "ppg_lo": 2,
+        "ppg_hi": 7,
+        "sc_proj": 10,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "39",
@@ -3849,7 +4109,20 @@
       "exp_games": 1.2,
       "exp_ppg": 7.0,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 8,
+        "lo": 0,
+        "hi": 16,
+        "exp_games": 1.2,
+        "exp_ppg": 7.0,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 19,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "40",
@@ -3924,7 +4197,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "41",
@@ -3999,7 +4285,20 @@
       "exp_games": 2.9,
       "exp_ppg": 6.8,
       "ppg_lo": 4,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 39,
+        "exp_games": 2.9,
+        "exp_ppg": 6.8,
+        "ppg_lo": 4,
+        "ppg_hi": 12,
+        "sc_proj": 19,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "42",
@@ -4074,7 +4373,20 @@
       "exp_games": 1.7,
       "exp_ppg": 18.2,
       "ppg_lo": 13,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 31,
+        "lo": 0,
+        "hi": 59,
+        "exp_games": 1.7,
+        "exp_ppg": 18.2,
+        "ppg_lo": 13,
+        "ppg_hi": 26,
+        "sc_proj": 51,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "43",
@@ -4149,7 +4461,20 @@
       "exp_games": 2.9,
       "exp_ppg": 6.6,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 38,
+        "exp_games": 2.9,
+        "exp_ppg": 6.6,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 21,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "44",
@@ -4224,7 +4549,20 @@
       "exp_games": 1.9,
       "exp_ppg": 2.6,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.9,
+        "exp_ppg": 2.6,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 7,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "45",
@@ -4299,7 +4637,20 @@
       "exp_games": 2.9,
       "exp_ppg": 11.4,
       "ppg_lo": 7,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 65,
+        "exp_games": 2.9,
+        "exp_ppg": 11.4,
+        "ppg_lo": 7,
+        "ppg_hi": 19,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "46",
@@ -4374,7 +4725,20 @@
       "exp_games": 0.4,
       "exp_ppg": 4.5,
       "ppg_lo": 2,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.4,
+        "exp_ppg": 4.5,
+        "ppg_lo": 2,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "47",
@@ -4449,7 +4813,20 @@
       "exp_games": 2.9,
       "exp_ppg": 13.4,
       "ppg_lo": 8,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 39,
+        "lo": 0,
+        "hi": 76,
+        "exp_games": 2.9,
+        "exp_ppg": 13.4,
+        "ppg_lo": 8,
+        "ppg_hi": 23,
+        "sc_proj": 40,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "48",
@@ -4524,7 +4901,20 @@
       "exp_games": 2.8,
       "exp_ppg": 19.6,
       "ppg_lo": 14,
-      "ppg_hi": 27
+      "ppg_hi": 27,
+      "lock": {
+        "proj": 55,
+        "lo": 24,
+        "hi": 80,
+        "exp_games": 2.8,
+        "exp_ppg": 19.6,
+        "ppg_lo": 14,
+        "ppg_hi": 27,
+        "sc_proj": 61,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "49",
@@ -4547,11 +4937,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.19,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
-      "injury_detail": "Robinson (illness) is questionable for Monday's game against Dallas, Justin Turpin of WEEI.com reports.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T19:29Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
       "status": "watchlist",
       "trend": [
@@ -4593,13 +4983,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 16,
+      "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 31,
-      "exp_games": 1.4,
+      "proj_hi": 46,
+      "exp_games": 2.1,
       "exp_ppg": 11.2,
       "ppg_lo": 7,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 16,
+        "lo": 0,
+        "hi": 31,
+        "exp_games": 1.4,
+        "exp_ppg": 11.2,
+        "ppg_lo": 7,
+        "ppg_hi": 19,
+        "sc_proj": 33,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "50",
@@ -4674,7 +5077,20 @@
       "exp_games": 2.9,
       "exp_ppg": 9.1,
       "ppg_lo": 4,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 27,
+        "lo": 0,
+        "hi": 52,
+        "exp_games": 2.9,
+        "exp_ppg": 9.1,
+        "ppg_lo": 4,
+        "ppg_hi": 19,
+        "sc_proj": 28,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "51",
@@ -4749,7 +5165,20 @@
       "exp_games": 2.7,
       "exp_ppg": 26.5,
       "ppg_lo": 21,
-      "ppg_hi": 33
+      "ppg_hi": 33,
+      "lock": {
+        "proj": 71,
+        "lo": 31,
+        "hi": 104,
+        "exp_games": 2.7,
+        "exp_ppg": 26.5,
+        "ppg_lo": 21,
+        "ppg_hi": 33,
+        "sc_proj": 79,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "52",
@@ -4824,7 +5253,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "53",
@@ -4899,7 +5341,20 @@
       "exp_games": 2.7,
       "exp_ppg": 5.1,
       "ppg_lo": 2,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 14,
+        "lo": 0,
+        "hi": 26,
+        "exp_games": 2.7,
+        "exp_ppg": 5.1,
+        "ppg_lo": 2,
+        "ppg_hi": 11,
+        "sc_proj": 14,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "54",
@@ -4974,7 +5429,20 @@
       "exp_games": 2.8,
       "exp_ppg": 14.6,
       "ppg_lo": 8,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 41,
+        "lo": 18,
+        "hi": 60,
+        "exp_games": 2.8,
+        "exp_ppg": 14.6,
+        "ppg_lo": 8,
+        "ppg_hi": 25,
+        "sc_proj": 42,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "55",
@@ -5049,7 +5517,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "56",
@@ -5124,7 +5605,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "57",
@@ -5199,7 +5693,20 @@
       "exp_games": 2.3,
       "exp_ppg": 13.0,
       "ppg_lo": 8,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 59,
+        "exp_games": 2.3,
+        "exp_ppg": 13.0,
+        "ppg_lo": 8,
+        "ppg_hi": 23,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "58",
@@ -5274,7 +5781,20 @@
       "exp_games": 2.8,
       "exp_ppg": 10.7,
       "ppg_lo": 5,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 57,
+        "exp_games": 2.8,
+        "exp_ppg": 10.7,
+        "ppg_lo": 5,
+        "ppg_hi": 25,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "59",
@@ -5349,7 +5869,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "60",
@@ -5424,7 +5957,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "61",
@@ -5499,7 +6045,20 @@
       "exp_games": 2.5,
       "exp_ppg": 18.1,
       "ppg_lo": 13,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 45,
+        "lo": 20,
+        "hi": 66,
+        "exp_games": 2.5,
+        "exp_ppg": 18.1,
+        "ppg_lo": 13,
+        "ppg_hi": 25,
+        "sc_proj": 50,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "62",
@@ -5649,7 +6208,20 @@
       "exp_games": 0.5,
       "exp_ppg": 2.4,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.5,
+        "exp_ppg": 2.4,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "64",
@@ -5724,7 +6296,20 @@
       "exp_games": 2.9,
       "exp_ppg": 8.6,
       "ppg_lo": 4,
-      "ppg_hi": 17
+      "ppg_hi": 17,
+      "lock": {
+        "proj": 25,
+        "lo": 0,
+        "hi": 49,
+        "exp_games": 2.9,
+        "exp_ppg": 8.6,
+        "ppg_lo": 4,
+        "ppg_hi": 17,
+        "sc_proj": 26,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "65",
@@ -5799,7 +6384,20 @@
       "exp_games": 2.8,
       "exp_ppg": 10.9,
       "ppg_lo": 6,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 59,
+        "exp_games": 2.8,
+        "exp_ppg": 10.9,
+        "ppg_lo": 6,
+        "ppg_hi": 19,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "66",
@@ -5874,7 +6472,20 @@
       "exp_games": 0.1,
       "exp_ppg": 15.2,
       "ppg_lo": 10,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.1,
+        "exp_ppg": 15.2,
+        "ppg_lo": 10,
+        "ppg_hi": 24,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "67",
@@ -5949,7 +6560,20 @@
       "exp_games": 1.7,
       "exp_ppg": 1.9,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 6,
+        "exp_games": 1.7,
+        "exp_ppg": 1.9,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "68",
@@ -6024,7 +6648,20 @@
       "exp_games": 2.6,
       "exp_ppg": 10.8,
       "ppg_lo": 4,
-      "ppg_hi": 30
+      "ppg_hi": 30,
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 55,
+        "exp_games": 2.6,
+        "exp_ppg": 10.8,
+        "ppg_lo": 4,
+        "ppg_hi": 30,
+        "sc_proj": 27,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "69",
@@ -6099,7 +6736,20 @@
       "exp_games": 2.9,
       "exp_ppg": 5.9,
       "ppg_lo": 3,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 33,
+        "exp_games": 2.9,
+        "exp_ppg": 5.9,
+        "ppg_lo": 3,
+        "ppg_hi": 12,
+        "sc_proj": 16,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "70",
@@ -6174,7 +6824,20 @@
       "exp_games": 2.9,
       "exp_ppg": 16.6,
       "ppg_lo": 12,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 49,
+        "lo": 21,
+        "hi": 71,
+        "exp_games": 2.9,
+        "exp_ppg": 16.6,
+        "ppg_lo": 12,
+        "ppg_hi": 23,
+        "sc_proj": 49,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "71",
@@ -6249,7 +6912,20 @@
       "exp_games": 2.6,
       "exp_ppg": 5.1,
       "ppg_lo": 2,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 13,
+        "lo": 0,
+        "hi": 26,
+        "exp_games": 2.6,
+        "exp_ppg": 5.1,
+        "ppg_lo": 2,
+        "ppg_hi": 11,
+        "sc_proj": 13,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "72",
@@ -6324,7 +7000,20 @@
       "exp_games": 0.5,
       "exp_ppg": 10.7,
       "ppg_lo": 6,
-      "ppg_hi": 21
+      "ppg_hi": 21,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 0.5,
+        "exp_ppg": 10.7,
+        "ppg_lo": 6,
+        "ppg_hi": 21,
+        "sc_proj": 32,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "73",
@@ -6399,7 +7088,20 @@
       "exp_games": 1.4,
       "exp_ppg": 6.1,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 1.4,
+        "exp_ppg": 6.1,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 17,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "74",
@@ -6474,7 +7176,20 @@
       "exp_games": 1.9,
       "exp_ppg": 15.5,
       "ppg_lo": 5,
-      "ppg_hi": 48
+      "ppg_hi": 48,
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 56,
+        "exp_games": 1.9,
+        "exp_ppg": 15.5,
+        "ppg_lo": 5,
+        "ppg_hi": 48,
+        "sc_proj": 49,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "75",
@@ -6549,7 +7264,20 @@
       "exp_games": 1.0,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 1.0,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 12,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "76",
@@ -9099,7 +9827,20 @@
       "exp_games": 1.1,
       "exp_ppg": 6.8,
       "ppg_lo": 3,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 1.1,
+        "exp_ppg": 6.8,
+        "ppg_lo": 3,
+        "ppg_hi": 15,
+        "sc_proj": 12,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "110",
@@ -9174,7 +9915,20 @@
       "exp_games": 0.0,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "111",
@@ -9249,7 +10003,20 @@
       "exp_games": 1.7,
       "exp_ppg": 8.9,
       "ppg_lo": 5,
-      "ppg_hi": 17
+      "ppg_hi": 17,
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 29,
+        "exp_games": 1.7,
+        "exp_ppg": 8.9,
+        "ppg_lo": 5,
+        "ppg_hi": 17,
+        "sc_proj": 19,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "112",
@@ -9324,7 +10091,20 @@
       "exp_games": 1.2,
       "exp_ppg": 2.9,
       "ppg_lo": 1,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.2,
+        "exp_ppg": 2.9,
+        "ppg_lo": 1,
+        "ppg_hi": 8,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "113",
@@ -9399,7 +10179,20 @@
       "exp_games": 0.0,
       "exp_ppg": 5.2,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 5.2,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 10,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "114",
@@ -9474,7 +10267,20 @@
       "exp_games": 1.9,
       "exp_ppg": 40.2,
       "ppg_lo": 30,
-      "ppg_hi": 53
+      "ppg_hi": 53,
+      "lock": {
+        "proj": 75,
+        "lo": 33,
+        "hi": 110,
+        "exp_games": 1.9,
+        "exp_ppg": 40.2,
+        "ppg_lo": 30,
+        "ppg_hi": 53,
+        "sc_proj": 90,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "115",
@@ -9497,11 +10303,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.13,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Gafford (shoulder) has been upgraded to probable for Monday's game against Boston.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:52Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png",
       "status": "watchlist",
       "trend": [
@@ -9542,14 +10348,27 @@
           11480000
         ]
       ],
-      "injury_note": "probable",
-      "proj_v2": 40,
+      "injury_note": null,
+      "proj_v2": 42,
       "proj_lo": 18,
-      "proj_hi": 59,
-      "exp_games": 1.9,
+      "proj_hi": 62,
+      "exp_games": 2.0,
       "exp_ppg": 21.6,
       "ppg_lo": 15,
-      "ppg_hi": 31
+      "ppg_hi": 31,
+      "lock": {
+        "proj": 42,
+        "lo": 18,
+        "hi": 62,
+        "exp_games": 2.0,
+        "exp_ppg": 21.6,
+        "ppg_lo": 15,
+        "ppg_hi": 31,
+        "sc_proj": 47,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "116",
@@ -9624,7 +10443,20 @@
       "exp_games": 0.8,
       "exp_ppg": 1.7,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.8,
+        "exp_ppg": 1.7,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "117",
@@ -9699,7 +10531,20 @@
       "exp_games": 1.6,
       "exp_ppg": 23.5,
       "ppg_lo": 16,
-      "ppg_hi": 35
+      "ppg_hi": 35,
+      "lock": {
+        "proj": 37,
+        "lo": 0,
+        "hi": 72,
+        "exp_games": 1.6,
+        "exp_ppg": 23.5,
+        "ppg_lo": 16,
+        "ppg_hi": 35,
+        "sc_proj": 49,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "118",
@@ -9774,7 +10619,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "119",
@@ -9849,7 +10707,20 @@
       "exp_games": 1.9,
       "exp_ppg": 10.0,
       "ppg_lo": 5,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 19,
+        "lo": 0,
+        "hi": 36,
+        "exp_games": 1.9,
+        "exp_ppg": 10.0,
+        "ppg_lo": 5,
+        "ppg_hi": 22,
+        "sc_proj": 21,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "120",
@@ -9924,7 +10795,20 @@
       "exp_games": 0.5,
       "exp_ppg": 2.5,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.5,
+        "exp_ppg": 2.5,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 4,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "121",
@@ -9999,7 +10883,20 @@
       "exp_games": 0.1,
       "exp_ppg": 10.7,
       "ppg_lo": 5,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.1,
+        "exp_ppg": 10.7,
+        "ppg_lo": 5,
+        "ppg_hi": 25,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "122",
@@ -10074,7 +10971,20 @@
       "exp_games": 1.7,
       "exp_ppg": 17.0,
       "ppg_lo": 12,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 28,
+        "lo": 0,
+        "hi": 55,
+        "exp_games": 1.7,
+        "exp_ppg": 17.0,
+        "ppg_lo": 12,
+        "ppg_hi": 23,
+        "sc_proj": 37,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "123",
@@ -10097,11 +11007,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 13.67,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Martin (ankle) is doubtful to play in Monday's game against the Celtics.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-29T23:00Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Martin (ankle) won't play Monday against the Celtics.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T23:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png",
       "status": "watchlist",
       "trend": [
@@ -10143,13 +11053,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 12,
+      "proj_v2": 17,
       "proj_lo": 0,
-      "proj_hi": 24,
-      "exp_games": 0.6,
+      "proj_hi": 33,
+      "exp_games": 0.8,
       "exp_ppg": 21.4,
       "ppg_lo": 11,
-      "ppg_hi": 41
+      "ppg_hi": 41,
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 33,
+        "exp_games": 0.8,
+        "exp_ppg": 21.4,
+        "ppg_lo": 11,
+        "ppg_hi": 41,
+        "sc_proj": 51,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "124",
@@ -10224,7 +11147,20 @@
       "exp_games": 0.2,
       "exp_ppg": 8.5,
       "ppg_lo": 4,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 8.5,
+        "ppg_lo": 4,
+        "ppg_hi": 20,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "125",
@@ -10299,7 +11235,20 @@
       "exp_games": 2.0,
       "exp_ppg": 19.4,
       "ppg_lo": 12,
-      "ppg_hi": 31
+      "ppg_hi": 31,
+      "lock": {
+        "proj": 38,
+        "lo": 0,
+        "hi": 74,
+        "exp_games": 2.0,
+        "exp_ppg": 19.4,
+        "ppg_lo": 12,
+        "ppg_hi": 31,
+        "sc_proj": 44,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "126",
@@ -10374,7 +11323,20 @@
       "exp_games": 1.3,
       "exp_ppg": 2.9,
       "ppg_lo": 1,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.3,
+        "exp_ppg": 2.9,
+        "ppg_lo": 1,
+        "ppg_hi": 8,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "127",
@@ -10449,7 +11411,20 @@
       "exp_games": 1.8,
       "exp_ppg": 16.7,
       "ppg_lo": 11,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 57,
+        "exp_games": 1.8,
+        "exp_ppg": 16.7,
+        "ppg_lo": 11,
+        "ppg_hi": 26,
+        "sc_proj": 34,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "128",
@@ -10524,7 +11499,20 @@
       "exp_games": 2.9,
       "exp_ppg": 9.0,
       "ppg_lo": 5,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 51,
+        "exp_games": 2.9,
+        "exp_ppg": 9.0,
+        "ppg_lo": 5,
+        "ppg_hi": 15,
+        "sc_proj": 27,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "129",
@@ -10547,11 +11535,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.67,
-      "injury": "Day-To-Day \u00b7 Illness",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Braun is questionable for Monday's game against the Pistons due to an illness.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:29Z",
+      "injury": "Out \u00b7 Illness",
+      "injury_status": "Out",
+      "injury_detail": "Braun (illness) has been ruled out for Monday's game against the Pistons, Bennett Durando of The Denver Post reports.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431767.png",
       "status": "watchlist",
       "trend": [
@@ -10593,13 +11581,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 43,
+      "proj_v2": 44,
       "proj_lo": 19,
-      "proj_hi": 63,
-      "exp_games": 1.9,
+      "proj_hi": 64,
+      "exp_games": 2.0,
       "exp_ppg": 22.3,
       "ppg_lo": 16,
-      "ppg_hi": 31
+      "ppg_hi": 31,
+      "lock": {
+        "proj": 44,
+        "lo": 19,
+        "hi": 64,
+        "exp_games": 2.0,
+        "exp_ppg": 22.3,
+        "ppg_lo": 16,
+        "ppg_hi": 31,
+        "sc_proj": 71,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "130",
@@ -10674,7 +11675,20 @@
       "exp_games": 2.9,
       "exp_ppg": 7.5,
       "ppg_lo": 4,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 22,
+        "lo": 0,
+        "hi": 43,
+        "exp_games": 2.9,
+        "exp_ppg": 7.5,
+        "ppg_lo": 4,
+        "ppg_hi": 16,
+        "sc_proj": 21,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "131",
@@ -10697,11 +11711,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.61,
-      "injury": "Day-To-Day \u00b7 Back",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "DeRozan (back) is listed as questionable for Monday's game against Detroit.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:29Z",
+      "injury": "Out \u00b7 Back",
+      "injury_status": "Out",
+      "injury_detail": "DeRozan (back) has been ruled out for Monday's game against Detroit, Bennett Durando of The Denver Post reports.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:54Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3978.png",
       "status": "watchlist",
       "trend": [
@@ -10743,13 +11757,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 16,
+      "proj_v2": 17,
       "proj_lo": 0,
-      "proj_hi": 31,
-      "exp_games": 1.8,
+      "proj_hi": 32,
+      "exp_games": 1.9,
       "exp_ppg": 9.0,
       "ppg_lo": 5,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 32,
+        "exp_games": 1.9,
+        "exp_ppg": 9.0,
+        "ppg_lo": 5,
+        "ppg_hi": 16,
+        "sc_proj": 26,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "132",
@@ -10824,7 +11851,20 @@
       "exp_games": 1.0,
       "exp_ppg": 1.3,
       "ppg_lo": 1,
-      "ppg_hi": 3
+      "ppg_hi": 3,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 1.0,
+        "exp_ppg": 1.3,
+        "ppg_lo": 1,
+        "ppg_hi": 3,
+        "sc_proj": 1,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "133",
@@ -10847,11 +11887,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.68,
-      "injury": "Day-To-Day \u00b7 Rest",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Gordon (knee/rest) is questionable for Monday's game against the Pistons.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:32Z",
+      "injury": "Out \u00b7 Rest",
+      "injury_status": "Out",
+      "injury_detail": "Gordon (knee/rest) has been ruled out for Monday's game against the Pistons, Bennett Durando of The Denver Post reports.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png",
       "status": "watchlist",
       "trend": [
@@ -10896,10 +11936,23 @@
       "proj_v2": 28,
       "proj_lo": 0,
       "proj_hi": 54,
-      "exp_games": 1.9,
+      "exp_games": 2.0,
       "exp_ppg": 14.3,
       "ppg_lo": 8,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 28,
+        "lo": 0,
+        "hi": 54,
+        "exp_games": 2.0,
+        "exp_ppg": 14.3,
+        "ppg_lo": 8,
+        "ppg_hi": 25,
+        "sc_proj": 43,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "134",
@@ -10974,7 +12027,20 @@
       "exp_games": 1.0,
       "exp_ppg": 3.5,
       "ppg_lo": 2,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.0,
+        "exp_ppg": 3.5,
+        "ppg_lo": 2,
+        "ppg_hi": 8,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "135",
@@ -11049,7 +12115,20 @@
       "exp_games": 1.4,
       "exp_ppg": 3.5,
       "ppg_lo": 1,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 1.4,
+        "exp_ppg": 3.5,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 8,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "136",
@@ -11124,7 +12203,20 @@
       "exp_games": 2.5,
       "exp_ppg": 15.1,
       "ppg_lo": 10,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 38,
+        "lo": 0,
+        "hi": 73,
+        "exp_games": 2.5,
+        "exp_ppg": 15.1,
+        "ppg_lo": 10,
+        "ppg_hi": 22,
+        "sc_proj": 47,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "137",
@@ -11199,7 +12291,20 @@
       "exp_games": 2.9,
       "exp_ppg": 40.0,
       "ppg_lo": 31,
-      "ppg_hi": 51
+      "ppg_hi": 51,
+      "lock": {
+        "proj": 118,
+        "lo": 56,
+        "hi": 146,
+        "exp_games": 2.9,
+        "exp_ppg": 40.0,
+        "ppg_lo": 31,
+        "ppg_hi": 51,
+        "sc_proj": 124,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "138",
@@ -11274,7 +12379,20 @@
       "exp_games": 1.3,
       "exp_ppg": 5.1,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 12,
+        "exp_games": 1.3,
+        "exp_ppg": 5.1,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 14,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "139",
@@ -11349,7 +12467,20 @@
       "exp_games": 2.6,
       "exp_ppg": 2.4,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 12,
+        "exp_games": 2.6,
+        "exp_ppg": 2.4,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 5,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "140",
@@ -11372,11 +12503,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 5.98,
-      "injury": "Day-To-Day \u00b7 Rest",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Murray (knee) is questionable for Monday's game against Detroit due to left knee injury management.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:29Z",
+      "injury": "Out \u00b7 Rest",
+      "injury_status": "Out",
+      "injury_detail": "Murray (knee) is out for Monday's game against Detroit, Bennett Durando of The Denver Post reports.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:45Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
       "status": "watchlist",
       "trend": [
@@ -11421,10 +12552,23 @@
       "proj_v2": 62,
       "proj_lo": 27,
       "proj_hi": 91,
-      "exp_games": 1.9,
+      "exp_games": 2.0,
       "exp_ppg": 31.9,
       "ppg_lo": 24,
-      "ppg_hi": 42
+      "ppg_hi": 42,
+      "lock": {
+        "proj": 62,
+        "lo": 27,
+        "hi": 91,
+        "exp_games": 2.0,
+        "exp_ppg": 31.9,
+        "ppg_lo": 24,
+        "ppg_hi": 42,
+        "sc_proj": 100,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "141",
@@ -11499,7 +12643,20 @@
       "exp_games": 0.7,
       "exp_ppg": 2.1,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.7,
+        "exp_ppg": 2.1,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 3,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "142",
@@ -11574,7 +12731,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "143",
@@ -11649,7 +12819,20 @@
       "exp_games": 0.5,
       "exp_ppg": 5.6,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 6,
+        "exp_games": 0.5,
+        "exp_ppg": 5.6,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 15,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "144",
@@ -11724,7 +12907,20 @@
       "exp_games": 2.9,
       "exp_ppg": 16.4,
       "ppg_lo": 11,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 48,
+        "lo": 21,
+        "hi": 71,
+        "exp_games": 2.9,
+        "exp_ppg": 16.4,
+        "ppg_lo": 11,
+        "ppg_hi": 25,
+        "sc_proj": 52,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "145",
@@ -11799,7 +12995,20 @@
       "exp_games": 1.6,
       "exp_ppg": 29.4,
       "ppg_lo": 21,
-      "ppg_hi": 40
+      "ppg_hi": 40,
+      "lock": {
+        "proj": 46,
+        "lo": 20,
+        "hi": 68,
+        "exp_games": 1.6,
+        "exp_ppg": 29.4,
+        "ppg_lo": 21,
+        "ppg_hi": 40,
+        "sc_proj": 90,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "146",
@@ -11874,7 +13083,20 @@
       "exp_games": 2.9,
       "exp_ppg": 11.6,
       "ppg_lo": 7,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 66,
+        "exp_games": 2.9,
+        "exp_ppg": 11.6,
+        "ppg_lo": 7,
+        "ppg_hi": 20,
+        "sc_proj": 37,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "147",
@@ -11949,7 +13171,20 @@
       "exp_games": 1.2,
       "exp_ppg": 5.6,
       "ppg_lo": 3,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 13,
+        "exp_games": 1.2,
+        "exp_ppg": 5.6,
+        "ppg_lo": 3,
+        "ppg_hi": 11,
+        "sc_proj": 15,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "148",
@@ -12024,7 +13259,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "149",
@@ -12099,7 +13347,20 @@
       "exp_games": 2.5,
       "exp_ppg": 7.1,
       "ppg_lo": 4,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 18,
+        "lo": 0,
+        "hi": 34,
+        "exp_games": 2.5,
+        "exp_ppg": 7.1,
+        "ppg_lo": 4,
+        "ppg_hi": 14,
+        "sc_proj": 19,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "150",
@@ -12122,11 +13383,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.16,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Huerter (calf) is questionable for Monday's game against Denver.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:32Z",
+      "injury": "Out \u00b7 Calf",
+      "injury_status": "Out",
+      "injury_detail": "Huerter (calf) is out for Monday's meeting with the Nuggets.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T23:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png",
       "status": "watchlist",
       "trend": [
@@ -12171,10 +13432,23 @@
       "proj_v2": 26,
       "proj_lo": 0,
       "proj_hi": 51,
-      "exp_games": 1.9,
+      "exp_games": 2.0,
       "exp_ppg": 13.5,
       "ppg_lo": 7,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 51,
+        "exp_games": 1.9,
+        "exp_ppg": 13.5,
+        "ppg_lo": 7,
+        "ppg_hi": 25,
+        "sc_proj": 42,
+        "injury": "Day-To-Day",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "151",
@@ -12249,7 +13523,20 @@
       "exp_games": 2.9,
       "exp_ppg": 18.1,
       "ppg_lo": 13,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 53,
+        "lo": 23,
+        "hi": 78,
+        "exp_games": 2.9,
+        "exp_ppg": 18.1,
+        "ppg_lo": 13,
+        "ppg_hi": 26,
+        "sc_proj": 58,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "152",
@@ -12324,7 +13611,20 @@
       "exp_games": 1.5,
       "exp_ppg": 12.8,
       "ppg_lo": 6,
-      "ppg_hi": 27
+      "ppg_hi": 27,
+      "lock": {
+        "proj": 19,
+        "lo": 0,
+        "hi": 37,
+        "exp_games": 1.5,
+        "exp_ppg": 12.8,
+        "ppg_lo": 6,
+        "ppg_hi": 27,
+        "sc_proj": 39,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "153",
@@ -12399,7 +13699,20 @@
       "exp_games": 1.1,
       "exp_ppg": 1.7,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 1.1,
+        "exp_ppg": 1.7,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 3,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "154",
@@ -12474,7 +13787,20 @@
       "exp_games": 1.5,
       "exp_ppg": 2.6,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 1.5,
+        "exp_ppg": 2.6,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 6,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "155",
@@ -12549,7 +13875,20 @@
       "exp_games": 0.3,
       "exp_ppg": 1.6,
       "ppg_lo": 1,
-      "ppg_hi": 3
+      "ppg_hi": 3,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.3,
+        "exp_ppg": 1.6,
+        "ppg_lo": 1,
+        "ppg_hi": 3,
+        "sc_proj": 2,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "156",
@@ -12624,7 +13963,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "157",
@@ -12699,7 +14051,20 @@
       "exp_games": 0.0,
       "exp_ppg": 3.1,
       "ppg_lo": 1,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 3.1,
+        "ppg_lo": 1,
+        "ppg_hi": 7,
+        "sc_proj": 4,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "158",
@@ -12722,11 +14087,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.78,
-      "injury": "Day-To-Day \u00b7 Wrist",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Reed (wrist) is listed as questionable for Monday's game against the Nuggets.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:35Z",
+      "injury": "Out \u00b7 Wrist",
+      "injury_status": "Out",
+      "injury_detail": "Reed (wrist) has been ruled out for Monday's game against the Nuggets.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T23:50Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png",
       "status": "watchlist",
       "trend": [
@@ -12768,13 +14133,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 41,
+      "proj_v2": 42,
       "proj_lo": 18,
-      "proj_hi": 60,
-      "exp_games": 1.9,
+      "proj_hi": 61,
+      "exp_games": 2.0,
       "exp_ppg": 21.3,
       "ppg_lo": 16,
-      "ppg_hi": 29
+      "ppg_hi": 29,
+      "lock": {
+        "proj": 41,
+        "lo": 18,
+        "hi": 60,
+        "exp_games": 1.9,
+        "exp_ppg": 21.3,
+        "ppg_lo": 16,
+        "ppg_hi": 29,
+        "sc_proj": 67,
+        "injury": "Day-To-Day",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "159",
@@ -12797,11 +14175,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.53,
-      "injury": "Out \u00b7 Quadriceps",
-      "injury_status": "Out",
-      "injury_detail": "Robinson (quadriceps) is listed as questionable for Monday's game against Denver.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T18:27Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png",
       "status": "watchlist",
       "trend": [
@@ -12843,13 +14221,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 21,
+      "proj_v2": 31,
       "proj_lo": 0,
-      "proj_hi": 40,
-      "exp_games": 1.3,
+      "proj_hi": 60,
+      "exp_games": 1.9,
       "exp_ppg": 15.9,
       "ppg_lo": 11,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 21,
+        "lo": 0,
+        "hi": 40,
+        "exp_games": 1.3,
+        "exp_ppg": 15.9,
+        "ppg_lo": 11,
+        "ppg_hi": 23,
+        "sc_proj": 48,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "160",
@@ -12924,7 +14315,20 @@
       "exp_games": 2.8,
       "exp_ppg": 27.3,
       "ppg_lo": 20,
-      "ppg_hi": 36
+      "ppg_hi": 36,
+      "lock": {
+        "proj": 76,
+        "lo": 33,
+        "hi": 112,
+        "exp_games": 2.8,
+        "exp_ppg": 27.3,
+        "ppg_lo": 20,
+        "ppg_hi": 36,
+        "sc_proj": 88,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "161",
@@ -13622,11 +15026,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.26,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Melton is questionable for Tuesday's game against the Jazz due to right ankle soreness.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066436.png",
       "status": "watchlist",
       "trend": [
@@ -13668,10 +15072,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 39,
+      "proj_v2": 19,
       "proj_lo": 0,
-      "proj_hi": 75,
-      "exp_games": 2.0,
+      "proj_hi": 37,
+      "exp_games": 1.0,
       "exp_ppg": 19.7,
       "ppg_lo": 12,
       "ppg_hi": 34
@@ -13922,11 +15326,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.19,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Podziemski (knee) is questionable for Tuesday's game against the Jazz.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png",
       "status": "watchlist",
       "trend": [
@@ -13968,10 +15372,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 42,
-      "proj_lo": 18,
-      "proj_hi": 62,
-      "exp_games": 1.8,
+      "proj_v2": 19,
+      "proj_lo": 0,
+      "proj_hi": 36,
+      "exp_games": 0.8,
       "exp_ppg": 23.8,
       "ppg_lo": 17,
       "ppg_hi": 33
@@ -14147,11 +15551,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Santos (knee) is questionable for Tuesday's game against the Jazz.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:39Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png",
       "status": "watchlist",
       "trend": [
@@ -14193,10 +15597,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 25,
+      "proj_v2": 10,
       "proj_lo": 0,
-      "proj_hi": 49,
-      "exp_games": 1.7,
+      "proj_hi": 20,
+      "exp_games": 0.7,
       "exp_ppg": 14.9,
       "ppg_lo": 7,
       "ppg_hi": 34
@@ -14274,7 +15678,20 @@
       "exp_games": 0.5,
       "exp_ppg": 3.2,
       "ppg_lo": 1,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.5,
+        "exp_ppg": 3.2,
+        "ppg_lo": 1,
+        "ppg_hi": 7,
+        "sc_proj": 7,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "179",
@@ -14424,7 +15841,20 @@
       "exp_games": 1.0,
       "exp_ppg": 7.0,
       "ppg_lo": 4,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 1.0,
+        "exp_ppg": 7.0,
+        "ppg_lo": 4,
+        "ppg_hi": 13,
+        "sc_proj": 16,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "181",
@@ -14499,7 +15929,20 @@
       "exp_games": 2.9,
       "exp_ppg": 5.8,
       "ppg_lo": 2,
-      "ppg_hi": 18
+      "ppg_hi": 18,
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 33,
+        "exp_games": 2.9,
+        "exp_ppg": 5.8,
+        "ppg_lo": 2,
+        "ppg_hi": 18,
+        "sc_proj": 18,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "182",
@@ -14574,7 +16017,20 @@
       "exp_games": 1.2,
       "exp_ppg": 8.9,
       "ppg_lo": 4,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 10,
+        "lo": 0,
+        "hi": 20,
+        "exp_games": 1.2,
+        "exp_ppg": 8.9,
+        "ppg_lo": 4,
+        "ppg_hi": 20,
+        "sc_proj": 25,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "183",
@@ -14724,7 +16180,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "185",
@@ -14799,7 +16268,20 @@
       "exp_games": 1.3,
       "exp_ppg": 3.8,
       "ppg_lo": 2,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 1.3,
+        "exp_ppg": 3.8,
+        "ppg_lo": 2,
+        "ppg_hi": 8,
+        "sc_proj": 11,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "186",
@@ -14874,7 +16356,20 @@
       "exp_games": 2.9,
       "exp_ppg": 24.7,
       "ppg_lo": 18,
-      "ppg_hi": 33
+      "ppg_hi": 33,
+      "lock": {
+        "proj": 73,
+        "lo": 32,
+        "hi": 106,
+        "exp_games": 2.9,
+        "exp_ppg": 24.7,
+        "ppg_lo": 18,
+        "ppg_hi": 33,
+        "sc_proj": 76,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "187",
@@ -14949,7 +16444,20 @@
       "exp_games": 2.9,
       "exp_ppg": 16.1,
       "ppg_lo": 12,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 47,
+        "lo": 21,
+        "hi": 69,
+        "exp_games": 2.9,
+        "exp_ppg": 16.1,
+        "ppg_lo": 12,
+        "ppg_hi": 22,
+        "sc_proj": 50,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "188",
@@ -15099,7 +16607,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "190",
@@ -15174,7 +16695,20 @@
       "exp_games": 2.7,
       "exp_ppg": 33.0,
       "ppg_lo": 26,
-      "ppg_hi": 43
+      "ppg_hi": 43,
+      "lock": {
+        "proj": 88,
+        "lo": 42,
+        "hi": 110,
+        "exp_games": 2.7,
+        "exp_ppg": 33.0,
+        "ppg_lo": 26,
+        "ppg_hi": 43,
+        "sc_proj": 103,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "191",
@@ -15249,7 +16783,20 @@
       "exp_games": 2.5,
       "exp_ppg": 10.1,
       "ppg_lo": 6,
-      "ppg_hi": 17
+      "ppg_hi": 17,
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 50,
+        "exp_games": 2.5,
+        "exp_ppg": 10.1,
+        "ppg_lo": 6,
+        "ppg_hi": 17,
+        "sc_proj": 30,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "192",
@@ -15324,7 +16871,20 @@
       "exp_games": 2.1,
       "exp_ppg": 7.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 29,
+        "exp_games": 2.1,
+        "exp_ppg": 7.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 18,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "193",
@@ -15399,7 +16959,20 @@
       "exp_games": 2.9,
       "exp_ppg": 17.8,
       "ppg_lo": 12,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 53,
+        "lo": 23,
+        "hi": 77,
+        "exp_games": 2.9,
+        "exp_ppg": 17.8,
+        "ppg_lo": 12,
+        "ppg_hi": 26,
+        "sc_proj": 52,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "194",
@@ -15474,7 +17047,20 @@
       "exp_games": 1.7,
       "exp_ppg": 2.0,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.7,
+        "exp_ppg": 2.0,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 5,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "195",
@@ -15549,7 +17135,20 @@
       "exp_games": 2.8,
       "exp_ppg": 24.3,
       "ppg_lo": 17,
-      "ppg_hi": 34
+      "ppg_hi": 34,
+      "lock": {
+        "proj": 68,
+        "lo": 30,
+        "hi": 100,
+        "exp_games": 2.8,
+        "exp_ppg": 24.3,
+        "ppg_lo": 17,
+        "ppg_hi": 34,
+        "sc_proj": 75,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "196",
@@ -15624,7 +17223,20 @@
       "exp_games": 1.9,
       "exp_ppg": 1.3,
       "ppg_lo": 1,
-      "ppg_hi": 2
+      "ppg_hi": 2,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 1.9,
+        "exp_ppg": 1.3,
+        "ppg_lo": 1,
+        "ppg_hi": 2,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "197",
@@ -15699,7 +17311,20 @@
       "exp_games": 1.9,
       "exp_ppg": 5.4,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 10,
+        "lo": 0,
+        "hi": 19,
+        "exp_games": 1.9,
+        "exp_ppg": 5.4,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 14,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "198",
@@ -15774,7 +17399,20 @@
       "exp_games": 2.5,
       "exp_ppg": 16.9,
       "ppg_lo": 13,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 43,
+        "lo": 19,
+        "hi": 63,
+        "exp_games": 2.5,
+        "exp_ppg": 16.9,
+        "ppg_lo": 13,
+        "ppg_hi": 23,
+        "sc_proj": 51,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "199",
@@ -15947,11 +17585,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 15.11,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Haliburton (hamstring) is probable for Tuesday's game against the Cavaliers.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:02Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "trend": [
@@ -15992,11 +17630,11 @@
           14760000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 16,
+      "injury_note": "probable",
+      "proj_v2": 11,
       "proj_lo": 0,
-      "proj_hi": 31,
-      "exp_games": 0.8,
+      "proj_hi": 21,
+      "exp_games": 0.5,
       "exp_ppg": 21.0,
       "ppg_lo": 15,
       "ppg_hi": 30
@@ -16097,11 +17735,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.11,
-      "injury": "Day-To-Day \u00b7 Personal",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Jackson has been ruled out for Saturday's game against the Bulls due to personal reasons.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-29T04:44Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
       "trend": [
@@ -16142,11 +17780,11 @@
           8470000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 32,
+      "injury_note": null,
+      "proj_v2": 35,
       "proj_lo": 0,
-      "proj_hi": 62,
-      "exp_games": 2.6,
+      "proj_hi": 68,
+      "exp_games": 2.8,
       "exp_ppg": 12.5,
       "ppg_lo": 7,
       "ppg_hi": 21
@@ -16172,11 +17810,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.11,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "McConnell (hamstring) is questionable for Tuesday's game against Cleveland.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2530530.png",
       "status": "watchlist",
       "trend": [
@@ -16218,10 +17856,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 13,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 25,
-      "exp_games": 1.3,
+      "proj_hi": 6,
+      "exp_games": 0.3,
       "exp_ppg": 9.8,
       "ppg_lo": 6,
       "ppg_hi": 17
@@ -18274,9 +19912,9 @@
       "owned": 0.25,
       "injury": "Day-To-Day \u00b7 Toe",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Niederhauser (toe) has been ruled out for Sunday's game against the Warriors, Ohm Youngmisuk of ESPN.com reports.",
+      "injury_detail": "NBA writer Justin RussoNiederhauser (toe) is questionable for Tuesday's game against the Suns, Justin Russo reports.",
       "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:22Z",
+      "injury_updated": "2026-12-01T00:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -18317,11 +19955,11 @@
           4910000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 4,
+      "injury_note": null,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.7,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 5.2,
       "ppg_lo": 2,
       "ppg_hi": 12
@@ -18774,7 +20412,20 @@
       "exp_games": 0.9,
       "exp_ppg": 3.1,
       "ppg_lo": 1,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 0.9,
+        "exp_ppg": 3.1,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 6,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "239",
@@ -18849,7 +20500,20 @@
       "exp_games": 1.8,
       "exp_ppg": 41.7,
       "ppg_lo": 30,
-      "ppg_hi": 58
+      "ppg_hi": 58,
+      "lock": {
+        "proj": 74,
+        "lo": 32,
+        "hi": 109,
+        "exp_games": 1.8,
+        "exp_ppg": 41.7,
+        "ppg_lo": 30,
+        "ppg_hi": 58,
+        "sc_proj": 89,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "240",
@@ -18924,7 +20588,20 @@
       "exp_games": 1.8,
       "exp_ppg": 19.0,
       "ppg_lo": 10,
-      "ppg_hi": 35
+      "ppg_hi": 35,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 65,
+        "exp_games": 1.8,
+        "exp_ppg": 19.0,
+        "ppg_lo": 10,
+        "ppg_hi": 35,
+        "sc_proj": 43,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "241",
@@ -18999,7 +20676,20 @@
       "exp_games": 0.9,
       "exp_ppg": 1.6,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.9,
+        "exp_ppg": 1.6,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "242",
@@ -19074,7 +20764,20 @@
       "exp_games": 0.8,
       "exp_ppg": 1.6,
       "ppg_lo": 1,
-      "ppg_hi": 3
+      "ppg_hi": 3,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.8,
+        "exp_ppg": 1.6,
+        "ppg_lo": 1,
+        "ppg_hi": 3,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "243",
@@ -19149,7 +20852,20 @@
       "exp_games": 0.1,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.1,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "244",
@@ -19224,7 +20940,20 @@
       "exp_games": 1.9,
       "exp_ppg": 30.6,
       "ppg_lo": 23,
-      "ppg_hi": 40
+      "ppg_hi": 40,
+      "lock": {
+        "proj": 57,
+        "lo": 25,
+        "hi": 84,
+        "exp_games": 1.9,
+        "exp_ppg": 30.6,
+        "ppg_lo": 23,
+        "ppg_hi": 40,
+        "sc_proj": 65,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "245",
@@ -19374,7 +21103,20 @@
       "exp_games": 1.9,
       "exp_ppg": 16.6,
       "ppg_lo": 12,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 31,
+        "lo": 0,
+        "hi": 60,
+        "exp_games": 1.9,
+        "exp_ppg": 16.6,
+        "ppg_lo": 12,
+        "ppg_hi": 22,
+        "sc_proj": 37,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "247",
@@ -19449,7 +21191,20 @@
       "exp_games": 0.8,
       "exp_ppg": 2.9,
       "ppg_lo": 1,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.8,
+        "exp_ppg": 2.9,
+        "ppg_lo": 1,
+        "ppg_hi": 7,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "248",
@@ -19524,7 +21279,20 @@
       "exp_games": 2.0,
       "exp_ppg": 14.7,
       "ppg_lo": 8,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 56,
+        "exp_games": 2.0,
+        "exp_ppg": 14.7,
+        "ppg_lo": 8,
+        "ppg_hi": 28,
+        "sc_proj": 32,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "249",
@@ -19599,7 +21367,20 @@
       "exp_games": 0.3,
       "exp_ppg": 4.2,
       "ppg_lo": 2,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.3,
+        "exp_ppg": 4.2,
+        "ppg_lo": 2,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "250",
@@ -19674,7 +21455,20 @@
       "exp_games": 0.1,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.1,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "251",
@@ -19749,7 +21543,20 @@
       "exp_games": 1.4,
       "exp_ppg": 27.7,
       "ppg_lo": 20,
-      "ppg_hi": 38
+      "ppg_hi": 38,
+      "lock": {
+        "proj": 39,
+        "lo": 0,
+        "hi": 76,
+        "exp_games": 1.4,
+        "exp_ppg": 27.7,
+        "ppg_lo": 20,
+        "ppg_hi": 38,
+        "sc_proj": 59,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "252",
@@ -19824,7 +21631,20 @@
       "exp_games": 1.9,
       "exp_ppg": 14.6,
       "ppg_lo": 9,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 27,
+        "lo": 0,
+        "hi": 53,
+        "exp_games": 1.9,
+        "exp_ppg": 14.6,
+        "ppg_lo": 9,
+        "ppg_hi": 24,
+        "sc_proj": 33,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "253",
@@ -19899,7 +21719,20 @@
       "exp_games": 0.7,
       "exp_ppg": 4.2,
       "ppg_lo": 2,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 6,
+        "exp_games": 0.7,
+        "exp_ppg": 4.2,
+        "ppg_lo": 2,
+        "ppg_hi": 9,
+        "sc_proj": 8,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "254",
@@ -19974,7 +21807,20 @@
       "exp_games": 2.0,
       "exp_ppg": 18.8,
       "ppg_lo": 13,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 37,
+        "lo": 0,
+        "hi": 71,
+        "exp_games": 2.0,
+        "exp_ppg": 18.8,
+        "ppg_lo": 13,
+        "ppg_hi": 26,
+        "sc_proj": 43,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "255",
@@ -20049,7 +21895,20 @@
       "exp_games": 1.5,
       "exp_ppg": 9.1,
       "ppg_lo": 5,
-      "ppg_hi": 17
+      "ppg_hi": 17,
+      "lock": {
+        "proj": 14,
+        "lo": 0,
+        "hi": 26,
+        "exp_games": 1.5,
+        "exp_ppg": 9.1,
+        "ppg_lo": 5,
+        "ppg_hi": 17,
+        "sc_proj": 20,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "256",
@@ -20124,7 +21983,20 @@
       "exp_games": 1.7,
       "exp_ppg": 11.4,
       "ppg_lo": 5,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 19,
+        "lo": 0,
+        "hi": 37,
+        "exp_games": 1.7,
+        "exp_ppg": 11.4,
+        "ppg_lo": 5,
+        "ppg_hi": 26,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "257",
@@ -20274,7 +22146,20 @@
       "exp_games": 1.9,
       "exp_ppg": 12.8,
       "ppg_lo": 7,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 24,
+        "lo": 0,
+        "hi": 46,
+        "exp_games": 1.9,
+        "exp_ppg": 12.8,
+        "ppg_lo": 7,
+        "ppg_hi": 23,
+        "sc_proj": 28,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "259",
@@ -20372,11 +22257,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.08,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Edey (ankle) has been ruled out for Sunday's game against the Lakers.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:13Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Edey (ankle) has been ruled out for Tuesday's game against the 76ers.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png",
       "status": "watchlist",
       "trend": [
@@ -20417,11 +22302,11 @@
           13250000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 30,
+      "injury_note": null,
+      "proj_v2": 22,
       "proj_lo": 0,
-      "proj_hi": 57,
-      "exp_games": 2.0,
+      "proj_hi": 43,
+      "exp_games": 1.5,
       "exp_ppg": 14.5,
       "ppg_lo": 8,
       "ppg_hi": 25
@@ -21099,7 +22984,20 @@
       "exp_games": 2.1,
       "exp_ppg": 5.9,
       "ppg_lo": 2,
-      "ppg_hi": 18
+      "ppg_hi": 18,
+      "lock": {
+        "proj": 13,
+        "lo": 0,
+        "hi": 24,
+        "exp_games": 2.1,
+        "exp_ppg": 5.9,
+        "ppg_lo": 2,
+        "ppg_hi": 18,
+        "sc_proj": 17,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "270",
@@ -21647,11 +23545,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.06,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hip",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Stewart (hip) is questionable for Tuesday's game against the 76ers.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:11Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png",
       "status": "watchlist",
       "trend": [
@@ -21693,10 +23591,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 25,
+      "proj_v2": 13,
       "proj_lo": 0,
-      "proj_hi": 48,
-      "exp_games": 2.2,
+      "proj_hi": 26,
+      "exp_games": 1.2,
       "exp_ppg": 11.4,
       "ppg_lo": 7,
       "ppg_hi": 19
@@ -21872,11 +23770,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 34.71,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Lower Leg",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Antetokounmpo (lower leg) is listed as questionable for Tuesday's game against Atlanta.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
       "status": "watchlist",
       "trend": [
@@ -21918,10 +23816,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 101,
-      "proj_lo": 48,
-      "proj_hi": 125,
-      "exp_games": 2.8,
+      "proj_v2": 65,
+      "proj_lo": 28,
+      "proj_hi": 95,
+      "exp_games": 1.8,
       "exp_ppg": 35.9,
       "ppg_lo": 28,
       "ppg_hi": 46
@@ -22622,11 +24520,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hip",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Larsson (hip) is listed as questionable for Tuesday's game against the Hawks.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-11-30T22:27Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -22668,10 +24566,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 27,
+      "proj_v2": 16,
       "proj_lo": 0,
-      "proj_hi": 53,
-      "exp_games": 2.5,
+      "proj_hi": 32,
+      "exp_games": 1.5,
       "exp_ppg": 10.9,
       "ppg_lo": 6,
       "ppg_hi": 19
@@ -23199,7 +25097,20 @@
       "exp_games": 2.7,
       "exp_ppg": 8.2,
       "ppg_lo": 3,
-      "ppg_hi": 21
+      "ppg_hi": 21,
+      "lock": {
+        "proj": 22,
+        "lo": 0,
+        "hi": 43,
+        "exp_games": 2.7,
+        "exp_ppg": 8.2,
+        "ppg_lo": 3,
+        "ppg_hi": 21,
+        "sc_proj": 26,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "298",
@@ -23274,7 +25185,20 @@
       "exp_games": 2.9,
       "exp_ppg": 18.5,
       "ppg_lo": 12,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 55,
+        "lo": 24,
+        "hi": 80,
+        "exp_games": 2.9,
+        "exp_ppg": 18.5,
+        "ppg_lo": 12,
+        "ppg_hi": 28,
+        "sc_proj": 61,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "299",
@@ -23349,7 +25273,20 @@
       "exp_games": 1.6,
       "exp_ppg": 6.7,
       "ppg_lo": 2,
-      "ppg_hi": 21
+      "ppg_hi": 21,
+      "lock": {
+        "proj": 11,
+        "lo": 0,
+        "hi": 21,
+        "exp_games": 1.6,
+        "exp_ppg": 6.7,
+        "ppg_lo": 2,
+        "ppg_hi": 21,
+        "sc_proj": 20,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "300",
@@ -23424,7 +25361,20 @@
       "exp_games": 2.8,
       "exp_ppg": 3.2,
       "ppg_lo": 1,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 18,
+        "exp_games": 2.8,
+        "exp_ppg": 3.2,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 7,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "301",
@@ -23499,7 +25449,20 @@
       "exp_games": 2.7,
       "exp_ppg": 22.2,
       "ppg_lo": 15,
-      "ppg_hi": 33
+      "ppg_hi": 33,
+      "lock": {
+        "proj": 60,
+        "lo": 26,
+        "hi": 87,
+        "exp_games": 2.7,
+        "exp_ppg": 22.2,
+        "ppg_lo": 15,
+        "ppg_hi": 33,
+        "sc_proj": 68,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "302",
@@ -23574,7 +25537,20 @@
       "exp_games": 1.7,
       "exp_ppg": 10.8,
       "ppg_lo": 5,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 18,
+        "lo": 0,
+        "hi": 35,
+        "exp_games": 1.7,
+        "exp_ppg": 10.8,
+        "ppg_lo": 5,
+        "ppg_hi": 24,
+        "sc_proj": 33,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "303",
@@ -23597,11 +25573,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.33,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Jaquez (ankle) has been downgraded to questionable for Monday's game against the Spurs.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T19:32Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Jaquez (ankle) won't play Monday against San Antonio.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-01T00:11Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432848.png",
       "status": "watchlist",
       "trend": [
@@ -23643,13 +25619,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 29,
+      "proj_v2": 30,
       "proj_lo": 0,
-      "proj_hi": 56,
-      "exp_games": 1.8,
+      "proj_hi": 58,
+      "exp_games": 1.9,
       "exp_ppg": 16.1,
       "ppg_lo": 10,
-      "ppg_hi": 26
+      "ppg_hi": 26,
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 56,
+        "exp_games": 1.8,
+        "exp_ppg": 16.1,
+        "ppg_lo": 10,
+        "ppg_hi": 26,
+        "sc_proj": 49,
+        "injury": "Day-To-Day",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "304",
@@ -23724,7 +25713,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "305",
@@ -23799,7 +25801,20 @@
       "exp_games": 2.7,
       "exp_ppg": 12.2,
       "ppg_lo": 7,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 33,
+        "lo": 0,
+        "hi": 63,
+        "exp_games": 2.7,
+        "exp_ppg": 12.2,
+        "ppg_lo": 7,
+        "ppg_hi": 20,
+        "sc_proj": 35,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "306",
@@ -23874,7 +25889,20 @@
       "exp_games": 1.0,
       "exp_ppg": 4.6,
       "ppg_lo": 2,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.0,
+        "exp_ppg": 4.6,
+        "ppg_lo": 2,
+        "ppg_hi": 11,
+        "sc_proj": 12,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "307",
@@ -23949,7 +25977,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "308",
@@ -24024,7 +26065,20 @@
       "exp_games": 0.6,
       "exp_ppg": 2.0,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.6,
+        "exp_ppg": 2.0,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 3,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "309",
@@ -24099,7 +26153,20 @@
       "exp_games": 0.7,
       "exp_ppg": 3.9,
       "ppg_lo": 2,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 0.7,
+        "exp_ppg": 3.9,
+        "ppg_lo": 2,
+        "ppg_hi": 8,
+        "sc_proj": 8,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "310",
@@ -24174,7 +26241,20 @@
       "exp_games": 0.0,
       "exp_ppg": 22.9,
       "ppg_lo": 14,
-      "ppg_hi": 36
+      "ppg_hi": 36,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 22.9,
+        "ppg_lo": 14,
+        "ppg_hi": 36,
+        "sc_proj": 0,
+        "injury": "Day-To-Day",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "311",
@@ -24249,7 +26329,20 @@
       "exp_games": 2.7,
       "exp_ppg": 14.5,
       "ppg_lo": 9,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 39,
+        "lo": 0,
+        "hi": 75,
+        "exp_games": 2.7,
+        "exp_ppg": 14.5,
+        "ppg_lo": 9,
+        "ppg_hi": 24,
+        "sc_proj": 44,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "312",
@@ -24324,7 +26417,20 @@
       "exp_games": 0.2,
       "exp_ppg": 10.9,
       "ppg_lo": 5,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.2,
+        "exp_ppg": 10.9,
+        "ppg_lo": 5,
+        "ppg_hi": 25,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "313",
@@ -24399,7 +26505,20 @@
       "exp_games": 1.8,
       "exp_ppg": 2.7,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.8,
+        "exp_ppg": 2.7,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 7,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "314",
@@ -24474,7 +26593,20 @@
       "exp_games": 1.5,
       "exp_ppg": 3.3,
       "ppg_lo": 2,
-      "ppg_hi": 7
+      "ppg_hi": 7,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 1.5,
+        "exp_ppg": 3.3,
+        "ppg_lo": 2,
+        "ppg_hi": 7,
+        "sc_proj": 9,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "315",
@@ -24549,7 +26681,20 @@
       "exp_games": 0.0,
       "exp_ppg": 16.9,
       "ppg_lo": 12,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 16.9,
+        "ppg_lo": 12,
+        "ppg_hi": 24,
+        "sc_proj": 52,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "316",
@@ -24624,7 +26769,20 @@
       "exp_games": 2.9,
       "exp_ppg": 20.8,
       "ppg_lo": 11,
-      "ppg_hi": 40
+      "ppg_hi": 40,
+      "lock": {
+        "proj": 61,
+        "lo": 27,
+        "hi": 90,
+        "exp_games": 2.9,
+        "exp_ppg": 20.8,
+        "ppg_lo": 11,
+        "ppg_hi": 40,
+        "sc_proj": 69,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "317",
@@ -24647,11 +26805,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 6.68,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Ball (ankle) is out for Sunday's game against the Kings.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:23Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Ball (ankle) is out for Tuesday's game against Portland.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:49Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -24692,11 +26850,11 @@
           13380000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 40,
+      "injury_note": null,
+      "proj_v2": 29,
       "proj_lo": 0,
-      "proj_hi": 76,
-      "exp_games": 2.4,
+      "proj_hi": 56,
+      "exp_games": 1.8,
       "exp_ppg": 16.2,
       "ppg_lo": 11,
       "ppg_hi": 24
@@ -25922,11 +28080,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.69,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "The Timberwolves transferred Zikarsky (ankle) from the G League's Iowa Wolves on Monday.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-11-30T16:15Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5157587.png",
       "status": "watchlist",
       "trend": [
@@ -25968,10 +28126,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 0,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 3,
+      "exp_games": 0.3,
       "exp_ppg": 4.7,
       "ppg_lo": 2,
       "ppg_hi": 11
@@ -28022,11 +30180,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.13,
-      "injury": "Day-To-Day \u00b7 Concussion",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Drummond (concussion) has been ruled out for Sunday's game against the Hawks.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:19Z",
+      "injury": "Out \u00b7 Concussion",
+      "injury_status": "Out",
+      "injury_detail": "Drummond (concussion) has been ruled out for Tuesday's game against Chicago.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T21:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "trend": [
@@ -28067,11 +30225,11 @@
           8220000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 25,
+      "injury_note": null,
+      "proj_v2": 18,
       "proj_lo": 0,
-      "proj_hi": 48,
-      "exp_games": 2.4,
+      "proj_hi": 35,
+      "exp_games": 1.8,
       "exp_ppg": 10.3,
       "ppg_lo": 6,
       "ppg_hi": 18
@@ -28099,9 +30257,9 @@
       "owned": 0.55,
       "injury": "Day-To-Day \u00b7 Calf",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Hart (calf) won't play in Sunday's game against the Hawks.",
+      "injury_detail": "Hart (calf) is questionable for Tuesday's game against the Bulls.",
       "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:19Z",
+      "injury_updated": "2026-11-30T21:49Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png",
       "status": "watchlist",
       "trend": [
@@ -28142,11 +30300,11 @@
           11480000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 30,
+      "injury_note": null,
+      "proj_v2": 20,
       "proj_lo": 0,
-      "proj_hi": 58,
-      "exp_games": 2.2,
+      "proj_hi": 38,
+      "exp_games": 1.4,
       "exp_ppg": 13.9,
       "ppg_lo": 7,
       "ppg_hi": 27
@@ -28674,7 +30832,20 @@
       "exp_games": 1.9,
       "exp_ppg": 3.4,
       "ppg_lo": 1,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 12,
+        "exp_games": 1.9,
+        "exp_ppg": 3.4,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 9,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "371",
@@ -28749,7 +30920,20 @@
       "exp_games": 2.1,
       "exp_ppg": 11.2,
       "ppg_lo": 4,
-      "ppg_hi": 29
+      "ppg_hi": 29,
+      "lock": {
+        "proj": 24,
+        "lo": 0,
+        "hi": 46,
+        "exp_games": 2.1,
+        "exp_ppg": 11.2,
+        "ppg_lo": 4,
+        "ppg_hi": 29,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "372",
@@ -28824,7 +31008,20 @@
       "exp_games": 1.7,
       "exp_ppg": 3.1,
       "ppg_lo": 1,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 1.7,
+        "exp_ppg": 3.1,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 8,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "373",
@@ -28899,7 +31096,20 @@
       "exp_games": 2.8,
       "exp_ppg": 28.5,
       "ppg_lo": 22,
-      "ppg_hi": 36
+      "ppg_hi": 36,
+      "lock": {
+        "proj": 80,
+        "lo": 38,
+        "hi": 100,
+        "exp_games": 2.8,
+        "exp_ppg": 28.5,
+        "ppg_lo": 22,
+        "ppg_hi": 36,
+        "sc_proj": 86,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "374",
@@ -28974,7 +31184,20 @@
       "exp_games": 2.9,
       "exp_ppg": 23.6,
       "ppg_lo": 16,
-      "ppg_hi": 34
+      "ppg_hi": 34,
+      "lock": {
+        "proj": 69,
+        "lo": 30,
+        "hi": 102,
+        "exp_games": 2.9,
+        "exp_ppg": 23.6,
+        "ppg_lo": 16,
+        "ppg_hi": 34,
+        "sc_proj": 75,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "375",
@@ -29049,7 +31272,20 @@
       "exp_games": 0.0,
       "exp_ppg": 23.0,
       "ppg_lo": 15,
-      "ppg_hi": 37
+      "ppg_hi": 37,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 23.0,
+        "ppg_lo": 15,
+        "ppg_hi": 37,
+        "sc_proj": 69,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "376",
@@ -29124,7 +31360,20 @@
       "exp_games": 1.6,
       "exp_ppg": 21.4,
       "ppg_lo": 12,
-      "ppg_hi": 39
+      "ppg_hi": 39,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 66,
+        "exp_games": 1.6,
+        "exp_ppg": 21.4,
+        "ppg_lo": 12,
+        "ppg_hi": 39,
+        "sc_proj": 71,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "377",
@@ -29199,7 +31448,20 @@
       "exp_games": 2.9,
       "exp_ppg": 11.7,
       "ppg_lo": 6,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 66,
+        "exp_games": 2.9,
+        "exp_ppg": 11.7,
+        "ppg_lo": 6,
+        "ppg_hi": 23,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "378",
@@ -29274,7 +31536,20 @@
       "exp_games": 2.7,
       "exp_ppg": 15.2,
       "ppg_lo": 11,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 41,
+        "lo": 18,
+        "hi": 59,
+        "exp_games": 2.7,
+        "exp_ppg": 15.2,
+        "ppg_lo": 11,
+        "ppg_hi": 22,
+        "sc_proj": 42,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "379",
@@ -29349,7 +31624,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "380",
@@ -29424,7 +31712,20 @@
       "exp_games": 0.0,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "381",
@@ -29499,7 +31800,20 @@
       "exp_games": 2.9,
       "exp_ppg": 11.4,
       "ppg_lo": 3,
-      "ppg_hi": 39
+      "ppg_hi": 39,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 65,
+        "exp_games": 2.9,
+        "exp_ppg": 11.4,
+        "ppg_lo": 3,
+        "ppg_hi": 39,
+        "sc_proj": 37,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "382",
@@ -29574,7 +31888,20 @@
       "exp_games": 0.2,
       "exp_ppg": 2.4,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.2,
+        "exp_ppg": 2.4,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 4,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "383",
@@ -29649,7 +31976,20 @@
       "exp_games": 0.0,
       "exp_ppg": 10.2,
       "ppg_lo": 4,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 10.2,
+        "ppg_lo": 4,
+        "ppg_hi": 23,
+        "sc_proj": 29,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "384",
@@ -29724,7 +32064,20 @@
       "exp_games": 0.0,
       "exp_ppg": 15.7,
       "ppg_lo": 10,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 15.7,
+        "ppg_lo": 10,
+        "ppg_hi": 25,
+        "sc_proj": 45,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "385",
@@ -29799,7 +32152,20 @@
       "exp_games": 1.0,
       "exp_ppg": 4.0,
       "ppg_lo": 2,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.0,
+        "exp_ppg": 4.0,
+        "ppg_lo": 2,
+        "ppg_hi": 9,
+        "sc_proj": 9,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "386",
@@ -29874,7 +32240,20 @@
       "exp_games": 2.9,
       "exp_ppg": 15.4,
       "ppg_lo": 9,
-      "ppg_hi": 27
+      "ppg_hi": 27,
+      "lock": {
+        "proj": 45,
+        "lo": 20,
+        "hi": 67,
+        "exp_games": 2.9,
+        "exp_ppg": 15.4,
+        "ppg_lo": 9,
+        "ppg_hi": 27,
+        "sc_proj": 51,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "387",
@@ -31174,9 +33553,9 @@
       "owned": 0.18,
       "injury": "Day-To-Day \u00b7 Back",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Barlow is out for Saturday's game against the Rockets due to lower-back injury management.",
+      "injury_detail": "Barlow (back) is listed as probable for Tuesday's game against Memphis.",
       "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-29T04:47Z",
+      "injury_updated": "2026-11-30T22:15Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
       "status": "watchlist",
       "trend": [
@@ -31217,11 +33596,11 @@
           8770000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 6,
+      "injury_note": "probable",
+      "proj_v2": 8,
       "proj_lo": 0,
-      "proj_hi": 11,
-      "exp_games": 0.5,
+      "proj_hi": 15,
+      "exp_games": 0.6,
       "exp_ppg": 12.2,
       "ppg_lo": 6,
       "ppg_hi": 23
@@ -31322,11 +33701,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 3.79,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Brown (hamstring) didn't participate in Monday's practice, Ky Carlin of USA Today reports.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T17:37Z",
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Brown (hamstring) won't play Tuesday against Memphis.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -31368,10 +33747,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 21,
+      "proj_v2": 25,
       "proj_lo": 0,
-      "proj_hi": 40,
-      "exp_games": 1.3,
+      "proj_hi": 48,
+      "exp_games": 1.5,
       "exp_ppg": 16.1,
       "ppg_lo": 10,
       "ppg_hi": 25
@@ -31622,11 +34001,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 1.37,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Embiid (foot) participated in Monday's practice, and head coach Nick Nurse said he thinks the big man will play in Tuesday's game against Memphis, Noah Levick of NBC Sports Philadelphia reports.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T17:54Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
       "status": "watchlist",
       "trend": [
@@ -31667,7 +34046,7 @@
           17370000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 43,
       "proj_lo": 19,
       "proj_hi": 63,
@@ -31847,11 +34226,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 2.47,
-      "injury": "Day-To-Day \u00b7 Back",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "James (back) participated in Monday's practice, and head coach Nick Nurse said he thinks the veteran forward will play in Tuesday's game against the Grizzlies, Noah Levick of NBC Sports Philadelphia reports.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T17:50Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
       "status": "watchlist",
       "trend": [
@@ -31892,7 +34271,7 @@
           16850000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 51,
       "proj_lo": 22,
       "proj_hi": 75,
@@ -32522,11 +34901,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.47,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Wade (hamstring) didn't participate in Monday's practice, Ky Carlin of USA Today reports.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T17:41Z",
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Wade (hamstring) won't play in Tuesday's game against the Grizzlies.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-11-30T22:29Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -32568,10 +34947,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 11,
+      "proj_v2": 13,
       "proj_lo": 0,
-      "proj_hi": 21,
-      "exp_games": 1.2,
+      "proj_hi": 26,
+      "exp_games": 1.4,
       "exp_ppg": 9.3,
       "ppg_lo": 4,
       "ppg_hi": 22
@@ -34022,11 +36401,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 6.6,
-      "injury": "Day-To-Day \u00b7 Leg",
+      "injury": "Day-To-Day \u00b7 Quadriceps",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Avdija will not return to Sunday's game against the Pelicans due to a right quad contusion.",
+      "injury_detail": "Avdija (quad) is questionable for Tuesday's game against the Timberwolves.",
       "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T00:56Z",
+      "injury_updated": "2026-12-01T00:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
       "status": "watchlist",
       "trend": [
@@ -34067,11 +36446,11 @@
           17690000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 68,
-      "proj_lo": 30,
-      "proj_hi": 99,
-      "exp_games": 2.4,
+      "injury_note": null,
+      "proj_v2": 47,
+      "proj_lo": 20,
+      "proj_hi": 69,
+      "exp_games": 1.7,
       "exp_ppg": 28.0,
       "ppg_lo": 22,
       "ppg_hi": 36
@@ -34697,11 +37076,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.69,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Lillard (calf) is out for Sunday's game against the Pelicans.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:21Z",
+      "injury": "Out \u00b7 Calf",
+      "injury_status": "Out",
+      "injury_detail": "Lillard (calf) won't play in Tuesday's game against the Timberwolves.",
+      "injury_return": "2026-12-03",
+      "injury_updated": "2026-12-01T00:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "trend": [
@@ -34742,11 +37121,11 @@
           13180000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 45,
-      "proj_lo": 20,
-      "proj_hi": 66,
-      "exp_games": 2.4,
+      "injury_note": null,
+      "proj_v2": 33,
+      "proj_lo": 0,
+      "proj_hi": 64,
+      "exp_games": 1.8,
       "exp_ppg": 18.5,
       "ppg_lo": 13,
       "ppg_hi": 27
@@ -35149,9 +37528,9 @@
       "owned": 0.06,
       "injury": "Day-To-Day \u00b7 Illness",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Williams (illness) is out for Sunday's game against the Pelicans.",
+      "injury_detail": "Williams (illness) is questionable for Tuesday's game against the Timberwolves.",
       "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:21Z",
+      "injury_updated": "2026-12-01T00:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066211.png",
       "status": "watchlist",
       "trend": [
@@ -35192,11 +37571,11 @@
           10610000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 30,
+      "injury_note": null,
+      "proj_v2": 19,
       "proj_lo": 0,
-      "proj_hi": 57,
-      "exp_games": 2.2,
+      "proj_hi": 37,
+      "exp_games": 1.4,
       "exp_ppg": 13.8,
       "ppg_lo": 8,
       "ppg_hi": 23
@@ -35299,9 +37678,9 @@
       "owned": 0.15,
       "injury": "Out \u00b7 Heel",
       "injury_status": "Out",
-      "injury_detail": "Youngblood (heel) has been ruled out for Sunday's game against New Orleans.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-11-29T19:20Z",
+      "injury_detail": "Youngblood (heel) is listed as questionable for Tuesday's game against the Timberwolves.",
+      "injury_return": "2026-12-01",
+      "injury_updated": "2026-12-01T00:28Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4706557.png",
       "status": "watchlist",
       "trend": [
@@ -35342,11 +37721,11 @@
           3920000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 1,
+      "injury_note": null,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 3,
-      "exp_games": 0.3,
+      "proj_hi": 6,
+      "exp_games": 0.7,
       "exp_ppg": 4.2,
       "ppg_lo": 2,
       "ppg_hi": 8
@@ -35649,7 +38028,20 @@
       "exp_games": 2.7,
       "exp_ppg": 5.4,
       "ppg_lo": 2,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 14,
+        "lo": 0,
+        "hi": 28,
+        "exp_games": 2.7,
+        "exp_ppg": 5.4,
+        "ppg_lo": 2,
+        "ppg_hi": 14,
+        "sc_proj": 17,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "464",
@@ -36624,7 +39016,20 @@
       "exp_games": 2.7,
       "exp_ppg": 5.2,
       "ppg_lo": 2,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 14,
+        "lo": 0,
+        "hi": 27,
+        "exp_games": 2.7,
+        "exp_ppg": 5.2,
+        "ppg_lo": 2,
+        "ppg_hi": 15,
+        "sc_proj": 16,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "477",
@@ -36699,7 +39104,20 @@
       "exp_games": 0.5,
       "exp_ppg": 4.1,
       "ppg_lo": 2,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.5,
+        "exp_ppg": 4.1,
+        "ppg_lo": 2,
+        "ppg_hi": 9,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "478",
@@ -36774,7 +39192,20 @@
       "exp_games": 2.8,
       "exp_ppg": 6.8,
       "ppg_lo": 2,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 19,
+        "lo": 0,
+        "hi": 37,
+        "exp_games": 2.8,
+        "exp_ppg": 6.8,
+        "ppg_lo": 2,
+        "ppg_hi": 22,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "479",
@@ -36849,7 +39280,20 @@
       "exp_games": 2.9,
       "exp_ppg": 26.5,
       "ppg_lo": 20,
-      "ppg_hi": 35
+      "ppg_hi": 35,
+      "lock": {
+        "proj": 78,
+        "lo": 34,
+        "hi": 114,
+        "exp_games": 2.9,
+        "exp_ppg": 26.5,
+        "ppg_lo": 20,
+        "ppg_hi": 35,
+        "sc_proj": 87,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "480",
@@ -36924,7 +39368,20 @@
       "exp_games": 2.9,
       "exp_ppg": 16.3,
       "ppg_lo": 12,
-      "ppg_hi": 23
+      "ppg_hi": 23,
+      "lock": {
+        "proj": 48,
+        "lo": 21,
+        "hi": 70,
+        "exp_games": 2.9,
+        "exp_ppg": 16.3,
+        "ppg_lo": 12,
+        "ppg_hi": 23,
+        "sc_proj": 52,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "481",
@@ -36999,7 +39456,20 @@
       "exp_games": 2.6,
       "exp_ppg": 12.2,
       "ppg_lo": 6,
-      "ppg_hi": 27
+      "ppg_hi": 27,
+      "lock": {
+        "proj": 31,
+        "lo": 0,
+        "hi": 60,
+        "exp_games": 2.6,
+        "exp_ppg": 12.2,
+        "ppg_lo": 6,
+        "ppg_hi": 27,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "482",
@@ -37074,7 +39544,20 @@
       "exp_games": 0.7,
       "exp_ppg": 2.7,
       "ppg_lo": 1,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.7,
+        "exp_ppg": 2.7,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 6,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "483",
@@ -37149,7 +39632,20 @@
       "exp_games": 1.6,
       "exp_ppg": 18.3,
       "ppg_lo": 14,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 57,
+        "exp_games": 1.6,
+        "exp_ppg": 18.3,
+        "ppg_lo": 14,
+        "ppg_hi": 25,
+        "sc_proj": 52,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "484",
@@ -37224,7 +39720,20 @@
       "exp_games": 0.1,
       "exp_ppg": 15.4,
       "ppg_lo": 10,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.1,
+        "exp_ppg": 15.4,
+        "ppg_lo": 10,
+        "ppg_hi": 24,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "485",
@@ -37247,11 +39756,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.65,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Johnson (knee) is questionable for Monday's game against Milwaukee due to left knee soreness.",
-      "injury_return": "2026-11-30",
-      "injury_updated": "2026-11-30T19:41Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395723.png",
       "status": "watchlist",
       "trend": [
@@ -37293,13 +39802,26 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 28,
-      "proj_lo": 0,
-      "proj_hi": 54,
-      "exp_games": 1.9,
+      "proj_v2": 42,
+      "proj_lo": 18,
+      "proj_hi": 62,
+      "exp_games": 2.9,
       "exp_ppg": 14.4,
       "ppg_lo": 8,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 28,
+        "lo": 0,
+        "hi": 54,
+        "exp_games": 1.9,
+        "exp_ppg": 14.4,
+        "ppg_lo": 8,
+        "ppg_hi": 24,
+        "sc_proj": 46,
+        "injury": "Day-To-Day",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "486",
@@ -37374,7 +39896,20 @@
       "exp_games": 1.0,
       "exp_ppg": 1.1,
       "ppg_lo": 1,
-      "ppg_hi": 2
+      "ppg_hi": 2,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 1.0,
+        "exp_ppg": 1.1,
+        "ppg_lo": 1,
+        "ppg_hi": 2,
+        "sc_proj": 1,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "487",
@@ -37449,7 +39984,20 @@
       "exp_games": 2.9,
       "exp_ppg": 11.2,
       "ppg_lo": 6,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 33,
+        "lo": 0,
+        "hi": 64,
+        "exp_games": 2.9,
+        "exp_ppg": 11.2,
+        "ppg_lo": 6,
+        "ppg_hi": 20,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "488",
@@ -37524,7 +40072,20 @@
       "exp_games": 2.0,
       "exp_ppg": 7.4,
       "ppg_lo": 4,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 29,
+        "exp_games": 2.0,
+        "exp_ppg": 7.4,
+        "ppg_lo": 4,
+        "ppg_hi": 15,
+        "sc_proj": 24,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "489",
@@ -37599,7 +40160,20 @@
       "exp_games": 0.1,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.1,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "490",
@@ -37674,7 +40248,20 @@
       "exp_games": 1.8,
       "exp_ppg": 4.1,
       "ppg_lo": 2,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 1.8,
+        "exp_ppg": 4.1,
+        "ppg_lo": 2,
+        "ppg_hi": 9,
+        "sc_proj": 11,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "491",
@@ -37749,7 +40336,20 @@
       "exp_games": 2.7,
       "exp_ppg": 14.0,
       "ppg_lo": 8,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 38,
+        "lo": 0,
+        "hi": 73,
+        "exp_games": 2.7,
+        "exp_ppg": 14.0,
+        "ppg_lo": 8,
+        "ppg_hi": 25,
+        "sc_proj": 41,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "492",
@@ -37824,7 +40424,20 @@
       "exp_games": 1.9,
       "exp_ppg": 48.9,
       "ppg_lo": 36,
-      "ppg_hi": 66
+      "ppg_hi": 66,
+      "lock": {
+        "proj": 92,
+        "lo": 44,
+        "hi": 114,
+        "exp_games": 1.9,
+        "exp_ppg": 48.9,
+        "ppg_lo": 36,
+        "ppg_hi": 66,
+        "sc_proj": 155,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "493",
@@ -40247,11 +42860,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 4.71,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Mykhailiuk (calf) won't play in Sunday's game against Phoenix.",
-      "injury_return": "2026-12-01",
-      "injury_updated": "2026-11-30T13:15Z",
+      "injury": "Out \u00b7 Calf",
+      "injury_status": "Out",
+      "injury_detail": "Mykhailiuk (calf) has been ruled out for Tuesday's game against Golden State.",
+      "injury_return": "2026-12-03",
+      "injury_updated": "2026-12-01T01:11Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
       "status": "watchlist",
       "trend": [
@@ -40292,11 +42905,11 @@
           6280000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 29,
+      "injury_note": null,
+      "proj_v2": 21,
       "proj_lo": 0,
-      "proj_hi": 57,
-      "exp_games": 2.6,
+      "proj_hi": 41,
+      "exp_games": 1.9,
       "exp_ppg": 11.4,
       "ppg_lo": 5,
       "ppg_hi": 27
@@ -40674,7 +43287,20 @@
       "exp_games": 2.9,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 18,
+        "lo": 0,
+        "hi": 34,
+        "exp_games": 2.9,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 12,
+        "sc_proj": 15,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "531",
@@ -40749,7 +43375,20 @@
       "exp_games": 2.8,
       "exp_ppg": 3.1,
       "ppg_lo": 1,
-      "ppg_hi": 9
+      "ppg_hi": 9,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 2.8,
+        "exp_ppg": 3.1,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 6,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "532",
@@ -40824,7 +43463,20 @@
       "exp_games": 0.0,
       "exp_ppg": 11.9,
       "ppg_lo": 5,
-      "ppg_hi": 30
+      "ppg_hi": 30,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 11.9,
+        "ppg_lo": 5,
+        "ppg_hi": 30,
+        "sc_proj": 32,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "533",
@@ -40899,7 +43551,20 @@
       "exp_games": 2.8,
       "exp_ppg": 12.0,
       "ppg_lo": 7,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 34,
+        "lo": 0,
+        "hi": 65,
+        "exp_games": 2.8,
+        "exp_ppg": 12.0,
+        "ppg_lo": 7,
+        "ppg_hi": 20,
+        "sc_proj": 36,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "534",
@@ -40974,7 +43639,20 @@
       "exp_games": 2.5,
       "exp_ppg": 32.4,
       "ppg_lo": 24,
-      "ppg_hi": 44
+      "ppg_hi": 44,
+      "lock": {
+        "proj": 82,
+        "lo": 39,
+        "hi": 102,
+        "exp_games": 2.5,
+        "exp_ppg": 32.4,
+        "ppg_lo": 24,
+        "ppg_hi": 44,
+        "sc_proj": 100,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "535",
@@ -41049,7 +43727,20 @@
       "exp_games": 2.4,
       "exp_ppg": 19.7,
       "ppg_lo": 13,
-      "ppg_hi": 29
+      "ppg_hi": 29,
+      "lock": {
+        "proj": 47,
+        "lo": 21,
+        "hi": 69,
+        "exp_games": 2.4,
+        "exp_ppg": 19.7,
+        "ppg_lo": 13,
+        "ppg_hi": 29,
+        "sc_proj": 63,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "536",
@@ -41124,7 +43815,20 @@
       "exp_games": 2.9,
       "exp_ppg": 20.4,
       "ppg_lo": 14,
-      "ppg_hi": 29
+      "ppg_hi": 29,
+      "lock": {
+        "proj": 60,
+        "lo": 26,
+        "hi": 88,
+        "exp_games": 2.9,
+        "exp_ppg": 20.4,
+        "ppg_lo": 14,
+        "ppg_hi": 29,
+        "sc_proj": 62,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "537",
@@ -41199,7 +43903,20 @@
       "exp_games": 2.7,
       "exp_ppg": 6.1,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 16,
+        "lo": 0,
+        "hi": 32,
+        "exp_games": 2.7,
+        "exp_ppg": 6.1,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 18,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "538",
@@ -41274,7 +43991,20 @@
       "exp_games": 1.6,
       "exp_ppg": 1.9,
       "ppg_lo": 1,
-      "ppg_hi": 5
+      "ppg_hi": 5,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 6,
+        "exp_games": 1.6,
+        "exp_ppg": 1.9,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "539",
@@ -41349,7 +44079,20 @@
       "exp_games": 1.9,
       "exp_ppg": 5.2,
       "ppg_lo": 1,
-      "ppg_hi": 19
+      "ppg_hi": 19,
+      "lock": {
+        "proj": 10,
+        "lo": 0,
+        "hi": 19,
+        "exp_games": 1.9,
+        "exp_ppg": 5.2,
+        "ppg_lo": 1,
+        "ppg_hi": 19,
+        "sc_proj": 15,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "540",
@@ -41424,7 +44167,20 @@
       "exp_games": 0.6,
       "exp_ppg": 1.4,
       "ppg_lo": 1,
-      "ppg_hi": 3
+      "ppg_hi": 3,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.6,
+        "exp_ppg": 1.4,
+        "ppg_lo": 1,
+        "ppg_hi": 3,
+        "sc_proj": 1,
+        "injury": "Suspension",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "541",
@@ -41499,7 +44255,20 @@
       "exp_games": 2.5,
       "exp_ppg": 3.6,
       "ppg_lo": 1,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 18,
+        "exp_games": 2.5,
+        "exp_ppg": 3.6,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 11,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "542",
@@ -41574,7 +44343,20 @@
       "exp_games": 2.8,
       "exp_ppg": 17.8,
       "ppg_lo": 11,
-      "ppg_hi": 30
+      "ppg_hi": 30,
+      "lock": {
+        "proj": 50,
+        "lo": 22,
+        "hi": 73,
+        "exp_games": 2.8,
+        "exp_ppg": 17.8,
+        "ppg_lo": 11,
+        "ppg_hi": 30,
+        "sc_proj": 54,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "543",
@@ -41649,7 +44431,20 @@
       "exp_games": 0.1,
       "exp_ppg": 9.5,
       "ppg_lo": 4,
-      "ppg_hi": 22
+      "ppg_hi": 22,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.1,
+        "exp_ppg": 9.5,
+        "ppg_lo": 4,
+        "ppg_hi": 22,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "544",
@@ -41724,7 +44519,20 @@
       "exp_games": 0.0,
       "exp_ppg": 10.5,
       "ppg_lo": 5,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 10.5,
+        "ppg_lo": 5,
+        "ppg_hi": 24,
+        "sc_proj": 0,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "545",
@@ -41799,7 +44607,20 @@
       "exp_games": 2.9,
       "exp_ppg": 20.6,
       "ppg_lo": 15,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 61,
+        "lo": 26,
+        "hi": 89,
+        "exp_games": 2.9,
+        "exp_ppg": 20.6,
+        "ppg_lo": 15,
+        "ppg_hi": 28,
+        "sc_proj": 63,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "546",
@@ -41874,7 +44695,20 @@
       "exp_games": 0.2,
       "exp_ppg": 8.7,
       "ppg_lo": 4,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.2,
+        "exp_ppg": 8.7,
+        "ppg_lo": 4,
+        "ppg_hi": 20,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "547",
@@ -41949,7 +44783,20 @@
       "exp_games": 0.5,
       "exp_ppg": 3.1,
       "ppg_lo": 2,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.5,
+        "exp_ppg": 3.1,
+        "ppg_lo": 2,
+        "ppg_hi": 6,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "548",
@@ -42024,7 +44871,20 @@
       "exp_games": 0.3,
       "exp_ppg": 17.5,
       "ppg_lo": 11,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 12,
+        "exp_games": 0.3,
+        "exp_ppg": 17.5,
+        "ppg_lo": 11,
+        "ppg_hi": 28,
+        "sc_proj": 43,
+        "injury": "Out",
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "549",
@@ -42549,7 +45409,20 @@
       "exp_games": 0.4,
       "exp_ppg": 4.7,
       "ppg_lo": 2,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.4,
+        "exp_ppg": 4.7,
+        "ppg_lo": 2,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "556",
@@ -43224,7 +46097,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "565",
@@ -43299,7 +46185,20 @@
       "exp_games": 0.5,
       "exp_ppg": 7.1,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 0.5,
+        "exp_ppg": 7.1,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "566",
@@ -43449,7 +46348,20 @@
       "exp_games": 0.4,
       "exp_ppg": 3.1,
       "ppg_lo": 2,
-      "ppg_hi": 6
+      "ppg_hi": 6,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.4,
+        "exp_ppg": 3.1,
+        "ppg_lo": 2,
+        "ppg_hi": 6,
+        "sc_proj": 5,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "568",
@@ -43524,7 +46436,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "569",
@@ -43599,7 +46524,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "570",
@@ -43749,7 +46687,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "572",
@@ -43899,7 +46850,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "574",
@@ -43974,7 +46938,20 @@
       "exp_games": 1.2,
       "exp_ppg": 2.0,
       "ppg_lo": 1,
-      "ppg_hi": 4
+      "ppg_hi": 4,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 1.2,
+        "exp_ppg": 2.0,
+        "ppg_lo": 1,
+        "ppg_hi": 4,
+        "sc_proj": 4,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "575",
@@ -44049,7 +47026,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "576",
@@ -44124,7 +47114,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "577",
@@ -44199,7 +47202,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "578",
@@ -44274,7 +47290,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "579",
@@ -44349,7 +47378,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "580",
@@ -44574,7 +47616,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "583",
@@ -44799,7 +47854,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "586",
@@ -45174,7 +48242,20 @@
       "exp_games": 0.1,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.1,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "591",
@@ -45249,7 +48330,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "592",
@@ -45399,7 +48493,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "594",
@@ -45774,7 +48881,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "599",
@@ -45924,7 +49044,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "601",
@@ -46074,7 +49207,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "603",
@@ -46374,7 +49520,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.0,
       "ppg_lo": 3,
-      "ppg_hi": 14
+      "ppg_hi": 14,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 6.0,
+        "ppg_lo": 3,
+        "ppg_hi": 14,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "607",
@@ -46524,7 +49683,20 @@
       "exp_games": 0.2,
       "exp_ppg": 7.8,
       "ppg_lo": 3,
-      "ppg_hi": 18
+      "ppg_hi": 18,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 7.8,
+        "ppg_lo": 3,
+        "ppg_hi": 18,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "609",
@@ -47124,7 +50296,20 @@
       "exp_games": 1.7,
       "exp_ppg": 1.5,
       "ppg_lo": 1,
-      "ppg_hi": 3
+      "ppg_hi": 3,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 5,
+        "exp_games": 1.7,
+        "exp_ppg": 1.5,
+        "ppg_lo": 1,
+        "ppg_hi": 3,
+        "sc_proj": 2,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "617",
@@ -47199,7 +50384,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.5,
       "ppg_lo": 2,
-      "ppg_hi": 13
+      "ppg_hi": 13,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.5,
+        "ppg_lo": 2,
+        "ppg_hi": 13,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "618",
@@ -47274,7 +50472,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "619",
@@ -47349,7 +50560,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "620",
@@ -47574,7 +50798,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "623",
@@ -47724,7 +50961,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "625",
@@ -47799,7 +51049,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "626",
@@ -48174,7 +51437,20 @@
       "exp_games": 0.2,
       "exp_ppg": 8.8,
       "ppg_lo": 4,
-      "ppg_hi": 20
+      "ppg_hi": 20,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.2,
+        "exp_ppg": 8.8,
+        "ppg_lo": 4,
+        "ppg_hi": 20,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:00:00+00:00"
+      }
     },
     {
       "id": "631",
@@ -48624,7 +51900,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T00:30:00+00:00"
+      }
     },
     {
       "id": "637",
@@ -48924,7 +52213,20 @@
       "exp_games": 0.2,
       "exp_ppg": 5.3,
       "ppg_lo": 2,
-      "ppg_hi": 12
+      "ppg_hi": 12,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 5.3,
+        "ppg_lo": 2,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": null,
+        "at": "2026-11-30T23:46:09.342921+00:00",
+        "tip": "2026-12-01T01:00:00+00:00"
+      }
     },
     {
       "id": "641",
