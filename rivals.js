@@ -290,6 +290,8 @@
     </section>`;
   }
 
+  // Spread of a projection (likely range when we have it). Removed by mistake with the old Rivals card (1 Dec): H2H went blank.
+  const sigmaOf = (p) => (S().projSigma ? S().projSigma(p) : Math.max(6, (p.proj || 0) * 0.22));
   function playerOutlook(p, t) {
     const f = t.byId[p.id] || p;
     const lp = t.live && t.live[p.id];

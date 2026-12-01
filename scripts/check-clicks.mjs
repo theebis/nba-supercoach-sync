@@ -194,6 +194,25 @@ async function suite(label, ctxOpts) {
     expect(await p.locator(".lc-hero").count() === 1, "My team didn't come back");
   });
 
+  // 1 Dec: a helper went missing and H2H went blank as soon as a league had an opponent (nothing caught it)
+  await run("My Squad: H2H with an imported opponent shows the board and the chance you win", page, async (p) => {
+    await p.evaluate(() => {
+      const st = window.SCHOOPS.getState();
+      const all = Object.values(st.computedById).filter((x) => !x.isInactive && x.games > 0).sort((a, b) => b.proj - a.proj);
+      const ids = all.slice(60, 75).map((x) => x.id);
+      localStorage.setItem("schoops_h2h_v1", JSON.stringify({ leagues: [{ id: "chk", name: "Check league", open: true, oppName: "Opp", opp: { ids, c: ids[0], v: ids[1], bench: ids.slice(10), round: st.round || 7 } }] }));
+      localStorage.setItem("schoops_court_view", "h2h");
+    });
+    await p.reload(); await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+    await nav(p, "court"); await p.waitForTimeout(400);
+    expect(await p.locator(".rv-switch").count() === 1, "My Squad is blank on the H2H tab (render error)");
+    expect(await p.locator(".hh-league").count() >= 1, "no league card");
+    const txt = await p.locator("#courtViewRoot").innerText();
+    expect(/%/.test(txt), "no chance-you-win figure on the matchup");
+    await p.evaluate(() => { localStorage.removeItem("schoops_h2h_v1"); localStorage.setItem("schoops_court_view", "team"); });
+    await p.reload(); await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+  });
+
   await run("My Squad: Send to phone shows a QR code, and the link loads the squad on another device", page, async (p) => {
     await nav(p, "court");
     await p.locator("#courtSendPhoneBtn").click();
