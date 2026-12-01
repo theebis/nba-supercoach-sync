@@ -150,7 +150,12 @@
     const teams = new Set(players.map((p) => String(p.team).toUpperCase()));
     const idx = buildIndex(players);
     // Not split at "|": SuperCoach rows read "J Smith SF | CHI v CLE", and the game after the bar is the best clue
-    const lines = String(text || "").replace(LABELS, " ").split(/\r?\n|,|;/).map((l) => l.trim()).filter(Boolean);
+    // A bench mark at the end of a line belongs to every piece of it: OCR puts stray commas into rows ("D Acuff Jr. 7m,
+    // SAC v NOP ⟦nsc⟧"), and the piece with the name lost the mark (1 Dec: 3 real screenshots, one bench player each)
+    const lines = String(text || "").replace(LABELS, " ").split(/\r?\n/).flatMap((raw) => {
+      const parts = raw.split(/,|;/);
+      return raw.includes(BENCH_MARK) ? parts.map((x) => (x.includes(BENCH_MARK) ? x : `${x} ${BENCH_MARK}`)) : parts;
+    }).map((l) => l.trim()).filter((l) => l && l !== BENCH_MARK);
     const found = new Map();
     const unmatched = [];
 
@@ -250,8 +255,9 @@
             alternatives: dominant ? [] : rivals.slice(0, 3).map((c) => c.e.p)
           });
         }
-        // a badge seen on a weaker reading of the same player still counts
-        else if (prev) { if (/(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " ")) && (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1) prev.captain = true; }
+        // a badge or the bench mark seen on a weaker reading of the same player still counts (1 Dec: three real
+        // screenshots each lost one bench player because the clearer reading of his name came first)
+        else if (prev) { if (bench) prev.bench = true; if (/(^|\s)(©|ⓒ|Ⓒ|\(c\))(?=\s|$)/i.test(line.replace(/©\s+(?=[A-Z][a-z])/, " ")) && (line.match(/\b[A-Z][.,]?\s[A-Z][a-z]|\b[A-Z][a-z]{2,} [A-Z][a-z]/g) || []).length <= 1) prev.captain = true; }
         matchedAny = true;
         lt = [...lt.slice(0, top.start), ...lt.slice(top.end)];
         cut = [...cut.slice(0, top.start), ...cut.slice(top.end)];
