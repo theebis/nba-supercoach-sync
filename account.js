@@ -1,0 +1,202 @@
+/* SCHOOPS: optional sign-in + sync across devices (owner, 25 Nov / 1 Dec 2026).
+ * Everything works without signing in. Signing in (an emailed link, no password; Supabase Auth) keeps your squad and
+ * settings, H2H matchups, tracked coaches, season history and Undo history on every device you sign in on.
+ * Storage: one row per user in Supabase table public.user_data { user_id, data jsonb, updated_at }, readable and
+ * writable only by that user (row level security). The key below is Supabase's PUBLISHABLE key: public by design,
+ * it only lets a browser ask to sign in and then read/write its own row. Phone notifications (later) use
+ * public.push_subscriptions the same way.
+ * Sync rule: newest wins, per device. On sign-in, if both this device and the account have data and they differ, you
+ * choose which to keep. After that, local changes are uploaded a few seconds after they happen, and a newer copy in
+ * the account is pulled in when the page opens (with a reload so every view picks it up).
+ */
+(function () {
+  "use strict";
+  const URL_ = "https://zbhvwaunbnwggqsfxxtk.supabase.co";
+  const KEY = "sb_publishable_oXmNp0gQYezY9Y74mHcHng_Ksr-g51B";
+  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  const SYNC_KEYS = ["schoops_terminal_v3", "schoops_h2h_v1", "schoops_rivals_v1", "schoops_season_v1", "schoops_squad_history_v1"];
+  const META = "schoops_sync_meta"; // { user, at: last synced ISO time, hash }
+  const SITE = "https://theebis.github.io/nba-supercoach-sync/";
+
+  let sb = null, user = null, status = "", busy = false, choice = null;
+  const S = () => window.SCHOOPS;
+  const esc = (t) => (S() ? S().escapeHtml(t) : String(t));
+
+  const readMeta = () => { try { return JSON.parse(localStorage.getItem(META) || "{}"); } catch (e) { return {}; } };
+  const writeMeta = (m) => { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) {} };
+  function localData() {
+    const d = {};
+    SYNC_KEYS.forEach((k) => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
+    return d;
+  }
+  const hashOf = (d) => { const s = JSON.stringify(d); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
+  const hasData = (d) => !!(d && Object.keys(d).length && (d.schoops_terminal_v3 || d.schoops_season_v1 || d.schoops_h2h_v1 || d.schoops_rivals_v1));
+
+  function loadLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+    return new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = LIB; s.async = true;
+      s.onload = () => ok(window.supabase);
+      s.onerror = () => fail(new Error("Couldn't load the sign-in library. Check your connection."));
+      document.head.appendChild(s);
+    });
+  }
+  async function client() {
+    if (sb) return sb;
+    const lib = await loadLib();
+    sb = lib.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+    sb.auth.onAuthStateChange((evt, session) => {
+      const was = user && user.id;
+      user = session ? session.user : null;
+      if (user && user.id !== was) firstSync();
+      renderButton();
+    });
+    return sb;
+  }
+
+  // ---------- sync ----------
+  async function pull() {
+    const { data, error } = await sb.from("user_data").select("data, updated_at").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  async function push() {
+    const d = localData();
+    const at = new Date().toISOString();
+    const { error } = await sb.from("user_data").upsert({ user_id: user.id, data: d, updated_at: at });
+    if (error) throw error;
+    writeMeta({ user: user.id, at, hash: hashOf(d) });
+  }
+  function applyRemote(row) {
+    Object.entries(row.data || {}).forEach(([k, v]) => { if (SYNC_KEYS.includes(k)) { try { localStorage.setItem(k, v); } catch (e) {} } });
+    writeMeta({ user: user.id, at: row.updated_at, hash: hashOf(localData()) });
+    location.reload();
+  }
+  async function firstSync() {
+    try {
+      const row = await pull();
+      const meta = readMeta(), local = localData();
+      if (!row || !hasData(row.data)) { if (hasData(local)) await push(); status = "Synced"; renderButton(); return; }
+      if (meta.user === user.id) {
+        // This device has synced with this account before: newest wins
+        if (Date.parse(row.updated_at) > Date.parse(meta.at || 0) && hashOf(row.data) !== meta.hash) { applyRemote(row); return; }
+        if (hashOf(local) !== meta.hash) await push();
+        status = "Synced"; renderButton(); return;
+      }
+      if (!hasData(local) || hashOf(local) === hashOf(row.data)) { applyRemote(row); return; }
+      // Both have data and it differs: you choose
+      choice = row;
+      openPanel();
+    } catch (e) { status = syncError(e); renderButton(); }
+  }
+  const syncError = (e) => (/permission|42501|401/i.test(String((e && (e.code || e.message)) || e)) ? "Sync isn't set up yet (account storage permission)" : "Couldn't sync just now");
+  // Upload local changes a few seconds after they happen (cheap check every 5 s; nothing is sent when nothing changed)
+  setInterval(async () => {
+    if (!user || busy || choice) return;
+    const meta = readMeta();
+    if (meta.user !== user.id) return;
+    if (hashOf(localData()) === meta.hash) return;
+    busy = true;
+    try { await push(); status = "Synced"; } catch (e) { status = syncError(e); }
+    busy = false; renderButton();
+  }, 5000);
+
+  // ---------- UI ----------
+  function renderButton() {
+    const b = document.getElementById("accountBtn");
+    if (!b) return;
+    b.innerHTML = user
+      ? `<span class="acc-dot ${/Synced/.test(status) ? "ok" : status ? "warn" : ""}"></span><span class="acc-txt">${esc(status || "Signed in")}</span><span class="acc-mail">${esc(user.email || "")}</span>`
+      : `<span class="acc-dot"></span><span class="acc-txt">Sign in to sync</span><span class="acc-mail">optional</span>`;
+  }
+  function closePanel() { const m = document.getElementById("accModal"); if (m) m.remove(); }
+  function openPanel(msg) {
+    closePanel();
+    const m = document.createElement("div");
+    m.id = "accModal";
+    m.className = "acc-modal";
+    m.innerHTML = `<div class="acc-card" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+      <button type="button" class="acc-x" data-acc-close aria-label="Close">×</button>
+      ${choice ? `<h3 id="accTitle">Which data do you want to keep?</h3>
+        <p>This device and your account both have a SCHOOPS team saved, and they're different.</p>
+        <div class="acc-acts"><button type="button" class="lc-import-btn" data-acc-keep="account">Use my account's data</button>
+        <button type="button" class="ghost-btn" data-acc-keep="device">Keep this device's data</button></div>
+        <p class="acc-note">The other copy is replaced. Your account copy was saved ${esc(new Date(choice.updated_at).toLocaleString())}.</p>`
+      : user ? `<h3 id="accTitle">Signed in</h3>
+        <p>${esc(user.email || "")}<br>Your squad, H2H matchups, tracked coaches, season and history sync to every device you sign in on.</p>
+        <p class="acc-note">${esc(status || "")}</p>
+        <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-out>Sign out</button></div>`
+      : `<h3 id="accTitle">Sign in to sync (optional)</h3>
+        <p>Everything in SCHOOPS works without an account. Sign in only if you want your squad, H2H matchups, tracked coaches and season on every device.</p>
+        <form data-acc-form><label class="acc-l" for="accEmail">Email</label>
+        <input id="accEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+        <button type="submit" class="lc-import-btn">Email me a sign-in link</button></form>
+        <p class="acc-note">${msg ? esc(msg) : "No password: we email you a link. Your email is only used to sign you in."}</p>`}
+    </div>`;
+    document.body.appendChild(m);
+    const f = m.querySelector("#accEmail"); if (f) f.focus();
+  }
+  document.addEventListener("click", async (e) => {
+    const t = e.target;
+    if (t.closest && t.closest("#accountBtn")) { e.preventDefault(); openPanel(); try { await client(); } catch (err) { openPanel(err.message); } return; }
+    if (!t.closest || !t.closest("#accModal")) return;
+    if (t.closest("[data-acc-close]") || t.id === "accModal") { if (!choice) closePanel(); return; }
+    if (t.closest("[data-acc-out]")) { await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
+    const keep = t.closest("[data-acc-keep]");
+    if (keep && choice) {
+      const row = choice; choice = null;
+      if (keep.dataset.accKeep === "account") applyRemote(row);
+      else { try { await push(); status = "Synced"; } catch (err) { status = syncError(err); } closePanel(); renderButton(); }
+    }
+  });
+  document.addEventListener("submit", async (e) => {
+    if (!e.target.matches || !e.target.matches("[data-acc-form]")) return;
+    e.preventDefault();
+    const email = (document.getElementById("accEmail") || {}).value || "";
+    try {
+      const c = await client();
+      const here = location.hostname === "localhost" ? location.origin + location.pathname : SITE;
+      const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: here } });
+      openPanel(error ? `Couldn't send the link: ${error.message}` : `Check ${email}: open the link on this device to finish signing in.`);
+    } catch (err) { openPanel(err.message); }
+  });
+
+  function css() {
+    const s = document.createElement("style");
+    s.textContent = `
+      .sb-account { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.02); color: var(--text-secondary); font: 500 12px var(--sans); cursor: pointer; text-align: left; min-width: 0; }
+      @media (hover: hover) { .sb-account:hover { color: var(--text-primary); border-color: var(--border-default); } }
+      .acc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); flex-shrink: 0; }
+      .acc-dot.ok { background: var(--pos); } .acc-dot.warn { background: var(--warn-bright); }
+      .acc-txt { white-space: nowrap; }
+      .acc-mail { margin-left: auto; color: var(--text-tertiary); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .acc-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+      .acc-card { position: relative; width: min(420px, 100%); padding: 22px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: var(--shadow-popover); }
+      .acc-card h3 { margin: 0 0 8px; font-size: 16px; }
+      .acc-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+      .acc-card form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+      .acc-l { font-size: 12px; color: var(--text-tertiary); }
+      .acc-card input { height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-input); color: var(--text-primary); font: 14px var(--sans); }
+      .acc-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .acc-card .lc-import-btn, .acc-card .ghost-btn { height: 38px; }
+      .acc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .acc-note { font-size: 12px !important; color: var(--text-tertiary) !important; }
+      .acc-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: none; border-radius: 7px; background: transparent; color: var(--text-tertiary); font-size: 18px; cursor: pointer; }
+      @media (hover: hover) { .acc-x:hover { background: var(--bg-hover); color: var(--text-primary); } }`;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    css();
+    renderButton();
+    // Already signed in on this device (or coming back from the emailed link): start the client straight away.
+    // Otherwise nothing is loaded until you press "Sign in to sync".
+    let had = false;
+    try { had = Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.endsWith("-auth-token")) || /[?&#](code|access_token)=/.test(location.href); } catch (e) {}
+    if (had) client().catch(() => {});
+  }
+  window.SchoopsAccount = { user: () => user, client };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
