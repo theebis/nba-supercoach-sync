@@ -363,3 +363,15 @@ Owner's answers:
   (fixes "949 vs 939 but 31%"), cash-advice hold fix, import fixes (bench marks, misread initials, captain/VC from
   colour), accuracy-report table tidy, scraper saves fixtures 5 rounds ahead, daily box-score workflow, weekly advisor
   lab workflow. Season planner shipped hidden (?planner=1) until its replay test passes.
+
+## 1 Dec 2026 (night): owner feedback round, shipped
+- Box score look restored (the planner's ".pl" style leaked into it; style-clash test added). Player profile live stat
+  strip; starting budget fixed; Live day outlines (colour per day).
+- Trade Advisor tidy (owner): top boxes fold away (open by default), one control row, one number per idea + Details,
+  top 3 + Show more, trades left/boosts in the plan panel. **3-round advice hidden until Round 7 is judged.** Season
+  planner stays hidden.
+- **Tracked** replaces Rivals: squad per round, trades from each screenshot at that round's prices, team value, bank
+  rebuilt from the starting budget + Round 1 team + every trade ("Add an earlier round"), H2H-style board.
+- Phone pass (hero numbers wrap, controls wrap). **Optional sign-in + sync** live (account.js, Supabase).
+- Next: phone push notifications (needs one GitHub secret from the owner), late-out alerts, projection tests from box
+  scores after Round 7 (minutes trends, back-to-back rest, teammate-out minutes), importer: cut-off app names, speed.
