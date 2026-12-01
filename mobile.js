@@ -170,7 +170,11 @@
         .lc-bench-panel .lc-section-head { margin-bottom: 6px !important; }
         /* The hero numbers under the score: one line each, never running into the next column */
         .lc-hsub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
-        .lc-hstat { flex: 0 0 150px !important; min-width: 0; }
+        /* (1 Dec phone pass) the hero numbers wrap two to a row instead of a hidden swipe row */
+        .lc-hstats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; row-gap: 10px !important; width: 100% !important; margin: 0 !important; padding: 2px 0 4px !important; }
+        .lc-hstat { flex: none !important; min-width: 0; }
+        .lc-hstats .lc-hstat:nth-child(odd) { padding-left: 0 !important; border-left: none !important; }
+        .imp-pre { display: none; }
 
         /* Bottom sheet (player actions) */
         .m-sheet-bg { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 240ms ease; }

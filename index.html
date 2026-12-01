@@ -3551,7 +3551,7 @@
           </div>`;
       } else if (mode === "partial") {
         el.innerHTML = `<span class="imp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-          <div class="imp-copy"><div class="imp-title">Your squad has <span data-imp-count>${n}</span> of 15 players</div>
+          <div class="imp-copy"><div class="imp-title"><span class="imp-pre">Your squad has </span><span data-imp-count>${n}</span> of 15 players</div>
           <div class="imp-sub">Import your SuperCoach team to fill it in one go, or add the rest yourself.</div></div>
           <div class="imp-btns">
             <button type="button" class="imp-main" data-imp-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Import my team</span></button>
@@ -4780,7 +4780,7 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=40"></script>
-  <script src="tradelab.js?v=41"></script>
+  <script src="tradelab.js?v=42"></script>
   <script src="planner.js?v=5"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
@@ -4792,7 +4792,7 @@
   <script src="rivals.js?v=10"></script>
   <script src="h2h.js?v=14"></script>
   <script src="season.js?v=5"></script>
-  <script src="mobile.js?v=6"></script>
+  <script src="mobile.js?v=7"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

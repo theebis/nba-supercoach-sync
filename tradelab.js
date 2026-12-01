@@ -384,7 +384,7 @@
         .ta-sub { display: none; }
         .ta-top { align-items: center; }
         .ta-lock { height: 28px; font-size: 11px; padding: 0 10px; }
-        .ta-ctrls { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 0 12px 2px; scrollbar-width: none; }
+        .ta-ctrls { flex-wrap: wrap; gap: 8px; }
         .ta-ctrls::-webkit-scrollbar { display: none; }
         .ta-seg { flex-shrink: 0; }
         .ta-seg button { height: 32px; padding: 0 11px; }
