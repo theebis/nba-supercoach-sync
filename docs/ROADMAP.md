@@ -317,3 +317,28 @@ Owner's answers:
   December) -> season trade planner -> late-out alerts -> round recap + share image -> player page + compare ->
   independent mode -> light mode. Pending from the owner: the pre-game website-list screenshot of their opponent, as a
   file, for the import tests. Round 7 ends Dec 14: first fully real replay + refits then.
+
+## 1 Dec 2026 (afternoon): advisor lab, rebuilt injury news, season planner, import fixes
+- **Advisor lab built** (`scripts/advisor_lab.mjs`, weekly `.github/workflows/advisor-lab.yml`, results private in
+  schoops-private/lab): 230 test squads per finished round (realistic + deliberately odd) x 1-4 trades x points /
+  balanced / cash x this round / 3 rounds. First run (Rounds 2-6, before rebuilt injuries): top trade helped 90% of
+  questions (84% on realistic squads), default advice 83% (74% realistic), beats holding for every goal, 0 illegal
+  trades, "chance it helps" 3 pts off on average, worst band 11 off (too confident at 20-60%). Losses: the player sold
+  outscored his projection 40%, the player bought missed games 32%, played but scored low 27%. Selling stars is not
+  consistently bad (lost in R2, won big in R3-4): no rule added. Rule: no advisor change ships if the lab's A/B gate
+  says it does worse.
+- **Fixed from the lab (not live yet):** "Holding looks just as good" showed on 56% of cash-goal advice that made money
+  95% of the time (it used the points chance). Cash advice now holds only when it adds under $50K. Gate: PASS.
+- **Injury news for Rounds 2-6 rebuilt** from box scores before each lockout (`scripts/injury_proxy.py`; SCHOOPS only
+  saved ESPN's report from 25 Nov, so even Round 6 had none). Flagged players played 41-52% of their games vs ~80%;
+  projections 14.6 -> 14.2 mean miss (flagged 19 -> 15), better in every round. Used by the replay and the lab.
+- **Season trade planner: owner said yes to all 4** (a "Season plan" view in the Trade Advisor with the next 4 trade
+  windows; a suggested, editable plan; cash cow sell timing; boost window with the reason). Built (`planner.js`, on the
+  branch): exact lineup solver per round, prices rolled forward with the price formula, form fading measured on Rounds
+  1-6 (a lead over the price-implied average keeps ~75% / 68% / 65% in later rounds), funded pairs, trades-left hurdle,
+  drop-a-trade re-planning, "Add these to my plan". Scraper now saves fixtures 5 rounds ahead (needed for windows 3-4).
+  Next: a replay test of the planner on past rounds before it goes live.
+- **Import:** opponent's pre-game website list and a friend's mirrored list added to the private tests (8 real
+  screenshots). Fixed: OCR junk in the "Completed" band ("0 / 5S") put 8 players on the bench; a misread initial
+  ("Cc Anderson") lost the game line and bench mark. Now all 8 pass, the friend's list 15/15 all sure.
+- Owner (1 Dec): hold pushing live until told; resume at 12:10 PM after usage limits.
