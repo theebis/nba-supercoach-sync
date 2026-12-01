@@ -344,14 +344,25 @@ def main(out_path):
             "| Round | Players | SCHOOPS | SuperCoach | Better by |",
             "|---|---|---|---|---|",
         ]
+        both, missing = [], False
         for c in model_info["honest_test"]:
             # No pre-round SuperCoach projection for this round, or a params file fitted before 1 Dec 2026, whose
             # SuperCoach column used a projection re-saved after the round (not a fair forecast)
             if c.get("sc_mae") is None or "sc_n" not in c:
-                lines.append(f"| R{c['round']} | {c['n']} | {c['ours_mae']:.1f} | not saved | — |")
+                lines.append(f"| R{c['round']} | {c['n']} | {c['ours_mae']:.1f} | – ¹ | |")
+                missing = True
                 continue
             ours_c = c.get("ours_mae_sc_rows", c["ours_mae"])
-            lines.append(f"| R{c['round']} | {c.get('sc_n', c['n'])} | {ours_c:.1f} | {c['sc_mae']:.1f} | {(1 - ours_c / c['sc_mae']) * 100:.0f}% |")
+            both.append((c.get("sc_n", c["n"]), ours_c, c["sc_mae"]))
+            lines.append(f"| R{c['round']} | {c.get('sc_n', c['n'])} | {ours_c:.1f} | {c['sc_mae']:.1f} | **{(1 - ours_c / c['sc_mae']) * 100:.0f}%** |")
+        if both:
+            n = sum(x[0] for x in both)
+            o = sum(x[0] * x[1] for x in both) / n
+            sc = sum(x[0] * x[2] for x in both) / n
+            lines.append(f"| **All with both** | {n} | **{o:.1f}** | **{sc:.1f}** | **{(1 - o / sc) * 100:.0f}%** |")
+        if missing:
+            lines += ["", "¹ SuperCoach shows each round's projection only until the round starts and then overwrites it; SCHOOPS began "
+                      "saving it from Round 5, so earlier rounds can't be compared (no archive of it exists)."]
         lines += ["", f"Likely ranges held the actual score {model_info.get('range_coverage', 0) * 100:.0f}% of the time.", ""]
     lines += [
         "## Round by round (players who played)",
