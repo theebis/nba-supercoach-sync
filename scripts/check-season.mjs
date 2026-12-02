@@ -29,7 +29,7 @@ const b64 = Buffer.from(JSON.stringify({ rounds })).toString("base64").replace(/
 const EXPECT = { tv: { 4: "$187.96M", 5: "$198.37M", 6: "$201.04M" }, bank: { 4: "$5.11M", 5: "$3.53M", 6: "$5.31M" } };
 
 const server = await startServer(PORT);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
 const problems = [];
 mkdirSync(new URL("../.checks/", import.meta.url), { recursive: true });
 try {

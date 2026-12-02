@@ -1393,11 +1393,15 @@
     const q = tlUi.query.trim().toLowerCase();
 
     let list = Object.values(byId).filter((p) => !p.inSquad && !taken.has(p.id));
-    // Who fits: the squad after this plan's OTHER trades, minus this player out (S-button slides allowed)
+    // Who fits: the squad after this plan's OTHER trades, minus this player out (S-button slides allowed).
+    // If the starting squad itself isn't legal yet (e.g. partial squad with an overflow slot), fall back to position overlap.
     const squadNow = window.SCHOOPS.getSquadPlayers();
     const others = plan.trades.filter((t, i) => i !== idx && t.outId && t.inId && byId[t.outId] && byId[t.inId]);
     const legal = legalityChecker(squadNow);
-    const fits = (p) => legal(others.map((t) => byId[t.outId]).concat(out ? [out] : []), others.map((t) => byId[t.inId]).concat([p]));
+    const baseLegal = legal([], []);
+    const fits = (p) => (baseLegal
+      ? legal(others.map((t) => byId[t.outId]).concat(out ? [out] : []), others.map((t) => byId[t.inId]).concat([p]))
+      : (!out || sharesPosition(out, p)));
     if (q) {
       list = list.filter((p) => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q));
       list.sort((a, b) => (a.name.toLowerCase().startsWith(q) ? 0 : 1) - (b.name.toLowerCase().startsWith(q) ? 0 : 1) || b.proj - a.proj);
