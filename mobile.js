@@ -272,6 +272,15 @@
         .m-steps b { color: var(--text-primary); }
       }
       @media (display-mode: standalone) { .m-install { display: none !important; } }
+      @media ${PHONE} and (display-mode: standalone) {
+        /* iOS Home Screen apps (status-bar-style="black" + iOS 26 status-bar blur) can report 0px for
+           safe-area-inset-top while still overlapping the top ~14px of the header. max() adds clearance
+           without double-padding devices that report a real inset. */
+        .app-shell { padding-top: max(env(safe-area-inset-top), 16px) !important; }
+        .sidebar { padding-top: calc(12px + max(env(safe-area-inset-top), 16px)) !important; }
+        .guide-popover { top: calc(64px + max(env(safe-area-inset-top), 16px)) !important; }
+        .nt-panel { top: calc(12px + max(env(safe-area-inset-top), 16px)) !important; }
+      }
       @media ${PHONE} and (prefers-reduced-motion: reduce) { .m-tab svg, .m-sheet, .m-sheet-bg { transition: none; } }
     `;
     document.head.appendChild(s);
