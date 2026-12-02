@@ -144,3 +144,24 @@ def test_walk_forward_replay_fits_only_on_earlier_rounds():
     assert "refit on Rounds 2-3" in r4.stderr and json.loads(r4.stdout)["projectionModel"]["walkForward"] is True
     r2 = run(2)
     assert "prior settings" in r2.stderr and '"k": 4.0' in r2.stderr and '"w_sc": 0.0' in r2.stderr
+
+
+def test_model_root_replays_old_code_on_todays_history(tmp_path):
+    """--model-root = code from another checkout, data from NOW: the round history comes from this checkout's history/,
+    not the (older, possibly empty) history/ next to the other checkout's projection_model.py."""
+    import json
+    import shutil
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    old = tmp_path / "old_checkout"
+    (old / "history").mkdir(parents=True)  # the old checkout's history: empty
+    src = open(os.path.join(root, "projection_model.py"), encoding="utf-8").read()
+    (old / "projection_model.py").write_text(src + "\nMODEL_ROOT_MARKER = True\n", encoding="utf-8")
+    shutil.copytree(os.path.join(root, "model"), old / "model")
+    script = os.path.join(root, "scripts", "project_round.py")
+    run = subprocess.run([sys.executable, script, "4", "2026-11-20", "--walk-forward", "--model-root", str(old)],
+                         input='{"players": []}', capture_output=True, text=True, check=True)
+    # Rounds 2-3 found although the old checkout's history/ is empty, and the old checkout's code was the one run
+    assert "refit on Rounds 2-3" in run.stderr, run.stderr
+    assert "old_checkout" in run.stderr
+    assert json.loads(run.stdout)["projectionModel"]["walkForward"] is True

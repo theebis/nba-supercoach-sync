@@ -139,3 +139,40 @@ test("3-game rule on real data: no price change while under 3 season games", asy
   console.log(`3-game rule: ${ok}/${n} frozen cases had no real change`);
   assert.ok(n > 30 && ok === n);
 });
+
+// cashSlope: price change per extra point this round (the Trade Advisor's "chance it helps" moves cash with it).
+// It must agree with the price change the site shows (expectedPrice over the games he's expected to play).
+test("cashSlope: a normal player moves ~$15.8K a point", () => {
+  const perPt = (P.BASE_MAGIC / P.SMOOTHING_GAMES) * P.BASE_SCALE;
+  const s = P.cashSlope(jokic, 120, 3, 3);
+  assert.ok(Math.abs(s - perPt) / perPt < 0.03, `slope ${s} vs ${perPt}`);
+});
+
+test("cashSlope: no slope when his price can't move", () => {
+  // under 3 season games even after this round (SuperCoach freezes his price)
+  const rookie = { price: 5000000, games: 2, seasonGames: 0, formHistory: [] };
+  assert.ok(P.priceFrozen(rookie, 2));
+  assert.equal(P.cashSlope(rookie, 40, 2, 2), 0);
+  // ruled out / likely DNP: expected to play 0 games (his shown price change is 0, so no cash swing either)
+  assert.equal(P.cashSlope(jokic, 0, 0, 3), 0);
+  assert.equal(P.cashSlope(jokic, 150, 0, 3), 0);
+  // no games scheduled
+  assert.equal(P.cashSlope(jokic, 150, 3, 0), 0);
+});
+
+test("cashSlope: a doubtful player (fewer expected games) matches the expected-price formula", () => {
+  const m = 90, eg = 2.2, g = 3;
+  const s = P.cashSlope(jokic, m, eg, g);
+  const fd = (P.expectedPrice(jokic, m + 20, eg, g) - P.expectedPrice(jokic, m - 20, eg, g)) / 40;
+  assert.equal(s, Math.max(0, fd));
+  assert.ok(s > 0);
+  // not measured on the full-schedule price (the old slope): the expected price itself differs
+  assert.notEqual(P.expectedPrice(jokic, m, eg, g), P.projectPrice(jokic, m, g));
+});
+
+test("cashSlope: a player stuck on the $3.75M floor has no slope; above it he does", () => {
+  const cheap = { price: 3800000, games: 3, seasonGames: 9, formHistory: [[5, 0, 3, 3800000]] };
+  assert.equal(P.projectPrice(cheap, 20, 3), P.projectPrice(cheap, 0, 3)); // floor binds across the whole range
+  assert.equal(P.cashSlope(cheap, 0, 3, 3), 0);
+  assert.ok(P.cashSlope(cheap, 150, 3, 3) > 0);
+});

@@ -96,6 +96,18 @@
     return r10k(e);
   }
 
+  // Price change per extra point he scores this round, on the same expected-price formula the site shows (expectedPrice
+  // over his expected games): measured +-20 pts around `roundScore`, so the $3.75M floor, the under-3-season-games freeze,
+  // no games and a doubtful player's missed games (eg < games) all come out exactly as the displayed price change does.
+  // The Trade Advisor's "chance it helps" moves each traded player's cash with his drawn score by this slope.
+  function cashSlope(p, roundScore, expGames, games, scale = BASE_SCALE) {
+    const g = Math.round(Number(games) || 0), eg = Math.min(g, Number(expGames) || 0);
+    if (!p || g <= 0 || eg <= 0) return 0;
+    const m = Math.max(0, Number(roundScore) || 0), hi = m + 20, lo = Math.max(0, m - 20);
+    const d = expectedPrice(p, hi, eg, g, DEFAULT_MAGIC_NUMBER, scale) - expectedPrice(p, lo, eg, g, DEFAULT_MAGIC_NUMBER, scale);
+    return Math.max(0, d / (hi - lo));
+  }
+
   // The OLD one-round model, kept ONLY for the Trade Advisor's trade picking (2 Dec 2026). The advisor lab showed the
   // exact formula fed with our projections picks worse cash trades (-4.6 goal pts a question on Balanced / Most cash,
   // Rounds 2-6): our projections under-rate breakout players on 4-game weeks, and the old model's "x games this round"
@@ -118,5 +130,5 @@
   }
 
   root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
-    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, projectPriceLegacy, calcBreakeven };
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, cashSlope, projectPriceLegacy, calcBreakeven };
 })(typeof window !== "undefined" ? window : globalThis);

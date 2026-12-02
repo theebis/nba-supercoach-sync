@@ -646,14 +646,15 @@
     return v.reduce((t, x) => t + x, 0) - drop + (draw[lu.cap] || 0);
   }
   // Price change per extra point he scores this round: SuperCoach's formula moves price by $653,444/42 a point times
-  // the round's scale, unless his price can't move (no games, under 3 season games, at the floor). Measured on the
-  // exact formula itself (+-20 pts around his projection), so the floor and the frozen rule are respected.
+  // the round's scale, unless his price can't move (no games expected, under 3 season games, at the floor). Measured
+  // on the same expected-price formula as his shown price change (exactPc: expectedPrice over the games he's expected
+  // to play, `priceGames` on the row), so a player ruled out or likely DNP has no slope and a doubtful one a smaller one.
   function cashSlope(p) {
     const P = window.SchoopsPricing;
+    if (!P || !P.cashSlope || !p || p.isInactive) return 0;
     const g = Number(p.games) || 0;
-    if (!P || g <= 0 || p.isInactive) return 0;
-    const m = Math.max(0, p.proj || 0);
-    return Math.max(0, (P.projectPrice(p, m + 20, g) - P.projectPrice(p, Math.max(0, m - 20), g)) / (m + 20 - Math.max(0, m - 20)));
+    const eg = p.priceGames ?? p.expGames ?? g;
+    return P.cashSlope(p, p.proj || 0, eg, g);
   }
   // Goal value of a points + cash difference, in points (the lab judges advice the same way: $50K = 1 pt on balanced)
   const rawGoal = (goal, dPts, dCash) => (goal === "points" ? dPts : goal === "cash" ? dCash / CASH_PER_POINT : dPts + dCash / CASH_PER_POINT);

@@ -458,6 +458,7 @@ if (flag("needed")) {
 const ran = [];
 if (todo.length) {
   let siteRoot = ROOT, tmp = null;
+  const prevModelRoot = process.env.SCHOOPS_MODEL_ROOT;
   if (CODE) {
     // The advisor as it was at CODE: its site files, today's scripts and data
     tmp = mkdtempSync(join(tmpdir(), "schoops-lab-"));
@@ -475,6 +476,8 @@ if (todo.length) {
       ran.push(r);
     }
   } finally {
+    // The baseline's model root is gone once its worktree is removed: put the environment back as it was
+    if (prevModelRoot === undefined) delete process.env.SCHOOPS_MODEL_ROOT; else process.env.SCHOOPS_MODEL_ROOT = prevModelRoot;
     if (tmp) { execFileSync("git", ["worktree", "remove", "--force", tmp], { cwd: ROOT, stdio: "ignore" }); rmSync(tmp, { recursive: true, force: true }); }
   }
 }

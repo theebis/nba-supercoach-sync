@@ -9,8 +9,9 @@ Trade Advisor on what our model would have said at the time.  Reads JSON on stdi
   used, which were fitted on every finished round, this one included: a small leak into the replay). Round N >= 4
   refits on Rounds 2..N-1; Rounds 2-3 have too little to fit, so they use the un-tuned prior settings (ranges from
   Round 2's results for Round 3, defaults for Round 2).
---model-root DIR: use the projection_model.py in DIR (and its history/), e.g. an older version of the code checked
-  out for an A/B lab run, so the baseline is replayed the same honest way."""
+--model-root DIR: use the projection_model.py in DIR, e.g. an older version of the code checked out for an A/B lab
+  run, so the baseline is replayed the same honest way. Code from DIR, data from NOW: the round history is always
+  this checkout's history/ (DIR's copy is as old as the code, and would miss rounds or older rebuilds)."""
 import json
 import os
 import sys
@@ -22,6 +23,9 @@ if "--model-root" in args:
     model_root = os.path.abspath(args[args.index("--model-root") + 1])
 sys.path.insert(0, model_root)
 import projection_model as pm  # noqa: E402
+
+# Data from this checkout whichever model code is used (projection_model.HISTORY is read by load_history)
+pm.HISTORY = os.path.join(ROOT, "history")
 
 rnd, round_end = int(args[0]), args[1]
 # --sc-pre-only: the file was RECONSTRUCTED from a round snapshot, whose `proj` is a later SuperCoach projection

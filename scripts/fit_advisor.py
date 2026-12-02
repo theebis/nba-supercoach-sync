@@ -7,6 +7,7 @@ or $SCHOOPS_ADVISOR_DIR), so what it promises matches what its advice really del
   cashShrink   the same for predicted this-round cash (price rises)
                (the "best of many" effect: the top-ranked trade's projection usually ran a bit high)
   temperature  "chance it helps" = Phi(z / temperature): widens overconfident chances until "70%" helps ~70%
+               (judged on each question's goal: points, price rise, or both at $50K = 1 pt; older replays on points)
 
 Only rounds that are final count. Writes model/advisor_params.json (two numbers + how they were measured; the
 detailed results stay private). The site reads it; with no file it shows the raw numbers.
@@ -41,12 +42,36 @@ def phi_inv(p):
     return (lo + hi) / 2
 
 
+CASH_PER_POINT = 50000  # Balanced goal: $50K of price rise = 1 point (tradelab.js CASH_PER_POINT)
+
+
+def goal_value(r):
+    """What the trade really did on the question's own goal, in points (tradelab.js rawGoal)."""
+    pts, cash = r.get("gotPts") or 0, r.get("gotCash") or 0
+    goal = r.get("goal")
+    if goal == "cash":
+        return cash / CASH_PER_POINT
+    if goal == "balanced":
+        return pts + cash / CASH_PER_POINT
+    return pts
+
+
+def helped(r):
+    """Outcome that "chance it helps" (p1) is judged on. Replays with chanceOn == "goal" (2 Dec 2026 on) state the
+    chance on the question's goal, so judge it there; an exact tie counts as half, as simChance counts it. Older
+    replays (no chanceOn) stated the chance of more points: judged on points, as they always were."""
+    if r.get("chanceOn") == "goal":
+        v = goal_value(r)
+        return 1.0 if v > 1e-9 else 0.5 if v > -1e-9 else 0.0
+    return 1 if r["gotPts"] > 0 else 0
+
+
 def fit(rows):
     pts = [(r["predPts"], r["gotPts"]) for r in rows if r.get("predPts") is not None and r["predPts"] > 0]
     shrink = sum(p * g for p, g in pts) / sum(p * p for p, _ in pts) if pts else 1.0
     cash = [(r["predCash"], r.get("gotCash") or 0) for r in rows if (r.get("predCash") or 0) > 0]
     cash_shrink = sum(p * g for p, g in cash) / sum(p * p for p, _ in cash) if cash else 1.0
-    probs = [(phi_inv(r["p1"]), 1 if r["gotPts"] > 0 else 0) for r in rows if isinstance(r.get("p1"), (int, float))]
+    probs = [(phi_inv(r["p1"]), helped(r)) for r in rows if isinstance(r.get("p1"), (int, float))]
 
     def loss(t):
         s = 0.0

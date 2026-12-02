@@ -2410,7 +2410,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=5"></script>
+  <script src="pricing.js?v=6"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2897,7 +2897,7 @@
         ...base,
         price, r_minus_2: r2, r_minus_1: r1, proj, scProj, projIsOurs: useOurs, priceChangeAdv,
         avg3: rolling3,
-        be, dist, newPrice, priceChange,
+        be, dist, newPrice, priceChange, priceGames: isInactive ? 0 : gamesThisRound,
         inSquad, inWatchlist,
         isInactive, isRelevantOut, isFringeDnp, isZeroGames, isLikelyDnp,
         trend
@@ -4233,7 +4233,7 @@
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
       const newPrice = p.isInactive ? p.price : window.SchoopsPricing.expectedPrice(p, games ? proj : 0, games, p.games, magic);
       return { ...p, proj: Math.round(proj), projLo: ours ? (L.lo ?? null) : null, projHi: ours ? (L.hi ?? null) : null,
-        expGames: games, newPrice, priceChange: newPrice - p.price, frozen: true, frozenAt: L.at || null, frozenApprox: !!L.approx };
+        expGames: games, priceGames: p.isInactive ? 0 : games, newPrice, priceChange: newPrice - p.price, frozen: true, frozenAt: L.at || null, frozenApprox: !!L.approx };
     }
 
     window.SCHOOPS = {
@@ -4770,7 +4770,7 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=41"></script>
-  <script src="tradelab.js?v=47"></script>
+  <script src="tradelab.js?v=48"></script>
   <script src="planner.js?v=6"></script>
   <script src="account.js?v=4"></script>
   <script src="briefing.js?v=5"></script>

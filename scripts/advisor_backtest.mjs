@@ -96,11 +96,14 @@ try {
         const res = await window.SchoopsAdvisor.run(v);
         res.slice(0, 3).forEach((r, rank) => {
           const after = ids.filter((id) => !r.trades.some((t) => t.outId === id)).concat(r.trades.map((t) => t.inId));
-          rows.push({ squad: s, variant: v.key, rank, trades: r.trades.map((t) => `${t.out} → ${t.in}`),
+          rows.push({ squad: s, variant: v.key, rank, goal: v.goal, trades: r.trades.map((t) => `${t.out} → ${t.in}`),
             // raw = before honesty corrections (fit_advisor.py learns from these); shown = what the site displayed
             predPts: Math.round((r.dPtsRaw ?? r.dPts) * 10) / 10, predPtsShown: Math.round(r.dPts * 10) / 10, pShown: r.p1, predPts3: Math.round((r.dPts3 || 0) * 10) / 10, predCash: Math.round((r.dCashRaw ?? r.dCash) || 0), predCashShown: Math.round(r.dCash || 0), pBetter: r.pBetter,
             // chance it helps THIS round (what one round's result can judge; 3-round chances need 3 rounds)
             p1: typeof r.p1Raw === "number" ? r.p1Raw : typeof r.p1 === "number" ? r.p1 : (v.horizon === 1 ? r.pBetter : null),
+            // p1 is the chance on the question's goal (tradelab.js simChance, 2 Dec 2026); p1Pts = chance of more points.
+            // An advisor without p1Pts stated p1 on points, so it is judged on points (scripts/fit_advisor.py reads this).
+            p1Pts: typeof r.p1Pts === "number" ? r.p1Pts : null, chanceOn: typeof r.p1Pts === "number" ? "goal" : "points",
             gotPts: teamScore(after) - base, gotCash: r.trades.reduce((t, x) => t + cashOf(x), 0),
             inPlayed: r.trades.every((t) => (act[t.inId] || { games: 0 }).games > 0),
             ...(later.length === 2 ? {
@@ -118,6 +121,11 @@ try {
 }
 
 // Summaries: how often the advice helped, by how much, and whether "chance it helps" was honest
+// Did it help on what "chance it helps" was about? The question's goal (points / price rise / both at $50K = 1 pt) when
+// the chance was stated on the goal; points for older advisors. An exact tie counts half, as simChance counts it.
+const CASH_PER_POINT = 50000;
+const goalValue = (r) => (r.goal === "cash" ? r.gotCash / CASH_PER_POINT : r.goal === "balanced" ? r.gotPts + r.gotCash / CASH_PER_POINT : r.gotPts);
+const helpedOnChance = (r) => { const v = r.chanceOn === "goal" ? goalValue(r) : r.gotPts; return v > 1e-9 ? 1 : v > -1e-9 ? 0.5 : 0; };
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const summary = {};
@@ -129,6 +137,7 @@ for (const v of out.variants) {
   summary[v.key] = {
     label: v.label, n: top.length,
     helped: top.filter((r) => r.gotPts > 0).length / top.length,
+    helpedGoal: mean(top.map(helpedOnChance)), // on the question's goal (what "chance it helps" is about)
     hurt: top.filter((r) => r.gotPts < 0).length / top.length,
     avgGotPts: mean(top.map((r) => r.gotPts)), medGotPts: median(top.map((r) => r.gotPts)),
     avgPredPts: mean(top.map((r) => (typeof r.predPtsShown === "number" ? r.predPtsShown : r.predPts))),
@@ -142,10 +151,10 @@ for (const v of out.variants) {
 }
 // Calibration of "chance it helps" (default advice, top 3 suggestions)
 const cal = [[0, 0.6], [0.6, 0.75], [0.75, 0.9], [0.9, 1.01]].map(([lo, hi]) => {
-  // all advice types, this-round chance vs this-round result
+  // all advice types, this-round chance vs this-round result on the chance's own goal
   const shown = (r) => (typeof r.pShown === "number" ? r.pShown : r.p1);
   const g = out.rows.filter((r) => typeof shown(r) === "number" && shown(r) >= lo && shown(r) < hi);
-  return { band: `${Math.round(lo * 100)}–${Math.min(100, Math.round(hi * 100))}%`, n: g.length, helped: g.length ? g.filter((r) => r.gotPts > 0).length / g.length : null };
+  return { band: `${Math.round(lo * 100)}–${Math.min(100, Math.round(hi * 100))}%`, n: g.length, helped: g.length ? mean(g.map(helpedOnChance)) : null };
 });
 const worst = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sort((a, b) => a.gotPts - b.gotPts).slice(0, 5);
 const best = out.rows.filter((r) => r.variant === "default" && r.rank === 0).sort((a, b) => b.gotPts - a.gotPts).slice(0, 5);
