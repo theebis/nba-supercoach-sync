@@ -953,7 +953,8 @@
             if (C.id === P.id || C.price > O2.price - gap) continue;
             // legality BEFORE counting, so two unusable picks can't end the search early
             if (!legal([O, O2], [P, C])) continue;
-            cands.push({ trades: [{ o: O, i: P }, { o: O2, i: C }], proxy: proxy(O, P) + proxy(O2, C) });
+            // Downgrade first, then the upgrade it pays for: the order SuperCoach's trade screen needs (owner, 2 Dec)
+            cands.push({ trades: [{ o: O2, i: C }, { o: O, i: P }], proxy: proxy(O, P) + proxy(O2, C) });
             if (++n >= 2) break;
           }
         });
@@ -968,7 +969,7 @@
       seen.add(key);
       const r = evalCombo(state, squad, c.trades, bank);
       if (r.bankAfter < 0 || r.value <= 0) continue;
-      r.funded = { premium: c.trades[0].i, out: c.trades[1].o, cheap: c.trades[1].i };
+      r.funded = { premium: c.trades[1].i, out: c.trades[0].o, cheap: c.trades[0].i };
       out.push(r);
     }
     return out.sort((a, b) => b.value - a.value).slice(0, 6);

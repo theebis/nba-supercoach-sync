@@ -393,3 +393,11 @@ Owner's answers:
 - **Advisor backlog, next:** fix the projection for rising players (rookies / form surges, 4-game weeks), then switch the advisor to the exact formula and re-run the lab; refit `advisor_params.json` (cashShrink / temperature were fitted on the old cash numbers).
 - Also found: predicted price changes for players who won't play must use expected games (the site does; a 0-game player keeps his price).
 - Scores vs SuperCoach: 96.1% exact on all 2,434 player-rounds (name aliases + trade-day duplicate rows fixed). Next test: NBA.com's own box scores (manual workflow `nba-compare.yml`).
+
+## 2 Dec 2026: Batch 2 Stage 2A (projections, exact pricing A/B, binomial chance, planner, tooltip)
+- **Tooltip fixed:** "chance it helps" on Most cash now shows the expected price rise and the cash swing (it showed points, e.g. "-64 pts" under "96%"); Balanced shows points and price rise; numbers never wrap.
+- **Projection research (none shipped)**, Rounds 2-6, baseline mean miss 14.223 (LORO) / 14.344 (walk-forward), only NBA.com games before each round: minutes × points-per-minute 14.219 / 14.309; minutes trend 14.145 / 14.327 (Round 4, cheap and 4-game players worse in walk-forward); back-to-backs 14.217 / 14.335 (gate: -0.10 and 4 of 5 rounds). Regulars played 71.9% of second nights vs 74.9% of other nights; $12M+ 0.895×, under $8M 1.025× (cheap players fill in). Re-test as rounds accumulate.
+- **Exact pricing for the advisor's ranking: still no** (-0.62 goal pts overall, Balanced -1.54, Most cash -0.32, Round 6 -2.12). Kept legacy for ranking, exact for everything shown.
+- **Binomial games in "chance it helps": no** (same trades; calibration better on Points and Most cash, worse on Balanced and overall; no speed cost).
+- **Season planner:** funded pairs now downgrade first (SuperCoach's order) and are replayed as a pair; future prices use the exact expected-price formula. Plan vs holding: Round 2 -117 → +63 pts, Round 3 +109 → +256 pts (skipped trades 39 / 47 → 0 / 3). Still hidden: owner's call.
+- Lab vs live main (57938b7, its own projections): +3.33 ± 1.09 goal pts a question (all from Round 6, the real pre-lockout round), 0 illegal trades.

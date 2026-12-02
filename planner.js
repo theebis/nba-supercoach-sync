@@ -92,7 +92,9 @@
       const fade = [1, 0.75, 0.68, 0.65][Math.min(3, r - live)];
       played = g * a; pts = Math.max(0, implied + (ppg - implied) * fade) * played;
       out.pts[r] = pts; out.games[r] = g; out.played[r] = played;
-      const nextPrice = P.projectPrice({ price, r_minus_1: prevPts, prevGames: prevG, seasonGames: season, formHistory: hist.length ? hist : null }, pts, played, magic);
+      // Exact formula over the games he may play: each of his g games played with chance a (expectedPrice). Feeding the
+      // formula a fractional game count (g x a) shrank the 6-game window and invented rises (2 Dec 2026)
+      const nextPrice = P.expectedPrice({ price, r_minus_1: prevPts, prevGames: prevG, seasonGames: season, formHistory: hist.length ? hist : null }, pts, played, g, magic);
       if (played > 0) { prevPts = pts; prevG = played; if (season !== null) season += played; }
       hist.push([r, pts, played, nextPrice]);
       price = nextPrice;
@@ -202,7 +204,8 @@
           n++;
           const gain = value(after, w).v - base;
           if (gain / 2 > (best ? best.perTrade : -Infinity) && gain > (best ? best.gain : 0)) {
-            best = { trades: [{ o: c.o1, i: c.P }, { o: c.o2, i: c.C }], gain, perTrade: gain / 2, funded: true };
+            // Downgrade first, then the upgrade it pays for: the order SuperCoach's trade screen needs (owner, 2 Dec)
+            best = { trades: [{ o: c.o2, i: c.C }, { o: c.o1, i: c.P }], gain, perTrade: gain / 2, funded: true };
           }
         }
       }
@@ -214,6 +217,7 @@
       let bank = opts.bank;
       let left = opts.tradesLeft === null ? Infinity : opts.tradesLeft;
       const windows = [];
+      let pairSeq = 0;
       for (const w of rounds) {
         const cap = Math.min(TRADES_PER_ROUND + (w === boostAt ? 1 : 0), left);
         const before = value(ids, w);
@@ -222,12 +226,14 @@
         while (trades.length < cap) {
           const m = bestMove(ids, bank, w, cap - trades.length, opts.excluded, used);
           if (!m || m.perTrade < opts.minGain) break;
+          // A funded pair only works as a pair (the upgrade needs the downgrade's money): `pair` ties them together
+          const pair = m.trades.length > 1 ? ++pairSeq : null;
           m.trades.forEach((t) => {
             const po = byId[t.o], pi = byId[t.i];
             bank += path(po).price[w] - path(pi).price[w];
             ids = ids.filter((x) => x !== t.o).concat([t.i]);
             used.add(t.o); used.add(t.i);
-            trades.push({ o: t.o, i: t.i, gain: m.gain / m.trades.length, funded: !!m.funded, sell: path(po).price[w], buy: path(pi).price[w] });
+            trades.push({ o: t.o, i: t.i, gain: m.gain / m.trades.length, funded: !!m.funded, pair, sell: path(po).price[w], buy: path(pi).price[w] });
           });
         }
         left -= trades.length;
@@ -355,7 +361,8 @@
       const c = cowsById.get(t.o);
       if (c && c.peakR <= w.round) return `${escapeHtml(o.name)} has peaked (about ${money(pa.price[w.round])})`;
       if (pa.played[w.round] < 0.5 && isOut(o)) return `${escapeHtml(o.name)} is out`;
-      if (t.funded && i.price > o.price) return `Premium upgrade, paid for by the downgrade`;
+      if (t.funded && i.price > o.price) return `Premium upgrade, paid for by the downgrade above`;
+      if (t.funded) return `Downgrade first: frees the money for the upgrade below`;
       if ((pi.games[w.round] || 0) > (pa.games[w.round] || 0)) return `${pi.games[w.round]} games vs ${pa.games[w.round]} this round`;
       if (pi.price[res.last + 1] - pi.price[w.round] > 150000 && i.price < 6e6) return `Cash cow: likely +${money(pi.price[res.last + 1] - pi.price[w.round]).slice(1)} by Round ${res.last + 1}`;
       return `More points per game`;

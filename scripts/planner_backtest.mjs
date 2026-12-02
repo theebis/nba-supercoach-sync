@@ -31,7 +31,7 @@ for (const r0 of rounds) {
     return m;
   });
   const server = await startServer(PORT);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch()); // system Edge: no browser download needed
   try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     // a minute after the data was saved: the trade window for r0 is still open
@@ -88,13 +88,21 @@ for (const r0 of rounds) {
         let ids = ids0.slice(), bank = bankM * 1e6, skipped = 0, made = 0, pts = 0, csh = 0, hPts = 0, hCash = 0, w1Pts = 0, w1Cash = 0;
         let w1ids = ids0.slice();
         plan.windows.slice(0, 4).forEach((w, k) => {
+          // A funded pair (downgrade + the upgrade it pays for) is made or skipped as one: checked one by one, the
+          // upgrade alone is unaffordable and the downgrade alone may leave a position empty
+          const groups = [];
           w.trades.forEach((t) => {
-            if (!ids.includes(t.o) || ids.includes(t.i)) { skipped++; return; }
-            const sell = startPrice[k][t.o] || byId[t.o].price, buy = startPrice[k][t.i] || byId[t.i].price;
-            const after = ids.filter((x) => x !== t.o).concat([t.i]);
-            if (buy > bank + sell || !solver.isLegalSquad(after.map((id) => byId[id]))) { skipped++; return; }
-            bank += sell - buy; ids = after; made++;
-            if (k === 0) w1ids = w1ids.filter((x) => x !== t.o).concat([t.i]);
+            const g = t.pair ? groups.find((x) => x.pair === t.pair) : null;
+            if (g) g.trades.push(t); else groups.push({ pair: t.pair || null, trades: [t] });
+          });
+          groups.forEach(({ trades }) => {
+            if (trades.some((t) => !ids.includes(t.o) || ids.includes(t.i))) { skipped += trades.length; return; }
+            const outs = new Set(trades.map((t) => t.o));
+            const after = ids.filter((x) => !outs.has(x)).concat(trades.map((t) => t.i));
+            const net = trades.reduce((x, t) => x + (startPrice[k][t.o] || byId[t.o].price) - (startPrice[k][t.i] || byId[t.i].price), 0);
+            if (bank + net < 0 || !solver.isLegalSquad(after.map((id) => byId[id]))) { skipped += trades.length; return; }
+            bank += net; ids = after; made += trades.length;
+            if (k === 0) w1ids = w1ids.filter((x) => !outs.has(x)).concat(trades.map((t) => t.i));
           });
           pts += real(ids, k, results[k]); csh += cash(ids, results[k]);
           hPts += real(ids0, k, results[k]); hCash += cash(ids0, results[k]);
