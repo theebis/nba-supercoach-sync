@@ -79,6 +79,18 @@
     return Math.max(0, r10k(step1Price(p, roundScore, g) * scale));
   }
 
+  // The OLD one-round model, kept ONLY for the Trade Advisor's trade picking (2 Dec 2026). The advisor lab showed the
+  // exact formula fed with our projections picks worse cash trades (-4.6 goal pts a question on Balanced / Most cash,
+  // Rounds 2-6): our projections under-rate breakout players on 4-game weeks, and the old model's "x games this round"
+  // happened to make up for it. Switch the advisor over once projections are fixed and the lab passes.
+  function projectPriceLegacy(p, roundScore, games, magic = DEFAULT_MAGIC_NUMBER) {
+    const g = Number(games) || 0;
+    if (g <= 0 || priceFrozen(p, g)) return p.price;
+    const gPrev = prevRoundGames(p);
+    const avg = (Number(p.r_minus_1 || 0) + Number(roundScore || 0)) / (gPrev + g);
+    return Math.max(0, r10k(p.price + PER_GAME_RATE * g * (magic * avg - p.price)));
+  }
+
   // Breakeven: round total (over this round's games) that leaves the price unchanged
   function calcBreakeven(p, _magic = DEFAULT_MAGIC_NUMBER, games = p.games, scale = BASE_SCALE) {
     const g = Number(games) || 0;
@@ -89,5 +101,5 @@
   }
 
   root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
-    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, calcBreakeven };
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, projectPriceLegacy, calcBreakeven };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -385,3 +385,11 @@ Owner's answers:
 - My Squad Live: hovering "Heading for" lists where the gap to the projection comes from, player by player (adds up exactly).
 - Season: a You / tracked coach switch shows each tracked coach's season (points, Team Value, bank, trades by round), built from the imported screenshots; "Add an earlier round" fills gaps.
 - Importer review: Starters on top, Bench underneath ("Bench + the starter not counting" when there are 6).
+
+## 2 Dec 2026: SuperCoach's exact price formula
+- An outside audit found SuperCoach's price formula; checked independently on our snapshots: **1,916 / 1,916 price changes in Rounds 2-6 exact to the dollar** (any constant nudged breaks it). Now in `pricing.js` / `pricing_model.py`: breakevens, projected price changes, Live cash, Tracked value change, Season planner, reports.
+- Without SuperCoach (Round 1 prices + ESPN scores only), after 6 rounds: 85% of prices exact, 99% within $50K. Tracked every round in the private `tracking.md` (2c).
+- **Advisor lab gate FAILED when the advisor also switched** (-3.1 goal pts a question overall; -4.5 Balanced, -4.7 Most cash; points unchanged; "chance it helps" 6.4 vs 3.7 pts off). Cause: our projections under-rate breakout players on 4-game weeks (e.g. Round 3 Acuff projected 53, scored 98); the old model's "x games this round" happened to make up for it, the exact formula doesn't. So the Trade Advisor keeps picking on the old estimate (`projectPriceLegacy`, `priceChangeAdv`) and everything else shows the exact formula.
+- **Advisor backlog, next:** fix the projection for rising players (rookies / form surges, 4-game weeks), then switch the advisor to the exact formula and re-run the lab; refit `advisor_params.json` (cashShrink / temperature were fitted on the old cash numbers).
+- Also found: predicted price changes for players who won't play must use expected games (the site does; a 0-game player keeps his price).
+- Scores vs SuperCoach: 96.1% exact on all 2,434 player-rounds (name aliases + trade-day duplicate rows fixed). Next test: NBA.com's own box scores (manual workflow `nba-compare.yml`).

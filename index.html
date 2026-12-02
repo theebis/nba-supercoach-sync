@@ -2410,7 +2410,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=3"></script>
+  <script src="pricing.js?v=4"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2882,6 +2882,8 @@
       const dist = (be === null) ? null : (proj - be);
       const newPrice = isInactive ? price : projectPrice(base, gamesThisRound ? proj : 0, gamesThisRound, magic);
       const priceChange = newPrice - price;
+      // The Trade Advisor still picks trades on the old model's estimate (pricing.js projectPriceLegacy explains why)
+      const priceChangeAdv = isInactive ? 0 : window.SchoopsPricing.projectPriceLegacy(base, gamesThisRound ? proj : 0, gamesThisRound, magic) - price;
 
       let trend = "neutral";
       if (!isInactive) {
@@ -2891,7 +2893,7 @@
 
       const row = {
         ...base,
-        price, r_minus_2: r2, r_minus_1: r1, proj, scProj, projIsOurs: useOurs,
+        price, r_minus_2: r2, r_minus_1: r1, proj, scProj, projIsOurs: useOurs, priceChangeAdv,
         avg3: rolling3,
         be, dist, newPrice, priceChange,
         inSquad, inWatchlist,
@@ -2949,7 +2951,7 @@
       const a1 = availIn(p, 1), a2 = availIn(p, 2);
       const r1 = ppg * g1 * a1, r2 = ppg * g2 * a2;
       // Price moves keep going while he plays; frozen while he's out
-      const cashAhead = (p.priceChange || 0) * (a1 + a2) * 0.6;
+      const cashAhead = (p.priceChangeAdv ?? p.priceChange ?? 0) * (a1 + a2) * 0.6;
       const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00+11:00`) : null;
       const roundsOut = String(p.injuryStatus || "").toLowerCase().startsWith("out")
         ? [0, 1, 2, 3].filter((k) => availIn(p, k) === 0).length : 0;
@@ -4766,7 +4768,7 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=41"></script>
-  <script src="tradelab.js?v=44"></script>
+  <script src="tradelab.js?v=45"></script>
   <script src="planner.js?v=6"></script>
   <script src="account.js?v=3"></script>
   <script src="briefing.js?v=5"></script>

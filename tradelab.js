@@ -554,7 +554,7 @@
     } else {
       optScore = Math.round(players.reduce((s, p) => s + (p.proj || 0), 0));
     }
-    const cashGen = players.reduce((s, p) => s + (p.priceChange || 0), 0);
+    const cashGen = players.reduce((s, p) => s + (pc(p) || 0), 0);
     const threeRdGames = players.reduce((s, p) => s + (p.games || 0) + (p.gamesNext || 0) + (p.gamesAfter || 0), 0);
     return { optScore, starterGames, captainName, cashGen, threeRdGames };
   }
@@ -607,6 +607,9 @@
   // 3-round advice is hidden until it has been judged on real 3-round results (owner, 1 Dec: reconvene after Round
   // 7); ?threerounds=1 shows it. scripts/advisor_lab.mjs still tests both horizons (it passes horizon explicitly).
   const THREE_ON = /[?&]threerounds=1/.test(location.search);
+  // Price change the advisor works with: the old model's estimate (better trade picks in the lab for now; see
+  // pricing.js projectPriceLegacy). Everywhere else on the site shows SuperCoach's exact formula.
+  const pc = (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
   const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
@@ -783,7 +786,7 @@
     if (!t) return 0;
     // The tag is about his NEXT game, so the headache tax is on this round's points and price rise only (it used to
     // run over all 3 rounds: Gemini audit)
-    return goalValue(t.tax * Math.max(0, p.proj || 0), t.tax * Math.max(0, p.priceChange || 0));
+    return goalValue(t.tax * Math.max(0, p.proj || 0), t.tax * Math.max(0, pc(p) || 0));
   }
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
@@ -801,7 +804,7 @@
         if (advisor.focusIn && i.id !== advisor.focusIn && !used.size) return;
         const hi = horizon(i, state);
         const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
-        const cash = (i.priceChange - o.priceChange) + (ahead ? hi.cashAhead - ho.cashAhead : 0);
+        const cash = (pc(i) - pc(o)) + (ahead ? hi.cashAhead - ho.cashAhead : 0);
         pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) + riskCost(o, state) });
       });
     });
@@ -853,7 +856,7 @@
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
-      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (p.priceChange || 0) + (ahead ? h.cashAhead : 0) });
+      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (pc(p) || 0) + (ahead ? h.cashAhead : 0) });
     });
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
     const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state) + riskCost(o, state);
@@ -1237,10 +1240,10 @@
         tag = "Injured";
         why = h.ret ? `Out until about ${fmtDate(h.ret)}: ${h.roundsOut >= 3 ? "3+ rounds" : `${h.roundsOut} round${h.roundsOut === 1 ? "" : "s"}`} of 0 points and a frozen price`
           : "Out, no return date yet: 0 points and a frozen price";
-      } else if ((p.priceChange || 0) <= -150000 && (!elite.has(p.id) || -(p.priceChange || 0) >= p.price * 0.05)) {
-        score = 400 + -p.priceChange / 10000;
+      } else if ((pc(p) || 0) <= -150000 && (!elite.has(p.id) || -(pc(p) || 0) >= p.price * 0.05)) {
+        score = 400 + -pc(p) / 10000;
         tag = "Price falling";
-        why = `Projected ${formatMoney(p.priceChange)} this round: needs ${p.be} but projected ${p.proj}`;
+        why = `Projected ${formatMoney(pc(p))} this round: needs ${p.be} but projected ${p.proj}`;
       } else if (form !== null && h.ppg > 0 && form < h.ppg * (elite.has(p.id) ? 0.5 : 0.75)) {
         score = 100 + (h.ppg - form);
         tag = "Form down";
@@ -1259,9 +1262,9 @@
         const form = lastFormPpg(p);
         const g3 = (p.games || 0) + (p.gamesNext ?? 3) + (p.gamesAfter ?? 3);
         const surplus = (p.proj + h.ahead) - (p.price / 712000) * g3 * 0.95; // scoring above what his price implies
-        const score = surplus + (p.priceChange || 0) / 40000 + (form !== null && h.ppg ? (form - h.ppg) : 0);
+        const score = surplus + (pc(p) || 0) / 40000 + (form !== null && h.ppg ? (form - h.ppg) : 0);
         const bits = [];
-        if ((p.priceChange || 0) >= 200000) bits.push(`${formatMoney(p.priceChange)} rise this round`);
+        if ((pc(p) || 0) >= 200000) bits.push(`${formatMoney(pc(p))} rise this round`);
         if (form !== null && h.ppg && form >= h.ppg * 1.15) bits.push(`${Math.round(form)} a game last round`);
         if ((p.gamesNext ?? 0) >= 4) bits.push(`4 games next round`);
         else if (p.games >= 4) bits.push(`4 games this round`);
@@ -1334,7 +1337,7 @@
       <span class="tl-p-right">
         <strong>${p.proj} pts</strong>
         <span>BE ${p.be === null ? "—" : p.be}</span>
-        <span class="${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : ""}">${formatMoney(p.priceChange)}</span>
+        <span class="${pc(p) > 0 ? "pos-text" : pc(p) < 0 ? "neg-text" : ""}">${formatMoney(pc(p))}</span>
       </span>`;
   }
 
@@ -1349,7 +1352,7 @@
         </span>
         <span class="tl-p-right">
           <strong>${p.proj}</strong>
-          <span class="${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : ""}">${formatMoney(p.priceChange)}</span>
+          <span class="${pc(p) > 0 ? "pos-text" : pc(p) < 0 ? "neg-text" : ""}">${formatMoney(pc(p))}</span>
         </span>
       </button>`;
   }
@@ -1357,7 +1360,7 @@
   function renderOutPicker(plan, idx, squad) {
     const used = new Set(plan.trades.map((t, i) => (i !== idx ? t.outId : null)).filter(Boolean));
     // Worst value first: players about to lose the most money are the usual trade-out candidates
-    const list = [...squad].sort((a, b) => a.priceChange - b.priceChange);
+    const list = [...squad].sort((a, b) => pc(a) - pc(b));
     return `
       <div class="tl-pop" role="listbox" aria-label="Choose a player to trade out">
         <div class="tl-pop-label">Your squad · biggest projected price drops first</div>
@@ -1388,7 +1391,7 @@
       list = list.filter((p) => !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp && !isOut(p) && p.games > 0);
       if (out && !tlUi.anyPos) list = list.filter(fits);
       list = list.filter((p) => p.price <= budget);
-      list.sort(tlUi.sortIn === "cash" ? (a, b) => b.priceChange - a.priceChange : (a, b) => b.proj - a.proj);
+      list.sort(tlUi.sortIn === "cash" ? (a, b) => pc(b) - pc(a) : (a, b) => b.proj - a.proj);
     }
     list = list.slice(0, 25);
 
@@ -1428,7 +1431,7 @@
     if (pOut && pIn) {
       const cash = pOut.price - pIn.price;
       const pts = Math.round(pIn.proj - pOut.proj);
-      const gen = pIn.priceChange - pOut.priceChange;
+      const gen = pc(pIn) - pc(pOut);
       const chip = (v, txt, tip) => `<span class="tl-chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}" title="${tip}">${txt}</span>`;
       deltas = `<div class="tl-trade-deltas">
         ${chip(pts, `${pts > 0 ? "+" : ""}${pts} pts`, "Projected points this round: player in minus player out")}
