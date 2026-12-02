@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-02T14:42:04.100209+00:00",
+  "lastUpdated": "2026-12-02T20:57:28.928106+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -3001,9 +3001,9 @@
       "owned": 0.2,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Landale (toe) is out for Tuesday's game against Miami.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-11-30T22:13Z",
+      "injury_detail": "Landale (toe) is listed as questionable for Wednesday's game against Indiana.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T18:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3146557.png",
       "status": "watchlist",
       "trend": [
@@ -3044,7 +3044,7 @@
           8640000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 12,
@@ -10631,11 +10631,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.14,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
-      "injury_detail": "Miller (hamstring) is out for Tuesday's game against the Knicks.",
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Miller (hamstring) is questionable for Thursday's game against the Cavaliers.",
       "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-01T23:18Z",
+      "injury_updated": "2026-12-02T20:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "trend": [
@@ -10676,7 +10676,7 @@
           6340000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 4,
       "proj_lo": 0,
       "proj_hi": 10,
@@ -10845,9 +10845,9 @@
       "owned": 0.27,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Powell (hamstring) has been ruled out for Tuesday's game against the Knicks.",
-      "injury_return": "2026-12-03",
-      "injury_updated": "2026-11-30T20:39Z",
+      "injury_detail": "Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-02T20:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
       "status": "watchlist",
       "trend": [
@@ -10888,7 +10888,7 @@
           12340000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 12,
       "proj_lo": 0,
       "proj_hi": 27,
@@ -11903,11 +11903,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.61,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Harden (illness) is out for Tuesday's game against Indiana, Scott Agness of FieldhouseFiles.com reports.",
       "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-01T23:12Z",
+      "injury_updated": "2026-12-02T14:55Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
       "status": "watchlist",
       "trend": [
@@ -11949,13 +11949,13 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 21,
+      "proj_v2": 36,
       "proj_lo": 0,
-      "proj_hi": 46,
-      "exp_games": 0.9,
+      "proj_hi": 81,
+      "exp_games": 1.6,
       "exp_ppg": 22.0,
-      "ppg_lo": 11,
-      "ppg_hi": 42,
+      "ppg_lo": 16,
+      "ppg_hi": 31,
       "lock": {
         "proj": 46,
         "lo": 20,
@@ -11973,7 +11973,7 @@
       "game_odds": [
         [
           "2026-12-04T12:00:00+11:00",
-          0.0
+          0.702
         ],
         [
           "2026-12-13T12:00:00+11:00",
@@ -17023,9 +17023,9 @@
       "owned": 6.46,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Cunningham (knee) is listed as questionable for Wednesday's game versus Memphis.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T22:22Z",
+      "injury_detail": "Cunningham (knee) is listed as out for Wednesday's game versus Memphis.",
+      "injury_return": "2026-12-05",
+      "injury_updated": "2026-12-02T18:05Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
       "status": "watchlist",
       "trend": [
@@ -17072,8 +17072,8 @@
       "proj_hi": 49,
       "exp_games": 0.8,
       "exp_ppg": 27.8,
-      "ppg_lo": 16,
-      "ppg_hi": 49,
+      "ppg_lo": 11,
+      "ppg_hi": 72,
       "lock": {
         "proj": 46,
         "lo": 20,
@@ -21173,11 +21173,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.28,
-      "injury": "Out \u00b7 Knee",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Crawford (knee) has been ruled out for Tuesday's game against Toronto.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-01T19:05Z",
+      "injury_updated": "2026-12-02T14:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592857.png",
       "status": "watchlist",
       "trend": [
@@ -21219,13 +21219,13 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 0,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 5,
+      "exp_games": 0.5,
       "exp_ppg": 4.3,
       "ppg_lo": 1,
-      "ppg_hi": 37,
+      "ppg_hi": 15,
       "lock": {
         "proj": 5,
         "lo": 0,
@@ -21243,7 +21243,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.0
+          0.498
         ]
       ],
       "progress": {
@@ -22503,11 +22503,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 1.22,
-      "injury": "Out \u00b7 Rest",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Rest",
+      "injury_status": "Day-To-Day",
       "injury_detail": "VanVleet (rest) is out for Tuesday's game against Toronto.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-01T19:02Z",
+      "injury_updated": "2026-12-02T14:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png",
       "status": "watchlist",
       "trend": [
@@ -22549,13 +22549,13 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 17,
+      "proj_v2": 28,
       "proj_lo": 17,
-      "proj_hi": 17,
-      "exp_games": 1.0,
+      "proj_hi": 41,
+      "exp_games": 1.6,
       "exp_ppg": 16.7,
-      "ppg_lo": 6,
-      "ppg_hi": 43,
+      "ppg_lo": 10,
+      "ppg_hi": 28,
       "lock": {
         "proj": 43,
         "lo": 19,
@@ -22573,7 +22573,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.0
+          0.634
         ]
       ],
       "progress": {
@@ -22713,9 +22713,9 @@
       "owned": 0.08,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "The Pacers assigned Furphy (knee) to the Noblesville Boom for the second time in four days, Scott Agness of FieldhouseFiles.com reports.",
+      "injury_detail": "Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Tuesday.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-11-28T22:22Z",
+      "injury_updated": "2026-12-02T15:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5157066.png",
       "status": "watchlist",
       "trend": [
@@ -22756,7 +22756,7 @@
           5880000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 1,
@@ -22817,11 +22817,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 15.43,
-      "injury": "Out \u00b7 Rest",
+      "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Haliburton said he doesn't expect to play Wednesday against the Hawks, Tony East of Forbes.com reports.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-02T03:33Z",
+      "injury_detail": "Haliburton (hamstring injury management) has been ruled out for Wednesday's game against the Hawks.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "trend": [
@@ -23135,11 +23135,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.11,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "McConnell (hamstring) is out for Wednesday's game against Atlanta, Brad Rowland of the Locked On Podcast Network reports.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:23Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2530530.png",
       "status": "watchlist",
       "trend": [
@@ -23181,10 +23181,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 34,
+      "proj_v2": 29,
       "proj_lo": 24,
-      "proj_hi": 46,
-      "exp_games": 1.9,
+      "proj_hi": 35,
+      "exp_games": 1.4,
       "exp_ppg": 11.4,
       "ppg_lo": 2,
       "ppg_hi": 58,
@@ -23205,7 +23205,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.436
+          0.0
         ],
         [
           "2026-12-14T09:00:00+11:00",
@@ -26103,11 +26103,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.25,
-      "injury": "Out \u00b7 Toe",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Toe",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Niederhauser (toe) has been downgraded to out for Tuesday's game against the Suns, Tomer Azarly of ClutchPoints.com reports.",
       "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T19:05Z",
+      "injury_updated": "2026-12-02T14:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -26149,10 +26149,10 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 2,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 4,
-      "exp_games": 0.3,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.7,
       "ppg_lo": 0,
       "ppg_hi": 78,
@@ -26173,7 +26173,7 @@
       "game_odds": [
         [
           "2026-12-03T14:30:00+11:00",
-          0.0
+          0.236
         ],
         [
           "2026-12-14T11:00:00+11:00",
@@ -28375,11 +28375,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.09,
-      "injury": "Day-To-Day \u00b7 Back",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Thybulle (back) is listed as questionable for Wednesday's game versus New Orleans.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T23:24Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
       "status": "watchlist",
       "trend": [
@@ -28421,13 +28421,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 19,
+      "proj_v2": 32,
       "proj_lo": 19,
-      "proj_hi": 19,
-      "exp_games": 1.0,
+      "proj_hi": 47,
+      "exp_games": 2.0,
       "exp_ppg": 12.8,
-      "ppg_lo": 3,
-      "ppg_hi": 61,
+      "ppg_lo": 5,
+      "ppg_hi": 32,
       "lock": {
         "proj": 37,
         "lo": 0,
@@ -28445,7 +28445,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.0
+          0.982
         ]
       ],
       "progress": {
@@ -28995,11 +28995,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.08,
-      "injury": "Out \u00b7 Ankle",
-      "injury_status": "Out",
-      "injury_detail": "Edey (ankle) has been ruled out for Tuesday's game against the 76ers.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-30T22:24Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png",
       "status": "watchlist",
       "trend": [
@@ -29040,11 +29040,11 @@
           13250000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 12,
+      "injury_note": null,
+      "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 27,
-      "exp_games": 0.8,
+      "proj_hi": 55,
+      "exp_games": 1.5,
       "exp_ppg": 16.0,
       "ppg_lo": 8,
       "ppg_hi": 31,
@@ -29065,7 +29065,7 @@
       "game_odds": [
         [
           "2026-12-03T11:00:00+11:00",
-          0.0
+          0.765
         ],
         [
           "2026-12-13T09:00:00+11:00",
@@ -33447,11 +33447,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.4,
-      "injury": "Out \u00b7 Ankle",
+      "injury": "Out \u00b7 Coach's Decision",
       "injury_status": "Out",
-      "injury_detail": "Jakucionis (ankle) has been ruled out for Wednesday's game against the Knicks.",
+      "injury_detail": "Jakucionis (ankle) is starting the Wisconsin Herd's game against the Cleveland Charge on Wednesday.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T00:00Z",
+      "injury_updated": "2026-12-02T19:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png",
       "status": "watchlist",
       "trend": [
@@ -34507,11 +34507,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.09,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Ryan contributed 14 points (4-9 FG, 3-7 3Pt, 3-5 FT), six rebounds and one steal in 26 minutes during Wednesday's 125-104 preseason defeat against the Bulls.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T16:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
       "status": "watchlist",
       "trend": [
@@ -34553,9 +34553,9 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 2,
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 3,
+      "proj_hi": 2,
       "exp_games": 0.1,
       "exp_ppg": 10.9,
       "ppg_lo": 1,
@@ -34577,7 +34577,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.07
+          0.0
         ],
         [
           "2026-12-13T09:00:00+11:00",
@@ -35039,9 +35039,9 @@
       "owned": 6.49,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Ball (ankle) is out for Tuesday's game against Portland.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-30T22:49Z",
+      "injury_detail": "Head coach Chris Finch said Ball (ankle) won't play in Wednesday's game against the Clippers, Charlie Walton of ZoneCoverage.com reports.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-02T15:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -35082,14 +35082,14 @@
           13380000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 16,
       "proj_lo": 0,
       "proj_hi": 36,
       "exp_games": 0.9,
       "exp_ppg": 17.9,
-      "ppg_lo": 9,
-      "ppg_hi": 37,
+      "ppg_lo": 4,
+      "ppg_hi": 71,
       "lock": {
         "proj": 33,
         "lo": 0,
@@ -37157,11 +37157,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.19,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hip",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Dia was transferred Monday from the G League's Laketown Squadron to New Orleans.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T15:47Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
       "status": "watchlist",
       "trend": [
@@ -37202,10 +37202,10 @@
           3750000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 3,
+      "proj_hi": 2,
       "exp_games": 0.3,
       "exp_ppg": 3.7,
       "ppg_lo": 0,
@@ -37227,7 +37227,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.157
+          0.117
         ],
         [
           "2026-12-14T13:00:00+11:00",
@@ -37581,11 +37581,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.19,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Jones (knee) is questionable for Wednesday's game against the Lakers.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T22:34Z",
+      "injury": "Out \u00b7 Knee",
+      "injury_status": "Out",
+      "injury_detail": "Jones (knee) is out for Wednesday's game against the Lakers.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:53Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277813.png",
       "status": "watchlist",
       "trend": [
@@ -37632,8 +37632,8 @@
       "proj_hi": 19,
       "exp_games": 1.0,
       "exp_ppg": 8.7,
-      "ppg_lo": 3,
-      "ppg_hi": 29,
+      "ppg_lo": 1,
+      "ppg_hi": 66,
       "lock": {
         "proj": 21,
         "lo": 0,
@@ -37899,11 +37899,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.12,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Mathurin (foot) is questionable for Wednesday's game against the Lakers.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T22:36Z",
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Mathurin (foot) is out for Wednesday's game against the Lakers.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:55Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683634.png",
       "status": "watchlist",
       "trend": [
@@ -38219,9 +38219,9 @@
       "owned": 0.27,
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Missi (knee) is listed as questionable for Wednesday's game against the Lakers.",
+      "injury_detail": "Missi (knee) has been upgraded to probable for Wednesday's game against the Lakers.",
       "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T22:37Z",
+      "injury_updated": "2026-12-02T18:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png",
       "status": "watchlist",
       "trend": [
@@ -38262,11 +38262,11 @@
           9350000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 7,
+      "injury_note": "probable",
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 0.5,
+      "proj_hi": 28,
+      "exp_games": 1.0,
       "exp_ppg": 12.9,
       "ppg_lo": 2,
       "ppg_hi": 85,
@@ -38287,7 +38287,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.0
+          0.454
         ],
         [
           "2026-12-14T13:00:00+11:00",
@@ -39491,9 +39491,9 @@
       "owned": 0.93,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
-      "injury_detail": "Clarkson (foot) has been ruled out for Tuesday's game against Chicago.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T18:24Z",
+      "injury_detail": "Clarkson (foot) has been ruled out for Wednesday's game against Milwaukee.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-02T18:59Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
       "status": "watchlist",
       "trend": [
@@ -39534,7 +39534,7 @@
           4140000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 7,
@@ -39809,9 +39809,9 @@
       "owned": 0.13,
       "injury": "Out \u00b7 Concussion",
       "injury_status": "Out",
-      "injury_detail": "Drummond (concussion) has been ruled out for Tuesday's game against Chicago.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-30T21:51Z",
+      "injury_detail": "Drummond (concussion) has been ruled out for Wednesday's game against Milwaukee.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-02T18:56Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "trend": [
@@ -39852,14 +39852,14 @@
           8220000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 9,
       "proj_lo": 0,
       "proj_hi": 21,
       "exp_games": 0.9,
       "exp_ppg": 10.3,
-      "ppg_lo": 4,
-      "ppg_hi": 26,
+      "ppg_lo": 2,
+      "ppg_hi": 50,
       "lock": {
         "proj": 20,
         "lo": 0,
@@ -39913,11 +39913,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.56,
-      "injury": "Out \u00b7 Calf",
-      "injury_status": "Out",
-      "injury_detail": "Hart (calf) is out for Tuesday's game against the Bulls.",
+      "injury": "Day-To-Day \u00b7 Calf",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Hart (calf) is listed as questionable for Wednesday's game against the Bucks.",
       "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-01T18:42Z",
+      "injury_updated": "2026-12-02T18:55Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png",
       "status": "watchlist",
       "trend": [
@@ -39958,14 +39958,14 @@
           11480000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 12,
       "proj_lo": 0,
       "proj_hi": 28,
       "exp_games": 0.8,
       "exp_ppg": 15.4,
-      "ppg_lo": 6,
-      "ppg_hi": 40,
+      "ppg_lo": 3,
+      "ppg_hi": 94,
       "lock": {
         "proj": 22,
         "lo": 0,
@@ -44038,11 +44038,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.2,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Back",
+      "injury_status": "Out",
+      "injury_detail": "Barlow (back) is out for Wednesday's game against the Nuggets, Austin Krell of Vertical 76 reports.",
+      "injury_return": "2026-12-04",
+      "injury_updated": "2026-12-02T18:13Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
       "status": "watchlist",
       "trend": [
@@ -44084,10 +44084,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 34,
+      "proj_v2": 30,
       "proj_lo": 26,
-      "proj_hi": 43,
-      "exp_games": 1.5,
+      "proj_hi": 34,
+      "exp_games": 1.2,
       "exp_ppg": 15.5,
       "ppg_lo": 5,
       "ppg_hi": 52,
@@ -44108,7 +44108,7 @@
       "game_odds": [
         [
           "2026-12-03T11:00:00+11:00",
-          0.243
+          0.0
         ],
         [
           "2026-12-13T11:30:00+11:00",
@@ -44252,9 +44252,9 @@
       "owned": 3.68,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Brown (hamstring) won't play Tuesday against Memphis.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-30T22:07Z",
+      "injury_detail": "Brown (hamstring) has been ruled out for Wednesday's game against Denver,",
+      "injury_return": "2026-12-04",
+      "injury_updated": "2026-12-02T18:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -44295,14 +44295,14 @@
           16950000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 16,
       "proj_lo": 0,
       "proj_hi": 37,
       "exp_games": 0.8,
       "exp_ppg": 21.5,
-      "ppg_lo": 10,
-      "ppg_hi": 44,
+      "ppg_lo": 5,
+      "ppg_hi": 85,
       "lock": {
         "proj": 27,
         "lo": 0,
@@ -44674,11 +44674,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 1.31,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Embiid (foot) is listed as out for Wednesday's game versus Denver.",
+      "injury_return": "2026-12-04",
+      "injury_updated": "2026-12-02T18:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
       "status": "watchlist",
       "trend": [
@@ -44720,13 +44720,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 64,
+      "proj_v2": 45,
       "proj_lo": 27,
-      "proj_hi": 109,
-      "exp_games": 2.4,
+      "proj_hi": 68,
+      "exp_games": 1.7,
       "exp_ppg": 25.3,
-      "ppg_lo": 14,
-      "ppg_hi": 47,
+      "ppg_lo": 9,
+      "ppg_hi": 72,
       "lock": {
         "proj": 39,
         "lo": 0,
@@ -44744,7 +44744,7 @@
       "game_odds": [
         [
           "2026-12-03T11:00:00+11:00",
-          0.722
+          0.0
         ],
         [
           "2026-12-13T11:30:00+11:00",
@@ -44992,11 +44992,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 2.56,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Back",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "James (back) is doubtful for Wednesday's game against Denver.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T18:05Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
       "status": "watchlist",
       "trend": [
@@ -45038,13 +45038,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 68,
-      "proj_lo": 43,
-      "proj_hi": 86,
-      "exp_games": 2.5,
+      "proj_v2": 48,
+      "proj_lo": 28,
+      "proj_hi": 73,
+      "exp_games": 1.8,
       "exp_ppg": 26.2,
-      "ppg_lo": 16,
-      "ppg_hi": 42,
+      "ppg_lo": 12,
+      "ppg_hi": 59,
       "lock": {
         "proj": 43,
         "lo": 19,
@@ -45062,7 +45062,7 @@
       "game_odds": [
         [
           "2026-12-03T11:00:00+11:00",
-          0.765
+          0.0
         ],
         [
           "2026-12-13T11:30:00+11:00",
@@ -45948,9 +45948,9 @@
       "owned": 0.46,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Wade (hamstring) won't play in Tuesday's game against the Grizzlies.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-11-30T22:29Z",
+      "injury_detail": "Wade (hamstring) has been ruled out for Wednesday's game against Denver.",
+      "injury_return": "2026-12-04",
+      "injury_updated": "2026-12-02T18:11Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -45991,7 +45991,7 @@
           7470000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 7,
       "proj_lo": 0,
       "proj_hi": 16,
@@ -47112,11 +47112,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.46,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Green (illness) is listed as questionable for Wednesday's game against Sacramento.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T20:23Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png",
       "status": "watchlist",
       "trend": [
@@ -47158,13 +47158,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 37,
+      "proj_v2": 24,
       "proj_lo": 11,
-      "proj_hi": 68,
-      "exp_games": 3.0,
+      "proj_hi": 40,
+      "exp_games": 2.0,
       "exp_ppg": 13.0,
-      "ppg_lo": 7,
-      "ppg_hi": 23,
+      "ppg_lo": 5,
+      "ppg_hi": 36,
       "lock": {
         "proj": 47,
         "lo": 21,
@@ -47182,7 +47182,7 @@
       "game_odds": [
         [
           "2026-12-03T13:00:00+11:00",
-          0.981
+          0.0
         ],
         [
           "2026-12-13T13:00:00+11:00",
@@ -49656,11 +49656,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.06,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Williams (illness) is out for Tuesday's game against the Timberwolves.",
       "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-01T21:03Z",
+      "injury_updated": "2026-12-02T14:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066211.png",
       "status": "watchlist",
       "trend": [
@@ -49702,10 +49702,10 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 12,
+      "proj_v2": 20,
       "proj_lo": 0,
-      "proj_hi": 26,
-      "exp_games": 0.8,
+      "proj_hi": 46,
+      "exp_games": 1.4,
       "exp_ppg": 14.6,
       "ppg_lo": 6,
       "ppg_hi": 34,
@@ -49726,7 +49726,7 @@
       "game_odds": [
         [
           "2026-12-04T14:00:00+11:00",
-          0.0
+          0.6
         ],
         [
           "2026-12-13T14:00:00+11:00",
@@ -53578,11 +53578,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 9.44,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Barnes (knee) is questionable for Wednesday's game against the Spurs, Esfandiar Baraheni of The Athletic reports.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-02T18:15Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
       "status": "watchlist",
       "trend": [
@@ -53624,13 +53624,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 87,
-      "proj_lo": 57,
-      "proj_hi": 108,
-      "exp_games": 2.5,
+      "proj_v2": 63,
+      "proj_lo": 40,
+      "proj_hi": 93,
+      "exp_games": 1.7,
       "exp_ppg": 31.6,
-      "ppg_lo": 18,
-      "ppg_hi": 55,
+      "ppg_lo": 12,
+      "ppg_hi": 82,
       "lock": {
         "proj": 83,
         "lo": 40,
@@ -53648,7 +53648,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.743
+          0.0
         ],
         [
           "2026-12-14T07:30:00+11:00",
@@ -54850,11 +54850,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.78,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Lower Leg",
+      "injury_status": "Out",
+      "injury_detail": "Murray-Boyles (shin) is out for Wednesday against the Spurs, Josh Lewenberg of TSN.ca reports.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
       "status": "watchlist",
       "trend": [
@@ -54896,13 +54896,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 43,
+      "proj_v2": 29,
       "proj_lo": 15,
-      "proj_hi": 78,
-      "exp_games": 2.8,
+      "proj_hi": 47,
+      "exp_games": 1.9,
       "exp_ppg": 15.9,
-      "ppg_lo": 11,
-      "ppg_hi": 24,
+      "ppg_lo": 4,
+      "ppg_hi": 65,
       "lock": {
         "proj": 48,
         "lo": 21,
@@ -54920,7 +54920,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.886
+          0.0
         ],
         [
           "2026-12-14T07:30:00+11:00",
@@ -55062,11 +55062,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.33,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Quickley (foot) has been ruled out for Wednesday's game against San Antonio due to right plantar fasciitis injury management, Esfandiar Baraheni of The Athletic",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-02T18:15Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
       "status": "watchlist",
       "trend": [
@@ -55108,13 +55108,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 56,
+      "proj_v2": 38,
       "proj_lo": 19,
-      "proj_hi": 102,
-      "exp_games": 2.8,
+      "proj_hi": 60,
+      "exp_games": 1.9,
       "exp_ppg": 20.9,
-      "ppg_lo": 16,
-      "ppg_hi": 27,
+      "ppg_lo": 8,
+      "ppg_hi": 55,
       "lock": {
         "proj": 64,
         "lo": 28,
@@ -55132,7 +55132,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.886
+          0.0
         ],
         [
           "2026-12-14T07:30:00+11:00",
@@ -56228,11 +56228,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 2.29,
-      "injury": "Out \u00b7 Ankle",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Green (ankle) won't return to Tuesday's game versus Golden State. He finished with two points (1-1 FG) and one assist over three minutes.",
       "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-02T03:43Z",
+      "injury_updated": "2026-12-02T14:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432811.png",
       "status": "watchlist",
       "trend": [
@@ -56274,10 +56274,10 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 9,
+      "proj_v2": 13,
       "proj_lo": 3,
-      "proj_hi": 16,
-      "exp_games": 1.9,
+      "proj_hi": 25,
+      "exp_games": 2.6,
       "exp_ppg": 6.4,
       "ppg_lo": 2,
       "ppg_hi": 25,
@@ -56298,7 +56298,7 @@
       "game_odds": [
         [
           "2026-12-04T14:00:00+11:00",
-          0.0
+          0.672
         ],
         [
           "2026-12-13T13:30:00+11:00",
@@ -56864,11 +56864,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 4.54,
-      "injury": "Out \u00b7 Calf",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Calf",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Mykhailiuk (calf) has been ruled out for Tuesday's game against Golden State.",
       "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-01T01:11Z",
+      "injury_updated": "2026-12-02T14:59Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
       "status": "watchlist",
       "trend": [
@@ -56910,13 +56910,13 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 9,
+      "proj_v2": 15,
       "proj_lo": 0,
-      "proj_hi": 19,
-      "exp_games": 0.9,
+      "proj_hi": 34,
+      "exp_games": 1.6,
       "exp_ppg": 9.2,
-      "ppg_lo": 2,
-      "ppg_hi": 46,
+      "ppg_lo": 4,
+      "ppg_hi": 23,
       "lock": {
         "proj": 17,
         "lo": 0,
@@ -56934,7 +56934,7 @@
       "game_odds": [
         [
           "2026-12-04T14:00:00+11:00",
-          0.0
+          0.704
         ],
         [
           "2026-12-13T13:30:00+11:00",
@@ -59302,11 +59302,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.17,
-      "injury": "Out \u00b7 Hamstring",
+      "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren (hamstring) has been ruled out for Wednesday's game against the Grizzlies.",
+      "injury_detail": "Duren is expected to remain sidelined for at least one more week after suffering a left ankle sprain during his rehab for a right hamstring strain, Brett Siegel of ClutchPoints.com reports.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-01T23:53Z",
+      "injury_updated": "2026-12-02T20:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "trend": [
