@@ -1066,14 +1066,48 @@ def espn_round_scores(data, rnd, games_path=None):
             a = tot.setdefault(k, [0, 0])
             a[0] += sc
             a[1] += 1
+    # NBA.com's own box scores (data/nba_games.json) match SuperCoach better than ESPN's (98.6% vs 96.1% exact,
+    # Rounds 1-6): used for every player they cover, ESPN for the rest (2 Dec 2026)
+    nba = {}
+    nba_path = os.path.join(os.path.dirname(games_path), "nba_games.json")
+    if os.path.exists(nba_path):
+        with open(nba_path, encoding="utf-8") as f:
+            nbox = json.load(f)
+        nba_in = {}
+        for gid, g in (nbox.get("games") or {}).items():
+            try:
+                t = ts(g["t"])
+            except Exception:
+                continue
+            nba_in[gid] = any(abs(t - ft) <= 3 * 3600 and set(g.get("teams") or []) == fteams for ft, fteams in fx)
+        for r in nbox.get("rows") or []:
+            if not r.get("played") or not nba_in.get(r.get("g")):
+                continue
+            a = nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0])
+            a[0] += int(r.get("sc") or 0)
+            a[1] += 1
     changed = 0
     for p in data.get("players", []):
         m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link (names differ)
         e = (tot.get(("id", m.group(1))) if m else None) or tot.get((p.get("team"), normalize_compact_key(p.get("name"))))
-        if e and e[1] > int(p.get("games_played") or 0):
-            p["actual_points"], p["games_played"], p["score_src"] = e[0], e[1], "espn"
+        n = nba.get((p.get("team"), alias_key(p.get("name"))))
+        best, src = (n, "nba") if n and (not e or n[1] >= e[1]) else (e, "espn")
+        if best and best[1] > int(p.get("games_played") or 0):
+            p["actual_points"], p["games_played"], p["score_src"] = best[0], best[1], src
             changed += 1
+    if changed:
+        data["scoresUpdated"] = datetime.now(timezone.utc).isoformat()
     return changed
+
+
+# SuperCoach name -> box-score name for the few that differ (NBA.com and ESPN use the short forms)
+NAME_ALIASES = {"alexandresarr": "alexsarr", "christophercenac": "chriscenac", "ejharkless": "elijahharkless",
+                "gregoryjackson": "ggjackson", "hansenyang": "yanghansen"}
+
+
+def alias_key(name):
+    k = normalize_compact_key(name)
+    return NAME_ALIASES.get(k, k)
 
 
 def main_espn_only():

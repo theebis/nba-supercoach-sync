@@ -34,11 +34,14 @@ jobs:
       - run: pip install curl_cffi
       - name: Download new box scores (and re-check the last 4 days for stat corrections)
         run: python scripts/fetch_games.py ${{ inputs.refresh_all && '--refresh-all' || '' }}
+      - name: NBA.com box scores (match SuperCoach's official scores 98.6% vs ESPN 96.1%; finished games are scored from these)
+        continue-on-error: true
+        run: python scripts/fetch_nba_box.py ${{ inputs.refresh_all && '--refresh-all' || '' }}
       - name: Save
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/games.json
+          git add data/games.json data/nba_games.json 2>/dev/null || git add data/games.json
           git diff --staged --quiet && exit 0
           git commit -m "chore: box scores refresh"
           for i in 1 2 3 4; do

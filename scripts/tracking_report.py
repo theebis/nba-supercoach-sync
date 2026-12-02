@@ -140,6 +140,13 @@ def report():
     for r, s in sc["rounds"].items():
         L.append(srow(str(r), s))
     L.append(srow("**All**", sc["total"]))
+    nb = score_accuracy.compute("nba")
+    if nb:
+        L += ["", "**NBA.com box scores** (the league's own numbers; used for finished games since 2 Dec 2026):", "",
+              "| Round | Players compared | Exactly the same | Within 1 pt | Within 3 pts | Average difference |", "|---|---|---|---|---|---|"]
+        for r, s2 in nb["rounds"].items():
+            L.append(srow(str(r), s2))
+        L.append(srow("**All**", nb["total"]))
     t = sc["total"]
     L += ["", f"Not compared: {t.get('games_differ', 0)} player-rounds where the game counts differ, {t.get('unmatched', 0)} with no ESPN box score match.", ""]
     if sc["worst"]:

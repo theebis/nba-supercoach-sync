@@ -538,7 +538,8 @@
     // so a sync that runs mid-game saves half-game scores with a matching game count (25 Nov: Lendeborg 15
     // of 23, Wembanyama, Cissoko, Acuff). Until a later sync, those games keep the ESPN box-score total.
     // When SuperCoach was last READ (ESPN-only refreshes move lastUpdated but not scUpdated)
-    const savedMs = Date.parse(state.scUpdated || state.lastUpdated || "") || 0;
+    // or when the ESPN-only refresh last filled this round's scores from NBA.com's box scores (state.scoresUpdated)
+    const savedMs = Math.max(Date.parse(state.scUpdated || state.lastUpdated || "") || 0, Date.parse(state.scoresUpdated || "") || 0);
     Object.entries(perPlayer).forEach(([id, e]) => {
       const p = state.computedById[id];
       if (!p || !p.scRoundGames) return;

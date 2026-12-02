@@ -61,7 +61,27 @@ def round_of(t, starts):
     return rnd
 
 
-def compute():
+def nba_scores(starts, live):
+    """(round, team, normname) -> [points, games] from NBA.com's box scores (data/nba_games.json), or None"""
+    path = os.path.join(ROOT, "data", "nba_games.json")
+    if not os.path.exists(path):
+        return None
+    box = json.load(open(path, encoding="utf-8"))
+    out = defaultdict(lambda: [0, 0])
+    for r in box.get("rows", []):
+        if not r.get("played"):
+            continue
+        rnd = round_of(r["t"], starts)
+        if not rnd or rnd >= live:
+            continue
+        k = (rnd, r["team"], norm(r["name"]))
+        out[k][0] += int(r.get("sc") or 0)
+        out[k][1] += 1
+    return out
+
+
+def compute(source="espn"):
+    """source "espn" (data/games.json) or "nba" (data/nba_games.json; None when that file doesn't exist yet)"""
     data = json.load(open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8"))
     live = int(data["round"])
     games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
@@ -69,8 +89,12 @@ def compute():
     r7 = datetime(2026, 12, 1).date()
     starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
     ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
+    if source == "nba":
+        ours = nba_scores(starts, live)
+        if ours is None:
+            return None
     ghosts = ghost_rows(games["rows"])
-    for r in games["rows"]:
+    for r in ([] if source == "nba" else games["rows"]):
         if r.get("dnp") or id(r) in ghosts:  # SuperCoach counts 0-minute appearances, not sit-outs (731 of 740)
             continue
         rnd = round_of(r["t"], starts)
