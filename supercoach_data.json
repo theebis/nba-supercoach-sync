@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-02T01:13:50.778990+00:00",
+  "lastUpdated": "2026-12-02T01:46:35.755998+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -21996,7 +21996,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "236",
@@ -43725,7 +43738,20 @@
       "exp_games": 1.7,
       "exp_ppg": 5.4,
       "ppg_lo": 3,
-      "ppg_hi": 10
+      "ppg_hi": 10,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 1.7,
+        "exp_ppg": 5.4,
+        "ppg_lo": 3,
+        "ppg_hi": 10,
+        "sc_proj": 16,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "494",
@@ -43800,7 +43826,20 @@
       "exp_games": 2.2,
       "exp_ppg": 37.5,
       "ppg_lo": 27,
-      "ppg_hi": 52
+      "ppg_hi": 52,
+      "lock": {
+        "proj": 83,
+        "lo": 40,
+        "hi": 104,
+        "exp_games": 2.2,
+        "exp_ppg": 37.5,
+        "ppg_lo": 27,
+        "ppg_hi": 52,
+        "sc_proj": 124,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "495",
@@ -43875,7 +43914,20 @@
       "exp_games": 0.7,
       "exp_ppg": 24.2,
       "ppg_lo": 18,
-      "ppg_hi": 32
+      "ppg_hi": 32,
+      "lock": {
+        "proj": 18,
+        "lo": 0,
+        "hi": 35,
+        "exp_games": 0.7,
+        "exp_ppg": 24.2,
+        "ppg_lo": 18,
+        "ppg_hi": 32,
+        "sc_proj": 78,
+        "injury": "Out",
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "496",
@@ -43950,7 +44002,20 @@
       "exp_games": 2.9,
       "exp_ppg": 8.8,
       "ppg_lo": 5,
-      "ppg_hi": 15
+      "ppg_hi": 15,
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 50,
+        "exp_games": 2.9,
+        "exp_ppg": 8.8,
+        "ppg_lo": 5,
+        "ppg_hi": 15,
+        "sc_proj": 27,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "497",
@@ -44025,7 +44090,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "498",
@@ -44100,7 +44178,20 @@
       "exp_games": 1.5,
       "exp_ppg": 3.7,
       "ppg_lo": 2,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 1.5,
+        "exp_ppg": 3.7,
+        "ppg_lo": 2,
+        "ppg_hi": 8,
+        "sc_proj": 11,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "499",
@@ -44175,7 +44266,20 @@
       "exp_games": 2.9,
       "exp_ppg": 10.3,
       "ppg_lo": 4,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 30,
+        "lo": 0,
+        "hi": 59,
+        "exp_games": 2.9,
+        "exp_ppg": 10.3,
+        "ppg_lo": 4,
+        "ppg_hi": 24,
+        "sc_proj": 33,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "500",
@@ -44250,7 +44354,20 @@
       "exp_games": 0.2,
       "exp_ppg": 4.8,
       "ppg_lo": 2,
-      "ppg_hi": 11
+      "ppg_hi": 11,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 2,
+        "exp_games": 0.2,
+        "exp_ppg": 4.8,
+        "ppg_lo": 2,
+        "ppg_hi": 11,
+        "sc_proj": 14,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "501",
@@ -44325,7 +44442,20 @@
       "exp_games": 0.2,
       "exp_ppg": 9.0,
       "ppg_lo": 4,
-      "ppg_hi": 21
+      "ppg_hi": 21,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.2,
+        "exp_ppg": 9.0,
+        "ppg_lo": 4,
+        "ppg_hi": 21,
+        "sc_proj": 31,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "502",
@@ -44400,7 +44530,20 @@
       "exp_games": 2.1,
       "exp_ppg": 11.1,
       "ppg_lo": 5,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 23,
+        "lo": 0,
+        "hi": 45,
+        "exp_games": 2.1,
+        "exp_ppg": 11.1,
+        "ppg_lo": 5,
+        "ppg_hi": 24,
+        "sc_proj": 37,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "503",
@@ -44475,7 +44618,20 @@
       "exp_games": 0.2,
       "exp_ppg": 3.3,
       "ppg_lo": 1,
-      "ppg_hi": 8
+      "ppg_hi": 8,
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 1,
+        "exp_games": 0.2,
+        "exp_ppg": 3.3,
+        "ppg_lo": 1,
+        "ppg_hi": 8,
+        "sc_proj": 7,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "504",
@@ -44550,7 +44706,20 @@
       "exp_games": 0.2,
       "exp_ppg": 33.3,
       "ppg_lo": 24,
-      "ppg_hi": 47
+      "ppg_hi": 47,
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 0.2,
+        "exp_ppg": 33.3,
+        "ppg_lo": 24,
+        "ppg_hi": 47,
+        "sc_proj": 109,
+        "injury": "Out",
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "505",
@@ -44625,7 +44794,20 @@
       "exp_games": 2.8,
       "exp_ppg": 7.3,
       "ppg_lo": 2,
-      "ppg_hi": 24
+      "ppg_hi": 24,
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 39,
+        "exp_games": 2.8,
+        "exp_ppg": 7.3,
+        "ppg_lo": 2,
+        "ppg_hi": 24,
+        "sc_proj": 24,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "506",
@@ -44700,7 +44882,20 @@
       "exp_games": 2.7,
       "exp_ppg": 18.2,
       "ppg_lo": 12,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 48,
+        "lo": 21,
+        "hi": 71,
+        "exp_games": 2.7,
+        "exp_ppg": 18.2,
+        "ppg_lo": 12,
+        "ppg_hi": 28,
+        "sc_proj": 59,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "507",
@@ -44775,7 +44970,20 @@
       "exp_games": 2.7,
       "exp_ppg": 25.0,
       "ppg_lo": 17,
-      "ppg_hi": 38
+      "ppg_hi": 38,
+      "lock": {
+        "proj": 67,
+        "lo": 29,
+        "hi": 97,
+        "exp_games": 2.7,
+        "exp_ppg": 25.0,
+        "ppg_lo": 17,
+        "ppg_hi": 38,
+        "sc_proj": 85,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "508",
@@ -44850,7 +45058,20 @@
       "exp_games": 2.7,
       "exp_ppg": 23.9,
       "ppg_lo": 18,
-      "ppg_hi": 32
+      "ppg_hi": 32,
+      "lock": {
+        "proj": 64,
+        "lo": 28,
+        "hi": 93,
+        "exp_games": 2.7,
+        "exp_ppg": 23.9,
+        "ppg_lo": 18,
+        "ppg_hi": 32,
+        "sc_proj": 77,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "509",
@@ -44925,7 +45146,20 @@
       "exp_games": 2.9,
       "exp_ppg": 17.1,
       "ppg_lo": 10,
-      "ppg_hi": 28
+      "ppg_hi": 28,
+      "lock": {
+        "proj": 50,
+        "lo": 22,
+        "hi": 74,
+        "exp_games": 2.9,
+        "exp_ppg": 17.1,
+        "ppg_lo": 10,
+        "ppg_hi": 28,
+        "sc_proj": 59,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "510",
@@ -45000,7 +45234,20 @@
       "exp_games": 0.8,
       "exp_ppg": 11.0,
       "ppg_lo": 5,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 9,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 0.8,
+        "exp_ppg": 11.0,
+        "ppg_lo": 5,
+        "ppg_hi": 25,
+        "sc_proj": 40,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "511",
@@ -45075,7 +45322,20 @@
       "exp_games": 2.9,
       "exp_ppg": 16.2,
       "ppg_lo": 10,
-      "ppg_hi": 25
+      "ppg_hi": 25,
+      "lock": {
+        "proj": 48,
+        "lo": 21,
+        "hi": 70,
+        "exp_games": 2.9,
+        "exp_ppg": 16.2,
+        "ppg_lo": 10,
+        "ppg_hi": 25,
+        "sc_proj": 53,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "512",
@@ -49352,7 +49612,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "564",
@@ -51487,7 +51760,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "589",
@@ -52390,7 +52676,20 @@
       "exp_games": 0.2,
       "exp_ppg": 7.9,
       "ppg_lo": 3,
-      "ppg_hi": 18
+      "ppg_hi": 18,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 7.9,
+        "ppg_lo": 3,
+        "ppg_hi": 18,
+        "sc_proj": 26,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "600",
@@ -55441,7 +55740,20 @@
       "exp_games": 0.2,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
-      "ppg_hi": 16
+      "ppg_hi": 16,
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.2,
+        "exp_ppg": 6.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 23,
+        "injury": null,
+        "at": "2026-12-02T01:13:50.778990+00:00",
+        "tip": "2026-12-02T01:30:00+00:00"
+      }
     },
     {
       "id": "636",
