@@ -891,6 +891,83 @@
         .lc-hero-msg { order: 4; }
         .lc-grid { padding: 10px; gap: 10px; }
       }
+
+      /* ---- 2 Dec (owner, Option C): slim one-line KPI strip, fluid court, quiet card controls, dimmer bench ---- */
+      .lc-msum { display: none; }
+      .lc-pace { margin: -2px 0 -1px; }
+      .lc-tile.is-now, .lc-tile.is-oncourt { background: #17151a; }
+      .lc-tile.is-oncourt { background: #131a17; }
+      @media (min-width: 761px) {
+        .lc-hero { gap: 8px 20px; padding: 12px 18px; }
+        .lc-hstats { display: flex; flex: 1 1 0; min-width: 0; align-items: stretch; }
+        .lc-hstat { flex: 1 1 0; min-width: 0; max-width: 220px; padding: 0 14px 0 16px; gap: 2px; justify-content: center; }
+        .lc-hv { font-size: 16px; height: 22px; line-height: 22px; }
+        .lc-hstat-cash .lc-hv { font-size: 19px; }
+        .lc-hsub { overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+        .lc-hstat .lc-hsub { display: flex; }
+        .lc-hero-score { min-width: 0; flex: 0 0 auto; }
+        .lc-hero-big { font-size: 30px; }
+        .lc-hero-actions { flex: 0 0 auto; margin-left: 4px; flex-wrap: nowrap; }
+        .lc-hero-actions .lc-opt-big { height: 36px; font-size: 13px; }
+        .lc-hist-btn { height: 30px; }
+      }
+      @media (min-width: 761px) and (max-width: 1360px) {
+        .lc-hist-btn span { display: none; }
+        #lcHistMore { display: none; }
+        .lc-hero-actions .lc-opt-big .gain { display: none; }
+      }
+      /* Court grows with the screen (up to 1320px wide), bigger names and scores on wide screens */
+      .lc-grid { grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 440px); }
+      .lc-formation { max-width: clamp(820px, 62vw, 1320px); }
+      @media (min-width: 1800px) {
+        .lc-formation { max-width: 1320px; gap: 16px; }
+        .lc-pair-row { gap: 16px; grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr); }
+        .lc-center-wrap { min-width: 340px; }
+        .lc-tile { min-height: 100px; padding: 12px 16px 11px 17px; }
+        .lc-name { font-size: 16px; }
+        .lc-sub { font-size: 12px; }
+        .lc-pts { font-size: 21px; }
+        .lc-g { font-size: 11.5px; }
+        .lc-fin { font-size: 12px; }
+        .lc-live-to { font-size: 12px; }
+        .lc-section-title { font-size: 13.5px; }
+        .lc-section-hint { font-size: 12.5px; }
+      }
+      @media (max-width: 1140px) { .lc-grid { grid-template-columns: 1fr; } }
+      /* Bench reads as the bench: dashed, a step dimmer than the court */
+      .lc-bench-panel { background: transparent; border-style: dashed; border-color: var(--border-default); }
+      .lc-bench-panel .lc-tile:not(.is-empty) { background: #111114; box-shadow: none; }
+      .lc-bench-panel > .lc-section-head .lc-section-title { color: var(--text-tertiary); }
+      /* C / VC / pin / info / remove: shown on hover or keyboard focus (always on touch screens); a set C, VC or pin stays visible */
+      @media (hover: hover) and (pointer: fine) {
+        .lc-acts, .lc-acts.always { opacity: 1; }
+        .lc-act-btn { opacity: 0; transition: opacity 120ms var(--ease-out), background-color 110ms var(--ease-out), color 110ms var(--ease-out), border-color 110ms var(--ease-out); }
+        .lc-act-btn.on-c, .lc-act-btn.on-vc, .lc-act-btn.on-lock { opacity: 1; }
+        .lc-tile:hover .lc-act-btn, .lc-tile:focus-within .lc-act-btn, .lc-tile.selected .lc-act-btn { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) { .lc-act-btn { transition: none; } }
+
+      /* Phones (Option B): one tappable summary line; the five numbers open under it */
+      @media (max-width: 760px) {
+        .lc-msum { order: 3; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 10px;
+          border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 500 13px var(--sans);
+          text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease; }
+        .lc-msum:active { background: var(--bg-hover); }
+        .lc-msum:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        .lc-msum-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .lc-msum-txt b { color: var(--text-primary); font-weight: 650; font-family: var(--sans); }
+        .lc-msum-txt b.pos-text { color: var(--pos-bright); } .lc-msum-txt b.neg-text { color: var(--neg-soft); }
+        .lc-msum-txt i { font-style: normal; color: var(--text-tertiary); margin: 0 4px; }
+        /* the summary line carries the score on phones, so the big number and its label step aside */
+        .lc-hero .lc-hero-score .lc-hero-label, .lc-hero .lc-hero-score .lc-hero-big { display: none; }
+        .lc-hero .lc-hero-score .lc-mode { margin-bottom: 0; }
+        .lc-hero-actions { align-self: center !important; }
+        .lc-msum-chev { font-size: 20px; line-height: 1; color: var(--text-tertiary); transition: transform 180ms var(--ease-out); }
+        .lc-wrap.msum-open .lc-msum-chev { transform: rotate(90deg); }
+        .lc-wrap .lc-hstats { display: none !important; }
+        .lc-wrap.msum-open .lc-hstats { display: grid !important; order: 4; }
+        .lc-wrap .lc-hero-msg { order: 5; }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -1691,9 +1768,15 @@
             ${(() => { const RL = window.SCHOOPS.roundLock; const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * (isCap ? 2 : 1)); const fin = isCap ? lv.finish * 2 : lv.finish; return fp || fin ? window.SCHOOPS.vsHtml(fp, fin, lv.played > 0 || !!lv.now) : ""; })()}`
             : `
             <span class="lc-pts ${isCap ? "cap" : (isDrop ? "struck" : "")}">${displayPts}</span>
-            <span class="lc-g ${gCls}">${player.games}G</span>`}
+            <span class="lc-g ${gCls}" title="${player.games} game${player.games === 1 ? "" : "s"} this round">${player.games}G</span>`}
           </div>
         </div>
+        ${lv && window.SCHOOPS.paceHtml ? (() => {
+          const RL = window.SCHOOPS.roundLock;
+          const m = isCap ? 2 : 1;
+          const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * m);
+          return `<div class="lc-pace">${window.SCHOOPS.paceHtml(lv.sc * m, lv.finish * m, fp, { started: lv.played > 0 || !!lv.now, live: !!lv.now, onCourt: !!lv.onCourt })}</div>`;
+        })() : ""}
         <div class="lc-foot">
           <div class="lc-badges">
             ${badges.join("")}
@@ -1776,9 +1859,7 @@
           <button type="button" class="lc-import-btn" id="courtImportBtn">${ICON_UPLOAD}<span>Import team</span></button>
         `;
       }
-      // Rivals works without your own squad too, so the switch shows here as well
       root.innerHTML = `
-        ${RV ? RV.switchHtml() : ""}
         <div class="lc-empty-page">
           <h3>Import your SuperCoach team</h3>
           <p style="margin-bottom:16px;">Take a screenshot of your team in the SuperCoach app, then choose it here (or paste the names). It takes about 30 seconds and stays on your device. Or add your 15 players one by one.</p>
@@ -1871,11 +1952,20 @@
 
     const squadValue = squadPlayers.reduce((s, p) => s + p.price, 0);
     const squadCash = frozenSquad.reduce((s, p) => s + (p.priceChange || 0), 0);
-    const pips = Array.from({ length: SQUAD_SIZE }, (_, i) => `<span class="lc-pip ${i < squadPlayers.length ? "on" : ""}"></span>`).join("");
+
+    // Phones (Option B, 2 Dec): one tappable line instead of five stat boxes; tap opens the full numbers
+    const capWords = evalRes.captain ? evalRes.captain.name.split(" ").filter((w) => !/^(Jr\.?|Sr\.?|II|III|IV)$/i.test(w)) : [];
+    const capNow = capWords.length ? capWords[capWords.length - 1] : "no captain";
+    const lcSum = liveTeam ? liveCash(frozenSquad, liveTeam, state) : null;
+    const sumCash = lcSum ? lcSum.total : squadCash;
+    const mSummary = `<button type="button" class="lc-msum" data-lc-msum aria-expanded="${!!ui.msumOpen}" aria-label="Show all the numbers for your round">
+        <span class="lc-msum-txt">${liveTeam
+          ? `<b class="mono">${liveTeam.soFar}</b> so far → <b class="mono">${liveTeam.finish}</b>`
+          : `<b class="mono">${evalRes.totalProj}</b> projected`}<i>·</i><b class="mono ${sumCash >= 0 ? "pos-text" : "neg-text"}">${window.SCHOOPS.formatMoney(sumCash)}</b><i>·</i>${escapeHtml(capNow)}<i>·</i><b class="mono">$${(squadValue / 1e6).toFixed(2)}M</b></span>
+        <span class="lc-msum-chev" aria-hidden="true">›</span></button>`;
 
     root.innerHTML = `
-      ${RV ? RV.switchHtml() : ""}
-      <div class="lc-wrap ${liveTeam ? "is-live" : ""}">
+      <div class="lc-wrap ${liveTeam ? "is-live" : ""} ${ui.msumOpen ? "msum-open" : ""}">
         <div class="lc-hero">
           <div class="lc-hero-score">
             ${cm.available ? `<div class="lc-mode" role="group" aria-label="Show projected or live scores">
@@ -1892,15 +1982,17 @@
             const cashV = lc ? lc.total : squadCash;
             const cashSub = lc
               ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs projected ${window.SCHOOPS.formatMoney(squadCash)}`
-              : `Team Value after <b class="lc-hsub-v">$${((squadValue + cashV) / 1e6).toFixed(2)}M</b>`;
+              : `Value after <b class="lc-hsub-v">$${((squadValue + cashV) / 1e6).toFixed(2)}M</b>`;
             const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size, squadValue + cashV))}">
               <span class="lc-hero-label">${lc ? "Cash gen, heading for" : "Projected cash gen"}</span>
               <span class="lc-hv mono">${window.SCHOOPS.formatMoney(cashV)}</span>
               <span class="lc-hsub">${cashSub}</span></div>`;
+            // Owner, 2 Dec: no 15-dash bar under Team Value; it sits on the same line as every other number
+            const gaps = SQUAD_SIZE - squadPlayers.length;
             const squadSlot = `<div class="lc-hstat lc-hero-squad" data-tip="${escapeHtml(`<div class="tip-h">Team Value now</div>${teamValueNote(squadValue + cashV)}`)}">
-              <span class="lc-hero-label">Team Value · ${squadPlayers.length}/${SQUAD_SIZE}</span>
+              <span class="lc-hero-label">Team Value</span>
               <span class="lc-hv mono">$${(squadValue / 1000000).toFixed(2)}M</span>
-              <span class="lc-hsub"><span class="lc-pips" aria-label="${squadPlayers.length} of ${SQUAD_SIZE} squad spots filled">${pips}</span></span></div>`;
+              <span class="lc-hsub">${gaps > 0 ? `<span class="warn-text">${squadPlayers.length}/${SQUAD_SIZE} · ${gaps} empty</span>` : `${SQUAD_SIZE}/${SQUAD_SIZE} players`}</span></div>`;
             let mid;
             if (liveTeam) {
               const d = liveTeam.finish - evalRes.totalProj;
@@ -1909,12 +2001,13 @@
                 + slot("Starter games played", `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}</small></span>`, `<span class="lc-hprog"><i style="transform:scaleX(${frac.toFixed(3)})"></i></span>`)
                 + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` · ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
             } else {
-              mid = slot("Captain", evalRes.captain ? escapeHtml(evalRes.captain.name) : "—", evalRes.captain ? `proj ${Math.round(evalRes.captain.proj)} × 2 = ${Math.round(evalRes.captain.proj * 2)}` : "pick one with C")
+              mid = slot("Captain", evalRes.captain ? `<span title="${escapeHtml(evalRes.captain.name)}">${escapeHtml(capNow)}</span>` : "—", evalRes.captain ? `proj ${Math.round(evalRes.captain.proj)} × 2 = ${Math.round(evalRes.captain.proj * 2)}` : "pick one with C")
                 + slot("Starter games", `<span class="mono">${evalRes.starterGames}</span>`, "across your 10 starters")
                 + slot("Not counted", evalRes.droppedPlayer ? escapeHtml(evalRes.droppedPlayer.name) : "—", evalRes.droppedPlayer ? `lowest starter · proj ${Math.round(evalRes.droppedPlayer.proj)}` : "best 9 of 10 count");
             }
             return `<div class="lc-hstats">${cash + mid + squadSlot}</div>`;
           })()}
+          ${mSummary}
           <div class="lc-hero-actions">${optBtnHtml}${(() => {
             const pts = restorePoints();
             if (!pts.length) return "";
@@ -2098,6 +2191,7 @@
   }
 
   function handleCourtClick(e) {
+    if (e.target.closest("[data-lc-msum]")) { ui.msumOpen = !ui.msumOpen; renderCourt(); return; }
     const modeBtn = e.target.closest("[data-court-mode]");
     if (modeBtn) { try { localStorage.setItem(MODE_KEY, modeBtn.dataset.courtMode); } catch (err) {} renderCourt(); return; }
     const state = window.SCHOOPS.getState();

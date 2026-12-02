@@ -238,6 +238,28 @@
     return `<div class="acc-push"><h4>Phone notifications</h4><p>${esc(msg)}</p>${btn ? `<div class="acc-acts">${btn}</div>` : ""}</div>`;
   }
 
+  // ---------- delete (Privacy page promise, owner 2 Dec) ----------
+  // Deletes this user's rows (user_data + every push subscription) BEFORE signing out. If the database refuses the
+  // delete (no delete permission on the row), the synced copy is overwritten with nothing instead, so no data is left
+  // either way; any real error stops here and you stay signed in.
+  async function deleteSynced() {
+    const c = await client();
+    if (!user) throw new Error("not signed in");
+    try { await turnOff(); } catch (e) {}
+    const subs = await c.from("push_subscriptions").delete().eq("user_id", user.id);
+    if (subs.error) throw subs.error;
+    const del = await c.from("user_data").delete().eq("user_id", user.id).select("user_id");
+    if (del.error) throw del.error;
+    const left = await pull();
+    if (left) {
+      const wipe = await c.from("user_data").upsert({ user_id: user.id, data: {}, updated_at: new Date().toISOString() });
+      if (wipe.error) throw wipe.error;
+    }
+    writeMeta({});
+    await c.auth.signOut();
+    user = null;
+  }
+
   // ---------- UI ----------
   function renderButton() {
     const b = document.getElementById("accountBtn");
@@ -263,7 +285,10 @@
         <p>${esc(user.email || "")}<br>Your squad, H2H matchups, tracked coaches, season and history sync to every device you sign in on.</p>
         <p class="acc-note">${esc(status || "")}</p>
         ${pushHtml()}
-        <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-out>Sign out</button></div>`
+        <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-out>Sign out</button></div>
+        <div class="acc-del"><h4>Delete my synced data</h4>
+          <p>Removes your saved squad, matchups, tracked coaches, season and alert subscriptions from our database, then signs you out. What's saved in this browser stays here.</p>
+          <div class="acc-acts"><button type="button" class="ghost-btn acc-danger" data-acc-delete>Delete my synced data</button></div></div>`
       : pendingEmail ? `<h3 id="accTitle">Enter your code</h3>
         <p>We emailed a sign-in code to <b>${esc(pendingEmail)}</b>. Type it here (on iPhone, this works inside the Home Screen app).</p>
         <form data-acc-code><label class="acc-l" for="accCode">Code from the email</label>
@@ -303,6 +328,13 @@
     }
     if (t.closest("[data-acc-resend]")) { try { await sendCode(pendingEmail); openPanel("New code sent. Use the newest email."); } catch (err) { openPanel(err.message); } return; }
     if (t.closest("[data-acc-other]")) { pendingEmail = ""; openPanel(); return; }
+    if (t.closest("[data-acc-delete]")) {
+      if (!confirm("Delete your synced SCHOOPS data from our database and sign out?\n\nThis removes your account's saved squad, matchups, tracked coaches, season and phone alerts. It can't be undone. The copy in this browser is kept.")) return;
+      const b = t.closest("[data-acc-delete]"); b.disabled = true; b.textContent = "Deleting…";
+      try { await deleteSynced(); status = ""; closePanel(); renderButton(); alert("Done: your synced data was deleted and you're signed out."); }
+      catch (err) { openPanel(`Couldn't delete just now: ${String((err && err.message) || err)}. Nothing was signed out; try again.`); }
+      return;
+    }
     if (t.closest("[data-acc-out]")) { await turnOff().catch(() => {}); await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
     const keep = t.closest("[data-acc-keep]");
     if (keep && choice) {
@@ -368,6 +400,12 @@
       .acc-push p { margin: 0 0 10px !important; font-size: 12.5px !important; }
       .acc-push .acc-acts { margin-bottom: 0; }
       .acc-note { font-size: 12px !important; color: var(--text-tertiary) !important; }
+      .acc-del { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+      .acc-del h4 { margin: 0 0 4px; font-size: 13px; }
+      .acc-del p { font-size: 12px !important; color: var(--text-tertiary) !important; margin-bottom: 10px !important; }
+      .acc-del .acc-acts { margin-bottom: 0; }
+      .acc-card .acc-danger { color: var(--neg-soft); border-color: rgba(248, 113, 113, 0.35); }
+      @media (hover: hover) { .acc-card .acc-danger:hover { background: var(--neg-bg); color: var(--neg-soft); } }
       .acc-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: none; border-radius: 7px; background: transparent; color: var(--text-tertiary); font-size: 18px; cursor: pointer; }
       @media (hover: hover) { .acc-x:hover { background: var(--bg-hover); color: var(--text-primary); } }`;
     document.head.appendChild(s);

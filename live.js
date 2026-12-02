@@ -190,12 +190,23 @@
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
       .lv-sec.bench { margin-top: 10px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto minmax(58px, auto); gap: 10px; align-items: center; padding: 8px 14px;
+      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 72px 84px; gap: 5px 10px; align-items: center; padding: 9px 14px 8px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
       .lv-row.dropped .lv-pts b { opacity: 0.55; }
-      .lv-row.is-live { box-shadow: inset 2px 0 0 var(--neg-soft); }
+      /* In a game right now: tinted row + a clear live edge, so it's unmistakable next to rows that aren't playing */
+      .lv-row.is-live { background: rgba(248, 113, 113, 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
+      .lv-row.is-live .lv-line .live { font-weight: 650; }
+      .lv-av { display: flex; align-self: start; }
+      .lv-main { min-width: 0; }
+      .lv-line { display: flex !important; align-items: center; gap: 8px; }
+      .lv-line-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lv-line .lv-pips { flex-shrink: 0; margin-left: auto; }
+      /* THIS GAME sits in its own fixed column, so the pills line up row under row */
+      .lv-gcol { display: flex; justify-content: center; }
+      .lv-stats { grid-column: 2 / -1; font-family: var(--mono); font-size: 12px; color: var(--text-primary); white-space: normal; line-height: 1.35; font-variant-numeric: tabular-nums; }
+      .lv-pace { grid-column: 2 / -1; display: block; padding: 1px 0 1px; }
       .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .lv-pill { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
@@ -225,7 +236,7 @@
       .lv-oc { display: inline-flex; align-items: center; gap: 4px; color: var(--pos-bright); font-weight: 600; }
       .lv-oc i, .lv-oc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pos-bright); display: inline-block; flex-shrink: 0; }
       .lv-ob { color: var(--text-tertiary); font-weight: 600; }
-      .lv-row.is-oncourt { box-shadow: inset 2px 0 0 var(--pos-bright); }
+      .lv-row.is-oncourt { background: rgba(52, 211, 153, 0.05); box-shadow: inset 3px 0 0 var(--pos-bright); }
       .lv-nowcount { display: inline-flex; align-items: center; gap: 6px; color: var(--pos-bright); white-space: nowrap; }
       .lv-bt td.pl .lv-oc-dot { margin-left: 6px; vertical-align: 1px; }
       .lv-bt tr.oc td.pl { box-shadow: inset 2px 0 0 var(--pos-bright); }
@@ -278,8 +289,13 @@
         .lv-game { width: 136px; }
         .lv-sum-v { font-size: 18px; }
         .lv-sum > div { padding: 10px 10px; }
-        .lv-row { grid-template-columns: 30px minmax(0, 1fr) auto minmax(52px, auto); padding: 8px 12px; }
+        .lv-row { grid-template-columns: 30px minmax(0, 1fr) 46px 60px; column-gap: 8px; padding: 8px 12px; }
         .lv-row .lv-pips { display: none; }
+        .lv-row .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
+        .lv-gsc { min-width: 0; width: 46px; padding: 2px 3px 1px; }
+        .lv-gsc small { font-size: 7.5px; letter-spacing: 0.02em; white-space: nowrap; }
+        .lv-name { font-size: 13px; gap: 4px; }
+        .lv-pill { padding: 1px 4px; font-size: 9.5px; }
         .lv-prow { padding: 5px 10px; font-size: 12px; }
         .lv-prow .min { display: none; }
         .lv-gv-team b { font-size: 18px; }
@@ -706,7 +722,9 @@
       const dropPill = !isBench && finish.drop === p.id && ev.starters.length === 10 ? `<span class="lv-pill drop">lowest</span>` : "";
       let line;
       const courtTag = s.onCourt ? `<span class="lv-oc"><i></i>On court</span> ` : s.onBench ? `<span class="lv-ob">Bench</span> ` : "";
-      if (s.now && s.nowLine && !s.nowLine.row.dnp) line = `${courtTag}<span class="live">${esc(s.now.detail)}</span> · ${esc(statLine(s.nowLine.row))}`;
+      // This game's box-score line gets its own full-width line under the name, so it's never cut off (owner, 2 Dec)
+      const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
+      if (stats) line = `${courtTag}<span class="live">${esc(s.now.detail)}</span>`;
       else if (s.now) line = `${courtTag}<span class="live">${esc(s.now.detail)}</span> · yet to check in`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
       else if (s.total) line = `Done · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
@@ -728,12 +746,16 @@
       const gamePill = s.gameSc !== null && s.gameSc !== undefined
         ? `<span class="lv-gsc ${s.onCourt ? "on" : ""}" title="${esc(`Scored in this game${isCapRow ? " (×2 as captain)" : ""}. The big number is his round total so far.`)}"><b>${s.gameSc * mult}</b><small>this game</small></span>`
         : "";
+      const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
+      const started = s.played > 0 || !!s.now;
+      const pace = window.SCHOOPS.paceHtml ? window.SCHOOPS.paceHtml(s.sc * mult, s.finish * mult, fproj, { started, live: !!s.now, onCourt: s.onCourt }) : "";
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
-        ${window.SCHOOPS.renderAvatar(p, 36)}
-        <span style="min-width:0"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line">${line}</span></span>
-        <span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>
-        ${gamePill || `<span aria-hidden="true"></span>`}
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now)}" title="${esc(window.SCHOOPS.vsTitle((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult, s.finish * mult, s.played > 0 || !!s.now))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, s.played > 0 || !!s.now)}</span>
+        <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span></span></span>
+        <span class="lv-gcol">${gamePill}</span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
+        ${stats ? `<span class="lv-stats">${esc(stats)}</span>` : ""}
+        ${pace ? `<span class="lv-pace" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">${pace}</span>` : ""}
       </button>`;
     };
     // Sort by what each player actually adds: the captain counts double

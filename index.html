@@ -73,18 +73,18 @@
       --sidebar-w: 248px;
       --inspector-w: 356px;
       --header-h: 48px;
-      --row-pad-y: 10px;
+      --row-pad-y: 8.5px;
       --cell-fs: 13.5px;
       --name-fs: 14px;
-      --sub-fs: 11.5px;
+      --sub-fs: 12px;
       --avatar-sz: 34px;
     }
 
     body.density-compact {
-      --row-pad-y: 6.5px;
+      --row-pad-y: 5.5px;
       --cell-fs: 12.5px;
       --name-fs: 13px;
-      --sub-fs: 10.5px;
+      --sub-fs: 12px;
       --avatar-sz: 28px;
     }
 
@@ -372,7 +372,7 @@
     .sb-about.mini { padding: 8px 12px; cursor: pointer; background: transparent; }
     .sb-about.mini .sb-about-head { margin-bottom: 0; }
     .sb-about.mini .sb-about-title { font-weight: 500; color: var(--text-secondary); font-size: 11.5px; }
-    .sb-about.mini .sb-about-list, .sb-about.mini .sb-about-brag { display: none; }
+    .sb-about.mini .sb-about-list { display: none; }
     .sb-about.mini .sb-about-x svg { transform: rotate(45deg); }
     @media (hover: hover) { .sb-about.mini:hover .sb-about-title { color: var(--text-primary); } }
     @media (hover: hover) { .sb-about-x:hover { color: var(--text-primary); background: var(--bg-hover); } }
@@ -381,11 +381,29 @@
     .sb-about-list li { position: relative; padding-left: 12px; font-size: 11.5px; line-height: 1.4; color: var(--text-secondary); text-wrap: pretty; }
     .sb-about-list li::before { content: ""; position: absolute; left: 1px; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--text-tertiary); }
     .sb-about-list b { font-weight: 500; color: var(--text-primary); }
-    .sb-about-brag { margin-top: 10px; padding: 8px 9px; border-radius: 7px; background: var(--pos-bg); font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); }
-    .sb-about-brag[hidden] { display: none; }
-    .sb-about-brag b { color: var(--pos-bright); font-weight: 600; font-variant-numeric: tabular-nums; }
     @media (max-height: 760px) and (min-width: 761px) { .sb-about-list { display: none; } .sb-about-head { margin-bottom: 0; } }
 
+    /* Quiet About / Privacy / Terms / Contact links under the disclaimer (owner, 2 Dec: Option B) */
+    .sb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; margin: 4px 2px 0; font-size: 10.5px; color: var(--text-tertiary); }
+    .sb-links button { padding: 2px 0; border: none; background: none; color: var(--text-tertiary); font: inherit; cursor: pointer; text-underline-offset: 2px; }
+    @media (hover: hover) { .sb-links button:hover { color: var(--text-secondary); text-decoration: underline; } }
+    .sb-links button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
+    .sb-links span { opacity: 0.6; }
+    /* About / Privacy / Terms dialog */
+    .info-dialog { max-width: 560px; }
+    .info-tabs { display: flex; gap: 2px; padding: 3px; margin: 0 16px; border-radius: 9px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
+    .info-tabs button { flex: 1; height: 30px; border: none; border-radius: 7px; background: transparent; color: var(--text-secondary); font: 550 12.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+    .info-tabs button.on { background: var(--bg-active); color: var(--text-primary); }
+    @media (hover: hover) { .info-tabs button:not(.on):hover { color: var(--text-primary); } }
+    .info-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .info-body { padding: 14px 18px 18px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+    .info-body h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 650; color: var(--text-primary); }
+    .info-body h3:first-child { margin-top: 2px; }
+    .info-body p { margin: 0 0 8px; }
+    .info-body ul { margin: 0 0 8px; padding-left: 18px; }
+    .info-body li { margin: 3px 0; }
+    .info-body b { color: var(--text-primary); font-weight: 600; }
+    .info-body .info-dim { font-size: 11.5px; color: var(--text-tertiary); margin-top: 12px; }
     .sb-legal { margin: 2px 2px 0; font-size: 10.5px; line-height: 1.4; color: var(--text-tertiary); text-wrap: pretty; }
     .sb-footer {
       border-top: 1px solid var(--border-subtle);
@@ -866,7 +884,9 @@
     .mkt-mode { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; height: 30px; border-radius: 7px; background: var(--bg-input); border: 1px solid var(--border-subtle); flex-shrink: 0; }
     .mkt-mode button { height: 24px; padding: 0 11px; border: none; border-radius: 5px; background: transparent; color: var(--text-tertiary);
       font-size: 12px; font-weight: 600; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-press); }
-    .mkt-mode button.on { background: var(--bg-active); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border-default) inset; }
+    .mkt-mode button.on { background: var(--bg-active); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border-default) inset, inset 0 -2px 0 var(--pos-bright); }
+    .mkt-cap { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; margin: 0 4px 0 -2px; }
+    @media (max-width: 1180px) { .mkt-cap { display: none; } }
     .mkt-mode button:active { transform: scale(0.96); }
     @media (hover: hover) { .mkt-mode button:not(.on):hover { color: var(--text-secondary); } }
     .mkt-mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -1080,7 +1100,7 @@
     .ctx-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .ctx-tile.is-pos { border-color: rgba(52, 211, 153, 0.28); background: linear-gradient(180deg in oklab, rgba(52, 211, 153, 0.09), rgba(52, 211, 153, 0.02)), var(--bg-elevated); }
     .ctx-tile.is-neg { border-color: rgba(248, 113, 113, 0.28); background: linear-gradient(180deg in oklab, rgba(248, 113, 113, 0.09), rgba(248, 113, 113, 0.02)), var(--bg-elevated); }
-    .ctx-l { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+    .ctx-l { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; }
     .ctx-v { display: inline-flex; align-items: baseline; gap: 7px; min-width: 0; max-width: 100%; }
     .ctx-v strong { font-family: var(--mono); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ctx-sub { font-family: var(--mono); font-size: 11.5px; color: var(--text-tertiary); white-space: nowrap; }
@@ -1090,7 +1110,7 @@
     .ctx-metrics { gap: 6px; }
     .ctx-tile { flex-direction: row; align-items: baseline; gap: 8px; padding: 4px 11px 5px; border-radius: 7px; }
     .ctx-v strong { font-size: 13.5px; }
-    .ctx-sub { font-size: 11px; }
+    .ctx-sub { font-size: 12px; }
 
     .ctx-stat {
       display: inline-flex;
@@ -1192,7 +1212,7 @@
       background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-subtle);
       padding: 9px 12px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-tertiary);
       white-space: nowrap;
@@ -1284,7 +1304,7 @@
     .form-cell { display: flex; align-items: center; gap: 16px; width: 100%; }
     .form-cell svg { display: block; overflow: visible; }
     .form-cell .form-bars { width: clamp(62px, 22%, 100px); flex-shrink: 0; }
-    .form-cell .form-none { width: clamp(62px, 22%, 100px); flex-shrink: 0; font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+    .form-cell .form-none { width: clamp(62px, 22%, 100px); flex-shrink: 0; font-size: 12px; color: var(--text-tertiary); white-space: nowrap; }
     .form-cell .form-price { flex: 1 1 64px; min-width: 64px; max-width: 320px; position: relative; display: block; height: 24px; }
     .form-cell .form-price svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .form-bars .tip-hit { cursor: default; }
@@ -1318,7 +1338,7 @@
     .proj-tip { border-bottom: 1px dotted rgba(255,255,255,0.25); cursor: default; }
     @media (prefers-reduced-motion: reduce) { .sc-tip { transition: opacity 120ms ease; transform: none; } }
     .form-delta { font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .form-delta .dim-text { font-weight: 400; font-size: 11px; }
+    .form-delta .dim-text { font-weight: 400; font-size: 12px; }
 
     /* Spare width goes here, so data columns sit right next to the player */
     .market-table .col-fill { padding: 0 !important; cursor: default; }
@@ -1531,7 +1551,7 @@
       align-items: center;
       gap: 4px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -1722,6 +1742,16 @@
 
     .sim-metric { display: flex; flex-direction: column; gap: 2px; }
     .insp-live-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* Live round: Projected / Scored so far / Heading for (owner, 2 Dec: Option A) */
+    .insp-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .insp-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
+    .insp-tile .insp-live-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .insp-tile-v { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .insp-tile-v.dim { color: var(--text-secondary); }
+    .insp-tile-v.pos-text { color: var(--pos-bright); } .insp-tile-v.neg-text { color: var(--neg-soft); }
+    .insp-tile-s { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .insp-sum { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .insp-miss { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-bright); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
     /* His week inside the live panel */
     .wk { margin-top: 12px; border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; }
     .wk-h { padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--text-tertiary); border-bottom: 1px solid var(--border-subtle); }
@@ -1732,7 +1762,8 @@
     button.wk-row { cursor: pointer; transition: background-color 100ms ease; }
     @media (hover: hover) { button.wk-row:hover { background: var(--bg-hover); } button.wk-row:hover .wk-go { color: var(--text-primary); transform: translateX(2px); } }
     button.wk-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    .wk-row.now { box-shadow: inset 2px 0 0 var(--neg-soft); }
+    .wk-row.now { background: rgba(248, 113, 113, 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
+    .wk-row.done .wk-day, .wk-row.done .wk-vs { color: var(--text-secondary); }
     .wk-day { color: var(--text-secondary); white-space: nowrap; }
     .wk-vs { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wk-right { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--mono); }
@@ -2005,6 +2036,27 @@
   
     /* Live rows: "heading for" green / red against the projection frozen at tip-off (owner's choice) */
     .vsh.up { color: var(--pos) !important; } .vsh.down { color: var(--neg-soft) !important; }
+
+    /* Pace bar (owner, 2 Dec, Option A): solid = scored, dashed = still to come (green / red against the projection
+       frozen at tip-off), tick = that projection, dot = where he's heading. Live rows add a pulsing dot where he is now
+       (green on the court, red on the bench); rows that aren't live are softened so the live ones jump out. */
+    .pace { position: relative; display: block; height: 10px; min-width: 48px; }
+    .pace::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.06); }
+    .pace-done { position: absolute; left: 0; top: 3px; height: 4px; border-radius: 2px; background: var(--text-secondary); }
+    .pace-left { position: absolute; top: 4px; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.3); }
+    .pace.up .pace-left { border-top-color: var(--pos-bright); }
+    .pace.down .pace-left { border-top-color: var(--neg-soft); }
+    .pace-tick { position: absolute; top: 0; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--text-tertiary); }
+    .pace-head { position: absolute; top: 2px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--text-tertiary); }
+    .pace.up .pace-head { background: var(--pos-bright); }
+    .pace.down .pace-head { background: var(--neg-soft); }
+    .pace.even .pace-head { background: var(--text-secondary); }
+    .pace-now { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 2px #0e0e11; }
+    .pace-now.oc { background: var(--pos-bright); }
+    .pace-now.bench { background: var(--neg-soft); }
+    .pace:not(.is-live) { opacity: 0.58; }
+    @media (prefers-reduced-motion: no-preference) { .pace-now { animation: pacePulse 1.6s ease-in-out infinite; } }
+    @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 </style>
 </head>
 <body>
@@ -2113,7 +2165,7 @@
         </button>
       </div>
 
-      <!-- About SCHOOPS: what the site is for, plus the measured projection accuracy (read from model/projection_params.json) -->
+      <!-- About SCHOOPS: what the site is for -->
       <section class="sb-about" id="sbAbout" aria-label="About SCHOOPS">
         <div class="sb-about-head">
           <span class="sb-about-title">Free NBA SuperCoach tools</span>
@@ -2124,10 +2176,9 @@
         <ul class="sb-about-list">
           <li><b>Breakevens</b> and price projections for every player</li>
           <li><b>Captain picks</b> and a lineup optimiser for your team</li>
-          <li><b>Live scores</b> that update faster than SuperCoach</li>
+          <li><b>Live NBA scores</b> &amp; game-by-game tracking</li>
           <li><b>Trade advice</b> backed by analytics and internal data</li>
         </ul>
-        <div class="sb-about-brag" id="sbAboutBrag" hidden></div>
       </section>
 
       <div class="sb-spacer"></div>
@@ -2154,6 +2205,9 @@
           </button>
         </div>
         <p class="sb-legal">Independent fan-made tool. Not affiliated with, or endorsed by, SuperCoach or News Corp.</p>
+        <nav class="sb-links" aria-label="About SCHOOPS">
+          <button type="button" data-info-open="guide">Guide</button><span aria-hidden="true">·</span><button type="button" data-info-open="about">About</button><span aria-hidden="true">·</span><button type="button" data-info-open="privacy">Privacy</button><span aria-hidden="true">·</span><button type="button" data-info-open="terms">Terms</button><span aria-hidden="true">·</span><button type="button" data-info-open="contact">Contact</button>
+        </nav>
       </div>
     </aside>
 
@@ -2186,6 +2240,7 @@
               <button type="button" data-market-mode="cash" title="Cash: breakevens and projected price changes">Cash</button>
               <button type="button" data-market-mode="points" title="Points: projected points over the next 3 rounds and points per $1M">Points</button>
             </div>
+            <span class="mkt-cap" id="mktModeCap" aria-live="polite">Breakevens &amp; price moves</span>
             <div class="inline-search-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <input type="text" class="inline-search" id="searchInput" placeholder="Filter players..." autocomplete="off" />
@@ -2336,6 +2391,22 @@
       <aside class="inspector" id="playerInspector" aria-label="Player Inspector">
         <div class="insp-inner" id="inspectorInner"></div>
       </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT / PRIVACY / TERMS (sidebar links; phones: the ☰ menu) -->
+  <div class="overlay-backdrop" id="infoOverlay">
+    <div class="settings-dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="dlg-head">
+        <h2 id="infoTitle">About SCHOOPS</h2>
+        <button type="button" class="insp-close" id="closeInfoBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="info-tabs" role="tablist" aria-label="About, privacy and terms">
+        <button type="button" role="tab" data-info-tab="about">About</button>
+        <button type="button" role="tab" data-info-tab="privacy">Privacy</button>
+        <button type="button" role="tab" data-info-tab="terms">Terms</button>
+      </div>
+      <div class="info-body" id="infoBody"></div>
     </div>
   </div>
 
@@ -3467,6 +3538,10 @@
       if (!squad || !squad.length || state.isHistorical || state.round !== state.liveRound) { el.hidden = true; return; }
       el.hidden = false;
       const S = window.SCHOOPS;
+      // Compare against the SAME projection My Squad shows: each player's numbers frozen at his first tip-off
+      // (2 Dec fix: the phone card said "−60" against today's projection while My Squad said "−39 vs 807")
+      const RLk = window.SCHOOPS && window.SCHOOPS.roundLock;
+      if (RLk) squad = squad.map((p) => RLk.frozen(p));
       const byId = {}; squad.forEach((p) => { byId[p.id] = p; });
       let proj = null, cap = null;
       const solver = window.SCHOOPS_SOLVER;
@@ -3591,6 +3666,8 @@
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      const modeCap = document.getElementById("mktModeCap");
+      if (modeCap) modeCap.textContent = state.marketMode === "points" ? "3-round points & value" : "Breakevens & price moves";
       document.getElementById("sbViewBleedCount").textContent = String(bleed.length);
       document.getElementById("sbView4GCount").textContent = String(fourG.length);
       document.getElementById("sbViewWatchCount").textContent = String(watch.length);
@@ -3683,6 +3760,22 @@
       }
       else liveStatus = "";
       const r = state.round;
+      // Live round: his projection frozen at his first tip-off is THE projection (same number My Squad and Live use).
+      // If today's projection has moved since, Properties shows both, labelled, so they never silently disagree.
+      const RLi = window.SCHOOPS && window.SCHOOPS.roundLock;
+      const fz = isLiveRound && RLi ? RLi.frozen(p) : p;
+      const tipProj = Math.round(fz.proj || 0);
+      const frozenNow = isLiveRound && !!fz.frozen;
+      const nowProj = Math.round(p.proj || 0);
+      const started = !!(lv && (lv.played > 0 || lv.now));
+      const gamesLeft = lv ? lv.left + (lv.now ? 1 : 0) : 0;
+      const toCome = lv ? Math.max(0, Math.round(finish - lv.sc)) : 0;
+      const mayMiss = lv && gamesLeft > 0 && p.injuryStatus && !String(p.injuryStatus).toLowerCase().startsWith("out");
+      const headCls = started ? (finish - tipProj >= 3 ? "pos-text" : finish - tipProj <= -3 ? "neg-text" : "") : "";
+      const projRows = frozenNow
+        ? `<div class="prop-row"><span class="prop-key">Projected (at tip-off)</span><span class="prop-val">${tipProj}</span></div>
+           ${nowProj !== tipProj ? `<div class="prop-row" title="Today's projection, with the latest news. My Squad and Live keep comparing against the tip-off number."><span class="prop-key">Projected (now)</span><span class="prop-val muted-text">${nowProj}</span></div>` : ""}`
+        : `<div class="prop-row"><span class="prop-key">Round ${r} projection</span><span class="prop-val">${p.proj}</span></div>`;
 
       inner.innerHTML = `
         <div class="insp-head">
@@ -3722,10 +3815,9 @@
           <div class="insp-section-title">Properties</div>
           <div class="prop-list">
             <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? "—" : p.be}</span></div>
-            <div class="prop-row"><span class="prop-key">Round ${r} projection</span><span class="prop-val">${p.proj}</span></div>
+            ${projRows}
             ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">Average this round</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
-            ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>
-            <div class="prop-row"><span class="prop-key">SuperCoach projection</span><span class="prop-val muted-text">${p.scProj}</span></div>` : ""}
+            ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
             <div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
             <div class="prop-row"><span class="prop-key">Est. New Price</span><span class="prop-val">${formatPriceM(p.newPrice)}</span></div>
             <div class="prop-row"><span class="prop-key">Schedule (R${r}–R${r + 2})</span>${renderSchedStrip(p, r)}</div>
@@ -3737,11 +3829,12 @@
         ${isLiveRound ? `<div class="insp-section insp-live-sec" style="border-bottom:none;">
           <div class="insp-section-title">Round ${r} live${lv ? ` <span class="insp-live-tag ${lv.official && !lv.now ? "off" : ""}">${lv.official && !lv.now ? "official" : "live"}</span>` : ""}</div>
           <div class="sim-box">
-            <div class="insp-live-top">
-              <div><span class="insp-live-l">Scored so far</span><span class="insp-live-big">${lv ? lv.sc : "—"}</span></div>
-              <div><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-live-big">${Math.round(finish)}</span>
-                ${lv && !allDone ? `<span class="insp-live-l">${lv.sc} so far + ${Math.max(0, Math.round(finish - lv.sc))} to come</span>` : ""}</div>
+            <div class="insp-tiles">
+              <div class="insp-tile"><span class="insp-live-l">Projected</span><span class="insp-tile-v dim">${tipProj}</span><span class="insp-tile-s">${frozenNow ? "frozen at tip-off" : "before his games"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "—"}</span><span class="insp-tile-s">${lv ? `${lv.done} of ${lv.total} game${lv.total === 1 ? "" : "s"} done` : "not started"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${headCls}">${Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs projected` : "if he plays"}</span></div>
             </div>
+            ${lv && !allDone ? `<div class="insp-sum">${lv.sc} so far + ${toCome} from ${gamesLeft} game${gamesLeft === 1 ? "" : "s"} left${mayMiss ? ` <span class="insp-miss">may miss a game</span>` : ""}</div>` : ""}
             ${liveStatus ? `<div class="insp-live-status">${liveStatus}</div>` : ""}
             <div class="sim-grid">
               <div class="sim-metric">
@@ -4158,8 +4251,7 @@
       window.addEventListener("blur", hide);
     })();
 
-    // About note in the sidebar: hideable, and the accuracy line comes from the honest
-    // leave-one-round-out test in model/projection_params.json (so it never overstates)
+    // About note in the sidebar: hideable
     (function initAbout() {
       const box = document.getElementById("sbAbout");
       if (!box) return;
@@ -4179,22 +4271,6 @@
         if (e.target.closest("#sbAboutHide")) { setMini(!box.classList.contains("mini")); return; }
         if (box.classList.contains("mini")) setMini(false);
       });
-      fetch(`model/projection_params.json?cb=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
-        // Only rounds where SuperCoach's REAL pre-round projection was saved (sc_n): before 1 Dec 2026 this used a
-        // projection SuperCoach re-saved after the round and claimed "7 pts closer"; the honest gap is about 4
-        const t = ((j && j.honest_test) || []).filter((r) => r.sc_n && r.sc_mae != null && r.ours_mae_sc_rows != null);
-        if (!t.length) return;
-        const n = t.reduce((s, r) => s + r.sc_n, 0);
-        const ours = t.reduce((s, r) => s + r.ours_mae_sc_rows * r.sc_n, 0) / n;
-        const sc = t.reduce((s, r) => s + r.sc_mae * r.sc_n, 0) / n;
-        if (!(ours < sc)) return;
-        const first = Math.min(...t.map((r) => r.round)), last = Math.max(...t.map((r) => r.round));
-        const brag = document.getElementById("sbAboutBrag");
-        const closer = Math.round(sc - ours);
-        brag.innerHTML = `On average our projections land <b>${closer} pts</b> closer to real scores than SuperCoach's.`;
-        brag.title = `Tested on Rounds ${first}–${last} (${n.toLocaleString()} player-rounds) without letting the model see the round it was predicting. Average miss per player per round: ours ${ours.toFixed(1)}, SuperCoach's ${sc.toFixed(1)}.`;
-        brag.hidden = false;
-      }).catch(() => {});
     })();
 
     // ---------- Round lockout ----------
@@ -4256,6 +4332,23 @@
           : `Projected to score ${proj}. This number is frozen when his first game starts.`;
       },
       vsHtml() { return ""; },
+      // Pace bar: sc = scored so far, finish = heading for, proj = projection frozen at tip-off.
+      // o.started (has he played), o.live (his game is on now), o.onCourt (on the floor right now)
+      paceHtml(sc, finish, proj, o = {}) {
+        const s = Math.max(0, Math.round(Number(sc) || 0));
+        const f = Math.max(s, Math.round(Number(finish) || 0));
+        const pj = Math.max(0, Math.round(Number(proj) || 0));
+        const max = Math.max(f, pj, 1) * 1.08;
+        const at = (v) => Math.min(100, (v / max) * 100);
+        const d = f - pj;
+        const tone = !o.started ? "" : d >= 3 ? "up" : d <= -3 ? "down" : "even";
+        const now = o.live ? `<i class="pace-now ${o.onCourt ? "oc" : "bench"}" style="left:${at(s).toFixed(1)}%"></i>` : "";
+        return `<span class="pace ${tone} ${o.live ? "is-live" : ""}" role="img" aria-label="${escapeHtml(`Scored ${s}, heading for ${f}, projected ${pj} at tip-off`)}">`
+          + `<span class="pace-done" style="width:${at(s).toFixed(1)}%"></span>`
+          + (f > s ? `<span class="pace-left" style="left:${at(s).toFixed(1)}%;width:${(at(f) - at(s)).toFixed(1)}%"></span>` : "")
+          + (pj ? `<i class="pace-tick" style="left:${at(pj).toFixed(1)}%"></i>` : "")
+          + `<i class="pace-head" style="left:${at(f).toFixed(1)}%"></i>${now}</span>`;
+      },
       // His chance of playing k rounds after the live one (injury return dates, usual availability): planner.js
       availIn: (p, k) => availIn(p, k),
       // Trade window: trades lock at the first tip-off of a round. If the live round hasn't tipped off yet,
@@ -4625,6 +4718,79 @@
     }
     document.getElementById("feedbackBtn").addEventListener("click", () => { closeMobileSidebar(); openFeedback(); });
 
+    // About / Privacy / Terms (quiet links under the sidebar; owner, 2 Dec). Plain, original copy that describes
+    // what SCHOOPS really does. "Guide" opens the page's "How it works" box, "Contact" the feedback form.
+    const INFO = {
+      about: { title: "About SCHOOPS", html: `
+        <h3>What it is</h3>
+        <p>SCHOOPS is a free, independent toolkit for NBA SuperCoach coaches, made by a fan. It is unofficial: not made, endorsed or checked by SuperCoach, News Corp or the NBA.</p>
+        <h3>What it does</h3>
+        <ul>
+          <li><b>Market</b>: every player's breakeven, projected score and projected price change.</li>
+          <li><b>My Squad</b>: your team on a court, captain picks and a best-lineup optimiser.</li>
+          <li><b>Trade Advisor</b>: ranks trades for your squad, with the reason in plain words and a chance it helps.</li>
+          <li><b>Live</b>: NBA scores turned into fantasy points game by game, with box scores and a play-by-play feed.</li>
+          <li><b>Versus</b>: head-to-head matchups, coaches you track and your season round by round.</li>
+        </ul>
+        <h3>No ads, nothing to buy</h3>
+        <p>There are no ads and no paid tier. You don't need an account for anything.</p>
+        <h3>Numbers are estimates</h3>
+        <p>Projections, price changes and trade advice are our best estimates from public game data. They can be wrong. Check your team in SuperCoach before a lockout.</p>` },
+      privacy: { title: "Privacy", html: `
+        <h3>Saved on your device by default</h3>
+        <p>Your squad, settings, tracked coaches, matchups and season history are saved in this browser only. Nothing is sent to us unless you choose to sign in.</p>
+        <h3>Optional sign-in and sync</h3>
+        <p>If you sign in, we keep your email address (to send sign-in codes) and a copy of that saved data in our database, so it appears on every device you sign in on. Only your account can read it.</p>
+        <h3>Optional late-out alerts</h3>
+        <p>If you turn on phone notifications, we keep this device's notification address so we can alert you when one of your starters is ruled out. Turn them off any time in the account panel.</p>
+        <h3>Deleting your data</h3>
+        <p>Signed in: open the account panel (bottom of the menu) and choose <b>Delete my synced data</b>. That removes your synced data and alert subscriptions from our database and signs you out. Clearing this browser's site data removes the copy on your device.</p>
+        <h3>Other services</h3>
+        <ul>
+          <li><b>Live scores and player photos</b> are loaded by your browser straight from external sports data providers.</li>
+          <li><b>Screenshot import</b> reads your image inside your browser. The image is never uploaded.</li>
+          <li><b>Send to phone</b> puts your squad inside the link itself. Nothing is uploaded.</li>
+          <li><b>Feedback</b> goes through a Tally form. Only what you type in it is sent.</li>
+          <li><b>Visit counting</b> is anonymous, with no cookies. Turn it off in Settings ("Don't count me").</li>
+        </ul>` },
+      terms: { title: "Terms", html: `
+        <h3>Free and as is</h3>
+        <p>SCHOOPS is free to use and provided as is. We try hard to keep it right, but we don't promise it is accurate, complete or always available.</p>
+        <h3>Your decisions are yours</h3>
+        <p>Projections and advice are estimates. You are responsible for your own team, trades and captain choices.</p>
+        <h3>Unofficial</h3>
+        <p>SCHOOPS is not affiliated with SuperCoach, News Corp or the NBA. Team and player names belong to their owners and are used only to describe real games.</p>
+        <h3>Fair use</h3>
+        <p>Please don't overload the site or copy it in bulk. We may change or stop features at any time.</p>
+        <p class="info-dim">Questions? Use Contact (the feedback form) at the bottom of the menu.</p>` }
+    };
+    const infoOverlay = document.getElementById("infoOverlay");
+    function openInfo(which) {
+      const t = INFO[which] ? which : "about";
+      document.getElementById("infoTitle").textContent = INFO[t].title;
+      document.getElementById("infoBody").innerHTML = INFO[t].html;
+      infoOverlay.querySelectorAll("[data-info-tab]").forEach((b) => { const on = b.dataset.infoTab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+      document.getElementById("infoBody").scrollTop = 0;
+      infoOverlay.classList.add("open");
+    }
+    const closeInfo = () => infoOverlay.classList.remove("open");
+    document.getElementById("closeInfoBtn").addEventListener("click", closeInfo);
+    infoOverlay.addEventListener("click", (e) => {
+      if (e.target === infoOverlay) { closeInfo(); return; }
+      const tab = e.target.closest("[data-info-tab]");
+      if (tab) openInfo(tab.dataset.infoTab);
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-info-open]");
+      if (!b) return;
+      const w = b.dataset.infoOpen;
+      closeMobileSidebar();
+      if (w === "contact") { openFeedback(); return; }
+      if (w === "guide") { setTimeout(() => document.getElementById("guideBtn").click(), 0); return; }
+      openInfo(w);
+    });
+    window.SCHOOPS.openInfo = openInfo;
+
     // "Don't count my visits": the counter isn't even loaded in this browser from the next page load
     const countSeg = document.getElementById("countSeg");
     const paintCount = () => {
@@ -4699,6 +4865,7 @@
 
       if (e.key === "Escape") {
         settingsOverlay.classList.remove("open");
+        infoOverlay.classList.remove("open");
         roundMenuEl.classList.remove("open");
         filterPopWrap.classList.remove("open");
         displayPopWrap.classList.remove("open");

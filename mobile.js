@@ -37,6 +37,17 @@
       { sort: "ptsPerM", label: "/$1M" }
     ]
   };
+  // Quick views as chips beside Sort (same views as the side menu)
+  const CHIPS = [
+    { view: "all", label: "All" },
+    { view: "squad", label: "My players" },
+    { view: "cows", label: "Cash cows" },
+    { view: "bleeding", label: "Bleeding" },
+    { view: "topscorers", label: "Top scorers" },
+    { view: "fourgames", label: "4 games" },
+    { view: "injured", label: "Injured" },
+    { view: "watchlist", label: "Watchlist" }
+  ];
   const MORE_SORTS = [
     { sort: "price", label: "Price" },
     { sort: "owned", label: "Ownership" },
@@ -70,9 +81,18 @@
         #marketTable, #showingCount { display: none !important; }
         .m-market { display: block; }
         .m-head { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px 66px; align-items: center;
-          gap: 0 2px; padding: 0 12px 0 10px; height: 38px; background: rgba(12, 12, 14, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          gap: 0 2px; padding: 0 12px 0 0; height: 42px; background: rgba(12, 12, 14, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
           border-bottom: 1px solid var(--border-subtle); }
-        .m-sortsel { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 8px;
+        /* (2 Dec, Option B) quick views as chips in the same bar as Sort: one bar, scrolls sideways, columns stay put */
+        .m-chips { display: flex; align-items: center; gap: 6px; min-width: 0; height: 42px; padding: 0 10px; overflow-x: auto; scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+        .m-chips::-webkit-scrollbar { display: none; }
+        .m-chip { flex-shrink: 0; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);
+          font-family: var(--sans); font-size: 12px; font-weight: 550; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+        .m-chip:active { transform: scale(0.97); }
+        .m-chip.on { background: var(--bg-active); color: var(--text-primary); border-color: rgba(52, 211, 153, 0.55); box-shadow: inset 0 -2px 0 var(--pos-bright); }
+        .m-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+        .m-sortsel { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 999px;
           border: 1px solid var(--border-default); color: var(--text-secondary); font-size: 12px; font-weight: 550; }
         .m-sortsel b { color: var(--text-primary); font-weight: 600; }
         .m-sortsel svg { width: 11px; height: 11px; }
@@ -100,6 +120,9 @@
         .m-tag.dnp { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); }
         .m-num { text-align: right; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; line-height: 1.15; }
         .m-num.on { color: var(--text-primary); font-weight: 650; }
+        /* Owner, 2 Dec: a rise is ALWAYS green and a fall ALWAYS red, sorted or not */
+        .m-num.m-up, .m-num.m-up.on { color: var(--pos-bright); }
+        .m-num.m-down, .m-num.m-down.on { color: var(--neg-soft); }
         .m-card .m-num:last-child { font-size: 13.5px; }
         .m-num small { display: block; font-size: 10.5px; font-weight: 500; }
         .m-card.dim { opacity: 0.55; }
@@ -120,10 +143,11 @@
         .imp-banner.partial .imp-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       }
       @media ${PHONE} {
-        /* My Squad as a board (like a team sheet): two starters per position side by side, the bench in its own column,
-           compact cards (short name, score, one line of status). The whole squad fits on about one screen. */
+        /* My Squad as a board (like a team sheet): two starters per position side by side across the full width, full
+           names, the bench as its own section below (owner, 2 Dec: Option B) */
         .lc-svg { display: none; }
-        .lc-grid { grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr) !important; gap: 8px !important; padding: 8px !important; align-items: start; }
+        .lc-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 8px !important; align-items: start; }
+        .lc-bench-stack { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px !important; }
         .lc-board-card, .lc-bench-panel { padding: 8px 6px 8px !important; background: rgba(255, 255, 255, 0.015) !important; border-color: var(--border-subtle) !important; border-radius: 12px !important; }
         .lc-section-head { margin: 0 0 4px !important; justify-content: center !important; }
         .lc-section-hint { display: none !important; }
@@ -139,19 +163,25 @@
         /* Card = name on line 1 (full width), status + score on line 2 */
         .lc-tile:not(.is-empty) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "fin score"; align-items: end; column-gap: 4px; }
         .lc-tile .lc-top { display: contents !important; }
+        .lc-tile .lc-pace { grid-column: 1 / -1; grid-row: 3; margin: 4px 0 1px; }
         .lc-tile .lc-id { grid-area: name; }
         .lc-tile .lc-score-col { grid-area: score; flex-direction: row !important; align-items: baseline !important; gap: 3px !important; }
         .lc-tile:not(.is-empty) .lc-foot { grid-area: fin; min-width: 0; }
         .lc-tile .sc-avatar { display: none !important; }
         .lc-tile .lc-id { gap: 0 !important; min-width: 0; }
-        .lc-tile .lc-name { font-size: 12.5px !important; font-weight: 650 !important; }
-        .lc-tile .lc-nm-full { display: none; }
-        .lc-tile .lc-nm-short { display: inline; }
+        .lc-tile .lc-name { font-size: 13px !important; font-weight: 650 !important; }
+        .lc-tile .lc-nm-full { display: inline; }
+        .lc-tile .lc-nm-short { display: none; }
         .lc-tile .lc-sub { display: none !important; }
         .lc-tile .lc-name-col { padding: 0 !important; }
-        .lc-tile .lc-score-col { gap: 0 !important; }
-        .lc-tile .lc-pts { font-size: 14.5px !important; line-height: 1.15; }
-        .lc-tile .lc-g, .lc-tile .lc-live-to { font-size: 9.5px !important; }
+        .lc-tile .lc-score-col { gap: 6px !important; }
+        .lc-tile .lc-pts { font-size: 15px !important; line-height: 1.15; }
+        .lc-tile .lc-live-to { font-size: 10px !important; }
+        /* "3G" is its own small tag, clearly apart from the score (owner, 2 Dec: "633G") */
+        .lc-tile .lc-g { order: -1; align-self: center; font-family: var(--sans) !important; font-size: 10px !important; font-weight: 600; line-height: 15px;
+          padding: 0 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); }
+        .lc-tile .lc-g.g4 { background: var(--pos-bg); }
+        .lc-tile .lc-g.g2 { background: var(--warn-bg); }
         .lc-tile .lc-foot { position: static !important; padding: 0 !important; border: none !important; margin: 0 !important; }
         .lc-tile .lc-acts, .lc-tile .lc-badges { display: none !important; }
         .lc-tile .lc-fin { font-size: 9.5px !important; }
@@ -303,7 +333,7 @@
         return `<span class="${cls}">${p.be}<small class="${d >= 0 ? "pos-text" : "neg-text"}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}</small></span>`;
       }
       case "proj": return `<span class="${cls}">${p.proj}<small class="dim-text">${p.games}G</small></span>`;
-      case "priceChange": return `<span class="${cls} ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : ""}">${S.formatMoney(p.priceChange)}</span>`;
+      case "priceChange": return `<span class="${cls} ${p.priceChange > 0 ? "m-up" : p.priceChange < 0 ? "m-down" : ""}">${S.formatMoney(p.priceChange)}</span>`;
       case "pts3": return `<span class="${cls}">${p.pts3}</span>`;
       case "ptsPerM": return `<span class="${cls} ${p.ptsPerM >= 15 ? "pos-text" : ""}">${p.ptsPerM === null ? "—" : p.ptsPerM.toFixed(1)}</span>`;
       default: return `<span class="${cls}"></span>`;
@@ -327,9 +357,13 @@
     const sortLabel = (cols.find((c) => c.sort === st.sortKey) || MORE_SORTS.find((c) => c.sort === st.sortKey) || { label: "Sort" }).label;
     const opts = [...cols.map((c) => ({ ...c, label: { BE: "Breakeven", Proj: "Projection", Chg: "Price change", "3 rds": "Points, next 3 rounds", "/$1M": "Points per $1M" }[c.label] || c.label })), ...MORE_SORTS];
     const arrow = st.sortDir === "asc" ? "▲" : "▼";
+    const view = st.activeView || "all";
     const head = `<div class="m-head">
-        <label class="m-sortsel"><span>Sort</span> <b>${S.escapeHtml(sortLabel)}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          <select data-m-sort aria-label="Sort players by">${opts.map((o) => `<option value="${o.sort}" ${o.sort === st.sortKey ? "selected" : ""}>${o.label}</option>`).join("")}</select></label>
+        <div class="m-chips" role="group" aria-label="Sort and quick views">
+          <label class="m-sortsel"><span>Sort</span> <b>${S.escapeHtml(sortLabel)}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            <select data-m-sort aria-label="Sort players by">${opts.map((o) => `<option value="${o.sort}" ${o.sort === st.sortKey ? "selected" : ""}>${o.label}</option>`).join("")}</select></label>
+          ${CHIPS.map((c) => `<button type="button" class="m-chip ${c.view === view ? "on" : ""}" data-m-view="${c.view}" aria-pressed="${c.view === view}">${c.label}</button>`).join("")}
+        </div>
         ${cols.map((c) => `<button type="button" class="m-col" data-m-col="${c.sort}" ${c.sort === st.sortKey ? `aria-sort="${st.sortDir === "asc" ? "ascending" : "descending"}"` : ""}>${c.label}${c.sort === st.sortKey ? `<span class="m-arrow">${arrow}</span>` : ""}</button>`).join("")}
       </div>`;
     const cards = rows.map((p) => {
@@ -352,6 +386,15 @@
     const S = window.SCHOOPS;
     const card = e.target.closest("[data-m-player]");
     if (card) { S.openInspector(card.dataset.mPlayer); return; }
+    const chip = e.target.closest("[data-m-view]");
+    if (chip) {
+      const v = chip.dataset.mView;
+      const scroller = chip.parentElement, keep = scroller ? scroller.scrollLeft : 0;
+      S.setActiveNav("market", v);
+      const again = document.querySelector("#mMarket .m-chips");
+      if (again) again.scrollLeft = keep;
+      return;
+    }
     const col = e.target.closest("[data-m-col]");
     if (col) { setSort(col.dataset.mCol); return; }
     if (e.target.closest("[data-m-showall]")) { S.getState().showAll = true; S.render(); return; }
