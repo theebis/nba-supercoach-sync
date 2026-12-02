@@ -41,7 +41,11 @@ try {
     page.on("dialog", (d) => d.accept());
     await page.goto(`http://localhost:${PORT}/#season=${b64}`, { waitUntil: "load" });
     await page.waitForSelector(".se-wrap", { timeout: 20000 });
-    await page.waitForFunction(() => document.querySelectorAll(".se-tr[data-se-open]").length >= 6 && !document.body.innerText.includes("loading…"), null, { timeout: 30000 });
+    // Batch 3A: empty Rounds 1-3 fold into one row ("+ Add Rounds 1–3"), so 4 rows + this round
+    await page.waitForFunction(() => document.querySelectorAll(".se-tr[data-se-open]").length >= 5 && !document.body.innerText.includes("loading…"), null, { timeout: 30000 });
+    if (!(await page.locator(".se-tr.se-empty", { hasText: "Add Rounds 1–3" }).count())) problems.push(`${vp}: empty Rounds 1-3 should fold into one row`);
+    if (await page.locator(".se-bank, .se-bar").count()) problems.push(`${vp}: the bank chart should be gone`);
+    if (!(await page.evaluate(() => window.SCHOOPS.getState().activeNav === "versus"))) problems.push(`${vp}: a #season= link should open Versus`);
     if (vp === "desktop") {
       for (const r of [4, 5, 6]) {
         await page.click(`.se-tr[data-se-open="${r}"]`);

@@ -78,10 +78,24 @@ const VIEWS = {
     const vw = page.viewportSize().width;
     if (box && (box.x < 0 || box.x + box.width > vw + 1)) throw new Error(`How it works box runs off screen (${Math.round(box.x)}..${Math.round(box.x + box.width)} of ${vw})`);
   },
-  // Phones: the More tab opens the side menu (views, settings, Install SCHOOPS)
+  // Phones: ☰ top-left opens the side menu (views, settings, Install SCHOOPS, About/Privacy/Terms); Batch 3A moved it
+  // off the tab bar (5th tab = Versus). The old sidebar brag box must be gone.
   more: async (page) => {
-    const t = page.locator('[data-m-tab="more"]');
+    if (await page.locator("#sbAboutBrag").count()) throw new Error("#sbAboutBrag should be removed");
+    const t = page.locator("#mobileMenuBtn");
     if (await t.isVisible().catch(() => false)) { await t.click(); await page.waitForTimeout(450); }
+  },
+  // Versus (Batch 3A): its own page, H2H Matchups first; My Squad shows only your team
+  versus: async (page) => {
+    await openNav(page, "versus");
+    await page.evaluate(() => window.SchoopsRivals.setView("h2h"));
+    await page.waitForTimeout(400);
+    if (await page.locator('#courtViewRoot [data-rv-view="team"]').count()) throw new Error("Versus still shows a My team tab");
+  },
+  "versus-season": async (page) => {
+    await openNav(page, "versus");
+    await page.evaluate(() => window.SchoopsRivals.setView("season"));
+    await page.waitForTimeout(600);
   },
   // Phones: tapping a player on My Squad opens his action sheet (mobile.js)
   "court-sheet": async (page) => {
@@ -92,7 +106,7 @@ const VIEWS = {
   },
   // My Squad -> Rivals: two friends' teams in the mini-league + the head-to-head
   rivals: async (page) => {
-    await openNav(page, "court");
+    await openNav(page, "versus");
     await page.evaluate(() => {
       const st = window.SCHOOPS.getState();
       const all = Object.values(st.computedById).filter((p) => !p.isInactive && p.games > 0).sort((a, b) => b.proj - a.proj);
@@ -111,7 +125,12 @@ const VIEWS = {
     await page.waitForSelector("#shQr svg", { timeout: 15000 });
     await page.waitForTimeout(300);
   },
-  tradelab: async (page) => openNav(page, "tradelab"),
+  tradelab: async (page) => {
+    await openNav(page, "tradelab");
+    // Phones: the plan tray only shows once a trade is in the plan (Batch 3A)
+    const n = await page.evaluate(() => { const s = window.SCHOOPS.getState(); const pl = s.tradeLab.plans.find((x) => x.id === s.tradeLab.activePlanId) || s.tradeLab.plans[0]; return pl.trades.filter((t) => t.outId && t.inId).length; });
+    if (!n && (await page.locator(".ta-tray").count())) throw new Error("Plan tray shows with no trades in the plan");
+  },
   // "Chance it helps" tooltip in the goal's own units: Most cash = price rise + cash swing, Balanced = points + cash
   "tradelab-tip-cash": async (page) => chanceTip(page, "cash"),
   "tradelab-tip-balanced": async (page) => chanceTip(page, "balanced"),

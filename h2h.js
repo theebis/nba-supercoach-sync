@@ -17,8 +17,33 @@
   const R = () => window.SchoopsRivals;
   const esc = (t) => S().escapeHtml(t);
 
+  // Allow-list (Batch 3A): anything from a link, a backup file or another device is rebuilt field by field, with
+  // ids checked and numbers coerced, never spread in as it came
+  const idOf = (x) => { const s = String(x ?? ""); return /^[A-Za-z0-9_-]{1,24}$/.test(s) ? s : null; };
+  const idList = (a, max = 15) => (Array.isArray(a) ? [...new Set(a.map(idOf).filter(Boolean))].slice(0, max) : []);
+  const numOf = (x, lim) => { const n = Number(x); return x !== null && x !== "" && Number.isFinite(n) && Math.abs(n) <= lim ? n : undefined; };
+  const txtOf = (x, max) => (typeof x === "string" ? x.slice(0, max) : "");
+  function cleanSide(o) {
+    if (!o || typeof o !== "object") return null;
+    const ids = idList(o.ids);
+    if (!ids.length) return null;
+    const c = idOf(o.c), v = idOf(o.v);
+    const bench = Array.isArray(o.bench) ? idList(o.bench, 6).filter((id) => ids.includes(id)) : null;
+    const out = { ids, c: c && ids.includes(c) ? c : null, v: v && ids.includes(v) ? v : null, bench: bench && bench.length ? bench : null };
+    const rd = numOf(o.round, 100); if (rd !== undefined) out.round = Math.round(rd);
+    return out;
+  }
+  function cleanLeague(l) {
+    const id = l && idOf(l.id);
+    if (!id) return null;
+    const out = { id, name: txtOf(l.name, 24) || "League", open: !!l.open, opp: cleanSide(l.opp), oppName: txtOf(l.oppName, 24) || "Opponent" };
+    if (l.kind === "watch") { out.kind = "watch"; out.a = cleanSide(l.a); out.aName = txtOf(l.aName, 24) || "Team A"; }
+    if (l.edit) out.edit = true;
+    if (l.cvEdit) out.cvEdit = true;
+    return out;
+  }
   function load() {
-    try { leagues = (JSON.parse(localStorage.getItem(KEY) || "{}").leagues || []).filter((l) => l && l.id); } catch (e) { leagues = []; }
+    try { leagues = ((JSON.parse(localStorage.getItem(KEY) || "{}") || {}).leagues || []).map(cleanLeague).filter(Boolean); } catch (e) { leagues = []; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ leagues })); } catch (e) {} }
   const uid = () => `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -317,7 +342,6 @@
         l.open = true;
         save();
         R().setView("h2h");
-        S().setActiveNav("court");
       } });
   }
   function onClick(e) {
@@ -409,7 +433,7 @@
       .hh-del:hover { color: var(--neg-soft); }
       .hh-empty { padding: 14px; border-radius: 10px; border: 1px dashed var(--border-default); font-size: 13px; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
       .hh-empty b { color: var(--text-primary); }
-      .hh-old { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: rgba(255, 196, 0, 0.08); color: #e8c25a; font-size: 12px; line-height: 1.5; }
+      .hh-old { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(255, 196, 0, 0.3); color: var(--warn-bright); font-size: 12.5px; font-weight: 500; line-height: 1.5; }
       .hh-board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 12px 4px; }
       .hh-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
       .hh-side.them { align-items: flex-end; text-align: right; }

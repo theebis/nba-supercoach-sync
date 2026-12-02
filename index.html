@@ -2093,6 +2093,15 @@
           <span class="sb-count" id="sbSquadCount">0</span>
         </button>
 
+        <!-- Versus (Batch 3A): H2H Matchups | Tracked | Season (h2h.js, rivals.js, season.js) -->
+        <button type="button" class="sb-item" data-nav="versus">
+          <span class="sb-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5l7 7"/><path d="M4 5h4"/><path d="M4 5v4"/><path d="M20 5l-7 7"/><path d="M20 5h-4"/><path d="M20 5v4"/><path d="M8 19l4-4 4 4"/><line x1="12" y1="15" x2="12" y2="21"/></svg>
+            <span>Versus</span>
+          </span>
+          <span class="sb-count" id="sbVersusCount"></span>
+        </button>
+
         <button type="button" class="sb-item" data-nav="tradelab">
           <span class="sb-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -3658,6 +3667,8 @@
       document.getElementById("sbAllCount").textContent = String(allComputed.filter((p) => !p.isFringeDnp).length);
       document.getElementById("sbSquadCount").textContent = String(squad.length);
       document.getElementById("sbTradeCount").textContent = String((state.tradeLab.plans || []).length);
+      const vsN = (window.SchoopsH2H && window.SchoopsH2H.count ? window.SchoopsH2H.count() : 0) + (window.SchoopsRivals && window.SchoopsRivals.list ? window.SchoopsRivals.list().length : 0);
+      document.getElementById("sbVersusCount").textContent = vsN ? String(vsN) : "";
       document.getElementById("sbViewSquadCount").textContent = String(squad.length);
       document.getElementById("sbViewCowsCount").textContent = String(cows.length);
       document.getElementById("sbViewTopCount").textContent = String(state.topScorerIds ? state.topScorerIds.size : 0);
@@ -3712,6 +3723,12 @@
         countEl.textContent = String(filteredLen);
         mktCtrl.style.display = "flex";
         modCtrl.style.display = "none";
+      } else if (state.activeNav === "versus") {
+        const sub = { h2h: "H2H Matchups", rivals: "Tracked", season: "Season" }[window.SchoopsRivals && window.SchoopsRivals.view ? window.SchoopsRivals.view() : "h2h"] || "H2H Matchups";
+        crumb.innerHTML = `Versus <span class="vh-crumb-sep">/</span> <span class="vh-crumb-sub">${sub}</span>`;
+        countEl.textContent = "";
+        mktCtrl.style.display = "none";
+        modCtrl.style.display = "flex";
       } else if (state.activeNav === "court") {
         crumb.innerHTML = `My Squad`;
         countEl.textContent = `${squad.length}/15`;
@@ -3925,7 +3942,7 @@
 
     function syncViewContainers() {
       document.getElementById("marketViewSection").style.display = state.activeNav === "market" ? "flex" : "none";
-      document.getElementById("courtViewRoot").style.display = state.activeNav === "court" ? "block" : "none";
+      document.getElementById("courtViewRoot").style.display = state.activeNav === "court" || state.activeNav === "versus" ? "block" : "none";
       document.getElementById("tradeLabViewRoot").style.display = state.activeNav === "tradelab" ? "block" : "none";
     }
 
@@ -4884,6 +4901,7 @@
         if (lower === "m") { setActiveNav("market", "all"); return; }
         if (lower === "c") { setActiveNav("court"); return; }
         if (lower === "t") { setActiveNav("tradelab"); return; }
+        if (lower === "v") { setActiveNav("versus"); return; }
       }
       if (lower === "g" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         gPrefixActive = true;
@@ -4929,28 +4947,29 @@
     // Deep-link hash routing (e.g. #court from late-out push notifications)
     const applyHashNav = () => {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "court" || h === "tradelab" || h === "live" || h === "market") setActiveNav(h);
+      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus") setActiveNav(h);
+      else if ((h === "h2h" || h === "tracked" || h === "season") && window.SchoopsRivals) window.SchoopsRivals.setView(h === "tracked" ? "rivals" : h);
     };
     applyHashNav();
     window.addEventListener("hashchange", applyHashNav);
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=41"></script>
-  <script src="tradelab.js?v=51"></script>
+  <script src="court.js?v=42"></script>
+  <script src="tradelab.js?v=52"></script>
   <script src="planner.js?v=7"></script>
-  <script src="account.js?v=4"></script>
+  <script src="account.js?v=5"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
-  <script src="live.js?v=31"></script>
+  <script src="live.js?v=32"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=19"></script>
   <script src="share.js?v=3"></script>
-  <script src="rivals.js?v=14"></script>
-  <script src="h2h.js?v=18"></script>
-  <script src="season.js?v=7"></script>
-  <script src="mobile.js?v=7"></script>
+  <script src="rivals.js?v=15"></script>
+  <script src="h2h.js?v=19"></script>
+  <script src="season.js?v=8"></script>
+  <script src="mobile.js?v=8"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

@@ -15,22 +15,58 @@
   const KEY = "schoops_rivals_v1";
   const VIEW_KEY = "schoops_court_view";
   let rivals = [];
-  let view = "team";
+  // Which Versus sub-tab is showing (Batch 3A: Versus is its own page; My Squad only shows your team)
+  let view = "h2h";
   let openId = null;
 
   const S = () => window.SCHOOPS;
   const esc = (t) => S().escapeHtml(t);
   const money = (v) => S().formatMoney(v);
 
+  // Allow-list (Batch 3A): anything from a link, a backup file or another device is rebuilt field by field, with
+  // ids checked and numbers coerced, never spread in as it came
+  const idOf = (x) => { const s = String(x ?? ""); return /^[A-Za-z0-9_-]{1,24}$/.test(s) ? s : null; };
+  const idList = (a, max = 15) => (Array.isArray(a) ? [...new Set(a.map(idOf).filter(Boolean))].slice(0, max) : []);
+  const numOf = (x, lim) => { const n = Number(x); return x !== null && x !== "" && Number.isFinite(n) && Math.abs(n) <= lim ? n : undefined; };
+  const txtOf = (x, max) => (typeof x === "string" ? x.slice(0, max) : "");
+  function cleanSquad(e) {
+    if (!e || typeof e !== "object") return null;
+    const ids = idList(e.ids);
+    if (!ids.length) return null;
+    const c = idOf(e.c), v = idOf(e.v);
+    const bench = Array.isArray(e.bench) ? idList(e.bench, 6).filter((id) => ids.includes(id)) : null;
+    const out = { ids, c: c && ids.includes(c) ? c : null, v: v && ids.includes(v) ? v : null, bench: bench && bench.length ? bench : null };
+    const rd = numOf(e.round, 100); if (rd !== undefined) out.round = Math.round(rd);
+    if (e.from !== undefined) { const f = numOf(e.from, 100); if (f !== undefined) out.from = Math.round(f); }
+    return out;
+  }
+  function cleanRival(r) {
+    const sq = cleanSquad(r);
+    const id = idOf(r && r.id);
+    if (!sq || !id) return null;
+    const out = { id, name: txtOf(r.name, 30) || "Coach", ids: sq.ids, c: sq.c, v: sq.v, bench: sq.bench,
+      added: typeof r.added === "string" && !Number.isNaN(Date.parse(r.added)) ? new Date(r.added).toISOString() : new Date().toISOString() };
+    if (r.history && typeof r.history === "object") {
+      out.history = {};
+      Object.keys(r.history).forEach((k) => { const n = Number(k); const h = Number.isInteger(n) && n > 0 && n <= 40 ? cleanSquad(r.history[k]) : null; if (h) { delete h.round; out.history[n] = h; } });
+      if (!Object.keys(out.history).length) delete out.history;
+    }
+    if (r.bank && typeof r.bank === "object") { const rd = numOf(r.bank.round, 100), am = numOf(r.bank.amount, 1e9); if (rd !== undefined && am !== undefined) out.bank = { round: Math.round(rd), amount: am }; }
+    const opp = numOf(r.oppRound, 100); if (opp !== undefined) out.oppRound = Math.round(opp);
+    if (r.league) out.league = txtOf(r.league, 24);
+    return out;
+  }
   function load() {
-    try { rivals = JSON.parse(localStorage.getItem(KEY) || "[]").filter((r) => r && Array.isArray(r.ids)); } catch (e) { rivals = []; }
-    try { const v = localStorage.getItem(VIEW_KEY); view = v === "rivals" || v === "season" || v === "h2h" ? v : "team"; } catch (e) { view = "team"; }
+    try { rivals = (JSON.parse(localStorage.getItem(KEY) || "[]") || []).map(cleanRival).filter(Boolean); } catch (e) { rivals = []; }
+    try { const v = localStorage.getItem(VIEW_KEY); view = v === "rivals" || v === "season" || v === "h2h" ? v : "h2h"; } catch (e) { view = "h2h"; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(rivals)); } catch (e) {} }
+  // "team" = My Squad; anything else opens that Versus sub-tab
   function setView(v) {
-    view = v;
-    try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
-    S().render();
+    if (v === "team") { S().setActiveNav("court"); return; }
+    view = v === "rivals" || v === "season" ? v : "h2h";
+    try { localStorage.setItem(VIEW_KEY, view); } catch (e) {}
+    S().setActiveNav("versus");
   }
 
   function add({ name, ids, c, v }) {
@@ -44,9 +80,7 @@
     ensureHistory(r);
     save();
     openId = r.id;
-    view = "rivals";
-    try { localStorage.setItem(VIEW_KEY, "rivals"); } catch (e) {}
-    S().setActiveNav("court");
+    setView("rivals");
     return r;
   }
 
@@ -106,7 +140,9 @@
     };
     const { projectPrice, DEFAULT_MAGIC_NUMBER } = window.SchoopsPricing;
     const magic = st.magicNumber || DEFAULT_MAGIC_NUMBER;
-    let cashProj = 0, cashLive = 0;
+    // cashLocked = price changes of players whose round is over (their games are all done: the change is settled);
+    // the rest is still to come (Batch 3A: "+$1.20M locked · +$2.97M to come")
+    let cashProj = 0, cashLive = 0, cashLocked = 0;
     frozen.forEach((p) => {
       cashProj += p.priceChange || 0;
       const lp = live && live[p.id];
@@ -114,13 +150,15 @@
         const cur = st.computedById[p.id] || p;
         const canPlay = (cur.proj || 0) > 0 && !String(cur.injuryStatus || "").toLowerCase().startsWith("out");
         const games = lp.played + (canPlay ? lp.left + (lp.now && !lp.inGame ? 1 : 0) : 0);
-        cashLive += p.isInactive ? 0 : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price;
+        const ch = p.isInactive ? 0 : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price;
+        cashLive += ch;
+        if (lp.total > 0 && lp.left === 0 && !lp.now && !lp.inGame) cashLocked += ch;
       } else cashLive += p.priceChange || 0;
     });
     return {
       players, frozen, byId, ev, assumed, live, started,
       proj: ev.totalProj, soFar: started ? total("sc") : null, finish: started ? total("finish") : null,
-      cash: started ? cashLive : cashProj, cashProj, value: players.reduce((t, p) => t + p.price, 0),
+      cash: started ? cashLive : cashProj, cashProj, cashLocked: started ? cashLocked : 0, value: players.reduce((t, p) => t + p.price, 0),
       starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain, subs, benchNote
     };
   }
@@ -139,7 +177,17 @@
     return n === null || n === undefined ? `<span class="muted" title="Shows once last round's squad is in My Squad → Season">–</span>` : String(n);
   }
   // Owner, 2 Dec: each coach's projected team-value gain this round = their 15 players' projected price changes (frozen at tip-off)
-  const valueGain = (t) => Object.values(t.byId || {}).reduce((sum, q) => sum + (Number(q.priceChange) || 0), 0);
+  // Once the round is under way: the live estimate, split into settled ("locked") and still to come
+  const valueGain = (t) => (t.started ? t.cash : Object.values(t.byId || {}).reduce((sum, q) => sum + (Number(q.priceChange) || 0), 0));
+  const fmtM = (v) => `${v >= 0 ? "+" : "−"}$${(Math.abs(v) / 1e6).toFixed(2)}M`;
+  function valueHtml(t) {
+    const g = valueGain(t);
+    const c = (v) => (v > 0 ? "pos-text" : v < 0 ? "neg-text" : "");
+    if (!t.started) return `<span class="${c(g)}" title="Projected: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round">${fmtM(g)}</span>`;
+    const locked = t.cashLocked || 0, toCome = g - locked;
+    const tip = `Live estimate: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round. Locked = players whose games this round are all done.`;
+    return `<span class="rv-val" title="${tip}">${locked ? `<span class="${c(locked)}">${fmtM(locked)}</span> <small>locked</small> · ` : ""}<span class="${c(toCome)}">${fmtM(toCome)}</span> <small>to come</small></span>`;
+  }
   function mine() {
     const st = S().getState();
     const ids = S().getSquadPlayers().map((p) => p.id);
@@ -149,8 +197,7 @@
 
   // ---------- view ----------
   function switchHtml() {
-    return `<div class="rv-switch" role="tablist" aria-label="My team, head-to-head matchups, rivals or season">
-      <button type="button" role="tab" aria-selected="${view === "team"}" class="${view === "team" ? "on" : ""}" data-rv-view="team">My team</button>
+    return `<div class="rv-switch" role="tablist" aria-label="Head-to-head matchups, tracked coaches or season">
       ${window.SchoopsH2H ? `<button type="button" role="tab" aria-selected="${view === "h2h"}" class="${view === "h2h" ? "on" : ""}" data-rv-view="h2h"><span class="rv-long">H2H Matchups</span><span class="rv-short-l">H2H</span>${window.SchoopsH2H.count() ? ` <b>${window.SchoopsH2H.count()}</b>` : ""}</button>` : ""}
       <button type="button" role="tab" aria-selected="${view === "rivals"}" class="${view === "rivals" ? "on" : ""}" data-rv-view="rivals">Tracked${rivals.length ? ` <b>${rivals.length}</b>` : ""}</button>
       ${window.SchoopsSeason ? `<button type="button" role="tab" aria-selected="${view === "season"}" class="${view === "season" ? "on" : ""}" data-rv-view="season">Season</button>` : ""}
@@ -289,17 +336,22 @@
       <div class="rv-h2h-head">
         <label class="rv-namefield"><span class="sr-only">Coach's name</span><input class="rv-name" data-rv-rename="${esc(r.id)}" value="${esc(r.name)}" maxlength="30" /></label>
         <span class="rv-head-acts">
-          <button type="button" class="lc-import-btn" data-rv-update="${esc(r.id)}" title="Import this round's screenshot of their team">${h && h.from === undefined && rounds.length === 1 && rounds[0] === R ? "New screenshot" : `Round ${R} screenshot`}</button>
-          <button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}" title="Who starts and who's on the bench">Edit lineup</button>
-          <button type="button" class="ghost-btn" data-rv-fill="${esc(r.id)}" title="Add or remove players by hand">Edit players</button>
-          <button type="button" class="ghost-btn rv-del" data-rv-remove="${esc(r.id)}">Stop tracking</button>
+          <button type="button" class="lc-import-btn" data-rv-update="${esc(r.id)}" title="Import this round's screenshot of their team (Round ${R})">New screenshot</button>
+          <details class="rv-more">
+            <summary class="ghost-btn" aria-label="More for ${esc(r.name)}" title="More">⋯</summary>
+            <div class="rv-menu" role="menu">
+              <button type="button" role="menuitem" data-rv-lineup="${esc(r.id)}">Edit lineup <small>who starts, who's on the bench</small></button>
+              <button type="button" role="menuitem" data-rv-fill="${esc(r.id)}">Edit players <small>add or remove by hand</small></button>
+              <button type="button" role="menuitem" class="rv-del" data-rv-remove="${esc(r.id)}">Stop tracking</button>
+            </div>
+          </details>
         </span>
       </div>
       ${r.ids.length < 15 ? `<div class="rv-missing" role="status"><span><b>${r.ids.length} of 15 players.</b> ${15 - r.ids.length} weren't picked up from the screenshot.</span>
         <button type="button" class="lc-import-btn" data-rv-fill="${esc(r.id)}">Add missing players</button></div>` : ""}
       ${!h || (rounds[rounds.length - 1] < R) ? `<div class="rv-missing" role="status"><span>This is ${esc(r.name)}'s Round ${rounds[rounds.length - 1]} team. Import this round's screenshot to see their trades and Round ${R}.</span></div>` : ""}
       <div class="rv-bigs rv-bigs4">${score}${tv}${bankTile}${tradesTile}</div>
-      ${them.assumed ? `<div class="rv-note">Their lineup is assumed (the screenshot didn't show the bench): use Edit lineup if you know it.</div>` : ""}
+      ${them.assumed ? `<div class="rv-assumed-note" role="status"><span><b>Lineup assumed.</b> The screenshot didn't show ${esc(r.name)}'s bench, so we've picked their best lineup.</span><button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}">Set lineup</button></div>` : ""}
       ${grid || `<div class="rv-empty">Add your own squad in My team to compare player by player.</div>`}
       <div class="rv-rounds"><span class="rv-note">Rounds saved: ${savedRounds.map((k) => `R${k}`).join(" · ")}. Saved in this browser.</span>${addEarlier}</div>
     </section>`;
@@ -430,19 +482,17 @@
       <table class="rv-table"><thead><tr><th>#</th><th>Coach</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Team value</th><th class="num" title="Projected change in team value this round: the 15 players' projected price changes added up">Value change</th><th class="num rv-hide-s">Bank</th><th class="num rv-hide-s">Trades</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>
-        <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
+        <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <button type="button" class="rv-setc-btn" data-rv-focusc="${esc(x.r.id)}" title="Captain assumed (we couldn't see it). Set their captain: it can move their score by 50+ points.">Set C</button>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num">$${(x.t.value / 1e6).toFixed(1)}M</td>
-        <td class="num">${(() => { const g = valueGain(x.t); return `<span class="${g > 0 ? "pos-text" : g < 0 ? "neg-text" : ""}" title="Projected: team value $${((x.t.value + g) / 1e6).toFixed(2)}M after this round">${g >= 0 ? "+" : "−"}$${(Math.abs(g) / 1e6).toFixed(2)}M</span>`; })()}</td>
+        <td class="num">${valueHtml(x.t)}</td>
         <td class="num rv-hide-s">${x.r.id === "me" ? myBank() : (() => { const b2 = bankAt(x.r, curRound()); return b2 && b2.amount !== undefined ? `$${(b2.amount / 1e6).toFixed(2)}M` : "?"; })()}</td>
         <td class="num rv-hide-s">${x.r.id === "me" ? myTrades() : (() => { ensureHistory(x.r); const tt = tradesFor(x.r, curRound()); return Array.isArray(tt) ? tt.length : "–"; })()}</td></tr>`).join("")}</tbody></table>
     </section>`;
     const open = rivals.find((r) => r.id === openId);
     const round = S().getState().round;
-    // Head-to-head matchups have their own tab now (h2h.js): rivals are the friends you race all season
-    const matchups = window.SchoopsH2H ? `<div class="mu-hint">Playing someone this round? Head-to-head matchups have their own tab: <button type="button" class="linklike" data-rv-view="h2h">H2H Matchups</button>.</div>` : "";
     void round;
-    root.innerHTML = `${switchHtml()}<div class="rv-wrap">${matchups}${table}${open ? h2h(me, open) : ""}</div>`;
+    root.innerHTML = `${switchHtml()}<div class="rv-wrap">${table}${open ? h2h(me, open) : ""}</div>`;
   }
 
   // ---------- events ----------
@@ -468,6 +518,14 @@
       if (r) { r.oppRound = r.oppRound === round ? null : round; save(); S().render(); }
       return;
     }
+    const fc = t.closest("[data-rv-focusc]");
+    if (fc) {
+      // "Set C" in the table: open that coach's card on their board, where the C buttons are
+      openId = fc.dataset.rvFocusc; S().render();
+      setTimeout(() => { const el = document.querySelector(".rv-h2h [data-rv-setc]") || document.querySelector(".rv-h2h"); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
+      return;
+    }
+    if (t.closest(".rv-menu button")) { const d = t.closest("details"); if (d) d.open = false; }
     const sc = t.closest("[data-rv-setc], [data-rv-setv]");
     if (sc && !sc.disabled) {
       const isC = !!sc.dataset.rvSetc;
@@ -621,6 +679,24 @@
       .rv-name:hover, .rv-name:focus { border-color: var(--border-default); outline: none; }
       .rv-head-acts { display: flex; gap: 6px; flex-shrink: 0; }
       .rv-head-acts .ghost-btn { height: 30px; font-size: 12px; }
+      /* ⋯ menu: Edit lineup / Edit players / Stop tracking (Batch 3A) */
+      .rv-more { position: relative; }
+      .rv-more > summary { list-style: none; width: 32px; justify-content: center; padding: 0; font-size: 16px; letter-spacing: 0.05em; cursor: pointer; }
+      .rv-more > summary::-webkit-details-marker { display: none; }
+      .rv-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 220px; padding: 4px; border-radius: 10px; background: var(--bg-elevated, #18181d); border: 1px solid var(--border-default); box-shadow: var(--shadow-popover, 0 12px 32px rgba(0, 0, 0, 0.5)); display: flex; flex-direction: column; transform-origin: top right; animation: rvMenuIn 140ms var(--ease-out, ease-out) both; }
+      @keyframes rvMenuIn { from { opacity: 0; transform: scale(0.97) translateY(-2px); } }
+      .rv-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border: none; border-radius: 7px; background: transparent; color: var(--text-primary); font: 500 12.5px var(--sans); text-align: left; cursor: pointer; }
+      .rv-menu button small { font-size: 11px; font-weight: 400; color: var(--text-tertiary); }
+      .rv-menu button.rv-del { color: var(--neg-soft); }
+      @media (hover: hover) { .rv-menu button:hover { background: var(--bg-hover); } }
+      .rv-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .rv-assumed-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(255, 196, 0, 0.3); color: var(--warn-bright); font-size: 12.5px; line-height: 1.45; }
+      .rv-assumed-note b { color: var(--warn-bright); font-weight: 650; }
+      .rv-assumed-note .ghost-btn { flex-shrink: 0; height: 28px; font-size: 12px; }
+      .rv-setc-btn { margin-left: 6px; height: 20px; padding: 0 7px; border-radius: 5px; border: 1px solid rgba(255, 196, 0, 0.45); background: var(--warn-bg); color: var(--warn-bright); font: 600 10.5px var(--sans); cursor: pointer; vertical-align: 1px; }
+      @media (hover: hover) { .rv-setc-btn:hover { background: rgba(229, 160, 50, 0.25); } }
+      .rv-setc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .rv-val small { font-size: 10.5px; color: var(--text-tertiary); }
       .rv-del:hover { color: var(--neg-soft); }
       .rv-bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
       .rv-missing { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
@@ -729,7 +805,7 @@
       const rounds = Object.keys(r.history).map(Number).sort((a, b) => a - b);
       return { name: r.name, now: curRound(), rows: rounds.map((k) => ({ round: k, ...r.history[k], trades: tradesFor(r, k), bank: bankAt(r, k) })) };
     };
-    window.SchoopsRivals = { active: () => view === "rivals", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats,
+    window.SchoopsRivals = { active: () => view === "rivals" && S().getState().activeNav === "versus", view: () => view, setView, render, switchHtml, add, list: () => rivals.slice(), teamStats,
       winChance, deciders, playerOutlook, mine, seasonOf, addRound: (id, k) => openRoundImporter(id, k) };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

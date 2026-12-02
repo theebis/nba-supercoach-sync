@@ -949,15 +949,15 @@
 
       /* Phones (Option B): one tappable summary line; the five numbers open under it */
       @media (max-width: 760px) {
-        .lc-msum { order: 3; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 10px;
+        .lc-msum { order: 3; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 10px 0 12px; border-radius: 10px;
           border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 500 13px var(--sans);
           text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease; }
         .lc-msum:active { background: var(--bg-hover); }
         .lc-msum:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-        .lc-msum-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .lc-msum-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
         .lc-msum-txt b { color: var(--text-primary); font-weight: 650; font-family: var(--sans); }
         .lc-msum-txt b.pos-text { color: var(--pos-bright); } .lc-msum-txt b.neg-text { color: var(--neg-soft); }
-        .lc-msum-txt i { font-style: normal; color: var(--text-tertiary); margin: 0 4px; }
+        .lc-msum-txt i { font-style: normal; color: var(--text-tertiary); margin: 0 3px; }
         /* the summary line carries the score on phones, so the big number and its label step aside */
         .lc-hero .lc-hero-score .lc-hero-label, .lc-hero .lc-hero-score .lc-hero-big { display: none; }
         .lc-hero .lc-hero-score .lc-mode { margin-bottom: 0; }
@@ -1643,6 +1643,19 @@
     rows.sort((a, b) => Math.abs(b.chg - b.was) - Math.abs(a.chg - a.was));
     return { total, movers: rows.slice(0, 3).filter((r) => r.chg !== r.was) };
   }
+  // Your squad's cash gen this round, the same number My Squad shows: once the live round has started, where the
+  // live scores are heading (liveCash); before that, the projections frozen at tip-off. Used by Season (Batch 3A).
+  window.SchoopsSquadCash = function () {
+    const state = window.SCHOOPS.getState();
+    const squad = window.SCHOOPS.getSquadPlayers();
+    if (!squad.length) return null;
+    const RL = window.SCHOOPS.roundLock;
+    const frozen = squad.map((p) => (RL ? RL.frozen(p) : p));
+    const L = window.SchoopsLive;
+    const team = state.round === state.liveRound && L && L.ready() ? L.team() : null;
+    if (team && team.started) return { total: liveCash(frozen, team, state).total, live: true };
+    return { total: frozen.reduce((s, p) => s + (p.priceChange || 0), 0), live: false };
+  };
   // SuperCoach's "Team Value" counts player prices only (not the bank), so it moves by cash gen PLUS whatever
   // trades shift between players and the bank. Said plainly here because the two are easy to mix up.
   const teamValueNote = (after) => `<div class="tip-dim" style="margin-top:6px">SuperCoach's <b>Team Value</b> counts your players' prices only, not your bank. With no more trades it should be about <b>$${(after / 1e6).toFixed(2)}M</b> after this round. Trades move it too: swapping a $20M player for a $15M one puts $5M in your bank, so Team Value drops $5M while your money stays the same.</div>`;
@@ -1841,13 +1854,18 @@
     if (!root || !window.SCHOOPS) return;
 
     const state = window.SCHOOPS.getState();
-    if (state.activeNav !== "court") return;
+    if (state.activeNav !== "court" && state.activeNav !== "versus") return;
 
-    // "My team | Rivals" switch: the Rivals view (rivals.js) takes over this page when it's on
+    // Versus (its own page since Batch 3A, same container): H2H Matchups | Tracked | Season. My Squad = your team only.
     const RV = window.SchoopsRivals;
-    if (RV && RV.active()) { RV.render(root, headerActions); return; }
-    if (RV && RV.view && RV.view() === "season" && window.SchoopsSeason) { window.SchoopsSeason.render(root, headerActions); return; }
-    if (RV && RV.view && RV.view() === "h2h" && window.SchoopsH2H) { window.SchoopsH2H.render(root, headerActions); return; }
+    if (state.activeNav === "versus") {
+      const v = RV && RV.view ? RV.view() : "h2h";
+      if (v === "season" && window.SchoopsSeason) window.SchoopsSeason.render(root, headerActions);
+      else if (v === "rivals" && RV) RV.render(root, headerActions);
+      else if (window.SchoopsH2H) window.SchoopsH2H.render(root, headerActions);
+      else if (RV) RV.render(root, headerActions);
+      return;
+    }
 
     const squadPlayers = window.SCHOOPS.getSquadPlayers();
     const lockCount = Object.keys(state.court.lockedBenchIds || {}).filter((k) => state.court.lockedBenchIds[k]).length;
@@ -2438,7 +2456,7 @@
     });
     window.SCHOOPS.onRender(renderCourt);
     // New live scores: refresh My Squad (it may be showing live numbers, or the switch may now be available)
-    document.addEventListener("schoops:live", () => { if (window.SCHOOPS.getState().activeNav === "court") renderCourt(); });
+    document.addEventListener("schoops:live", () => { const n = window.SCHOOPS.getState().activeNav; if (n === "court" || n === "versus") renderCourt(); });
     renderCourt();
   }
 

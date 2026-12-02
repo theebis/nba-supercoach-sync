@@ -26,11 +26,39 @@
   const snaps = {};
   const loading = {};
 
+  // Allow-list (Batch 3A): anything from a link, a backup file or another device is rebuilt field by field, with
+  // ids checked and numbers coerced, never spread in as it came
+  const idOf = (x) => { const s = String(x ?? ""); return /^[A-Za-z0-9_-]{1,24}$/.test(s) ? s : null; };
+  const idList = (a, max = 15) => (Array.isArray(a) ? [...new Set(a.map(idOf).filter(Boolean))].slice(0, max) : []);
+  const numOf = (x, lim) => { const n = Number(x); return x !== null && x !== "" && Number.isFinite(n) && Math.abs(n) <= lim ? n : undefined; };
+  const txtOf = (x, max) => (typeof x === "string" ? x.slice(0, max) : "");
+  function cleanRound(e) {
+    if (!e || typeof e !== "object") return null;
+    const ids = idList(e.ids).sort();
+    if (!ids.length) return null;
+    const c = idOf(e.c), v = idOf(e.v);
+    const out = { ids, c: c && ids.includes(c) ? c : null, v: v && ids.includes(v) ? v : null, src: e.src === "auto" ? "auto" : "you" };
+    if (e.slots && typeof e.slots === "object" && !Array.isArray(e.slots)) {
+      const sl = {};
+      Object.entries(e.slots).slice(0, 15).forEach(([k, id]) => { const i = idOf(id); if (/^[A-Z]{1,3}\d?$/.test(k) && i && ids.includes(i)) sl[k] = i; });
+      out.slots = sl;
+    }
+    const pts = numOf(e.pts, 100000); if (pts !== undefined) out.pts = Math.round(pts);
+    const bank = numOf(e.bank, 1e9); if (bank !== undefined) out.bank = bank;
+    if (typeof e.at === "string" && !Number.isNaN(Date.parse(e.at))) out.at = new Date(e.at).toISOString();
+    return out;
+  }
+  function cleanRounds(rounds) {
+    const out = {};
+    if (!rounds || typeof rounds !== "object") return out;
+    Object.keys(rounds).forEach((k) => { const n = Number(k); if (Number.isInteger(n) && n > 0 && n <= 40) { const e = cleanRound(rounds[k]); if (e) out[n] = e; } });
+    return out;
+  }
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY) || "null");
       // The starting budget is fixed (owner, 1 Dec: confirmed, everything adds up); an old edited value is ignored
-      if (d && typeof d === "object" && d.rounds) data = { budget: DEFAULT_BUDGET, rounds: d.rounds };
+      if (d && typeof d === "object" && d.rounds) data = { budget: DEFAULT_BUDGET, rounds: cleanRounds(d.rounds) };
     } catch (e) {}
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
@@ -45,7 +73,11 @@
         const byId = {};
         (d.players || []).forEach((p) => { byId[String(p.id)] = p; });
         const withAfter = (d.players || []).filter((p) => p.price_after !== undefined && p.price_after !== null).length;
-        snaps[r] = { byId, final: withAfter > (d.players || []).length / 2 };
+        // The live round's file carries price_after = today's price (nothing has moved yet): not final until prices
+        // really change (Batch 3A: Round 7 showed $0.00M cash gen while it was being played)
+        const moved = (d.players || []).some((p) => Number(p.actual_price_change));
+        const liveR = Number(S().getState().liveRound);
+        snaps[r] = { byId, final: withAfter > (d.players || []).length / 2 && (r !== liveR || moved) };
         delete loading[r];
         delete failedAt[r];
         S().render();
@@ -265,26 +297,36 @@
     const latestTv = [...rows].reverse().find((x) => x.e && x.start);
     const conflicts = Object.keys(B.conflict).map(Number);
 
-    const bars = rows.filter((x) => B.bank[x.r] !== undefined);
-    const maxBank = Math.max(1, ...bars.map((x) => Math.abs(B.bank[x.r])));
-    const chart = bars.length ? `<div class="se-bank" role="img" aria-label="Bank after each round's trades">
-        ${bars.map((x) => { const v = B.bank[x.r]; const h = Math.max(3, Math.round((Math.abs(v) / maxBank) * 64));
-          return `<div class="se-bar ${v < 0 ? "neg" : ""} ${B.src[x.r] === "calc" ? "calc" : ""}" data-se-open="${x.r}" title="Round ${x.r}: ${M(v)}${B.src[x.r] === "calc" ? " (calculated)" : B.src[x.r] === "budget" ? " (from the starting budget)" : " (you entered it)"}">
-            <span class="se-bar-v">${M(v)}</span><i style="height:${h}px"></i><span class="se-bar-r">R${x.r}</span></div>`; }).join("")}
-      </div>` : `<p class="se-dim">Your bank history appears here once two rounds are in, or one round plus a bank you remember.</p>`;
-
+    // Batch 3A (Option A, no graphs): no bank chart; empty rounds in a row fold into one line
+    // This round, live: the same cash gen My Squad shows (heading for, once games are on), when the saved squad is
+    // the one in My Squad
+    const sqCash = window.SchoopsSquadCash ? window.SchoopsSquadCash() : null;
+    const myIds = S().getSquadPlayers().map((p) => String(p.id)).sort().join();
+    const runs = [];
+    rows.forEach((x) => {
+      const last = runs[runs.length - 1];
+      if (!x.e && last && last.empty && last.to === x.r - 1) last.to = x.r;
+      else runs.push(x.e ? { x } : { empty: true, from: x.r, to: x.r });
+    });
     const table = `<div class="se-table" role="table" aria-label="Your season, round by round">
       <div class="se-tr se-th" role="row"><span>Round</span><span>Points</span><span>Cash gen</span><span>Team Value</span><span>Bank</span><span>Trades</span></div>
-      ${rows.map((x) => {
+      ${runs.map((run) => {
+        if (run.empty) {
+          const on = openRound >= run.from && openRound <= run.to;
+          return run.from === run.to
+            ? `<button type="button" class="se-tr se-empty ${on ? "on" : ""}" data-se-open="${run.from}"><span>R${run.from}</span><span class="se-add">+ Add your Round ${run.from} squad</span></button>`
+            : `<button type="button" class="se-tr se-empty ${on ? "on" : ""}" data-se-open="${run.from}"><span>R${run.from}–R${run.to}</span><span class="se-add">+ Add Rounds ${run.from}–${run.to}</span></button>`;
+        }
+        const x = run.x;
         const isLive = x.r === st.liveRound;
-        if (!x.e) return `<button type="button" class="se-tr se-empty ${openRound === x.r ? "on" : ""}" data-se-open="${x.r}"><span>R${x.r}</span><span class="se-add">+ Add your Round ${x.r} squad</span></button>`;
+        if (isLive && x.cash === null && !x.loading && sqCash && x.e.ids.join() === myIds) { x.cash = sqCash.total; x.cashLive = sqCash.live ? "heading" : "proj"; }
         if (x.loading) return `<div class="se-tr" role="row"><span>R${x.r}</span><span class="se-dim">loading…</span></div>`;
         const t = trades(x.r);
         const b = B.bank[x.r];
         return `<button type="button" class="se-tr ${openRound === x.r ? "on" : ""}" data-se-open="${x.r}">
           <span>R${x.r}${isLive ? ` <em class="se-now">${x.final ? "" : "now"}</em>` : ""}</span>
           <span class="mono">${x.pts !== null ? `${x.pts.toLocaleString()}${x.ptsSrc !== "official" ? `<small>${x.ptsSrc === "so far" ? " so far" : " est"}</small>` : ""}` : `<small class="se-dim">add</small>`}</span>
-          <span class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? signedM(x.cash) : `<small class="se-dim">${isLive ? "in play" : "—"}</small>`}</span>
+          <span class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? `${signedM(x.cash)}${x.cashLive ? `<small> ${x.cashLive === "heading" ? "heading" : "proj"}</small>` : ""}` : `<small class="se-dim">${isLive ? "in play" : "—"}</small>`}</span>
           <span class="mono">${M(x.end !== null ? x.end : x.start)}${x.end === null ? `<small> start</small>` : ""}</span>
           <span class="mono ${B.conflict[x.r] !== undefined ? "neg-text" : ""}">${b !== undefined ? `${M(b)}${B.src[x.r] === "calc" ? "<small> calc</small>" : ""}` : `<small class="se-dim">—</small>`}</span>
           <span class="mono">${t ? `${t.out.length}${t.out.length ? ` <small class="${cls(t.cash)}">${signedM(t.cash)}</small>` : ""}` : `<small class="se-dim">—</small>`}</span>
@@ -305,8 +347,6 @@
       <section class="se-card se-main">
         <div class="se-h"><h3>Your season</h3><span class="se-dim">Tap a round to see that week's squad. Prices and scores are SuperCoach's.</span></div>
         ${summary}${warn}
-        <div class="se-sub">Bank after each round's trades</div>
-        ${chart}
         ${table}
       </section>
       ${openRound ? detail(openRound, rows.find((x) => x.r === openRound), B) : ""}
@@ -397,12 +437,14 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
   function merge(incoming, how) {
-    const rs = Object.keys(incoming.rounds || {}).map(Number).filter((n) => n > 0 && Array.isArray(incoming.rounds[n].ids)).sort((a, b) => a - b);
+    const clean = cleanRounds(incoming && incoming.rounds);
+    const rs = Object.keys(clean).map(Number).sort((a, b) => a - b);
     if (!rs.length) { window.alert("That doesn't contain any rounds."); return; }
     const clash = rs.filter((n) => data.rounds[n]);
     if (!window.confirm(`${how}: add Round${rs.length > 1 ? "s" : ""} ${rs.join(", ")} to your season?${clash.length ? ` Round${clash.length > 1 ? "s" : ""} ${clash.join(", ")} already saved here will be replaced.` : ""}`)) return;
-    rs.forEach((n) => { const e = incoming.rounds[n]; data.rounds[n] = { ...e, ids: e.ids.map(String).sort(), src: e.src || "you" }; });
-    if (Number(incoming.budget) > 0) data.budget = Number(incoming.budget);
+    rs.forEach((n) => { data.rounds[n] = clean[n]; });
+    const bud = numOf(incoming.budget, 1e9);
+    if (bud > 0) data.budget = bud;
     save(); openRound = rs[rs.length - 1]; showSeason();
   }
   function fromHash() {
@@ -413,7 +455,7 @@
       const b64 = decodeURIComponent(m[1]).replace(/-/g, "+").replace(/_/g, "/");
       const json = new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
       const inc = JSON.parse(json);
-      S().setActiveNav("court");
+      S().setActiveNav("versus");
       setTimeout(() => merge(inc, "From your link"), 300);
     } catch (e) { window.alert("That season link looks damaged."); }
   }
@@ -501,7 +543,8 @@
   function css() {
     const s = document.createElement("style");
     s.textContent = `
-      .se-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 16px; padding: 14px 18px 24px; align-items: start; }
+      .se-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 16px; padding: 14px 18px 24px; align-items: start; max-width: 1100px; }
+      .se-wrap.se-one, .se-wrap:not(:has(.se-detail)) { grid-template-columns: minmax(0, 1fr); }
       .se-card { background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; min-width: 0; }
       .se-main:only-child { grid-column: 1 / -1; max-width: 980px; }
       .se-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }

@@ -13,14 +13,14 @@
     court: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="3"/></svg>`,
     tradelab: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>`,
     live: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg>`,
-    more: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`
+    versus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l7 7"/><path d="M4 5h4"/><path d="M4 5v4"/><path d="M20 5l-7 7"/><path d="M20 5h-4"/><path d="M20 5v4"/><path d="M8 19l4-4 4 4"/><line x1="12" y1="15" x2="12" y2="21"/></svg>`
   };
   const TABS = [
     { key: "market", label: "Market" },
     { key: "court", label: "My Squad" },
     { key: "tradelab", label: "Trades" },
     { key: "live", label: "Live" },
-    { key: "more", label: "More" }
+    { key: "versus", label: "Versus" } // Batch 3A: "More" (the side menu) moved to the ☰ button top-left
   ];
 
   // Three numbers per card. Cash mode: breakeven, projection, projected price change. Points mode: this round,
@@ -62,7 +62,9 @@
       @media ${PHONE} {
         /* Room for the tab bar under everything */
         .app-shell { padding-bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
-        .mobile-menu-btn { display: none !important; }
+        /* The side menu (Settings, Install, Guide, About...) opens from ☰ top-left; the 5th tab is Versus */
+        .mobile-menu-btn { display: inline-flex !important; width: 34px; height: 34px; flex-shrink: 0; margin-right: 2px; border-radius: 9px; }
+        .mobile-menu-btn svg { width: 17px; height: 17px; }
         .m-tabs { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
           height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
           background: rgba(14, 14, 17, 0.88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -283,7 +285,6 @@
       const b = e.target.closest("[data-m-tab]");
       if (!b) return;
       const k = b.dataset.mTab;
-      if (k === "more") { const m = document.getElementById("mobileMenuBtn"); if (m) m.click(); return; }
       const S = window.SCHOOPS;
       if (k === "market" && S.getState().activeNav === "market") {
         // Second tap on Market: back to the top of the list

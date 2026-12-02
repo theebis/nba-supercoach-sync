@@ -155,8 +155,8 @@ async function suite(label, ctxOpts) {
     await makeCap(was);
   });
 
-  await run("My Squad: Rivals ranks you against friends and opens a head-to-head", page, async (p) => {
-    await nav(p, "court");
+  await run("Versus: Tracked ranks you against friends and opens a head-to-head", page, async (p) => {
+    await nav(p, "versus");
     // Two test rivals (the stored list is cleared first so the test starts the same every time)
     await p.evaluate(() => {
       const st = window.SCHOOPS.getState();
@@ -178,7 +178,9 @@ async function suite(label, ctxOpts) {
       expect(await p.evaluate(() => window.SchoopsRivals.list().find((r) => r.name === "Dan").c) === other, "their captain choice wasn't saved");
     }
     // Edit players: untick one (remove), search and add another, save
-    await p.locator("[data-rv-fill]").first().click(); await p.waitForTimeout(300);
+    // Edit players / Stop tracking live in the ⋯ menu (Batch 3A)
+    await p.locator(".rv-more > summary").first().click(); await p.waitForTimeout(150);
+    await p.locator(".rv-menu [data-rv-fill]").first().click(); await p.waitForTimeout(300);
     expect(await p.locator(".im-row").count() === 15, "Edit players should list his 15");
     await p.locator("[data-im-check]").first().uncheck(); await p.waitForTimeout(150);
     const extra = await p.evaluate(() => { const st = window.SCHOOPS.getState(); const r = window.SchoopsRivals.list().find((x) => x.name === "Dan");
@@ -190,14 +192,17 @@ async function suite(label, ctxOpts) {
     expect(dan.n === 15 && dan.has, `edit didn't remove one and add ${extra}: ${JSON.stringify(dan)}`);
     // Delete rival (confirms first)
     p.once("dialog", (d) => d.accept());
-    await p.locator("[data-rv-remove]").click(); await p.waitForTimeout(300);
+    await p.locator(".rv-more > summary").first().click(); await p.waitForTimeout(150);
+    await p.locator(".rv-menu [data-rv-remove]").click(); await p.waitForTimeout(300);
     expect(await p.evaluate(() => window.SchoopsRivals.list().length) === 1, "Delete rival didn't delete");
-    await p.locator('[data-rv-view="team"]').click(); await p.waitForTimeout(250);
-    expect(await p.locator(".lc-hero").count() === 1, "My team didn't come back");
+    expect(await p.locator('#courtViewRoot [data-rv-view="team"]').count() === 0, "Versus shouldn't have a My team tab");
+    await nav(p, "court"); await p.waitForTimeout(250);
+    expect(await p.locator(".lc-hero").count() === 1, "My Squad doesn't show My team");
+    expect(await p.locator("#courtViewRoot .rv-switch").count() === 0, "My Squad shouldn't show the Versus tabs");
   });
 
   // 1 Dec: a helper went missing and H2H went blank as soon as a league had an opponent (nothing caught it)
-  await run("My Squad: H2H with an imported opponent shows the board and the chance you win", page, async (p) => {
+  await run("Versus: H2H with an imported opponent shows the board and the chance you win", page, async (p) => {
     await p.evaluate(() => {
       const st = window.SCHOOPS.getState();
       const all = Object.values(st.computedById).filter((x) => !x.isInactive && x.games > 0).sort((a, b) => b.proj - a.proj);
@@ -206,8 +211,8 @@ async function suite(label, ctxOpts) {
       localStorage.setItem("schoops_court_view", "h2h");
     });
     await p.reload(); await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
-    await nav(p, "court"); await p.waitForTimeout(400);
-    expect(await p.locator(".rv-switch").count() === 1, "My Squad is blank on the H2H tab (render error)");
+    await nav(p, "versus"); await p.waitForTimeout(400);
+    expect(await p.locator(".rv-switch").count() === 1, "Versus is blank on the H2H tab (render error)");
     expect(await p.locator(".hh-league").count() >= 1, "no league card");
     const txt = await p.locator("#courtViewRoot").innerText();
     expect(/%/.test(txt), "no chance-you-win figure on the matchup");
@@ -302,7 +307,7 @@ async function suite(label, ctxOpts) {
   });
 
   await run("Settings: opens and closes", page, async (p) => {
-    if (isPhone) { await p.locator('[data-m-tab="more"]').click(); await p.waitForTimeout(300); }
+    if (isPhone) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(300); }
     await p.locator("#openSettingsBtn").click(); await p.waitForTimeout(300);
     expect(await p.locator("#settingsOverlay.open").count() === 1, "settings did not open");
     await p.locator("#closeSettingsBtn").click(); await p.waitForTimeout(250);
@@ -310,7 +315,7 @@ async function suite(label, ctxOpts) {
   });
 
   await run("Feedback button opens the feedback form", page, async (p) => {
-    if (isPhone && !(await p.locator("#feedbackBtn").isVisible())) { await p.locator('[data-m-tab="more"]').click(); await p.waitForTimeout(400); }
+    if (isPhone && !(await p.locator("#feedbackBtn").isVisible())) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(400); }
     await p.locator("#feedbackBtn").click();
     const ok = await p.waitForFunction(() => [...document.querySelectorAll("iframe")].some((f) => /tally\.so/.test(f.src)), null, { timeout: 8000 }).then(() => true).catch(() => false);
     expect(ok, "feedback form did not open");
