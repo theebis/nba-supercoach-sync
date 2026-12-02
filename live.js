@@ -190,7 +190,7 @@
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
       .lv-sec.bench { margin-top: 10px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 72px 84px; gap: 5px 10px; align-items: center; padding: 9px 14px 8px;
+      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px 70px; gap: 5px 10px; align-items: center; padding: 9px 14px 8px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
@@ -610,6 +610,16 @@
       finish: Math.round(e.sc + rest), pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt) };
   }
 
+  const shortClock = (d) => {
+    const t = String(d || "");
+    let m = /^([\d:.]+)\s*-\s*(\d)(?:st|nd|rd|th)\b/i.exec(t);
+    if (m) return `Q${m[2]} ${m[1]}`;
+    m = /^([\d:.]+)\s*-\s*(\d*)\s*OT\b/i.exec(t);
+    if (m) return `OT${m[2] || ""} ${m[1]}`;
+    m = /^end of (\d)(?:st|nd|rd|th)/i.exec(t);
+    if (m) return `End Q${m[1]}`;
+    return t;
+  };
   const atBreak = (g) => /halftime|end of|end \d|delay/i.test(String((g && g.detail) || ""));
 
   function clockMins(c) {
@@ -724,8 +734,10 @@
       const courtTag = s.onCourt ? `<span class="lv-oc"><i></i>On court</span> ` : s.onBench ? `<span class="lv-ob">Bench</span> ` : "";
       // This game's box-score line gets its own full-width line under the name, so it's never cut off (owner, 2 Dec)
       const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
-      if (stats) line = `${courtTag}<span class="live">${esc(s.now.detail)}</span>`;
-      else if (s.now) line = `${courtTag}<span class="live">${esc(s.now.detail)}</span> · yet to check in`;
+      // "8:48 - 3rd Qtr" -> "Q3 8:48" in the row (Batch 3A: the long form was cut off beside long names at 1440px)
+      const clk = s.now ? shortClock(s.now.detail) : "";
+      if (stats) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span>`;
+      else if (s.now) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · yet to check in`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
       else if (s.total) line = `Done · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
       else line = "No games this round";

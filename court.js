@@ -415,7 +415,7 @@
         min-width: 0;
       }
 
-      .lc-name-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .lc-name-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 
       .lc-nm-short { display: none; }
       .lc-name {
@@ -437,6 +437,10 @@
         display: flex;
         align-items: center;
         gap: 5px;
+        /* narrow tiles (profile open at 1440): clip the team · position · price line instead of running into the score */
+        white-space: nowrap;
+        overflow: hidden;
+        min-width: 0;
       }
 
       body.density-compact .lc-sub { font-size: 10px; }
@@ -915,6 +919,18 @@
         .lc-hist-btn span { display: none; }
         #lcHistMore { display: none; }
         .lc-hero-actions .lc-opt-big .gain { display: none; }
+      }
+      /* Narrow page on a big screen (player profile open at 1440): the numbers get their own row instead of "+$1…" */
+      @media (min-width: 761px) {
+        .lc-wrap { container-type: inline-size; container-name: lcwrap; }
+        @container lcwrap (max-width: 980px) {
+          .lc-hero { flex-wrap: wrap; row-gap: 10px; }
+          .lc-hstats { order: 3; flex: 1 1 100%; }
+          .lc-hstats .lc-hstat:first-child { padding-left: 0; border-left: none; }
+          .lc-hstat { max-width: none; }
+          .lc-hero-actions { margin-left: auto; }
+          .lc-wrap .lc-grid { grid-template-columns: minmax(0, 1fr); }
+        }
       }
       /* Court grows with the screen (up to 1320px wide), bigger names and scores on wide screens */
       .lc-grid { grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 440px); }
@@ -1789,7 +1805,9 @@
           const m = isCap ? 2 : 1;
           const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * m);
           return `<div class="lc-pace">${window.SCHOOPS.paceHtml(lv.sc * m, lv.finish * m, fp, { started: lv.played > 0 || !!lv.now, live: !!lv.now, onCourt: !!lv.onCourt })}</div>`;
-        })() : ""}
+        })() : ctx.liveAvail && window.SCHOOPS.paceHtml
+          // Projected view while live scores exist: keep the pace row's space so switching doesn't make cards jump
+          ? `<div class="lc-pace" style="visibility:hidden" aria-hidden="true">${window.SCHOOPS.paceHtml(0, 0, 0, { started: false })}</div>` : ""}
         <div class="lc-foot">
           <div class="lc-badges">
             ${badges.join("")}
@@ -1955,7 +1973,7 @@
     const overflow = squadPlayers.filter((p) => !assignedSet.has(p.id));
     const cm = courtMode();
     const liveTeam = cm.mode === "live" ? cm.team : null;
-    const ctx = { slots, byId, lockedBenchIds, evalRes, compact: state.density === "compact", suggestFor, live: liveTeam, lockedIds };
+    const ctx = { slots, byId, lockedBenchIds, evalRes, compact: state.density === "compact", suggestFor, live: liveTeam, liveAvail: cm.available, lockedIds };
     const card = (key) => renderTile(SLOT_BY_KEY[key], slots[key] ? byId[slots[key]] : null, ctx);
 
     let msgHtml = "";

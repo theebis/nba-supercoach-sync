@@ -1,5 +1,5 @@
 /* SCHOOPS: phone layer (screens up to 760px wide). The desktop site is untouched.
-   - Bottom tab bar: Market · My Squad · Trades · Live · More (More opens the side menu: views, settings).
+   - Bottom tab bar: Market · My Squad · Trades · Live · Versus; the side menu (views, settings, install, About) opens from ☰ top-left.
    - Market as player cards (photo, name, team · position · price, three numbers that line up like columns).
      Tap a column label to sort by it; "Sort" picks any other order. Tap a card for his profile.
    - Hover boxes never pop up from a tap (index.html skips them on touch screens).
