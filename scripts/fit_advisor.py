@@ -16,6 +16,7 @@ import glob
 import json
 import math
 import os
+import re
 import statistics as st
 from datetime import datetime, timezone
 
@@ -61,6 +62,8 @@ def fit(rows):
 def main(include_provisional=False):
     rows, rounds = [], []
     for f in sorted(glob.glob(os.path.join(SRC, "advisor_backtest_r*.json"))):
+        if not re.fullmatch(r"advisor_backtest_r\d+\.json", os.path.basename(f)):
+            continue
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         if not d.get("final") and not include_provisional:

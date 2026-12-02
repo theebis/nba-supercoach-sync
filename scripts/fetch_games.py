@@ -102,6 +102,10 @@ def main():
     while d <= today:
         sb = get(SCOREBOARD.format(d=d.strftime("%Y%m%d")))
         for ev in (sb or {}).get("events", []):
+            # Skip preseason (season.type == 1) and postseason/playoffs; regular season (incl. NBA Cup group games) is 2.
+            season_type = (ev.get("season") or {}).get("type")
+            if season_type is not None and int(season_type) != 2:
+                continue
             eid = ev.get("id")
             done = ((ev.get("status") or {}).get("type") or {}).get("completed")
             comp = (ev.get("competitions") or [{}])[0]

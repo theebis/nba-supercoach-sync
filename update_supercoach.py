@@ -850,7 +850,8 @@ def attach_projections(live_data, target_round):
 
 
 LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games": "exp_games", "exp_ppg": "exp_ppg",
-               "ppg_lo": "ppg_lo", "ppg_hi": "ppg_hi", "sc_proj": "proj", "injury": "injury_status"}
+               "ppg_lo": "ppg_lo", "ppg_hi": "ppg_hi", "sc_proj": "proj", "injury": "injury_status",
+               "injury_note": "injury_note", "injury_detail": "injury_detail", "injury_return": "injury_return"}
 
 
 def round_game_days(live_data, round_num):
@@ -1059,10 +1060,13 @@ def espn_round_scores(data, rnd, games_path=None):
             continue
         if not in_round.get(r.get("e")) or r.get("dnp"):  # SuperCoach counts 0-minute appearances, not sit-outs
             continue
-        key = ("id", str(r.get("id"))) if r.get("id") else (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), normalize_compact_key(r.get("name")))
+        name_key = (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), alias_key(r.get("name")))
+        keys = {name_key}
+        if r.get("id"):
+            keys.add(("id", str(r.get("id"))))
         sc = (r["pts"] + r["reb"] + r["ast"] + 2 * r["stl"] + 2 * r["blk"] - r["to"]
               - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"]))
-        for k in (key, (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), normalize_compact_key(r.get("name")))):
+        for k in keys:
             a = tot.setdefault(k, [0, 0])
             a[0] += sc
             a[1] += 1
@@ -1086,13 +1090,26 @@ def espn_round_scores(data, rnd, games_path=None):
             a = nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0])
             a[0] += int(r.get("sc") or 0)
             a[1] += 1
+    # Source precedence for same-game-count updates (allows NBA.com to upgrade ESPN and stat corrections to apply,
+    # without ever letting ESPN downgrade NBA.com or SuperCoach official scores).
+    src_rank = {"": 0, "espn": 1, "nba": 2, "sc": 3}
     changed = 0
     for p in data.get("players", []):
         m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link (names differ)
-        e = (tot.get(("id", m.group(1))) if m else None) or tot.get((p.get("team"), normalize_compact_key(p.get("name"))))
+        e = (tot.get(("id", m.group(1))) if m else None) or tot.get((p.get("team"), alias_key(p.get("name"))))
         n = nba.get((p.get("team"), alias_key(p.get("name"))))
         best, src = (n, "nba") if n and (not e or n[1] >= e[1]) else (e, "espn")
-        if best and best[1] > int(p.get("games_played") or 0):
+        cur_gp = int(p.get("games_played") or 0)
+        cur_src = p.get("score_src") or ("sc" if cur_gp > 0 else "")
+        if not best:
+            continue
+        newer_games = best[1] > cur_gp
+        same_games_upgrade = (
+            best[1] == cur_gp and cur_gp > 0
+            and src_rank.get(src, 0) >= src_rank.get(cur_src, 0)
+            and (best[0] != int(p.get("actual_points") or 0) or src != cur_src)
+        )
+        if newer_games or same_games_upgrade:
             p["actual_points"], p["games_played"], p["score_src"] = best[0], best[1], src
             changed += 1
     if changed:

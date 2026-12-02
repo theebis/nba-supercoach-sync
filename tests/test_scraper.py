@@ -90,8 +90,8 @@ def test_data_check_blocks_going_backwards():
     assert cd.errors == []
 
 
-def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores():
-    """ESPN-only syncs (between the twice-daily SuperCoach reads) update injuries + projections but must not
+def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores(monkeypatch):
+    """ESPN-only syncs (between the weekly SuperCoach reads) update injuries + projections but must not
     touch SuperCoach's numbers or scUpdated: Live uses scUpdated to decide when SuperCoach's totals are final."""
     import copy
     import json
@@ -99,6 +99,8 @@ def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores():
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "supercoach_data.json"), encoding="utf-8") as f:
         data = json.load(f)
     before = copy.deepcopy(data)
+    # Keep test hermetic: don't read the live data/games.json box scores on disk
+    monkeypatch.setattr(sc, "espn_round_scores", lambda *a, **kw: 0)
     p0 = data["players"][0]
     key = sc.normalize_name_key(p0["name"])
     inj = {key: {"status": "Out", "detail": "Ankle", "return_date": "2026-12-20"}}
@@ -114,6 +116,61 @@ def test_espn_only_refresh_keeps_supercoach_timestamp_and_scores():
     # Players not on the report are cleared (the report is the whole truth)
     others = [p for p in data["players"][1:] if p.get("injury_status")]
     assert not others
+
+
+def test_espn_round_scores_source_ranking_and_corrections(tmp_path):
+    """NBA.com upgrades ESPN at the same game count and stat corrections apply, but ESPN never downgrades NBA or SC."""
+    import json
+    g_path = tmp_path / "games.json"
+    nba_path = tmp_path / "nba_games.json"
+    tip = "2026-12-02T01:00Z"
+    g_path.write_text(json.dumps({
+        "games": {"e1": {"t": tip, "teams": ["BOS", "NY"]}},
+        "rows": [
+            {"e": "e1", "t": tip, "team": "BOS", "id": None, "name": "Jayson Tatum", "dnp": False,
+             "min": 35, "pts": 20, "reb": 5, "ast": 5, "stl": 0, "blk": 0, "to": 0, "fgm": 8, "fga": 8, "ftm": 4, "fta": 4},
+        ],
+    }), encoding="utf-8")
+    # 1. Missing ESPN id must not double-count
+    data = {
+        "fixtures": {"7": [{"t": "2026-12-02T01:00:00Z", "home": "BOS", "away": "NYK"}]},
+        "players": [{"id": 1, "name": "Jayson Tatum", "team": "BOS", "actual_points": 0, "games_played": 0}],
+    }
+    assert sc.espn_round_scores(data, 7, str(g_path)) == 1
+    assert data["players"][0]["actual_points"] == 30 and data["players"][0]["games_played"] == 1
+    assert data["players"][0]["score_src"] == "espn"
+
+    # 2. NBA.com arrives with same game count (1) and higher accuracy -> upgrades ESPN
+    nba_path.write_text(json.dumps({
+        "games": {"n1": {"t": tip, "teams": ["BOS", "NYK"]}},
+        "rows": [{"g": "n1", "t": tip, "team": "BOS", "name": "Jayson Tatum", "played": True, "sc": 32}],
+    }), encoding="utf-8")
+    assert sc.espn_round_scores(data, 7, str(g_path)) == 1
+    assert data["players"][0]["actual_points"] == 32 and data["players"][0]["score_src"] == "nba"
+
+    # 3. NBA.com disappears/lags -> ESPN must NOT downgrade NBA.com at the same game count
+    nba_path.unlink()
+    assert sc.espn_round_scores(data, 7, str(g_path)) == 0
+    assert data["players"][0]["actual_points"] == 32 and data["players"][0]["score_src"] == "nba"
+
+    # 4. SuperCoach official score (no score_src) must NOT be overwritten at same game count
+    data_sc = {
+        "fixtures": {"7": [{"t": "2026-12-02T01:00:00Z", "home": "BOS", "away": "NYK"}]},
+        "players": [{"id": 1, "name": "Jayson Tatum", "team": "BOS", "actual_points": 31, "games_played": 1}],
+    }
+    assert sc.espn_round_scores(data_sc, 7, str(g_path)) == 0
+    assert data_sc["players"][0]["actual_points"] == 31
+
+
+def test_lock_records_injury_metadata():
+    before = dict(_live(47), lastUpdated="2026-11-26T01:00:00+00:00")
+    before["players"][0].update({"injury_status": "Day-To-Day", "injury_note": "probable",
+                                 "injury_detail": "Probable for Wed", "injury_return": "2026-11-26"})
+    after = _live(60)
+    sc.attach_locks(after, before, 6, now=datetime(2026, 11, 26, 6, 0, tzinfo=timezone.utc))
+    lock = after["players"][0]["lock"]
+    assert lock["injury"] == "Day-To-Day" and lock["injury_note"] == "probable"
+    assert lock["injury_detail"] == "Probable for Wed" and lock["injury_return"] == "2026-11-26"
 
 
 def test_rebuilt_snapshot_keeps_schoops_fields():

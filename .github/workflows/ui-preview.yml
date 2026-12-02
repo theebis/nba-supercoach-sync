@@ -32,9 +32,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Screenshots + console/request/overflow checks
-        run: npm run check:ui -- "${{ inputs.view }}"
+        run: npm run check:ui -- "$VIEW"
         env:
           SCHOOPS_HAR: record
+          VIEW: ${{ inputs.view }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

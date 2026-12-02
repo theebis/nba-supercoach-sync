@@ -29,11 +29,21 @@ sys.path.insert(0, ROOT)
 from update_supercoach import normalize_name_key as nk  # noqa: E402
 import projection_model as v2  # noqa: E402
 
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import score_accuracy as sa  # noqa: E402
+
 GAMES = os.path.join(ROOT, "data", "games.json")
 PARAMS = os.path.join(ROOT, "model", "projection_v3.json")
 MAGIC = 712000
 SYD = timedelta(hours=11)          # rounds are defined in Sydney time (Tue-Mon)
-ROUND6_START = date(2026, 11, 24)  # anchor: Round 6 started Tue 24 Nov 2026
+_ROUND_STARTS = None
+
+
+def _starts():
+    global _ROUND_STARTS
+    if _ROUND_STARTS is None:
+        _ROUND_STARTS = sa.round_starts(ROOT)
+    return _ROUND_STARTS
 
 
 def sc_score(x):
@@ -45,19 +55,31 @@ def syd_date(t):
 
 
 def round_of(d):
-    return 6 - ((ROUND6_START - d).days + 6) // 7 if d < ROUND6_START else 6 + (d - ROUND6_START).days // 7
+    starts = _starts()
+    rnd = None
+    for n, s in sorted(starts.items()):
+        if d >= s:
+            rnd = n
+    return rnd
 
 
 def round_start(r):
-    return ROUND6_START + timedelta(days=7 * (r - 6))
+    starts = _starts()
+    if r in starts:
+        return starts[r]
+    max_r = max(starts)
+    return starts[max_r] + timedelta(days=7 * (r - max_r))
 
 
 def load_games():
     with open(GAMES, encoding="utf-8") as f:
         g = json.load(f)
     team_games = defaultdict(list)            # team -> sorted [(date, event)]
+    r1_start = round_start(1)
     for eid, info in g["games"].items():
         d = syd_date(info["t"])
+        if d < r1_start:
+            continue  # skip preseason games
         for t in info["teams"]:
             team_games[t].append((d, eid))
     for t in team_games:
@@ -69,8 +91,11 @@ def load_games():
                 b2b.add((t, e1))
     player_games = defaultdict(list)          # name key -> [(date, event, team, played, minutes, score)]
     for x in g["rows"]:
+        d = syd_date(x["t"])
+        if d < r1_start:
+            continue
         played = (not x["dnp"]) and x["min"] > 0
-        player_games[nk(x["name"])].append((syd_date(x["t"]), x["e"], x["team"], played, x["min"] if played else 0, sc_score(x) if played else 0))
+        player_games[nk(x["name"])].append((d, x["e"], x["team"], played, x["min"] if played else 0, sc_score(x) if played else 0))
     for k in player_games:
         player_games[k].sort()
     return team_games, b2b, player_games
@@ -121,7 +146,10 @@ def build_rows(hist, team_games, b2b, player_games, rounds):
     for r in rounds:
         start, end = round_start(r), round_start(r + 1)
         for p in hist[r].values():
-            if p.get("games", 0) <= 0 or p.get("proj", 0) <= 0 or "actual_points" not in p:
+            if p.get("games", 0) <= 0 or "actual_points" not in p:
+                continue
+            v2past = v2.features(p["id"], r, hist)["past"]
+            if not any(gp > 0 for _, gp, _ in v2past[-2:]):
                 continue
             key = nk(p["name"])
             pg = player_games.get(key)
@@ -131,8 +159,8 @@ def build_rows(hist, team_games, b2b, player_games, rounds):
                 continue
             past = history_before(pg, start)
             sched = [(team, e) in b2b for e in tg]
-            rows.append({"r": r, "id": p["id"], "price": p["price"], "sc": p["proj"], "past": past, "sched": sched,
-                         "actual": p["actual_points"], "v2past": v2.features(p["id"], r, hist)["past"], "g": p["games"]})
+            rows.append({"r": r, "id": p["id"], "price": p["price"], "sc": v2.sc_pre(p), "past": past, "sched": sched,
+                         "actual": p["actual_points"], "v2past": v2past, "g": p["games"]})
     return rows
 
 
@@ -210,13 +238,20 @@ def main():
         params, _ = fit(train)
         e3 = [abs(project(params, x["price"], x["sc"], x["past"], x["sched"])[0] - x["actual"]) for x in test]
         e2 = [abs(v2.project(p2, x["price"], x["sc"], x["g"], x["v2past"])[0] - x["actual"]) for x in test]
-        esc = [abs(x["sc"] - x["actual"]) for x in test]
+        esc = [abs(x["sc"] - x["actual"]) for x in test if x["sc"] is not None]
         all_v3 += e3; all_v2 += e2; all_sc += esc
-        cv.append({"round": r, "n": len(test), "v3_mae": round(st.mean(e3), 2), "v2_mae": round(st.mean(e2), 2), "sc_mae": round(st.mean(esc), 2)})
-        print(f"R{r:>4} {st.mean(e3):>6.1f} {st.mean(e2):>6.1f} {st.mean(esc):>6.1f}   {st.median(e3):.1f} / {st.median(e2):.1f} / {st.median(esc):.1f}")
-    m3, m2, msc = st.mean(all_v3), st.mean(all_v2), st.mean(all_sc)
-    print(f"{'all':>5} {m3:>6.1f} {m2:>6.1f} {msc:>6.1f}   {st.median(all_v3):.1f} / {st.median(all_v2):.1f} / {st.median(all_sc):.1f}")
-    print(f"v3 vs v2: {100 * (1 - m3 / m2):.1f}% smaller typical miss · v3 vs SuperCoach: {100 * (1 - m3 / msc):.1f}% smaller")
+        cv.append({"round": r, "n": len(test), "v3_mae": round(st.mean(e3), 2), "v2_mae": round(st.mean(e2), 2),
+                   "sc_mae": round(st.mean(esc), 2) if esc else None})
+        sc_str = f"{st.mean(esc):>6.1f}" if esc else "     -"
+        sc_med = f"{st.median(esc):.1f}" if esc else "-"
+        print(f"R{r:>4} {st.mean(e3):>6.1f} {st.mean(e2):>6.1f} {sc_str}   {st.median(e3):.1f} / {st.median(e2):.1f} / {sc_med}")
+    m3, m2 = st.mean(all_v3), st.mean(all_v2)
+    msc = st.mean(all_sc) if all_sc else None
+    sc_all_str = f"{msc:>6.1f}" if msc is not None else "     -"
+    sc_all_med = f"{st.median(all_sc):.1f}" if all_sc else "-"
+    print(f"{'all':>5} {m3:>6.1f} {m2:>6.1f} {sc_all_str}   {st.median(all_v3):.1f} / {st.median(all_v2):.1f} / {sc_all_med}")
+    vs_sc = f" · v3 vs SuperCoach: {100 * (1 - m3 / msc):.1f}% smaller" if msc else ""
+    print(f"v3 vs v2: {100 * (1 - m3 / m2):.1f}% smaller typical miss{vs_sc}")
 
     # Hybrid: v2 + game-level signals, honest test (fit on other rounds, v2 params also refit without the test round)
     print("\nHybrid (v2 + minutes trend + back-to-backs), honest test:")
@@ -241,7 +276,7 @@ def main():
     with open(PARAMS, "w", encoding="utf-8") as f:
         json.dump({"params": params, "hybrid_params": hp_final, "fit_rounds": rounds, "rows": len(rows), "honest_test": cv,
                    "hybrid_honest_test": hcv,
-                   "summary": {"v3_mae": round(m3, 2), "v2_mae": round(m2, 2), "sc_mae": round(msc, 2),
+                   "summary": {"v3_mae": round(m3, 2), "v2_mae": round(m2, 2), "sc_mae": round(msc, 2) if msc is not None else None,
                                "hybrid_mae": round(mh, 2), "hybrid_v2_mae": round(mb, 2)}}, f, indent=2)
     print(f"Final v3 params: {params}")
 

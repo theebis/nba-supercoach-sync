@@ -42,8 +42,7 @@ def get(url):
 def main():
     data = json.load(open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8"))
     live = int(data["round"])
-    r7 = date(2026, 12, 1)
-    starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
+    starts = sa.round_starts(ROOT)
     sched = get(SCHEDULE)
     if not sched:
         print("NBA.com schedule unavailable from here.")

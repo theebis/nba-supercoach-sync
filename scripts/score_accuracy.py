@@ -51,9 +51,47 @@ def sc_score(r):
             - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"]))
 
 
+def _syd_date(t):
+    dt = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(SYD).date()
+
+
+def round_starts(root=ROOT):
+    """{round_num: first Sydney game date} derived from saved fixtures (R5+), with 7-day fallback for R1-R4.
+    Prevents Round 8+ games from being misassigned into Round 7 (which is two weeks around the NBA Cup)."""
+    r7_anchor = datetime(2026, 12, 1).date()
+    starts = {n: r7_anchor - timedelta(days=7 * (7 - n)) for n in range(1, 5)}
+    files = [os.path.join(root, "supercoach_data.json")]
+    hist_dir = os.path.join(root, "history")
+    if os.path.isdir(hist_dir):
+        for fname in sorted(os.listdir(hist_dir)):
+            if fname.startswith("round_") and fname.endswith(".json"):
+                files.append(os.path.join(hist_dir, fname))
+    for path in files:
+        if not os.path.exists(path):
+            continue
+        try:
+            doc = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            continue
+        for r_key, games in (doc.get("fixtures") or {}).items():
+            try:
+                rn = int(r_key)
+            except (TypeError, ValueError):
+                continue
+            dates = [_syd_date(g["t"]) for g in (games or []) if g.get("t")]
+            if dates:
+                first = min(dates)
+                if rn not in starts or first < starts[rn]:
+                    starts[rn] = first
+    return starts
+
+
 def round_of(t, starts):
-    """Round number for a tip-off time: rounds run Tuesday to Tuesday, Sydney time."""
-    day = datetime.strptime(t, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(SYD).date()
+    """Round number for a tip-off time using Sydney dates from round_starts()."""
+    day = _syd_date(t)
     rnd = None
     for n, s in sorted(starts.items()):
         if day >= s:
@@ -85,9 +123,7 @@ def compute(source="espn"):
     data = json.load(open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8"))
     live = int(data["round"])
     games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
-    # Round 7 started Tuesday 1 Dec 2026; earlier rounds are one week each
-    r7 = datetime(2026, 12, 1).date()
-    starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
+    starts = round_starts(ROOT)
     ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
     if source == "nba":
         ours = nba_scores(starts, live)

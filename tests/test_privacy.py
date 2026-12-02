@@ -3,6 +3,7 @@ those belong in the private repo theebis/schoops-private, notes/PRIVATE_NOTES.md
 import os
 import re
 import subprocess
+import warnings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = ("history/", "debug/", "data/", ".claude/skills/", "supercoach_data.json", "package-lock.json", "tests/test_privacy.py")
@@ -13,12 +14,27 @@ BANNED = [
 ALLOWED = ("Not affiliated with",)  # the site's own disclaimer
 
 
+def extra_banned():
+    """Private blocked terms (real names, data-owner notes) are supplied outside the public repo via
+    PRIVACY_WORDS (CI secret, comma/newline separated) or local git-ignored .private/privacy_words.txt."""
+    raw = os.environ.get("PRIVACY_WORDS", "")
+    local_file = os.path.join(ROOT, ".private", "privacy_words.txt")
+    if not raw and os.path.exists(local_file):
+        raw = open(local_file, encoding="utf-8").read()
+    words = [w.strip() for w in re.split(r"[\r\n,]+", raw) if w.strip() and not w.strip().startswith("#")]
+    if not words:
+        warnings.warn("PRIVACY_WORDS not configured (set env var or .private/privacy_words.txt); checking generic patterns only.", stacklevel=2)
+        return []
+    return [(re.compile(r"\b" + re.escape(w) + r"\b", re.I), "private term (from PRIVACY_WORDS)") for w in words]
+
+
 def tracked():
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     return [f for f in out if not f.startswith(SKIP) and not f.endswith((".png", ".jpg", ".webp", ".ico", ".woff2"))]
 
 
 def test_public_files_hold_nothing_private():
+    rules = BANNED + extra_banned()
     problems = []
     for f in tracked():
         try:
@@ -28,7 +44,7 @@ def test_public_files_hold_nothing_private():
         for n, line in enumerate(text.splitlines(), 1):
             if any(a in line for a in ALLOWED):
                 continue
-            for rx, why in BANNED:
+            for rx, why in rules:
                 if rx.search(line):
                     problems.append(f"{f}:{n}: {why}")
     assert not problems, "Move these to the private notes:\n" + "\n".join(problems[:20])

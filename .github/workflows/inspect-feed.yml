@@ -4,12 +4,6 @@ name: Inspect SuperCoach Feed
 # It never modifies supercoach_data.json or history/.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - 'fix/**'
-    paths:
-      - 'update_supercoach.py'
-      - '.github/workflows/inspect-feed.yml'
 
 permissions:
   contents: write
@@ -24,10 +18,10 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install Dependencies
-        run: pip install curl_cffi
+        run: pip install curl_cffi==0.17.0
 
       - name: Inspect feed
         run: python update_supercoach.py --inspect
@@ -36,7 +30,8 @@ jobs:
         run: |
           python update_supercoach.py
           cp supercoach_data.json debug/sync_preview.json
-          git checkout -- supercoach_data.json history/
+          git checkout -- supercoach_data.json history/ model/
+          git clean -fd history/ model/
 
       - name: Commit inspection report
         run: |

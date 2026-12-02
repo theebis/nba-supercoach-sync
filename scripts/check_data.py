@@ -36,6 +36,17 @@ def check_file(path, data, expect_round=None):
     players = data.get("players") or []
     if len(players) < 500:
         errors.append(f"{path}: only {len(players)} players")
+    # Derive max plausible games from fixtures when present (handles irregular/2-week rounds like All-Star)
+    max_games = 5
+    fx_round = (data.get("fixtures") or {}).get(str(rnd)) or []
+    if fx_round:
+        team_counts = {}
+        for g in fx_round:
+            for tm in (g.get("home"), g.get("away")):
+                if tm:
+                    team_counts[tm] = team_counts.get(tm, 0) + 1
+        if team_counts:
+            max_games = max(5, max(team_counts.values()))
     ids = set()
     for p in players:
         missing = [k for k in REQUIRED if k not in p]
@@ -52,7 +63,7 @@ def check_file(path, data, expect_round=None):
         for k in ("r_minus_1", "r_minus_2", "proj"):
             if not isinstance(p[k], int) or not (-50 <= p[k] <= 500):
                 errors.append(f"{path}: {p['name']} {k}={p[k]!r}")
-        if not isinstance(p["games"], int) or not (0 <= p["games"] <= 5):
+        if not isinstance(p["games"], int) or not (0 <= p["games"] <= max_games):
             errors.append(f"{path}: {p['name']} games={p['games']!r}")
     return {p["id"]: p for p in players}
 
@@ -113,8 +124,9 @@ def main():
     snaps = {}
     for r in rounds:
         path = f"history/round_{r}.json"
-        snaps[r] = (load(path), check_file(path, load(path), r))
-        check_history_kept(r, snaps[r][0], committed_snapshot(r))
+        doc = load(path)
+        snaps[r] = (doc, check_file(path, doc, r))
+        check_history_kept(r, doc, committed_snapshot(r))
 
     live = load("supercoach_data.json")
     check_file("supercoach_data.json", live)

@@ -80,9 +80,7 @@ def espn_chain():
     if not snaps:
         return {}, 0
     games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
-    from datetime import date, timedelta
-    r7 = date(2026, 12, 1)  # Round 7 started Tuesday 1 Dec 2026; earlier rounds one week each
-    starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
+    starts = score_accuracy.round_starts(ROOT)
     espn = {}
     for row in games.get("rows", []):
         if row.get("dnp"):
@@ -122,7 +120,6 @@ def espn_chain():
 
 def report():
     sc = score_accuracy.compute()
-    pr = price_rounds()
     pct = lambda v: "–" if v is None else f"{100 * v:.1f}%"
     money = lambda v: f"${v / 1000:,.0f}K" if abs(v) < 1e6 else f"${v / 1e6:,.2f}M"
     signed = lambda v: ("+" if v >= 0 else "−") + money(abs(v))
