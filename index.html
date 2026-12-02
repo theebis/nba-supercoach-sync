@@ -1304,7 +1304,7 @@
     .sc-tip.instant { transition: none; }
     .sc-tip .tip-h { font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
     .sc-tip .tip-row { display: flex; justify-content: space-between; gap: 14px; }
-    .sc-tip .tip-row b { font-family: var(--mono); font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .sc-tip .tip-row b { font-family: var(--mono); font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
     .sc-tip .tip-pos { color: var(--pos-bright) !important; }
     .sc-tip .tip-neg { color: var(--neg-soft) !important; }
     .sc-tip .tip-dim { color: var(--text-tertiary); }
@@ -4770,7 +4770,7 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=41"></script>
-  <script src="tradelab.js?v=48"></script>
+  <script src="tradelab.js?v=49"></script>
   <script src="planner.js?v=6"></script>
   <script src="account.js?v=4"></script>
   <script src="briefing.js?v=5"></script>

@@ -112,6 +112,10 @@ const VIEWS = {
     await page.waitForTimeout(300);
   },
   tradelab: async (page) => openNav(page, "tradelab"),
+  // "Chance it helps" tooltip in the goal's own units: Most cash = price rise + cash swing, Balanced = points + cash
+  "tradelab-tip-cash": async (page) => chanceTip(page, "cash"),
+  "tradelab-tip-balanced": async (page) => chanceTip(page, "balanced"),
+  "tradelab-tip-points": async (page) => chanceTip(page, "points"),
   // Live round tracker: waits for ESPN scores to load
   live: async (page) => {
     await openNav(page, "live");
@@ -161,6 +165,19 @@ const VIEWS = {
     await page.waitForTimeout(300);
   },
 };
+
+async function chanceTip(page, goal) {
+  await openNav(page, "tradelab");
+  await page.locator(`[data-adv-goal="${goal}"]`).first().click();
+  await page.waitForSelector(".ta-chance", { timeout: 30000 });
+  await page.waitForTimeout(400);
+  const pill = page.locator(".ta-chance").first();
+  await pill.scrollIntoViewIfNeeded();
+  // phones have no hover: a tap shows the same box
+  if ((page.viewportSize() || {}).width <= 760) await pill.tap().catch(() => pill.click());
+  else await pill.hover();
+  await page.waitForTimeout(400);
+}
 
 async function emptySquad(page) {
   await page.evaluate(() => {

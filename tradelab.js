@@ -1021,6 +1021,9 @@
       r.p1 = sim ? sim.p : normCdf(rawGoal(goal, r.dPts, dCashExactRaw) / Math.max(1e-6, r.sd * perPt));
       r.p1Pts = sim ? sim.pPts : normCdf(r.dPts / r.sd);
       r.sdTeam = sim ? Math.max(1, sim.sd) : r.sd;
+      // Spread of the goal itself (goal points: cash goal = price rise / $50K), for the tooltip's "typical swing"
+      r.sdGoal = sim ? sim.gSd : r.sd * perPt;
+      r.dCashExactRaw = dCashExactRaw;
       if (advisor.horizon === 3) {
         // the next two rounds: the traded players' own ranges, a little wider (lineups and news can change)
         const ahead = rawGoal(goal, r.dPts3 - r.dPts, dCash3ExactRaw - dCashExactRaw);
@@ -1202,6 +1205,37 @@
     return r.pBetter < 0.6;
   }
 
+  // "Chance it helps" tooltip, in the units of the goal it's about (2 Dec 2026: Most cash showed points, e.g. "-64 pts"
+  // under "96% chance it helps", which read as a contradiction). Points: points. Cash: expected price rise + cash
+  // swing. Balanced: both, swing in goal points ($50K = 1 pt). Expected numbers are this round's, after the honesty
+  // corrections; "if every projection were right" is the raw solver / exact-formula number.
+  function chanceTip(r, label, pct) {
+    const { formatMoney } = window.SCHOOPS;
+    const goal = advisor.goal;
+    const sgn = (v) => (v > 0 ? "+" : "");
+    const cls = (v) => (v >= 0 ? "tip-pos" : "tip-neg");
+    const row = (k, v, c = "") => `<div class="tip-row"><span>${k}</span><b${c ? ` class="${c}"` : ""}>${v}</b></div>`;
+    const cash = r.dCashDisp ?? r.dCash ?? 0, cashRaw = r.dCashExactRaw;
+    const kSwing = (v) => (Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000)}K`);
+    const showRaw = (goal !== "cash" && honesty.shrink < 1 && r.dPtsRaw !== undefined) || (goal !== "points" && (honesty.cashShrink || 1) !== 1 && cashRaw !== undefined);
+    let rows = "", raw = "";
+    if (goal !== "cash") rows += row("Expected gain this round", `${sgn(r.dPts)}${r.dPts} pts`, cls(r.dPts));
+    if (goal !== "points") rows += row("Expected price rise", formatMoney(cash), cls(cash));
+    if (showRaw) {
+      const parts = [];
+      if (goal !== "cash" && r.dPtsRaw !== undefined) parts.push(`${sgn(r.dPtsRaw)}${r.dPtsRaw} pts`);
+      if (goal !== "points" && cashRaw !== undefined) parts.push(formatMoney(Math.round(cashRaw)));
+      raw = `<div class="tip-dim">If every projection were right: ${parts.join(" · ")}</div>`;
+    }
+    const sdG = r.sdGoal ?? (r.sdTeam || r.sd);
+    if (goal === "points") rows += row("Typical swing either way", `±${Math.round(r.sdTeam || r.sd)} pts`);
+    else if (goal === "cash") rows += row("Typical swing either way", `±${kSwing(sdG * CASH_PER_POINT)}`);
+    else rows += row("Typical swing either way", `±${Math.round(sdG)} pts`);
+    rows += raw;
+    const helps = goal === "points" ? "more points" : goal === "cash" ? "more price rise" : "more points + price rise ($50K = 1 pt)";
+    return `<div class="tip-h">${label}: ${pct}% chance it helps</div>${rows}<div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} Helps = ${helps} than keeping your team.${goal === "balanced" ? " The swing is in those combined points." : ""} From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
+  }
+
   function renderSuggestions(state, plan) {
     const { escapeHtml, formatMoney, renderAvatar } = window.SCHOOPS;
     const money = (v) => `$${(v / 1e6).toFixed(2)}M`;
@@ -1218,7 +1252,7 @@
     return hold + shown.map((r, idx) => {
       const [cls, label] = confOf(r.pBetter);
       const pct = Math.min(99, Math.round(r.pBetter * 100)); // never claim certainty
-      const tip = `<div class="tip-h">${label}: ${pct}% chance it helps</div><div class="tip-row"><span>Expected gain this round</span><b class="${r.dPts >= 0 ? "tip-pos" : "tip-neg"}">${r.dPts > 0 ? "+" : ""}${r.dPts} pts</b></div>${honesty.shrink < 1 && r.dPtsRaw !== undefined ? `<div class="tip-row"><span>If every projection were right</span><b>${r.dPtsRaw > 0 ? "+" : ""}${r.dPtsRaw} pts</b></div>` : ""}<div class="tip-row"><span>Typical swing either way</span><b>±${Math.round(r.sdTeam || r.sd)} pts</b></div><div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} Helps = ${advisor.goal === "points" ? "more points" : advisor.goal === "cash" ? "more price rise" : "more points + price rise ($50K = 1 pt)"} than keeping your team. From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
+      const tip = chanceTip(r, label, pct);
       const multi = r.trades.length > 1;
       const allIn = r.trades.every(({ o, i }) => inPlan(o, i));
       const swaps = r.trades.map(({ o, i }, k) => {
