@@ -254,6 +254,9 @@
       .ta-focus { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(110, 123, 242, 0.5); background: var(--accent-soft); color: #C7CCFF; font-size: 12.5px; font-weight: 600; cursor: pointer; }
       .ta-focus span { margin-left: 4px; }
       .ta-this { font-family: var(--mono); font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
+      /* owner, 2 Dec: the price change under the points was hard to see */
+      .ta-this[class*="ta-money-"] { font-size: 12.5px; font-weight: 600; }
+      .ta-money-up { color: var(--pos-bright); } .ta-money-down { color: var(--neg-soft); }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
       @media (max-width: 1000px) { .ta-pri { grid-template-columns: minmax(0, 1fr); } .ta-pri-go { display: none; } }
       .ta-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; align-items: start; }
@@ -1183,7 +1186,7 @@
           const cls = (v) => (v > 0 ? "pos-text" : v < 0 ? "neg-text" : "muted-text");
           const main = advisor.goal === "cash"
             ? `<span class="ta-v ${cls(C)}">${formatMoney(C)}</span><span class="ta-this">${P > 0 ? "+" : ""}${P} pts</span>`
-            : `<span class="ta-v ${cls(P)}">${P > 0 ? "+" : ""}${P}<small> pts</small></span>${advisor.goal === "balanced" ? `<span class="ta-this">${formatMoney(C)}</span>` : ""}`;
+            : `<span class="ta-v ${cls(P)}">${P > 0 ? "+" : ""}${P}<small> pts</small></span>${advisor.goal === "balanced" ? `<span class="ta-this ta-money-${C > 0 ? "up" : C < 0 ? "down" : "flat"}" title="Price change (team value) from this trade">${formatMoney(C)}</span>` : ""}`;
           return `<div class="ta-stat ta-pts"><span class="ta-l">Expected${three ? " (3 rds)" : ""}</span>${main}</div>`;
         })()}
         <div class="ta-stat ta-chance" data-tip="${escapeHtml(tip)}"><span class="ta-l">Chance it helps</span><span class="ta-conf ${cls}">${label} · ${pct}%</span><span class="ta-meter ${cls}"><i style="transform:scaleX(${(pct / 100).toFixed(2)})"></i></span></div>

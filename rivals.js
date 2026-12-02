@@ -138,6 +138,8 @@
     const n = SS && SS.tradeCount ? SS.tradeCount(curRound()) : null;
     return n === null || n === undefined ? `<span class="muted" title="Shows once last round's squad is in My Squad → Season">–</span>` : String(n);
   }
+  // Owner, 2 Dec: each coach's projected team-value gain this round = their 15 players' projected price changes (frozen at tip-off)
+  const valueGain = (t) => Object.values(t.byId || {}).reduce((sum, q) => sum + (Number(q.priceChange) || 0), 0);
   function mine() {
     const st = S().getState();
     const ids = S().getSquadPlayers().map((p) => p.id);
@@ -425,12 +427,13 @@
     all.sort((a, b) => key(b) - key(a));
     const table = `<section class="rv-card rv-league" aria-label="Mini-league">
       <div class="rv-lh"><span>Tracked coaches · Round ${S().getState().round}</span><span>${started ? "live: so far → heading for" : "projected (frozen at tip-off)"}</span></div>
-      <table class="rv-table"><thead><tr><th>#</th><th>Coach</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Team value</th><th class="num rv-hide-s">Bank</th><th class="num rv-hide-s">Trades</th></tr></thead>
+      <table class="rv-table"><thead><tr><th>#</th><th>Coach</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Team value</th><th class="num" title="Projected change in team value this round: the 15 players' projected price changes added up">Value change</th><th class="num rv-hide-s">Bank</th><th class="num rv-hide-s">Trades</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>
         <td class="nm">${esc(x.r.name)}${x.r.ids && x.r.ids.length < 15 ? ` <span class="rv-short" title="${15 - x.r.ids.length} players missing">${x.r.ids.length}/15</span>` : ""}${x.r.id !== "me" && !x.r.c ? ` <span class="rv-short" title="Captain assumed (we couldn't see it). Open them and set their captain: it can move their score by 50+ points.">C?</span>` : ""}</td>
         <td class="num">${started ? `<b>${x.t.soFar}</b> <small>→ ${x.t.finish}</small>` : `<b>${x.t.proj}</b>`}</td>
         <td class="num">$${(x.t.value / 1e6).toFixed(1)}M</td>
+        <td class="num">${(() => { const g = valueGain(x.t); return `<span class="${g > 0 ? "pos-text" : g < 0 ? "neg-text" : ""}" title="Projected: team value $${((x.t.value + g) / 1e6).toFixed(2)}M after this round">${g >= 0 ? "+" : "−"}$${(Math.abs(g) / 1e6).toFixed(2)}M</span>`; })()}</td>
         <td class="num rv-hide-s">${x.r.id === "me" ? myBank() : (() => { const b2 = bankAt(x.r, curRound()); return b2 && b2.amount !== undefined ? `$${(b2.amount / 1e6).toFixed(2)}M` : "?"; })()}</td>
         <td class="num rv-hide-s">${x.r.id === "me" ? myTrades() : (() => { ensureHistory(x.r); const tt = tradesFor(x.r, curRound()); return Array.isArray(tt) ? tt.length : "–"; })()}</td></tr>`).join("")}</tbody></table>
     </section>`;

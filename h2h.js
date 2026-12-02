@@ -42,9 +42,22 @@
     if (lp && lp.now && lp.clock) return { cls: "", txt: "Yet to check in", clock: lp.clock };
     if (lp && lp.left === 0 && lp.played > 0 && !lp.now) return { cls: "done", txt: "Done" };
     if (isOut(S().getState().computedById[p.id] || f) && (f.proj || 0) <= 0) return { cls: "out", txt: "Out" };
-    if (lp && lp.total) return { cls: "", txt: `${lp.left} left` };
+    const nx = nextGame(f.team);
+    if (lp && lp.total) return { cls: "", txt: `${lp.left} left`, next: lp.left > 0 ? nx : "" };
     const g = Number(f.games) || 0;
-    return { cls: "", txt: `${g} game${g === 1 ? "" : "s"}` };
+    return { cls: "", txt: `${g} game${g === 1 ? "" : "s"}`, next: g > 0 ? nx : "" };
+  }
+  // His team's next game this round, e.g. "Thu 11am v LAL" / "@ BOS" (from the saved fixture list), "" if none left
+  function nextGame(team) {
+    const st = S().getState();
+    const now = Date.now();
+    const g = (((st.fixtures || {})[String(st.round)]) || []).filter((x) => (x.home === team || x.away === team) && Date.parse(x.t) > now)
+      .sort((a, b) => Date.parse(a.t) - Date.parse(b.t))[0];
+    if (!g) return "";
+    const d = new Date(g.t);
+    const day = d.toLocaleDateString(undefined, { weekday: "short" });
+    const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: d.getMinutes() ? "2-digit" : undefined }).replace(/\s?([AP])M/i, (m, x) => x.toLowerCase() + "m");
+    return `${day} ${time} ${g.home === team ? "v" : "@"} ${g.home === team ? g.away : g.home}`;
   }
   // One player's cell. side "a" = left column (photo first), "b" = right column (mirrored, photo last). Score goes in the
   // middle columns: live score big, the projection (or where he's heading) readable right under it (owner, 1 Dec:
@@ -65,8 +78,8 @@
         <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain" title="${fixTip}">C</button>
         <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain" title="${fixTip}">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
-    const name = `<span class="hh-pn"><span class="hh-nm"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span>${badge}</span>
-        <small>${esc(p.team)} · <span class="hh-st ${st.cls}">${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
+    const name = `<span class="hh-pn"><span class="hh-nm"><button type="button" class="hh-nmb" data-hh-player="${esc(p.id)}" title="Open ${esc(p.name)}'s profile"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span></button>${badge}</span>
+        <small>${esc(p.team)}<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}"> · ${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${st.next ? `<span class="hh-next"> · ${esc(st.next)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
     return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
   }
@@ -110,7 +123,8 @@
       left += exp;
       if (out && sched - exp > 0) { lost += sched - exp; outs.push({ p: cur, lose: sched - exp, ret: cur.injuryReturn }); }
     });
-    return { left: Math.round(left * 10) / 10, lost: Math.round(lost * 10) / 10, outs };
+    const total = (t.ev && t.ev.starters ? t.ev.starters : []).reduce((s2, p) => { const lp = t.live && t.live[p.id]; return s2 + (lp && lp.total ? lp.total : Number((st.computedById[p.id] || p).games) || 0); }, 0);
+    return { left: Math.round(left * 10) / 10, lost: Math.round(lost * 10) / 10, outs, total };
   }
   const fmtG = (g) => (Number.isInteger(g) ? String(g) : g.toFixed(1));
   const fmtDate = (d) => { try { return new Date(`${d}T12:00:00+11:00`).toLocaleDateString(undefined, { day: "numeric", month: "short" }); } catch (e) { return d; } };
@@ -119,7 +133,7 @@
     const tip = gi.outs.length
       ? `<div class="tip-h">${esc(label)}: ${fmtG(gi.left)} games left</div>${gi.outs.map((o) => `<div class="tip-row"><span>${esc(o.p.name)} · out${o.ret ? `, back about ${esc(fmtDate(o.ret))}` : ""}</span><b>−${fmtG(o.lose)}</b></div>`).join("")}<div class="tip-dim" style="margin-top:4px">Starters' games still to play. Players who are out don't count (a return date counts the games after it).</div>`
       : `<div class="tip-h">${esc(label)}: ${fmtG(gi.left)} games left</div><div class="tip-dim">Starters' games still to play. Nobody in this lineup is out.</div>`;
-    return `<span class="hh-games" data-tip="${esc(tip)}"><b>${fmtG(gi.left)}</b> <span class="hh-gw">games </span>left${gi.lost ? ` <span class="hh-lost">· ${gi.outs.length} out</span>` : ""}</span>`;
+    return `<span class="hh-games" data-tip="${esc(tip)}"><b>${fmtG(gi.left)}</b>${gi.total ? `<span class="hh-of">/${fmtG(gi.total)}</span>` : ""} <span class="hh-gw">games </span>left${gi.lost ? ` <span class="hh-lost">· ${gi.outs.length} out</span>` : ""}</span>`;
   }
 
   // ---------- a league ----------
@@ -157,9 +171,16 @@
     return h;
   }
   // How far a team's players who have started are running over / under their projections frozen at tip-off
-  // (scoring starters, captain doubled): the owner's "how much my team under- or over-performed"
-  function overUnder(t) {
-    if (!t.live) return "";
+  // Owner, 2 Dec: the "+24 vs projected (6 started)" text was clunky. The heading-for number itself turns green / red
+  // when the players who have started are running over / under their projections; the hover gives the numbers.
+  function headFor(t) {
+    const d = overUnderN(t);
+    const cls = !d ? "" : d.d >= 5 ? "pos-text" : d.d <= -5 ? "neg-text" : "";
+    const tip = d ? `Projected ${t.proj} before tip-off. The ${d.n} player${d.n === 1 ? "" : "s"} who have started are heading for ${d.d >= 0 ? "+" : "−"}${Math.abs(d.d)} vs their projections (captain counted double).` : `Projected ${t.proj} before tip-off.`;
+    return `<b class="${cls}" title="${esc(tip)}">${t.finish}</b>`;
+  }
+  function overUnderN(t) {
+    if (!t.live) return null;
     const sp = split(t);
     let d = 0, n = 0;
     sp.scoring.forEach((p) => {
@@ -168,8 +189,7 @@
       const mult = t.captain && t.captain.id === p.id ? 2 : 1;
       d += (lp.finish - Math.round((t.byId[p.id] || p).proj || 0)) * mult; n++;
     });
-    if (!n) return "";
-    return ` <span class="hh-vsp ${d >= 5 ? "up" : d <= -5 ? "down" : ""}" title="Players who have started: heading for vs their projections frozen at tip-off">${d >= 0 ? "+" : "−"}${Math.abs(d)} vs projected<span class="hh-ns"> (${n} started)</span></span>`;
+    return n ? { d, n } : null;
   }
 
   // Both teams player by player: Unique / Common / Not counting (also used by Tracked, rivals.js)
@@ -239,7 +259,7 @@
     const tip = `<div class="tip-h">Chance ${esc(who)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
     const sideTop = (label, t, cls) => `<div class="hh-side ${cls}">
         <span class="hh-who">${esc(label)}</span>
-        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for <b>${t.finish}</b>${overUnder(t)}</span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
+        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for ${headFor(t)}</span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
         ${gamesHtml(t, label)}
       </div>`;
     const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
@@ -302,7 +322,7 @@
   }
   function onClick(e) {
     const t = e.target;
-    if (!t.closest || !document.querySelector(".hh-wrap") && !t.closest("[data-hh-add], [data-hh-addwatch]")) return;
+    if (!t.closest || !document.querySelector(".hh-wrap, .hh-grid") && !t.closest("[data-hh-add], [data-hh-addwatch]")) return;
     if (t.closest("[data-hh-add]")) { addLeague(); S().render(); return; }
     if (t.closest("[data-hh-addwatch]")) { addLeague("watch"); S().render(); return; }
     const edm = t.closest("[data-hh-editmode]");
@@ -456,7 +476,18 @@
       .hh-cv button:disabled { opacity: 0.3; cursor: default; }
       @media (hover: hover) { .hh-cv button:not(:disabled):not(.on):hover { border-color: var(--border-strong); color: var(--text-primary); } }
       .hh-cv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .hh-cvtoggle, .hh-tools { display: none; }
+      .hh-cvtoggle { display: none; }
+      /* Owner, 2 Dec: names / New screenshot / Edit lineup were out of place. Folded behind one small button */
+      .hh-names { display: none; }
+      .hh-league.edit-on .hh-names { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
+      .hh-tools { display: flex; justify-content: flex-end; gap: 6px; margin: -2px 0 4px; }
+      .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; }
+      .hh-tools [data-hh-cvmode] { display: none; }
+      .hh-nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: inherit; }
+      @media (hover: hover) { .hh-nmb:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--text-tertiary); } }
+      .hh-nmb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+      .hh-next { color: var(--text-secondary); }
+      .hh-of { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
       .hh-foot { margin: 10px 4px 0; font-size: 11.5px; color: var(--text-tertiary); line-height: 1.5; text-wrap: pretty; }
       .hh-sbtn { display: inline-flex; align-items: center; gap: 6px; }
       .hh-sbl { font-size: 11.5px; color: var(--text-tertiary); }
@@ -482,8 +513,9 @@
         .hh-cv.ghost { width: 28px; }
         .hh-names { display: none !important; }
         .hh-league.edit-on .hh-names { display: grid !important; }
-        .hh-tools { display: flex; gap: 6px; margin: 0 0 6px; }
+        .hh-tools { display: flex; justify-content: flex-start; gap: 6px; margin: 0 0 6px; }
         .hh-tools button { height: 30px; font-size: 12px; }
+        .hh-tools [data-hh-cvmode] { display: inline-flex; }
         .hh-cvtoggle { display: none; }
         .hh-cv button { width: 28px; height: 22px; }
         .hh-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -491,6 +523,7 @@
         .hh-names input { width: 100%; }
         .hh-acts { grid-column: 1 / -1; margin-left: 0; }
         .hh-gw { display: none; }
+        .hh-st.has-next { display: none; } /* phones: the next game says more than "2 left" in the space */
         .hh-sum { font-size: 12.5px; }
         .hh-band { gap: 4px; padding: 4px 6px; font-size: 10px; }
       }`;
