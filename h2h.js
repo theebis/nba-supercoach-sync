@@ -115,7 +115,7 @@
       const f = t.byId[p.id] || p;
       const cur = st.computedById[p.id] || f;
       const lp = t.live && t.live[p.id];
-      const sched = lp ? lp.left + (lp.now && !lp.inGame ? 1 : 0) : Number(f.games) || 0;
+      const sched = lp ? lp.left + (lp.now ? 1 : 0) : Number(f.games) || 0;
       // Expected to play: his projection's expected games (injuries, return dates) as a share of his schedule
       const share = (f.games || 0) > 0 && f.expGames !== null && f.expGames !== undefined ? Math.min(1, f.expGames / f.games) : 1;
       const out = isOut(cur) && share < 0.999;

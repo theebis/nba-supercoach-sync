@@ -2945,7 +2945,7 @@
     }
     const horizonMemo = new Map();
     function horizonOf(p) {
-      const key = `${p.id}|${state.round}|${state.roundEnd}|${p.proj}|${p.priceChange}|${p.injuryStatus}|${p.injuryReturn}|${p.gamesNext}|${p.gamesAfter}`;
+      const key = `${p.id}|${state.round}|${state.roundEnd}|${state.projSource}|${p.proj}|${p.games}|${p.expGames}|${p.expPpg}|${p.priceChange}|${p.priceChangeAdv}|${p.isInactive}|${p.isLikelyDnp}|${p.injuryStatus}|${p.injuryReturn}|${p.gamesNext}|${p.gamesAfter}`;
       if (horizonMemo.has(key)) return horizonMemo.get(key);
       if (horizonMemo.size > 4000) horizonMemo.clear();
       const ppg = p.expPpg || (p.games ? (p.proj || 0) / Math.max(1, p.expGames || p.games) : 0);
@@ -2962,22 +2962,13 @@
       return h;
     }
 
-    // NBA Cup 2026 knockouts (ESPN / Wikipedia): QF Dec 4–5, SF Dec 8–9, final Dec 11 (final doesn't count in SuperCoach).
-    // Those dates fall in Rounds 7–8. Until the 8 knockout teams are known this is a general note;
-    // list team codes in `teams` once the bracket is set. The note disappears after the final.
-    const NBA_CUP = { rounds: [7, 8], endsMs: Date.parse("2026-12-12T00:00:00Z"), teams: [] };
+    // Round 7 spans two weeks (Dec 1-14) around the NBA Cup knockout window (Dec 5-12).
+    // None of the NBA Cup knockout games count in SuperCoach; the fixture counts shown already reflect that.
+    const NBA_CUP = { rounds: [7], endsMs: Date.parse("2026-12-15T00:00:00Z") };
     function cupNote(p, r) {
       if (Date.now() > NBA_CUP.endsMs) return "";
-      const hit = NBA_CUP.rounds.filter((x) => x >= r && x <= r + 2);
-      if (!hit.length) return "";
-      const rounds = hit.map((x) => `Round ${x}`).join(" and ");
-      const known = NBA_CUP.teams.length > 0;
-      const text = !known
-        ? `NBA Cup knockouts (Dec 4–11) fall in ${rounds}. The 8 teams that qualify play extra Cup games, so these game counts may change once the bracket is set.`
-        : NBA_CUP.teams.includes(p.team)
-          ? `${escapeHtml(p.team)} are in the NBA Cup knockouts (Dec 4–11), so ${rounds} include Cup games. The Cup final doesn't count for SuperCoach.`
-          : `${escapeHtml(p.team)} missed the NBA Cup knockouts, so ${rounds} include the league's replacement games instead.`;
-      return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>${text}</div>`;
+      if (!NBA_CUP.rounds.some((x) => x >= r && x <= r + 2)) return "";
+      return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>Round 7 runs two weeks (Dec 1–14) around the NBA Cup knockouts (Dec 5–12). Knockout games don't count for SuperCoach — the game counts shown are exact.</div>`;
     }
 
     function renderSchedStrip(p, roundNum) {
@@ -4143,7 +4134,7 @@
         el.removeAttribute("title");
         if (!t || !t.trim()) return false;
         if (!el.hasAttribute("aria-label") && !el.textContent.trim()) el.setAttribute("aria-label", t);
-        const m = /^([^:.]{2,42}):s+([sS]+)$/.exec(t);
+        const m = /^([^:.]{2,42}):\s+([\s\S]+)$/.exec(t);
         el.setAttribute("data-tip", m ? `<div class="tip-h">${esc(m[1])}</div><div>${esc(m[2])}</div>` : `<div>${esc(t)}</div>`);
         return true;
       }
@@ -4767,23 +4758,30 @@
     loadSavedPrefs();
     applyDensityAndSidebar();
     initResizers();
+    // Deep-link hash routing (e.g. #court from late-out push notifications)
+    const applyHashNav = () => {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (h === "court" || h === "tradelab" || h === "live" || h === "market") setActiveNav(h);
+    };
+    applyHashNav();
+    window.addEventListener("hashchange", applyHashNav);
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=41"></script>
-  <script src="tradelab.js?v=45"></script>
+  <script src="tradelab.js?v=46"></script>
   <script src="planner.js?v=6"></script>
-  <script src="account.js?v=3"></script>
+  <script src="account.js?v=4"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
-  <script src="live.js?v=30"></script>
+  <script src="live.js?v=31"></script>
   <script src="notify.js?v=1"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=19"></script>
   <script src="share.js?v=3"></script>
   <script src="rivals.js?v=14"></script>
-  <script src="h2h.js?v=17"></script>
-  <script src="season.js?v=6"></script>
+  <script src="h2h.js?v=18"></script>
+  <script src="season.js?v=7"></script>
   <script src="mobile.js?v=7"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.

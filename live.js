@@ -565,14 +565,18 @@
     const left = tg.filter((g) => g.state === "pre");
     const nowLine = now ? e.lines.find((l) => l.game.key === now.key) : null;
     const ppg = (p.proj && (p.expGames || p.games)) ? p.proj / (p.expGames || p.games) : 0;
-    // Projected finish: what he has + the rest of tonight's game + his remaining games. Games still to come count at
-    // his chance of playing them (expected games / scheduled, as the projection does): before 1 Dec this assumed he
-    // plays every game left, so "heading for" ran above the projection and disagreed with the chance you win
-    // (owner's H2H: 949 vs 939 "heading for" but 31% to win)
-    const share = p.games > 0 && p.expGames !== null && p.expGames !== undefined ? Math.min(1, p.expGames / p.games) : 1;
+    // Projected finish: what he has + the rest of tonight's game + his remaining games.
+    // Avoid double-penalizing an already-missed game: if he missed a completed game, credit that against expected misses.
+    const sched = Number(p.games) || tg.length || 0;
+    const eg = p.expGames !== null && p.expGames !== undefined ? Number(p.expGames) : sched;
+    const postMissed = Math.max(0, tg.filter((g) => g.state === "post").length - e.played);
+    const isOutAll = String(p.injuryStatus || "").toLowerCase().startsWith("out") && eg === 0;
+    const share = isOutAll ? 0 : (sched > 0 ? Math.min(1, (eg + Math.min(postMissed, Math.max(0, sched - eg))) / sched) : 1);
     let rest = left.length * ppg * share;
-    if (now) {
-      const elapsed = Math.min(48, (Math.min(now.period, 4) - 1) * 12 + (12 - clockMins(now.clock)));
+    const liveDnp = !!(nowLine && nowLine.row.dnp);
+    if (now && !liveDnp && !isOutAll) {
+      // Period 0 (pre-tip delay) clamps to 0 elapsed; OT (period > 4) has 0 regulation time left so don't add full-game ppg
+      const elapsed = now.period > 4 ? 48 : Math.max(0, Math.min(48, (Math.max(1, now.period || 1) - 1) * 12 + (12 - clockMins(now.clock))));
       rest += ppg * Math.max(0, (48 - elapsed) / 48);
     }
     const pips = tg.map((g) => {
@@ -673,9 +677,10 @@
     const { ev } = lu;
     const st = {};
     [...ev.starters, ...ev.bench].forEach((p) => { st[p.id] = playerStatus(p, perPlayer); });
-    // Captain counts double; if he doesn't play at all this round, the vice-captain doubles instead
+    // Captain counts double; if he won't play at all this round (finished 0 games, or ruled Out for the round), VC doubles
     let cap = ev.captain;
-    const capOut = cap && st[cap.id] && st[cap.id].played === 0 && st[cap.id].left === 0 && !st[cap.id].now;
+    const capOutAll = cap && String(cap.injuryStatus || "").toLowerCase().startsWith("out") && Number(cap.expGames ?? 1) === 0;
+    const capOut = cap && st[cap.id] && st[cap.id].played === 0 && !st[cap.id].now && (st[cap.id].left === 0 || capOutAll);
     if (capOut && ev.viceCaptain) cap = ev.viceCaptain;
     const total = (key) => {
       const vals = ev.starters.map((p) => ({ p, v: st[p.id][key] }));
@@ -1039,7 +1044,8 @@
       });
       let cap = ev.captain;
       const c = cap && players[cap.id];
-      if (c && c.played === 0 && c.left === 0 && !c.now && ev.viceCaptain) cap = ev.viceCaptain;
+      const capOutAll = cap && String(cap.injuryStatus || "").toLowerCase().startsWith("out") && Number(cap.expGames ?? 1) === 0;
+      if (c && c.played === 0 && !c.now && (c.left === 0 || capOutAll) && ev.viceCaptain) cap = ev.viceCaptain;
       const total = (key) => {
         const vals = ev.starters.map((p) => ({ id: p.id, v: players[p.id][key] }));
         let drop = null;

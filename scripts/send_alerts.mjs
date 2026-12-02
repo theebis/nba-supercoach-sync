@@ -66,8 +66,14 @@ export async function main() {
   const when = (t) => new Date(t).toLocaleString("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "numeric", minute: "2-digit" });
   const posOf = (p) => String(p.pos || "").split("/");
   const statusOf = (p) => {
+    const note = String(p.injury_note || "").toLowerCase();
+    // Stale blurb about an already-played game or player cleared to play: never send a false alarm
+    if (note === "clear" || note === "past") return null;
+    // Skip players still expected to play essentially their whole schedule (e.g. Out returning immediately)
+    const sched = Number(p.games) || 0;
+    if (sched > 0 && p.exp_games !== null && p.exp_games !== undefined && Number(p.exp_games) > sched - 0.5) return null;
     const st = String(p.injury_status || "").toLowerCase(), det = String(p.injury_detail || p.injury || "");
-    if (st.startsWith("out")) return "out";
+    if (st.startsWith("out") || /^susp/i.test(st)) return "out";
     if (/doubtful/i.test(det)) return "doubtful";
     return null;
   };
@@ -104,13 +110,15 @@ export async function main() {
         + (isCap ? " He's your captain: pick a new one, or your vice-captain doubles." : "");
       const payload = JSON.stringify({ title: `${st === "out" ? "Late out" : "Doubtful"}: ${p.name}`, body, url: `${SITE}#court`, tag: key });
       nAlerts++;
+      let sentOk = 0;
       for (const s of subs.filter((x) => x.user_id === row.user_id)) {
-        try { await webpush.sendNotification(s.subscription, payload, { TTL: 6 * 3600 }); nSent++; }
+        try { await webpush.sendNotification(s.subscription, payload, { TTL: 6 * 3600 }); nSent++; sentOk++; }
         catch (e) {
           if (e.statusCode === 404 || e.statusCode === 410) { nGone++; await rest(`push_subscriptions?id=eq.${s.id}`, { method: "DELETE" }).catch(() => {}); }
         }
       }
-      record.push({ user_id: row.user_id, key, sent_at: new Date().toISOString() });
+      // Only mark sent if at least one push succeeded (a transient failure can retry on the next run)
+      if (sentOk > 0) record.push({ user_id: row.user_id, key, sent_at: new Date().toISOString() });
     }
   }
   if (record.length) await rest("alerts_sent", { method: "POST", body: JSON.stringify(record), headers: { Prefer: "resolution=ignore-duplicates" } }).catch(() => {});

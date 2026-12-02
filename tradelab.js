@@ -555,8 +555,9 @@
       optScore = Math.round(players.reduce((s, p) => s + (p.proj || 0), 0));
     }
     const cashGen = players.reduce((s, p) => s + (pc(p) || 0), 0);
+    const exactCashGen = players.reduce((s, p) => s + (exactPc(p) || 0), 0);
     const threeRdGames = players.reduce((s, p) => s + (p.games || 0) + (p.gamesNext || 0) + (p.gamesAfter || 0), 0);
-    return { optScore, starterGames, captainName, cashGen, threeRdGames };
+    return { optScore, starterGames, captainName, cashGen, exactCashGen, threeRdGames };
   }
 
   function evaluatePlan(plan, baselineSquad, baseline, state) {
@@ -573,18 +574,19 @@
     validPairs.forEach((t) => { if (!simIds.has(t.inId)) { sim.push(byId[t.inId]); simIds.add(t.inId); } });
     const post = evaluateSquadMetrics(sim, state.court.lockedBenchIds);
     const isLegalSlots = legalSquad(sim);
-    // SuperCoach's Team Value = player prices only (no bank): trades shift money between the two
-    const teamValueAfter = sim.reduce((t, p) => t + (p.price || 0), 0) + post.cashGen;
+    // SuperCoach's Team Value = player prices only (no bank): trades shift money between the two.
+    // Display uses the exact price formula (exactCashGen) so Team Value and plan cash match Market & My Squad.
+    const teamValueAfter = sim.reduce((t, p) => t + (p.price || 0), 0) + post.exactCashGen;
 
     return {
       plan, validPairs, validCount: validPairs.length, remainingBank, isLegalCap: remainingBank >= 0, isLegalSlots,
       toBank: cashOut - cashIn, teamValueAfter,
       optScore: post.optScore, ptsDelta: post.optScore - baseline.optScore,
-      cashGen: post.cashGen, cashGenDelta: post.cashGen - baseline.cashGen,
+      cashGen: post.exactCashGen, cashGenDelta: post.exactCashGen - baseline.exactCashGen,
       // What the plan is expected to really deliver: the same honesty corrections as the suggestion cards, so a
       // card's "+17 this rd" shows as +17 here too (1 Dec 2026; raw projection kept in the hover)
       ptsExp: Math.round((post.optScore - baseline.optScore) * (honesty.shrink || 1)),
-      cashExp: Math.round((post.cashGen - baseline.cashGen) * (honesty.cashShrink || 1)),
+      cashExp: Math.round((post.exactCashGen - baseline.exactCashGen) * (honesty.cashShrink || 1)),
       gamesDelta: post.threeRdGames - baseline.threeRdGames, captainName: post.captainName
     };
   }
@@ -607,9 +609,10 @@
   // 3-round advice is hidden until it has been judged on real 3-round results (owner, 1 Dec: reconvene after Round
   // 7); ?threerounds=1 shows it. scripts/advisor_lab.mjs still tests both horizons (it passes horizon explicitly).
   const THREE_ON = /[?&]threerounds=1/.test(location.search);
-  // Price change the advisor works with: the old model's estimate (better trade picks in the lab for now; see
-  // pricing.js projectPriceLegacy). Everywhere else on the site shows SuperCoach's exact formula.
+  // Price change the advisor RANKS on: the old model's estimate (better trade picks in the lab for now; see
+  // pricing.js projectPriceLegacy). Displayed dollar figures everywhere use SuperCoach's exact formula (`exactPc`).
   const pc = (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
+  const exactPc = (p) => (p ? (p.priceChange ?? 0) : 0);
   const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
@@ -979,7 +982,13 @@
         const ahead = r.dPts3 - r.dPts;
         r.pBetter = normCdf(((sim ? sim.mean : r.dPts) + ahead) / Math.hypot(r.sdTeam, r.sd * 1.6));
       } else r.pBetter = r.p1;
-      // Apply what replays of past advice taught us (raw numbers kept for the tooltip)
+      // Apply what replays of past advice taught us (raw numbers kept for the tooltip).
+      // Exact-formula cash delta for display (matches Market, My Squad and Your plan); ranking still used pc().
+      const dCashExactRaw = r.trades.reduce((t, { o, i }) => t + exactPc(i) - exactPc(o), 0);
+      const dCash3ExactRaw = dCashExactRaw + Math.round(r.trades.reduce((t, { o, i }) => {
+        const hi = horizon(i, state), ho = horizon(o, state);
+        return t + (hi.cashAhead - ho.cashAhead);
+      }, 0) / 10000) * 10000;
       r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
       r.p1 = honestChance(r.p1);
       r.pBetter = honestChance(r.pBetter);
@@ -987,6 +996,8 @@
       r.dPts3 = Math.round(r.dPts3 * honesty.shrink);
       r.dCash = Math.round(r.dCash * honesty.cashShrink);
       r.dCash3 = Math.round(r.dCash3 * honesty.cashShrink);
+      r.dCashDisp = Math.round(dCashExactRaw * honesty.cashShrink);
+      r.dCash3Disp = Math.round(dCash3ExactRaw * honesty.cashShrink);
     });
     return results;
   }
@@ -1185,11 +1196,14 @@
         ${(() => {
           // One number: the expected gain for your goal (owner, 1 Dec: less clutter); the rest is under Details
           const three = advisor.horizon === 3;
-          const P = three ? r.dPts3 : r.dPts, C = three ? r.dCash3 : r.dCash;
+          const P = three ? r.dPts3 : r.dPts, C = three ? (r.dCash3Disp ?? r.dCash3) : (r.dCashDisp ?? r.dCash);
           const cls = (v) => (v > 0 ? "pos-text" : v < 0 ? "neg-text" : "muted-text");
+          const cashTip = advisor.goal === "cash"
+            ? "Expected price change using SuperCoach's exact formula (scaled by past replay accuracy). Order also weights 4-game breakout upside."
+            : "Expected price change (team value) using SuperCoach's exact formula";
           const main = advisor.goal === "cash"
-            ? `<span class="ta-v ${cls(C)}">${formatMoney(C)}</span><span class="ta-this">${P > 0 ? "+" : ""}${P} pts</span>`
-            : `<span class="ta-v ${cls(P)}">${P > 0 ? "+" : ""}${P}<small> pts</small></span>${advisor.goal === "balanced" ? `<span class="ta-this ta-money-${C > 0 ? "up" : C < 0 ? "down" : "flat"}" title="Price change (team value) from this trade">${formatMoney(C)}</span>` : ""}`;
+            ? `<span class="ta-v ${cls(C)}" title="${cashTip}">${formatMoney(C)}</span><span class="ta-this">${P > 0 ? "+" : ""}${P} pts</span>`
+            : `<span class="ta-v ${cls(P)}">${P > 0 ? "+" : ""}${P}<small> pts</small></span>${advisor.goal === "balanced" ? `<span class="ta-this ta-money-${C > 0 ? "up" : C < 0 ? "down" : "flat"}" title="${cashTip}">${formatMoney(C)}</span>` : ""}`;
           return `<div class="ta-stat ta-pts"><span class="ta-l">Expected${three ? " (3 rds)" : ""}</span>${main}</div>`;
         })()}
         <div class="ta-stat ta-chance" data-tip="${escapeHtml(tip)}"><span class="ta-l">Chance it helps</span><span class="ta-conf ${cls}">${label} · ${pct}%</span><span class="ta-meter ${cls}"><i style="transform:scaleX(${(pct / 100).toFixed(2)})"></i></span></div>
@@ -1199,7 +1213,7 @@
         </div>
         ${advisor.open.has(idx) ? `<div class="ta-more">
           ${r.trades.map(({ o, i }) => `<div class="ta-more-row"><b>${escapeHtml(i.name)}</b> ${escapeHtml(i.team)} · ${escapeHtml(i.pos)} · ${money(i.price)} · ${i.games ?? 0} game${i.games === 1 ? "" : "s"} · projected ${i.proj} (${escapeHtml(o.name)} ${o.proj})</div>`).join("")}
-          <div class="ta-more-row">Price change ${formatMoney(advisor.horizon === 3 ? r.dCash3 : r.dCash)}${advisor.horizon === 3 ? ` (${formatMoney(r.dCash)} this round)` : ""} · bank after ${money(r.bankAfter)}</div>
+          <div class="ta-more-row">Price change ${formatMoney(advisor.horizon === 3 ? (r.dCash3Disp ?? r.dCash3) : (r.dCashDisp ?? r.dCash))}${advisor.horizon === 3 ? ` (${formatMoney(r.dCashDisp ?? r.dCash)} this round)` : ""} · bank after ${money(r.bankAfter)}</div>
           ${swingNoteHtml(r.trades, state)}
         </div>` : ""}
       </article>`;
@@ -1240,10 +1254,10 @@
         tag = "Injured";
         why = h.ret ? `Out until about ${fmtDate(h.ret)}: ${h.roundsOut >= 3 ? "3+ rounds" : `${h.roundsOut} round${h.roundsOut === 1 ? "" : "s"}`} of 0 points and a frozen price`
           : "Out, no return date yet: 0 points and a frozen price";
-      } else if ((pc(p) || 0) <= -150000 && (!elite.has(p.id) || -(pc(p) || 0) >= p.price * 0.05)) {
-        score = 400 + -pc(p) / 10000;
+      } else if ((exactPc(p) || 0) <= -150000 && (!elite.has(p.id) || -(exactPc(p) || 0) >= p.price * 0.05)) {
+        score = 400 + -exactPc(p) / 10000;
         tag = "Price falling";
-        why = `Projected ${formatMoney(pc(p))} this round: needs ${p.be} but projected ${p.proj}`;
+        why = `Projected ${formatMoney(exactPc(p))} this round: needs ${p.be} but projected ${p.proj}`;
       } else if (form !== null && h.ppg > 0 && form < h.ppg * (elite.has(p.id) ? 0.5 : 0.75)) {
         score = 100 + (h.ppg - form);
         tag = "Form down";
@@ -1262,9 +1276,9 @@
         const form = lastFormPpg(p);
         const g3 = (p.games || 0) + (p.gamesNext ?? 3) + (p.gamesAfter ?? 3);
         const surplus = (p.proj + h.ahead) - (p.price / 712000) * g3 * 0.95; // scoring above what his price implies
-        const score = surplus + (pc(p) || 0) / 40000 + (form !== null && h.ppg ? (form - h.ppg) : 0);
+        const score = surplus + (exactPc(p) || 0) / 40000 + (form !== null && h.ppg ? (form - h.ppg) : 0);
         const bits = [];
-        if ((pc(p) || 0) >= 200000) bits.push(`${formatMoney(pc(p))} rise this round`);
+        if ((exactPc(p) || 0) >= 200000) bits.push(`${formatMoney(exactPc(p))} rise this round`);
         if (form !== null && h.ppg && form >= h.ppg * 1.15) bits.push(`${Math.round(form)} a game last round`);
         if ((p.gamesNext ?? 0) >= 4) bits.push(`4 games next round`);
         else if (p.games >= 4) bits.push(`4 games this round`);
@@ -1337,7 +1351,7 @@
       <span class="tl-p-right">
         <strong>${p.proj} pts</strong>
         <span>BE ${p.be === null ? "—" : p.be}</span>
-        <span class="${pc(p) > 0 ? "pos-text" : pc(p) < 0 ? "neg-text" : ""}">${formatMoney(pc(p))}</span>
+        <span class="${exactPc(p) > 0 ? "pos-text" : exactPc(p) < 0 ? "neg-text" : ""}">${formatMoney(exactPc(p))}</span>
       </span>`;
   }
 
@@ -1352,7 +1366,7 @@
         </span>
         <span class="tl-p-right">
           <strong>${p.proj}</strong>
-          <span class="${pc(p) > 0 ? "pos-text" : pc(p) < 0 ? "neg-text" : ""}">${formatMoney(pc(p))}</span>
+          <span class="${exactPc(p) > 0 ? "pos-text" : exactPc(p) < 0 ? "neg-text" : ""}">${formatMoney(exactPc(p))}</span>
         </span>
       </button>`;
   }
@@ -1360,7 +1374,7 @@
   function renderOutPicker(plan, idx, squad) {
     const used = new Set(plan.trades.map((t, i) => (i !== idx ? t.outId : null)).filter(Boolean));
     // Worst value first: players about to lose the most money are the usual trade-out candidates
-    const list = [...squad].sort((a, b) => pc(a) - pc(b));
+    const list = [...squad].sort((a, b) => exactPc(a) - exactPc(b));
     return `
       <div class="tl-pop" role="listbox" aria-label="Choose a player to trade out">
         <div class="tl-pop-label">Your squad · biggest projected price drops first</div>
@@ -1391,7 +1405,7 @@
       list = list.filter((p) => !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp && !isOut(p) && p.games > 0);
       if (out && !tlUi.anyPos) list = list.filter(fits);
       list = list.filter((p) => p.price <= budget);
-      list.sort(tlUi.sortIn === "cash" ? (a, b) => pc(b) - pc(a) : (a, b) => b.proj - a.proj);
+      list.sort(tlUi.sortIn === "cash" ? (a, b) => exactPc(b) - exactPc(a) : (a, b) => b.proj - a.proj);
     }
     list = list.slice(0, 25);
 
@@ -1431,7 +1445,7 @@
     if (pOut && pIn) {
       const cash = pOut.price - pIn.price;
       const pts = Math.round(pIn.proj - pOut.proj);
-      const gen = pc(pIn) - pc(pOut);
+      const gen = exactPc(pIn) - exactPc(pOut);
       const chip = (v, txt, tip) => `<span class="tl-chip ${v > 0 ? "pos" : v < 0 ? "neg" : ""}" title="${tip}">${txt}</span>`;
       deltas = `<div class="tl-trade-deltas">
         ${chip(pts, `${pts > 0 ? "+" : ""}${pts} pts`, "Projected points this round: player in minus player out")}
@@ -1545,13 +1559,13 @@
           <table class="tl-cmp">
             <thead><tr><th>Plan</th><th class="num">Trades</th><th class="num">Round score</th><th class="num">vs now</th><th class="num">Price change</th><th class="num">Bank left</th><th class="num">Games (3 rds)</th></tr></thead>
             <tbody>
-              <tr><td class="muted-text">Current squad</td><td class="num muted-text">0</td><td class="num">${baseline.optScore}</td><td class="num muted-text">—</td><td class="num">${formatMoney(baseline.cashGen)}</td><td class="num muted-text">$${bankM.toFixed(2)}M</td><td class="num muted-text">—</td></tr>
+              <tr><td class="muted-text">Current squad</td><td class="num muted-text">0</td><td class="num">${baseline.optScore}</td><td class="num muted-text">—</td><td class="num">${formatMoney(baseline.exactCashGen)}</td><td class="num muted-text">$${bankM.toFixed(2)}M</td><td class="num muted-text">—</td></tr>
               ${evals.map((e) => `
                 <tr class="${e.plan.id === plan.id ? "active-plan" : ""}" data-select-plan="${escapeHtml(e.plan.id)}">
                   <td><strong style="font-weight:600">${escapeHtml(e.plan.name)}</strong>${!e.isLegalCap ? ` <span class="tl-tag-over">over cap</span>` : ""}</td>
                   <td class="num">${e.validCount}</td>
                   <td class="num">${e.optScore}${e.validCount && e.isLegalCap && e.optScore === bestPts ? `<span class="tl-best">BEST</span>` : ""}</td>
-                  <td class="num ${e.ptsExp > 0 ? "pos-text" : e.ptsExp < 0 ? "neg-text" : "muted-text"}">${sign(e.ptsExp)}${e.ptsExp}</td>
+                  <td class="num ${e.ptsDelta > 0 ? "pos-text" : e.ptsDelta < 0 ? "neg-text" : "muted-text"}" title="Raw projection change (${sign(e.ptsExp)}${e.ptsExp} expected after replay scaling)">${sign(e.ptsDelta)}${e.ptsDelta}</td>
                   <td class="num">${formatMoney(e.cashGen)}${e.validCount && e.isLegalCap && e.cashGen === bestCash ? `<span class="tl-best">BEST</span>` : ""}</td>
                   <td class="num ${e.isLegalCap ? "" : "neg-text"}">${formatMoney(e.remainingBank)}</td>
                   <td class="num ${e.gamesDelta > 0 ? "pos-text" : e.gamesDelta < 0 ? "neg-text" : "muted-text"}">${sign(e.gamesDelta)}${e.gamesDelta}</td>

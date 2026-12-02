@@ -44,8 +44,9 @@
         (d.players || []).forEach((p) => { byId[String(p.id)] = p; });
         const withAfter = (d.players || []).filter((p) => p.price_after !== undefined && p.price_after !== null).length;
         snaps[r] = { byId, final: withAfter > (d.players || []).length / 2 };
+        delete loading[r];
         S().render();
-      }).catch(() => { snaps[r] = { byId: {}, failed: true }; S().render(); });
+      }).catch(() => { delete loading[r]; });
     }
     return null;
   }
@@ -95,20 +96,25 @@
     }
     return { r, e, s, ps, missing, start, end, cash: end === null ? null : end - start, final: s.final, pts, ptsSrc };
   }
-  // SuperCoach scoring from the saved lineup: best 9 of the 10 on court + captain doubled (VC if C didn't play)
+  // SuperCoach scoring from the saved lineup: emergencies sub for 0-game starters, best 9 of 10 + captain doubled (VC if C played 0)
   function lineupScore(e, s) {
     const SOL = window.SCHOOPS_SOLVER;
-    if (!SOL) return null;
-    const starters = SOL.STARTER_SLOTS.map((k) => e.slots[k.key]).filter(Boolean).map((id) => s.byId[id]).filter(Boolean);
+    if (!SOL || !s || !Object.keys(s.byId || {}).length) return null;
+    let slots = { ...(e.slots || {}) };
+    if (SOL.applyEmergencies) {
+      slots = SOL.applyEmergencies(slots, s.byId, (p) => Number(p.games_played) <= 0, e.c).slots;
+    }
+    const starters = SOL.STARTER_SLOTS.map((k) => slots[k.key]).filter(Boolean).map((id) => s.byId[id]).filter(Boolean);
     if (starters.length < 9) return null;
     const pts = (p) => Number(p.actual_points) || 0;
-    const sorted = [...starters].sort((a, b) => pts(b) - pts(a));
     const cap = e.c && s.byId[e.c], vc = e.v && s.byId[e.v];
+    const capPlayed = !!(cap && starters.includes(cap) && Number(cap.games_played) > 0);
+    const doubled = capPlayed ? cap : (vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
+    const sorted = [...starters].sort((a, b) => pts(b) - pts(a));
     const counted = sorted.slice(0, 9);
-    if (cap && starters.includes(cap) && !counted.includes(cap)) { counted.pop(); counted.push(cap); }
+    if (doubled && !counted.includes(doubled)) { counted.pop(); counted.push(doubled); }
     let total = counted.reduce((t, p) => t + pts(p), 0);
-    const doubled = cap && Number(cap.games_played) > 0 ? cap : vc;
-    if (doubled && counted.includes(doubled)) total += pts(doubled);
+    if (doubled) total += pts(doubled);
     return Math.round(total);
   }
   // Money the round's trades moved into (+) or out of (−) the bank, at that round's prices
@@ -116,10 +122,12 @@
     const a = data.rounds[r - 1], b = data.rounds[r];
     if (!a || !b || !a.ids || !b.ids) return null;
     const s = snap(r);
-    if (!s) return null;
+    if (!s || !Object.keys(s.byId || {}).length) return null;
     const A = new Set(a.ids), B = new Set(b.ids);
-    const out = a.ids.filter((id) => !B.has(id)).map((id) => s.byId[id]).filter(Boolean);
-    const inn = b.ids.filter((id) => !A.has(id)).map((id) => s.byId[id]).filter(Boolean);
+    const outIds = a.ids.filter((id) => !B.has(id)), inIds = b.ids.filter((id) => !A.has(id));
+    const out = outIds.map((id) => s.byId[id]).filter(Boolean);
+    const inn = inIds.map((id) => s.byId[id]).filter(Boolean);
+    if (out.length !== outIds.length || inn.length !== inIds.length) return null;
     return { out, inn, cash: out.reduce((t, p) => t + p.price, 0) - inn.reduce((t, p) => t + p.price, 0) };
   }
   // Bank after each round's trades: known points (yours, or the budget with a Round 1 squad), then calculated
@@ -130,9 +138,10 @@
       if (e && typeof e.bank === "number") { bank[r] = e.bank; src[r] = "you"; }
     }
     const r1 = data.rounds[1];
-    if (bank[1] === undefined && r1 && r1.ids && data.budget) {
-      const s = snap(1);
-      if (s) { bank[1] = data.budget - r1.ids.reduce((t, id) => t + ((s.byId[id] && s.byId[id].price) || 0), 0); src[1] = "budget"; }
+    const s1 = r1 && r1.ids ? snap(1) : null;
+    const r1Ok = !!(s1 && r1.ids.length && r1.ids.every((id) => s1.byId[id] && typeof s1.byId[id].price === "number"));
+    if (bank[1] === undefined && r1Ok && data.budget) {
+      bank[1] = data.budget - r1.ids.reduce((t, id) => t + s1.byId[id].price, 0); src[1] = "budget";
     }
     for (let pass = 0; pass < 3; pass++) {
       for (let r = 2; r <= maxR; r++) {
@@ -148,8 +157,8 @@
         bank[r - 1] = bank[r] - t.cash; src[r - 1] = "calc";
       }
     }
-    if (src[1] === "you" && r1 && data.budget && snap(1)) {
-      const viaBudget = data.budget - r1.ids.reduce((t, id) => t + ((snap(1).byId[id] && snap(1).byId[id].price) || 0), 0);
+    if (src[1] === "you" && r1Ok && data.budget) {
+      const viaBudget = data.budget - r1.ids.reduce((t, id) => t + s1.byId[id].price, 0);
       if (Math.abs(viaBudget - bank[1]) > 15000) conflict[1] = viaBudget;
     }
     return { bank, src, conflict };
@@ -168,19 +177,30 @@
       ${list.map((r) => `<button type="button" role="tab" aria-selected="${who === r.id}" class="${who === r.id ? "on" : ""}" data-ss-who="${esc(r.id)}">${esc(r.name)}</button>`).join("")}
     </div>`;
   }
-  // Their points from the saved lineup: starters = the 15 minus their bench; best 9 of 10 + captain doubled
+  // Their points from the saved lineup: starters = the 15 minus their bench; emergencies + best 9 of 10 + captain doubled
   function rivalPoints(h, s) {
-    if (!h.bench || !h.bench.length) return null;
+    if (!h.bench || !h.bench.length || !s || !Object.keys(s.byId || {}).length) return null;
+    const SOL = window.SCHOOPS_SOLVER;
     const bench = new Set(h.bench.map(String));
-    const starters = h.ids.map(String).filter((id) => !bench.has(id)).map((id) => s.byId[id]).filter(Boolean);
+    const allPs = h.ids.map(String).map((id) => s.byId[id]).filter(Boolean);
+    let starters;
+    if (SOL && SOL.lineupFrom && SOL.applyEmergencies) {
+      const lu = SOL.lineupFrom(allPs, [...bench]);
+      if (lu) {
+        const em = SOL.applyEmergencies(lu, s.byId, (p) => Number(p.games_played) <= 0, h.c ? String(h.c) : null).slots;
+        starters = SOL.STARTER_SLOTS.map((k) => em[k.key]).filter(Boolean).map((id) => s.byId[id]).filter(Boolean);
+      }
+    }
+    if (!starters) starters = h.ids.map(String).filter((id) => !bench.has(id)).map((id) => s.byId[id]).filter(Boolean);
     if (starters.length < 9) return null;
     const pts = (p) => Number(p.actual_points) || 0;
-    const counted = [...starters].sort((a, b) => pts(b) - pts(a)).slice(0, 9);
     const cap = h.c && s.byId[String(h.c)], vc = h.v && s.byId[String(h.v)];
-    if (cap && starters.includes(cap) && !counted.includes(cap)) { counted.pop(); counted.push(cap); }
+    const capPlayed = !!(cap && starters.includes(cap) && Number(cap.games_played) > 0);
+    const doubled = capPlayed ? cap : (vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
+    const counted = [...starters].sort((a, b) => pts(b) - pts(a)).slice(0, 9);
+    if (doubled && !counted.includes(doubled)) { counted.pop(); counted.push(doubled); }
     let total = counted.reduce((t, p) => t + pts(p), 0);
-    const doubled = cap && Number(cap.games_played) > 0 ? cap : vc;
-    if (doubled && counted.includes(doubled)) total += pts(doubled);
+    if (doubled) total += pts(doubled);
     return Math.round(total);
   }
   function rivalHtml(id) {

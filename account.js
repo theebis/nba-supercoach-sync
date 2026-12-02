@@ -33,8 +33,20 @@
     SYNC_KEYS.forEach((k) => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
     return d;
   }
-  const hashOf = (d) => { const s = JSON.stringify(d); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
-  const hasData = (d) => !!(d && Object.keys(d).length && (d.schoops_terminal_v3 || d.schoops_season_v1 || d.schoops_h2h_v1 || d.schoops_rivals_v1));
+  const strHash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
+  // Canonical hash across SYNC_KEYS in fixed order (Postgres jsonb reorders keys by length/lex, so raw JSON.stringify
+  // differs from localData() whenever 2+ keys exist). Ignores internal _ts metadata.
+  function hashOf(d) {
+    const canon = {};
+    SYNC_KEYS.forEach((k) => { if (d && typeof d[k] === "string") canon[k] = d[k]; });
+    return strHash(JSON.stringify(canon));
+  }
+  function keyHashes(d) {
+    const out = {};
+    SYNC_KEYS.forEach((k) => { if (d && typeof d[k] === "string") out[k] = strHash(d[k]); });
+    return out;
+  }
+  const hasData = (d) => !!(d && (d.schoops_terminal_v3 || d.schoops_season_v1 || d.schoops_h2h_v1 || d.schoops_rivals_v1));
 
   function loadLib() {
     if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
@@ -65,27 +77,84 @@
     if (error) throw error;
     return data || null;
   }
-  async function push() {
-    const d = localData();
-    const at = new Date().toISOString();
-    const { error } = await sb.from("user_data").upsert({ user_id: user.id, data: d, updated_at: at });
+  function buildKeyAt(d, prevMeta, fallbackIso) {
+    const curKh = keyHashes(d);
+    const prevKh = (prevMeta && prevMeta.keyHash) || {};
+    const prevAt = (prevMeta && prevMeta.keyAt) || {};
+    const keyAt = {};
+    SYNC_KEYS.forEach((k) => {
+      if (d[k] === undefined) return;
+      keyAt[k] = (prevKh[k] === curKh[k] && prevAt[k]) ? prevAt[k] : fallbackIso;
+    });
+    return { keyHash: curKh, keyAt };
+  }
+  async function push(forceLocal = false) {
+    const local = localData();
+    const meta = readMeta();
+    const now = new Date().toISOString();
+    const { keyHash, keyAt } = buildKeyAt(local, meta.user === user.id ? meta : null, now);
+    let payload = { ...local, _ts: { ...keyAt } };
+    let pulledRemote = false;
+
+    if (!forceLocal) {
+      // Pull-then-merge per key so an open tab with stale data can never overwrite newer edits from another device.
+      const row = await pull();
+      if (row && row.data) {
+        const rData = row.data;
+        const rTs = (rData._ts && typeof rData._ts === "object") ? rData._ts : {};
+        const merged = {};
+        const mergedTs = {};
+        SYNC_KEYS.forEach((k) => {
+          const hasL = typeof local[k] === "string", hasR = typeof rData[k] === "string";
+          if (!hasL && !hasR) return;
+          const lt = Date.parse(keyAt[k] || meta.at || 0) || 0;
+          const rt = Date.parse(rTs[k] || row.updated_at || 0) || 0;
+          if (hasR && (!hasL || (rData[k] !== local[k] && rt > lt))) {
+            merged[k] = rData[k];
+            mergedTs[k] = rTs[k] || row.updated_at || now;
+            pulledRemote = true;
+          } else if (hasL) {
+            merged[k] = local[k];
+            mergedTs[k] = keyAt[k] || now;
+          }
+        });
+        payload = { ...merged, _ts: mergedTs };
+      }
+    }
+
+    const { error } = await sb.from("user_data").upsert({ user_id: user.id, data: payload, updated_at: now });
     if (error) throw error;
-    writeMeta({ user: user.id, at, hash: hashOf(d) });
+    if (pulledRemote) {
+      // Write merged remote keys and reload immediately so in-memory views never overwrite them on the next tick.
+      SYNC_KEYS.forEach((k) => { if (typeof payload[k] === "string") { try { localStorage.setItem(k, payload[k]); } catch (e) {} } });
+      const fresh = localData();
+      writeMeta({ user: user.id, at: now, hash: hashOf(fresh), keyHash: keyHashes(fresh), keyAt: payload._ts || {} });
+      location.reload();
+      return;
+    }
+    writeMeta({ user: user.id, at: now, hash: hashOf(local), keyHash, keyAt: payload._ts || keyAt });
   }
   function applyRemote(row) {
-    Object.entries(row.data || {}).forEach(([k, v]) => { if (SYNC_KEYS.includes(k)) { try { localStorage.setItem(k, v); } catch (e) {} } });
-    writeMeta({ user: user.id, at: row.updated_at, hash: hashOf(localData()) });
+    const rData = (row && row.data) || {};
+    const rTs = (rData._ts && typeof rData._ts === "object") ? rData._ts : {};
+    SYNC_KEYS.forEach((k) => { if (typeof rData[k] === "string") { try { localStorage.setItem(k, rData[k]); } catch (e) {} } });
+    const fresh = localData();
+    const keyAt = {};
+    SYNC_KEYS.forEach((k) => { if (fresh[k] !== undefined) keyAt[k] = rTs[k] || row.updated_at; });
+    writeMeta({ user: user.id, at: row.updated_at, hash: hashOf(fresh), keyHash: keyHashes(fresh), keyAt });
     location.reload();
   }
   async function firstSync() {
     try {
       const row = await pull();
       const meta = readMeta(), local = localData();
-      if (!row || !hasData(row.data)) { if (hasData(local)) await push(); status = "Synced"; renderButton(); return; }
+      if (!row || !hasData(row.data)) { if (hasData(local)) await push(true); status = "Synced"; renderButton(); return; }
       if (meta.user === user.id) {
-        // This device has synced with this account before: newest wins
-        if (Date.parse(row.updated_at) > Date.parse(meta.at || 0) && hashOf(row.data) !== meta.hash) { applyRemote(row); return; }
-        if (hashOf(local) !== meta.hash) await push();
+        // This device has synced with this account before: pull-merge if local changed, else pull newer remote.
+        const remoteNewer = Date.parse(row.updated_at) > Date.parse(meta.at || 0) && hashOf(row.data) !== meta.hash;
+        const localChanged = hashOf(local) !== meta.hash;
+        if (localChanged) { await push(false); status = "Synced"; renderButton(); return; }
+        if (remoteNewer) { applyRemote(row); return; }
         status = "Synced"; renderButton(); return;
       }
       if (!hasData(local) || hashOf(local) === hashOf(row.data)) { applyRemote(row); return; }
@@ -234,12 +303,12 @@
     }
     if (t.closest("[data-acc-resend]")) { try { await sendCode(pendingEmail); openPanel("New code sent. Use the newest email."); } catch (err) { openPanel(err.message); } return; }
     if (t.closest("[data-acc-other]")) { pendingEmail = ""; openPanel(); return; }
-    if (t.closest("[data-acc-out]")) { await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
+    if (t.closest("[data-acc-out]")) { await turnOff().catch(() => {}); await (await client()).auth.signOut(); writeMeta({}); status = ""; closePanel(); renderButton(); return; }
     const keep = t.closest("[data-acc-keep]");
     if (keep && choice) {
       const row = choice; choice = null;
       if (keep.dataset.accKeep === "account") applyRemote(row);
-      else { try { await push(); status = "Synced"; } catch (err) { status = syncError(err); } closePanel(); renderButton(); }
+      else { try { await push(true); status = "Synced"; } catch (err) { status = syncError(err); } closePanel(); renderButton(); }
     }
   });
   async function sendCode(email) {

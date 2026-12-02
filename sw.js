@@ -5,7 +5,7 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "schoops-v3";
+const VERSION = "schoops-v4";
 const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -28,7 +28,12 @@ async function networkFirst(req, u) {
   const cache = await caches.open(VERSION);
   try {
     const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 4000))]);
-    if (res && res.ok) cache.put(keyFor(u), res.clone());
+    if (res && res.ok) {
+      cache.put(keyFor(u), res.clone());
+      return res;
+    }
+    const hit = await cache.match(keyFor(u));
+    if (hit) return hit;
     return res;
   } catch (err) {
     const hit = await cache.match(keyFor(u));
@@ -66,7 +71,12 @@ self.addEventListener("push", (e) => {
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "./";
+  const raw = (e.notification.data && e.notification.data.url) || "./";
+  let url = "./";
+  try {
+    const parsed = new URL(raw, self.registration.scope);
+    if (parsed.origin === self.location.origin) url = parsed.href;
+  } catch (err) {}
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
     const open = list.find((c) => c.url.startsWith(self.registration.scope));
     if (open) { open.focus(); return open.navigate ? open.navigate(url) : null; }
