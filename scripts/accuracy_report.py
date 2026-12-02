@@ -17,22 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "history")
 
 # Same model as pricing.js (keep in sync)
-MAGIC = 712000
-RATE = 0.0415
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pricing_model as prc  # noqa: E402  SuperCoach's exact price formula (same as pricing.js)
 
 
-def project_price(price, prev_pts, prev_games, pts, games):
-    if games <= 0:
-        return price
-    avg = (prev_pts + pts) / ((prev_games if prev_games is not None else (3 if prev_pts > 0 else 0)) + games)
-    return max(0, round((price + RATE * games * (MAGIC * avg - price)) / 10000) * 10000)
-
-
-def breakeven(price, prev_pts, prev_games, games):
-    if games <= 0:
-        return None
-    g_prev = prev_games if prev_games is not None else (3 if prev_pts > 0 else 0)
-    return round((price / MAGIC) * (g_prev + games) - prev_pts)
+def hist_of(p):
+    """Completed rounds before this one, from the snapshot's trend: [(points, games), ...]"""
+    return [(int(t[1] or 0), int(t[2] or 0)) for t in (p.get("trend") or [])]
 
 
 def ordinal(n):
@@ -73,14 +64,16 @@ def round_stats(snap, rnd=None, hist=None, params=None):
     prices_moved = sum(1 for p in played if p["price_after"] != p["price"]) >= 0.1 * len(played)
 
     price_err, dir_ok, dir_n, be_ok, be_n = [], 0, 0, 0, 0
+    # the round's real scale (known once its scores are in): the formula is then exact
+    scale = prc.round_scale([(p["price"], hist_of(p), int(p["actual_points"] or 0), int(p["games_played"] or 0)) for p in snap["players"] if "price_after" in p])
     for p in played:
-        pred = project_price(p["price"], p["r_minus_1"], p.get("r_minus_1_games"), p["actual_points"], p["games_played"])
+        pred = prc.project(p["price"], hist_of(p), int(p["actual_points"] or 0), int(p["games_played"] or 0), scale)
         price_err.append(abs(pred - p["price_after"]))
         actual = p["price_after"] - p["price"]
         if abs(actual) >= 50000:
             dir_n += 1
             dir_ok += (pred - p["price"] > 0) == (actual > 0)
-        be = breakeven(p["price"], p["r_minus_1"], p.get("r_minus_1_games"), p["games_played"])
+        be = prc.breakeven(p["price"], hist_of(p), int(p["games_played"] or 0))
         if be is not None and abs(p["actual_points"] - be) >= 10 and abs(actual) >= 50000:
             be_n += 1
             be_ok += (p["actual_points"] > be) == (actual > 0)
@@ -104,36 +97,37 @@ def round_stats(snap, rnd=None, hist=None, params=None):
 
 def independent_drift(snaps, upto, start):
     """Plan B check: if SuperCoach had stopped after Round `start`, how far off would our own prices be by the end
-    of Round `upto`? Prices rolled forward with our formula from the last SuperCoach price + real scores.
-    Returns (players, median miss, share within $100K, direction right) or None."""
+    of Round `upto`? Prices rolled forward with SuperCoach's formula (pricing_model) from the last SuperCoach price +
+    the real scores, each round's scale worked out from those prices. Returns (players, median miss, share within
+    $100K, direction right) or None."""
     if start not in snaps or upto not in snaps or start > upto:
         return None
-    misses, dir_ok = [], []
-    for pid, p0 in snaps[start].items():
-        if p0.get("price_after") is None:
-            continue
-        price = p0["price"] - (p0.get("actual_price_change") or 0)  # price during round `start`
-        begin = price
-        prev_pts, prev_g, ok = 0, None, True
-        for r in range(start, upto + 1):
+    ids = [pid for pid, p in snaps[start].items() if p.get("price_after") is not None]
+    price = {pid: snaps[start][pid]["price"] for pid in ids}
+    begin = dict(price)
+    hist = {pid: hist_of(snaps[start][pid]) for pid in ids}
+    for r in range(start, upto + 1):
+        rows = []
+        for pid in ids:
             p = snaps[r].get(pid)
             if not p or "games_played" not in p:
-                ok = False
-                break
-            if r == start:
-                prev_pts, prev_g = p.get("r_minus_1") or 0, p.get("r_minus_1_games")
-            price = project_price(price, prev_pts, prev_g, p["actual_points"], p["games_played"])
-            prev_pts, prev_g = p["actual_points"], p["games_played"]
+                continue
+            rows.append((pid, int(p.get("actual_points") or 0), int(p.get("games_played") or 0)))
+        scale = prc.round_scale([(price[pid], hist[pid], pts, g) for pid, pts, g in rows])
+        for pid, pts, g in rows:
+            price[pid] = prc.project(price[pid], hist[pid], pts, g, scale)
+            hist[pid].append((pts, g))
+    misses, dir_ok = [], []
+    for pid in ids:
         real = (snaps[upto].get(pid) or {}).get("price_after")
-        if not ok or real is None:
+        if real is None:
             continue
-        misses.append(abs(price - real))
-        if abs(real - begin) >= 100000:
-            dir_ok.append((price - begin > 0) == (real - begin > 0))
+        misses.append(abs(price[pid] - real))
+        if abs(real - begin[pid]) >= 100000:
+            dir_ok.append((price[pid] - begin[pid] > 0) == (real - begin[pid] > 0))
     if len(misses) < 50:
         return None
     return len(misses), st.median(misses), sum(m <= 100000 for m in misses) / len(misses), (sum(dir_ok) / len(dir_ok) if dir_ok else None)
-
 
 def load_advisor(rnd):
     """Trade Advisor replay results for a round (scripts/advisor_backtest.mjs), kept in the private repo."""

@@ -65,6 +65,7 @@
     const ppg = p.expPpg || (p.games ? (p.proj || 0) / Math.max(1, p.expGames || p.games) : 0);
     const out = { pts: {}, games: {}, played: {}, known: {}, price: {} };
     let price = p.price, prevPts = Number(p.r_minus_1 || 0), prevG = P.prevRoundGames(p), season = P.seasonGamesBefore(p);
+    const hist = Array.isArray(p.formHistory) ? p.formHistory.map((h) => h.slice()) : []; // completed rounds, grows as we look ahead
     for (let r = live; r <= to + 1; r++) {
       out.price[r] = price;
       if (r > to) break;
@@ -76,6 +77,7 @@
         const next = p.newPrice ?? price;
         out.pts[r] = pts; out.games[r] = g; out.played[r] = played;
         prevPts = pts; prevG = played; if (season !== null) season += played; price = next;
+        hist.push([r, pts, played, next]);
         continue;
       }
       const sched = gamesIn(state, p.team, r);
@@ -90,8 +92,9 @@
       const fade = [1, 0.75, 0.68, 0.65][Math.min(3, r - live)];
       played = g * a; pts = Math.max(0, implied + (ppg - implied) * fade) * played;
       out.pts[r] = pts; out.games[r] = g; out.played[r] = played;
-      const nextPrice = P.projectPrice({ price, r_minus_1: prevPts, prevGames: prevG, seasonGames: season }, pts, played, magic);
+      const nextPrice = P.projectPrice({ price, r_minus_1: prevPts, prevGames: prevG, seasonGames: season, formHistory: hist.length ? hist : null }, pts, played, magic);
       if (played > 0) { prevPts = pts; prevG = played; if (season !== null) season += played; }
+      hist.push([r, pts, played, nextPrice]);
       price = nextPrice;
     }
     memo.set(p.id, out);

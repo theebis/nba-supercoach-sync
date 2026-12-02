@@ -116,8 +116,15 @@ def main():
             if rows:
                 data["games"][eid] = {"t": ev.get("date"), "teams": teams}
                 if again:
-                    old = {r["id"]: sc(r) for r in by_event.get(eid, [])}
+                    prev_rows = {r["id"]: r for r in by_event.get(eid, [])}
+                    old = {i: sc(r) for i, r in prev_rows.items()}
                     diff = sum(1 for r in rows if old.get(r["id"]) != sc(r) and not (r["dnp"] and r["id"] not in old))
+                    # Keep the FIRST version of a corrected score ("sc0"): does SuperCoach go with the score at the
+                    # final buzzer or the NBA's later correction? (scripts/score_accuracy.py can test both)
+                    for r in rows:
+                        o = prev_rows.get(r["id"])
+                        if o is not None and ("sc0" in o or sc(o) != sc(r)):
+                            r["sc0"] = o.get("sc0", sc(o))
                     changed_rows += diff
                     changed_games += 1 if diff else 0
                     refreshed += 1

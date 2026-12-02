@@ -1047,7 +1047,16 @@ def espn_round_scores(data, rnd, games_path=None):
         teams = {ESPN_TO_SC_TEAM.get(x, x) for x in g.get("teams") or []}
         in_round[eid] = any(abs(t - ft) <= 3 * 3600 and teams == fteams for ft, fteams in fx)
     tot = {}
+    # a traded-that-day duplicate (0 minutes, no stats, another row the same day) isn't a game (scripts/score_accuracy.py)
+    seen = {}
     for r in box.get("rows") or []:
+        if not r.get("dnp"):
+            seen.setdefault((str(r.get("id")), str(r.get("t", ""))[:10]), []).append(r)
+    ghosts = {id(r) for v in seen.values() if len(v) > 1 for r in v
+              if not r.get("min") and not any(r.get(k) for k in ("pts", "reb", "ast", "stl", "blk", "to", "fga", "fta"))}
+    for r in box.get("rows") or []:
+        if id(r) in ghosts:
+            continue
         if not in_round.get(r.get("e")) or r.get("dnp"):  # SuperCoach counts 0-minute appearances, not sit-outs
             continue
         key = ("id", str(r.get("id"))) if r.get("id") else (ESPN_TO_SC_TEAM.get(r.get("team"), r.get("team")), normalize_compact_key(r.get("name")))

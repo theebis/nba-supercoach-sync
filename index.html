@@ -2394,12 +2394,8 @@
         </div>
 
         <div class="field-group">
-          <div class="field-label">Est. Magic Number</div>
-          <div class="inline-row">
-            <input type="number" class="text-input" id="magicInput" value="712000" step="1000" style="width:130px;" />
-            <button type="button" class="ghost-btn" id="resetMagicBtn">Reset ($712,000)</button>
-          </div>
-          <div class="field-hint">Dollars per point-per-game. Each game played moves a player's price 4.15% of the way to magic × his per-game average over the last two rounds; no games, no change. Fitted to 1,231 real SuperCoach price changes. Breakevens are round totals over this round's games.</div>
+          <div class="field-label">How prices are worked out</div>
+          <div class="field-hint">SCHOOPS uses SuperCoach's own price formula: each player's points over his last 6 or more games (whole rounds, skipping rounds he missed) against his price, then every price is scaled so the total value of the players who moved stays the same. It matched every real price change in Rounds 2–6 exactly. Before a round is played the scale is estimated, so projected prices are usually within $10K. No games, no change; prices don't move until a player's 3rd game of the season. Breakevens are round totals over this round's games.</div>
         </div>
 
         <div class="divider"></div>
@@ -2414,7 +2410,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=2"></script>
+  <script src="pricing.js?v=3"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -4091,7 +4087,6 @@
     }
 
     function openSettingsModal() {
-      document.getElementById("magicInput").value = state.magicNumber;
       document.getElementById("squadCodeStatus").textContent = "";
       document.getElementById("settingsOverlay").classList.add("open");
     }
@@ -4661,17 +4656,7 @@
     }
     syncProjSourceButtons();
 
-    document.getElementById("magicInput").addEventListener("change", (e) => {
-      state.magicNumber = Number(e.target.value) || DEFAULT_MAGIC_NUMBER;
-      savePrefs();
-      render();
-    });
-    document.getElementById("resetMagicBtn").addEventListener("click", () => {
-      state.magicNumber = DEFAULT_MAGIC_NUMBER;
-      document.getElementById("magicInput").value = DEFAULT_MAGIC_NUMBER;
-      savePrefs();
-      render();
-    });
+    // (The "Est. Magic Number" setting is gone: the exact price formula, pricing.js, doesn't use one. 2 Dec 2026)
     document.getElementById("copySquadCodeBtn").addEventListener("click", async () => {
       const code = generateSquadCode();
       const status = document.getElementById("squadCodeStatus");
@@ -4782,7 +4767,7 @@
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=41"></script>
   <script src="tradelab.js?v=44"></script>
-  <script src="planner.js?v=5"></script>
+  <script src="planner.js?v=6"></script>
   <script src="account.js?v=3"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>

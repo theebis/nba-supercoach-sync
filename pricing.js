@@ -1,50 +1,93 @@
-// SCHOOPS price model, shared by the site (index.html, court.js, tradelab.js) and the tests.
+// SCHOOPS price model, shared by the site (index.html, court.js, tradelab.js, rivals.js, planner.js) and the tests.
 //
-// Fitted to 1,231 real SuperCoach NBA price changes (2026-27 Rounds 3-5, see debug/price_history.json):
-//   avg       = points per game over last round + this round (total points / total games)
-//   new price = price + PER_GAME_RATE x games played this round x (MAGIC x avg - price), rounded to $10k
-// A player who plays 0 games in a round keeps his price (true in all 925 such cases).
-// SuperCoach doesn't move a price until the player has played 3 games this season: with 1-2 games so far the price
-// held in 68 of 68 cases (first round with 3-4 games: changed in 12 of 12). Checked 1 Dec 2026 on price_history.
-// Backtest: median error ~$50k, up/down direction right ~95% (old 0.75/0.25 model: $600k, 71%).
+// SuperCoach NBA's own pricing, worked out from the data (outside audit, 2 Dec 2026, checked independently here:
+// 1,916 of 1,916 price changes in Rounds 2-6 exact to the dollar; any constant changed even slightly breaks it):
+//   window = this round + earlier COMPLETED rounds walked back (rounds with 0 games skipped) until it holds 6+ games
+//   step1  = round to $10k of  max($3.75M, price x (1 - G/42) + ($653,444 / 42) x P)   (G games, P points in the window)
+//   new    = round to $10k of  step1 x A        A = the round's scale that keeps the total of all moving prices fixed
+//            (sum of their old prices / sum of their step1 prices; Rounds 1-6: 1.0058 to 1.0160)
+// A player who plays 0 games keeps his price, and nobody moves before 3 games this season (both true in every case).
+// Before a round is played A is unknown: BASE_SCALE (the Rounds 2-6 average) is used, so projections are within
+// ~$15k on average given the real scores; estimateRoundScale() gives the real A once the round's scores are in.
+// The old one-round model (rate 0.0415 x games, magic 712,000) was exact only ~44% of the time.
 (function (root) {
-  const DEFAULT_MAGIC_NUMBER = 712000;
-  const PER_GAME_RATE = 0.0415;
+  const DEFAULT_MAGIC_NUMBER = 712000; // kept so saved settings and old callers still work; the new formula doesn't use it
+  const PER_GAME_RATE = 0.0415;        // old model, kept for compatibility
+  const SMOOTHING_GAMES = 42;
+  const BASE_MAGIC = 653444;
+  const BASE_SCALE = 1.0128;
+  const RAW_FLOOR = 3750000;
+  const MIN_WINDOW_GAMES = 6;
+  const MIN_SEASON_GAMES = 3;
+  const r10k = (v) => Math.round(v / 10000) * 10000;
 
   // Games the player played last round; when unknown (older data files), assume a normal 3-game week
   function prevRoundGames(p) {
-    const g = p.prevGames;
+    const g = p.prevGames ?? p.r_minus_1_games;
     if (g !== null && g !== undefined && !Number.isNaN(Number(g))) return Number(g);
     return p.r_minus_1 > 0 ? 3 : 0;
   }
+  // Completed rounds before this one: [round, points, games, price] (formHistory on the site, trend in the data)
+  const historyRows = (p) => (Array.isArray(p.formHistory) && p.formHistory.length ? p.formHistory : Array.isArray(p.trend) && p.trend.length ? p.trend : null);
 
-  // Games he played this season BEFORE this round (seasonGames, or summed from the per-round history `formHistory` /
-  // `trend` = [round, points, games, price]); null when unknown (then the 3-game rule isn't applied)
+  // Games he played this season BEFORE this round; null when unknown (then the 3-game rule isn't applied)
   function seasonGamesBefore(p) {
     if (p.seasonGames !== undefined && p.seasonGames !== null) return Number(p.seasonGames);
-    const t = Array.isArray(p.formHistory) ? p.formHistory : Array.isArray(p.trend) ? p.trend : null;
-    return t && t.length ? t.reduce((s, r) => s + (Number(r[2]) || 0), 0) : null;
+    const t = historyRows(p);
+    return t ? t.reduce((s, r) => s + (Number(r[2]) || 0), 0) : null;
   }
-  const MIN_SEASON_GAMES = 3;
   // True when his price can't move this round yet: fewer than 3 games this season even after this round's
   const priceFrozen = (p, games) => { const b = seasonGamesBefore(p); return b !== null && b + (Number(games) || 0) < MIN_SEASON_GAMES; };
 
+  // Earlier rounds in the window: walk back until this round's games + theirs reach 6 (0-game rounds add nothing)
+  function priorWindow(p, currentGames) {
+    const gCur = Number(currentGames) || 0;
+    const t = historyRows(p);
+    if (t) {
+      let pts = 0, games = 0;
+      for (let i = t.length - 1; i >= 0 && games + gCur < MIN_WINDOW_GAMES; i--) {
+        pts += Number(t[i][1]) || 0;
+        games += Number(t[i][2]) || 0;
+      }
+      return { pts, games };
+    }
+    return { pts: Number(p.r_minus_1 || 0), games: prevRoundGames(p) }; // no history: last round only
+  }
+  function step1Price(p, roundScore, games) {
+    const gCur = Number(games) || 0;
+    const w = priorWindow(p, gCur);
+    const G = w.games + gCur, P = w.pts + (Number(roundScore) || 0);
+    return r10k(Math.max(RAW_FLOOR, p.price * (1 - G / SMOOTHING_GAMES) + (BASE_MAGIC / SMOOTHING_GAMES) * P));
+  }
+  // The round's real scale once its scores are known: every moving player's old prices over their step1 prices
+  function estimateRoundScale(players, getScore = (p) => p.roundPts ?? 0, getGames = (p) => p.roundGames ?? 0) {
+    let before = 0, step1 = 0;
+    for (const p of players) {
+      if (!p || !p.price) continue;
+      const g = Number(getGames(p)) || 0;
+      if (g <= 0 || priceFrozen(p, g)) continue;
+      before += p.price;
+      step1 += step1Price(p, getScore(p), g);
+    }
+    return step1 > 0 ? before / step1 : BASE_SCALE;
+  }
+
   // Projected price after this round if the player scores `roundScore` in total over `games` games
-  function projectPrice(p, roundScore, games, magic = DEFAULT_MAGIC_NUMBER) {
+  function projectPrice(p, roundScore, games, _magic = DEFAULT_MAGIC_NUMBER, scale = BASE_SCALE) {
     const g = Number(games) || 0;
     if (g <= 0 || priceFrozen(p, g)) return p.price;
-    const gPrev = prevRoundGames(p);
-    const avg = (Number(p.r_minus_1 || 0) + Number(roundScore || 0)) / (gPrev + g);
-    const next = p.price + PER_GAME_RATE * g * (magic * avg - p.price);
-    return Math.max(0, Math.round(next / 10000) * 10000);
+    return Math.max(0, r10k(step1Price(p, roundScore, g) * scale));
   }
 
   // Breakeven: round total (over this round's games) that leaves the price unchanged
-  function calcBreakeven(p, magic = DEFAULT_MAGIC_NUMBER, games = p.games) {
+  function calcBreakeven(p, _magic = DEFAULT_MAGIC_NUMBER, games = p.games, scale = BASE_SCALE) {
     const g = Number(games) || 0;
     if (g <= 0 || priceFrozen(p, g)) return null;
-    return Math.round((p.price / magic) * (prevRoundGames(p) + g) - Number(p.r_minus_1 || 0));
+    const w = priorWindow(p, g);
+    const G = w.games + g;
+    return Math.round((p.price * (G / SMOOTHING_GAMES - (1 - 1 / scale))) / (BASE_MAGIC / SMOOTHING_GAMES) - w.pts);
   }
 
-  root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, projectPrice, calcBreakeven };
+  root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, calcBreakeven };
 })(typeof window !== "undefined" ? window : globalThis);

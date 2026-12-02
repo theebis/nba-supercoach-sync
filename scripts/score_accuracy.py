@@ -22,10 +22,28 @@ ESPN_TO_SC = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA",
 SYD = timezone(timedelta(hours=11))  # AEDT all season
 
 
+# SuperCoach name -> ESPN box-score name, for the few players whose ESPN photo id we don't have (outside audit, 2 Dec)
+ALIASES = {"alexandresarr": "alexsarr", "christophercenac": "chriscenac", "ejharkless": "elijahharkless",
+           "gregoryjackson": "ggjackson", "hansenyang": "yanghansen"}
+
+
+def ghost_rows(rows):
+    """Box-score rows to ignore: a 0-minute, no-stats row for a player who has ANOTHER row the same day (traded that
+    day: ESPN listed him on both teams, e.g. Nique Clifford, 26 Nov). Other 0-minute rows count: SuperCoach counted
+    15 of 18 empty 0-minute appearances as games."""
+    empty = lambda r: not r.get("min") and not any(r.get(k) for k in ("pts", "reb", "ast", "stl", "blk", "to", "fga", "fta"))
+    days = {}
+    for r in rows:
+        if not r.get("dnp"):
+            days.setdefault((str(r.get("id")), r["t"][:10]), []).append(r)
+    return {id(r) for v in days.values() if len(v) > 1 for r in v if empty(r)}
+
+
 def norm(name):
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", s)
-    return re.sub(r"[^a-z]", "", s)
+    s = re.sub(r"[^a-z]", "", s)
+    return ALIASES.get(s, s)
 
 
 def sc_score(r):
@@ -51,8 +69,9 @@ def compute():
     r7 = datetime(2026, 12, 1).date()
     starts = {n: r7 - timedelta(days=7 * (7 - n)) for n in range(1, 8)}
     ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
+    ghosts = ghost_rows(games["rows"])
     for r in games["rows"]:
-        if r.get("dnp"):  # SuperCoach counts 0-minute appearances (20 of 22), not sit-outs (731 of 740)
+        if r.get("dnp") or id(r) in ghosts:  # SuperCoach counts 0-minute appearances, not sit-outs (731 of 740)
             continue
         rnd = round_of(r["t"], starts)
         if not rnd or rnd >= live:
