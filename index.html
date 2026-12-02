@@ -2952,12 +2952,13 @@
       const g1 = p.gamesNext ?? 3.3, g2 = p.gamesAfter ?? 3.3;
       const a1 = availIn(p, 1), a2 = availIn(p, 2);
       const r1 = ppg * g1 * a1, r2 = ppg * g2 * a2;
-      // Price moves keep going while he plays; frozen while he's out
+      // Price moves keep going while he plays; frozen while he's out. cashAheadExact uses the exact formula for display.
       const cashAhead = (p.priceChangeAdv ?? p.priceChange ?? 0) * (a1 + a2) * 0.6;
+      const cashAheadExact = (p.priceChange ?? 0) * (a1 + a2) * 0.6;
       const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00+11:00`) : null;
       const roundsOut = String(p.injuryStatus || "").toLowerCase().startsWith("out")
         ? [0, 1, 2, 3].filter((k) => availIn(p, k) === 0).length : 0;
-      const h = { r0: p.proj || 0, r1, r2, ahead: r1 + r2, cashAhead, roundsOut, ret, ppg };
+      const h = { r0: p.proj || 0, r1, r2, ahead: r1 + r2, cashAhead, cashAheadExact, roundsOut, ret, ppg };
       horizonMemo.set(key, h);
       return h;
     }

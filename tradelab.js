@@ -987,7 +987,7 @@
       const dCashExactRaw = r.trades.reduce((t, { o, i }) => t + exactPc(i) - exactPc(o), 0);
       const dCash3ExactRaw = dCashExactRaw + Math.round(r.trades.reduce((t, { o, i }) => {
         const hi = horizon(i, state), ho = horizon(o, state);
-        return t + (hi.cashAhead - ho.cashAhead);
+        return t + ((hi.cashAheadExact ?? hi.cashAhead) - (ho.cashAheadExact ?? ho.cashAhead));
       }, 0) / 10000) * 10000;
       r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
       r.p1 = honestChance(r.p1);
@@ -1170,7 +1170,7 @@
     // Hold: when even the best idea isn't clearly better than keeping your team, say so (the trade is still listed)
     const best = advisor.results[0];
     const hold = best && holdAdvice(best) ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> ${advisor.goal === "cash"
-      ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? best.dCash3 : best.dCash))}.`
+      ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? (best.dCash3Disp ?? best.dCash3) : (best.dCashDisp ?? best.dCash)))}.`
       : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
     const shown = advisor.showAll ? advisor.results : advisor.results.slice(0, TOP_IDEAS);
     const more = advisor.results.length - shown.length;
@@ -1565,7 +1565,7 @@
                   <td><strong style="font-weight:600">${escapeHtml(e.plan.name)}</strong>${!e.isLegalCap ? ` <span class="tl-tag-over">over cap</span>` : ""}</td>
                   <td class="num">${e.validCount}</td>
                   <td class="num">${e.optScore}${e.validCount && e.isLegalCap && e.optScore === bestPts ? `<span class="tl-best">BEST</span>` : ""}</td>
-                  <td class="num ${e.ptsDelta > 0 ? "pos-text" : e.ptsDelta < 0 ? "neg-text" : "muted-text"}" title="Raw projection change (${sign(e.ptsExp)}${e.ptsExp} expected after replay scaling)">${sign(e.ptsDelta)}${e.ptsDelta}</td>
+                  <td class="num ${e.ptsExp > 0 ? "pos-text" : e.ptsExp < 0 ? "neg-text" : "muted-text"}" title="Expected gain after replay scaling (${sign(e.ptsDelta)}${e.ptsDelta} raw projection change)">${sign(e.ptsExp)}${e.ptsExp}</td>
                   <td class="num">${formatMoney(e.cashGen)}${e.validCount && e.isLegalCap && e.cashGen === bestCash ? `<span class="tl-best">BEST</span>` : ""}</td>
                   <td class="num ${e.isLegalCap ? "" : "neg-text"}">${formatMoney(e.remainingBank)}</td>
                   <td class="num ${e.gamesDelta > 0 ? "pos-text" : e.gamesDelta < 0 ? "neg-text" : "muted-text"}">${sign(e.gamesDelta)}${e.gamesDelta}</td>

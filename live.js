@@ -569,7 +569,8 @@
     // Avoid double-penalizing an already-missed game: if he missed a completed game, credit that against expected misses.
     const sched = Number(p.games) || tg.length || 0;
     const eg = p.expGames !== null && p.expGames !== undefined ? Number(p.expGames) : sched;
-    const postMissed = Math.max(0, tg.filter((g) => g.state === "post").length - e.played);
+    const postPlayed = e.lines.filter((l) => l.game.state === "post" && !l.row.dnp).length;
+    const postMissed = Math.max(0, tg.filter((g) => g.state === "post").length - postPlayed);
     const isOutAll = String(p.injuryStatus || "").toLowerCase().startsWith("out") && eg === 0;
     const share = isOutAll ? 0 : (sched > 0 ? Math.min(1, (eg + Math.min(postMissed, Math.max(0, sched - eg))) / sched) : 1);
     let rest = left.length * ppg * share;

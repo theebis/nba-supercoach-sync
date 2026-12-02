@@ -66,13 +66,15 @@ export async function main() {
   const when = (t) => new Date(t).toLocaleString("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "numeric", minute: "2-digit" });
   const posOf = (p) => String(p.pos || "").split("/");
   const statusOf = (p) => {
+    const st = String(p.injury_status || "").toLowerCase();
     const note = String(p.injury_note || "").toLowerCase();
-    // Stale blurb about an already-played game or player cleared to play: never send a false alarm
-    if (note === "clear" || note === "past") return null;
-    // Skip players still expected to play essentially their whole schedule (e.g. Out returning immediately)
+    // Stale blurb / cleared note only applies to Day-To-Day players (Out players often carry "past" or "cleared for
+    // basketball activities" rehab notes while still ruled Out for weeks).
+    if (!st.startsWith("out") && (note === "clear" || note === "past")) return null;
+    // Skip players still expected to play essentially their whole schedule (e.g. returning immediately)
     const sched = Number(p.games) || 0;
     if (sched > 0 && p.exp_games !== null && p.exp_games !== undefined && Number(p.exp_games) > sched - 0.5) return null;
-    const st = String(p.injury_status || "").toLowerCase(), det = String(p.injury_detail || p.injury || "");
+    const det = String(p.injury_detail || p.injury || "");
     if (st.startsWith("out") || /^susp/i.test(st)) return "out";
     if (/doubtful/i.test(det)) return "doubtful";
     return null;

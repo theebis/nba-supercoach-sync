@@ -3,11 +3,11 @@ name: Weekly SuperCoach Data Sync
 on:
   schedule:
     # Round rollover checks: hourly Monday 3 PM-11 PM AEDT (04:00-12:00 UTC Monday), 2 AM AEDT Tuesday,
-    # plus a rollover-gated 7 AM AEDT Tuesday retry (20:00 UTC Monday) in case SuperCoach rolls over late.
+    # plus a rollover-gated 7:10 AM AEDT Tuesday retry (20:10 UTC Monday, offset from */30) in case SuperCoach rolls over late.
     # SuperCoach releases next-round prices Monday afternoon AEDT; the scraper switches round as soon as they exist.
     - cron: '0 4-12 * * 1'
     - cron: '0 15 * * 1'
-    - cron: '0 20 * * 1'
+    - cron: '10 20 * * 1'
     # Owner, 2 Dec 2026: SuperCoach is read ONCE A WEEK, at the rollover only (prices change once a round). The Monday
     # hourly checks read it only while the rollover is due (the round's last game has finished and the new round isn't
     # saved yet: scripts/rollover_due.py), and 2 AM Tuesday always reads once more for late score corrections. Round
@@ -72,7 +72,7 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (code change)"; exit 0; fi
           case "${{ github.event.schedule }}" in
             "0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
-            "0 4-12 * * 1"|"0 20 * * 1")
+            "0 4-12 * * 1"|"10 20 * * 1")
               if python scripts/rollover_due.py; then echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync: rollover due (reads SuperCoach)";
               else echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only: no rollover due (SuperCoach not contacted)"; fi;;
             *) echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (SuperCoach not contacted)";;

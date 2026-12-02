@@ -35,9 +35,11 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
 
+  const failedAt = {};
   // ---------- league snapshots ----------
   function snap(r) {
     if (snaps[r]) return snaps[r];
+    if (failedAt[r] && Date.now() - failedAt[r] < 60000) return null;
     if (!loading[r]) {
       loading[r] = fetch(S().historyUrl(r)).then((res) => (res.ok ? res.json() : Promise.reject(res.status))).then((d) => {
         const byId = {};
@@ -45,8 +47,9 @@
         const withAfter = (d.players || []).filter((p) => p.price_after !== undefined && p.price_after !== null).length;
         snaps[r] = { byId, final: withAfter > (d.players || []).length / 2 };
         delete loading[r];
+        delete failedAt[r];
         S().render();
-      }).catch(() => { delete loading[r]; });
+      }).catch(() => { delete loading[r]; failedAt[r] = Date.now(); });
     }
     return null;
   }
@@ -96,12 +99,12 @@
     }
     return { r, e, s, ps, missing, start, end, cash: end === null ? null : end - start, final: s.final, pts, ptsSrc };
   }
-  // SuperCoach scoring from the saved lineup: emergencies sub for 0-game starters, best 9 of 10 + captain doubled (VC if C played 0)
+  // SuperCoach scoring from the saved lineup: emergencies + VC fallback apply once the round is final
   function lineupScore(e, s) {
     const SOL = window.SCHOOPS_SOLVER;
     if (!SOL || !s || !Object.keys(s.byId || {}).length) return null;
     let slots = { ...(e.slots || {}) };
-    if (SOL.applyEmergencies) {
+    if (s.final && SOL.applyEmergencies) {
       slots = SOL.applyEmergencies(slots, s.byId, (p) => Number(p.games_played) <= 0, e.c).slots;
     }
     const starters = SOL.STARTER_SLOTS.map((k) => slots[k.key]).filter(Boolean).map((id) => s.byId[id]).filter(Boolean);
@@ -109,7 +112,7 @@
     const pts = (p) => Number(p.actual_points) || 0;
     const cap = e.c && s.byId[e.c], vc = e.v && s.byId[e.v];
     const capPlayed = !!(cap && starters.includes(cap) && Number(cap.games_played) > 0);
-    const doubled = capPlayed ? cap : (vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
+    const doubled = capPlayed ? cap : (s.final && vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
     const sorted = [...starters].sort((a, b) => pts(b) - pts(a));
     const counted = sorted.slice(0, 9);
     if (doubled && !counted.includes(doubled)) { counted.pop(); counted.push(doubled); }
@@ -184,7 +187,7 @@
     const bench = new Set(h.bench.map(String));
     const allPs = h.ids.map(String).map((id) => s.byId[id]).filter(Boolean);
     let starters;
-    if (SOL && SOL.lineupFrom && SOL.applyEmergencies) {
+    if (s.final && SOL && SOL.lineupFrom && SOL.applyEmergencies) {
       const lu = SOL.lineupFrom(allPs, [...bench]);
       if (lu) {
         const em = SOL.applyEmergencies(lu, s.byId, (p) => Number(p.games_played) <= 0, h.c ? String(h.c) : null).slots;
@@ -196,7 +199,7 @@
     const pts = (p) => Number(p.actual_points) || 0;
     const cap = h.c && s.byId[String(h.c)], vc = h.v && s.byId[String(h.v)];
     const capPlayed = !!(cap && starters.includes(cap) && Number(cap.games_played) > 0);
-    const doubled = capPlayed ? cap : (vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
+    const doubled = capPlayed ? cap : (s.final && vc && starters.includes(vc) && Number(vc.games_played) > 0 ? vc : null);
     const counted = [...starters].sort((a, b) => pts(b) - pts(a)).slice(0, 9);
     if (doubled && !counted.includes(doubled)) { counted.pop(); counted.push(doubled); }
     let total = counted.reduce((t, p) => t + pts(p), 0);
