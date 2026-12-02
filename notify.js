@@ -125,7 +125,7 @@
       const lock = w && w.open && w.lockMs ? ` Trades lock ${new Date(w.lockMs).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}.` : "";
       const squad = Object.values(state.computedById).filter((p) => p.inSquad);
       add({ kind: "round", key: `round-${state.round}`, label: `R${state.round}`,
-        text: `<b>Round ${state.round}</b> has started. Prices from Round ${state.round - 1} are in.`,
+        lead: `Round ${state.round}`, tail: ` has started. Prices from Round ${state.round - 1} are in.`,
         sub: squad.length ? `Your squad is now worth ${S.formatPriceM(squad.reduce((s, p) => s + p.price, 0))}.${lock}` : lock.trim() });
     }
 
@@ -135,17 +135,17 @@
         if (!was) return;
         // Injury changes
         if (cur.inj !== was.inj) {
-          if (cur.inj && !was.inj) add({ kind: "injury", pid: id, key: `inj-${id}-${cur.inj}-${state.round}`, text: `<b>${esc(cur.name)}</b> is ${esc(injLabel(cur.inj))}.`, sub: esc(cur.det) });
-          else if (!cur.inj && was.inj) add({ kind: "cleared", pid: id, key: `clr-${id}-${Math.floor(Date.now() / 864e5)}`, text: `<b>${esc(cur.name)}</b> is off the injury report.` });
+          if (cur.inj && !was.inj) add({ kind: "injury", pid: id, key: `inj-${id}-${cur.inj}-${state.round}`, lead: cur.name, tail: ` is ${injLabel(cur.inj)}.`, sub: cur.det });
+          else if (!cur.inj && was.inj) add({ kind: "cleared", pid: id, key: `clr-${id}-${Math.floor(Date.now() / 864e5)}`, lead: cur.name, tail: " is off the injury report." });
           else add({ kind: isOut(cur.inj) ? "injury" : "cleared", pid: id, key: `inj-${id}-${cur.inj}-${state.round}`,
-            text: `<b>${esc(cur.name)}</b> ${isOut(cur.inj) ? "downgraded to" : "upgraded to"} ${esc(injLabel(cur.inj))}.`, sub: esc(cur.det) });
+            lead: cur.name, tail: ` ${isOut(cur.inj) ? "downgraded to" : "upgraded to"} ${injLabel(cur.inj)}.`, sub: cur.det });
         }
         // Big projection moves for your squad (same round only)
         if (cur.squad && store.round === state.round && was.proj > 0) {
           const d = cur.proj - was.proj;
           if (Math.abs(d) >= Math.max(10, was.proj * 0.2)) {
             add({ kind: d > 0 ? "up" : "down", pid: id, key: `proj-${id}-${state.round}-${cur.proj}`,
-              text: `<b>${esc(cur.name)}</b>'s projection ${d > 0 ? "jumped" : "dropped"} to ${cur.proj} (was ${was.proj}).`,
+              lead: cur.name, tail: `'s projection ${d > 0 ? "jumped" : "dropped"} to ${cur.proj} (was ${was.proj}).`,
               sub: d < 0 && cur.inj ? "Fewer games expected with his injury." : "" });
           }
         }
@@ -175,18 +175,18 @@
         if (g.state === "in" && g.played && ppg > 0 && g.sc >= ppg + 12 && g.sc >= ppg * 1.35) {
           if (silent) { store.sent[`hot-${base}`] = Date.now(); }
           else if (!store.sent[`hot-${base}`] && store.live) {
-            add({ kind: "hot", pid: p.id, key: `hot-${base}`, text: `<b>${esc(p.name)}</b> is on fire: ${g.sc} SC already vs ${esc(g.vs)}.`, sub: `${esc(g.detail)} · he averages about ${Math.round(ppg)} a game.` }, pop);
+            add({ kind: "hot", pid: p.id, key: `hot-${base}`, lead: p.name, tail: ` is on fire: ${g.sc} SC already vs ${g.vs}.`, sub: `${g.detail} · he averages about ${Math.round(ppg)} a game.` }, pop);
             changed = true;
           }
         }
         if (g.state === "post" && !store.sent[`fin-${base}`]) {
           if (silent) { store.sent[`fin-${base}`] = Date.now(); }
           else if (g.dnp) {
-            add({ kind: "dnp", pid: p.id, key: `fin-${base}`, text: `<b>${esc(p.name)}</b> didn't play vs ${esc(g.vs)}.`, sub: g.reason ? esc(g.reason) : "" }, pop);
+            add({ kind: "dnp", pid: p.id, key: `fin-${base}`, lead: p.name, tail: ` didn't play vs ${g.vs}.`, sub: g.reason || "" }, pop);
             changed = true;
           } else if (g.played && ppg > 0 && Math.abs(g.sc - ppg) >= Math.max(15, ppg * 0.4)) {
             const good = g.sc > ppg;
-            add({ kind: good ? "good" : "bad", pid: p.id, key: `fin-${base}`, text: `<b>${esc(p.name)}</b> finished with ${g.sc} SC vs ${esc(g.vs)}.`, sub: `${good ? "Well above" : "Well below"} the ${Math.round(ppg)} he was projected per game.` }, pop);
+            add({ kind: good ? "good" : "bad", pid: p.id, key: `fin-${base}`, lead: p.name, tail: ` finished with ${g.sc} SC vs ${g.vs}.`, sub: `${good ? "Well above" : "Well below"} the ${Math.round(ppg)} he was projected per game.` }, pop);
             changed = true;
           } else {
             store.sent[`fin-${base}`] = Date.now(); // ordinary game: nothing to say, but don't check again
@@ -201,7 +201,8 @@
   }
 
   // ---------- drawing ----------
-  const esc = (s) => (window.SCHOOPS ? window.SCHOOPS.escapeHtml(String(s ?? "")) : String(s ?? ""));
+  // Always escape, even if SCHOOPS isn't ready yet (the old fallback returned the raw string)
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   function ago(t) {
     const m = Math.round((Date.now() - t) / 60000);
     if (m < 1) return "just now";
@@ -216,10 +217,29 @@
     if (it.kind === "round") return `<span class="nt-ico nt-k-round">${esc(it.label || "R")}</span>`;
     return `<span class="nt-ico nt-k-${esc(it.kind)}">${p ? S.renderAvatar(p, 30) : ""}<i></i></span>`;
   }
+  // Build safe HTML at render time from structured fields (never trust raw HTML in localStorage).
+  // New items: lead/tail/sub are plain text, escaped here. Legacy items (saved before Batch 3B) stored HTML in
+  // `text`/`sub` with names already escaped (De&#39;Aaron); turn that back into plain text (tags dropped, entities
+  // decoded) in an inert parsed document (nothing runs or loads), then escape it once.
+  const isNew = (it) => it.lead !== undefined || it.tail !== undefined;
+  function plain(s) {
+    const str = String(s ?? "");
+    if (!/[<&]/.test(str)) return str;
+    try { return new DOMParser().parseFromString(str, "text/html").body.textContent || ""; }
+    catch (e) { return str.replace(/<[^>]*>/g, ""); }
+  }
+  function formatBody(it) {
+    if (isNew(it)) return `${it.lead ? `<b>${esc(it.lead)}</b>` : ""}${esc(it.tail || "")}`;
+    return esc(plain(it.text || ""));
+  }
+  function formatSub(it) {
+    if (!it.sub) return "";
+    return `<span class="nt-sub" style="display:block">${esc(isNew(it) ? it.sub : plain(it.sub))}</span>`;
+  }
   function itemHtml(it) {
     return `<button type="button" class="nt-item ${it.read ? "" : "unread"}" data-nt-id="${esc(it.id)}">
       ${icon(it)}
-      <span><span class="nt-text">${it.text}</span>${it.sub ? `<span class="nt-sub" style="display:block">${it.sub}</span>` : ""}<span class="nt-time" style="display:block">${ago(it.t)}</span></span>
+      <span><span class="nt-text">${formatBody(it)}</span>${formatSub(it)}<span class="nt-time" style="display:block">${ago(it.t)}</span></span>
     </button>`;
   }
 
@@ -290,7 +310,7 @@
     el.className = "nt-toast";
     el.setAttribute("role", "status");
     el.dataset.ntId = it.id;
-    el.innerHTML = `${icon(it)}<span><span class="nt-text">${it.text}</span>${it.sub ? `<span class="nt-sub" style="display:block">${it.sub}</span>` : ""}</span>`;
+    el.innerHTML = `${icon(it)}<span><span class="nt-text">${formatBody(it)}</span>${formatSub(it)}</span>`;
     wrap.appendChild(el);
     while (wrap.children.length > 3) wrap.firstChild.remove();
     requestAnimationFrame(() => el.classList.add("show"));

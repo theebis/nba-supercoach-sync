@@ -9,6 +9,7 @@
 
   const SQUAD_SIZE = 15;
   const TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  const TESSERACT_SRI = "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F"; // exact bytes of 5.1.1
 
   const ui = {
     open: false,
@@ -151,6 +152,8 @@
       tesseractPromise = new Promise((ok, fail) => {
         const sc = document.createElement("script");
         sc.src = TESSERACT_URL;
+        sc.integrity = TESSERACT_SRI;
+        sc.crossOrigin = "anonymous";
         sc.onload = () => ok(window.Tesseract);
         sc.onerror = () => { tesseractPromise = null; fail(new Error("Couldn't load the text reader. Check your connection, or paste names instead.")); };
         document.head.appendChild(sc);

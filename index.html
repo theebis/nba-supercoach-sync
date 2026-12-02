@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://tally.so https://static.cloudflareinsights.com blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://a.espncdn.com https://cdn.nba.com; connect-src 'self' https://site.api.espn.com https://cdn.nba.com https://zbhvwaunbnwggqsfxxtk.supabase.co https://raw.githubusercontent.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://tally.so https://cloudflareinsights.com https://static.cloudflareinsights.com data: blob:; frame-src https://tally.so; object-src 'none'; base-uri 'self';" />
   <title>SCHOOPS — NBA SuperCoach</title>
   <!-- Installable app (home-screen icon, opens offline): manifest + sw.js -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -3847,9 +3848,9 @@
           <div class="insp-section-title">Round ${r} live${lv ? ` <span class="insp-live-tag ${lv.official && !lv.now ? "off" : ""}">${lv.official && !lv.now ? "official" : "live"}</span>` : ""}</div>
           <div class="sim-box">
             <div class="insp-tiles">
-              <div class="insp-tile"><span class="insp-live-l">Projected</span><span class="insp-tile-v dim">${tipProj}</span><span class="insp-tile-s">${frozenNow ? "frozen at tip-off" : "before his games"}</span></div>
-              <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "—"}</span><span class="insp-tile-s">${lv ? `${lv.done} of ${lv.total} game${lv.total === 1 ? "" : "s"} done` : "not started"}</span></div>
-              <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${headCls}">${Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs projected` : "if he plays"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">Projected</span><span class="insp-tile-v dim">${tipProj}</span><span class="insp-tile-s">${frozenNow ? "at tip-off" : "before his games"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "—"}</span><span class="insp-tile-s">${lv ? `${lv.done}/${lv.total} done` : "not started"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${headCls}">${Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs proj` : "if he plays"}</span></div>
             </div>
             ${lv && !allDone ? `<div class="insp-sum">${lv.sc} so far + ${toCome} from ${gamesLeft} game${gamesLeft === 1 ? "" : "s"} left${mayMiss ? ` <span class="insp-miss">may miss a game</span>` : ""}</div>` : ""}
             ${liveStatus ? `<div class="insp-live-status">${liveStatus}</div>` : ""}
@@ -4958,14 +4959,14 @@
   <script src="court.js?v=42"></script>
   <script src="tradelab.js?v=52"></script>
   <script src="planner.js?v=7"></script>
-  <script src="account.js?v=5"></script>
+  <script src="account.js?v=6"></script>
   <script src="briefing.js?v=5"></script>
   <script src="captains.js?v=7"></script>
-  <script src="live.js?v=32"></script>
-  <script src="notify.js?v=1"></script>
+  <script src="live.js?v=33"></script>
+  <script src="notify.js?v=3"></script>
   <script src="importmatch.js?v=16"></script>
-  <script src="importer.js?v=19"></script>
-  <script src="share.js?v=3"></script>
+  <script src="importer.js?v=20"></script>
+  <script src="share.js?v=4"></script>
   <script src="rivals.js?v=15"></script>
   <script src="h2h.js?v=19"></script>
   <script src="season.js?v=8"></script>

@@ -205,7 +205,7 @@
       .lv-line .lv-pips { flex-shrink: 0; margin-left: auto; }
       /* THIS GAME sits in its own fixed column, so the pills line up row under row */
       .lv-gcol { display: flex; justify-content: center; }
-      .lv-stats { grid-column: 2 / -1; font-family: var(--mono); font-size: 12px; color: var(--text-primary); white-space: normal; line-height: 1.35; font-variant-numeric: tabular-nums; }
+      .lv-stats { grid-column: 2 / -1; font-size: 11.5px; color: var(--text-secondary); white-space: normal; line-height: 1.35; }
       .lv-pace { grid-column: 2 / -1; display: block; padding: 1px 0 1px; }
       .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

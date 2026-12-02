@@ -6,6 +6,7 @@
  */
 (function () {
   const QR_URL = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+  const QR_SRI = "sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"; // exact bytes of 1.4.4
   const LIVE_URL = "https://theebis.github.io/nba-supercoach-sync/";
   let pendingImport = null; // squad from the link, waiting for the player data to load
   let qrLoading = null;
@@ -90,6 +91,8 @@
     qrLoading = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
       sc.src = QR_URL;
+      sc.integrity = QR_SRI;
+      sc.crossOrigin = "anonymous";
       sc.async = true;
       sc.onload = () => (window.qrcode ? resolve(window.qrcode) : reject(new Error("QR library missing")));
       sc.onerror = () => { qrLoading = null; reject(new Error("QR library failed to load")); };

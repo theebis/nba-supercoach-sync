@@ -4,13 +4,14 @@
 //   npm run check:scores -- <url>   -> any copy, e.g. the live site
 import { chromium } from "playwright";
 import { startServer } from "./serve.mjs";
+import { cspSafeWaits } from "./lib/csp_wait.mjs";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0";
 const SQUAD = ["Brayden Burries", "Devin Booker", "Cedric Coward", "Darryn Peterson", "Nikola Jokic", "Franz Wagner", "Yaxel Lendeborg",
   "Victor Wembanyama", "Karl-Anthony Towns", "Taylor Hendricks", "Darius Acuff Jr.", "Tyrese Proctor", "Mo Bamba", "Sidy Cissoko", "Cameron Boozer"];
 const url = process.argv[2] || null;
 const server = url ? null : await startServer(8795);
 const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
-const page = await (await browser.newContext({ userAgent: UA })).newPage();
+const page = cspSafeWaits(await (await browser.newContext({ userAgent: UA })).newPage());
 await page.goto(url || "http://localhost:8795/");
 await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
 await page.evaluate(() => window.SCHOOPS.setActiveNav("live"));

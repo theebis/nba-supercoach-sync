@@ -662,7 +662,8 @@ def parse_player(
         or None
     )
 
-    return {
+    sc_stats = extract_sc_stats(latest_stat)
+    out = {
         "id": pid or full_name,
         "name": full_name,
         "team": team,
@@ -692,6 +693,39 @@ def parse_player(
         "photo": photo,
         "status": status,
     }
+    if sc_stats:
+        out["sc_stats"] = sc_stats
+    return out
+
+
+SC_STAT_FIELDS = (
+    ("points_scored", "pts", int),
+    ("rebounds", "reb", int),
+    ("assists", "ast", int),
+    ("steals", "stl", int),
+    ("blocks", "blk", int),
+    ("turnovers", "to", int),
+    ("missed_shots", "miss", int),
+    ("livepts", "livepts", int),
+    ("livegames", "livegames", int),
+    ("updated_at", "upd", str),
+)
+
+
+def extract_sc_stats(stat_row):
+    """Extract SuperCoach's per-stat breakdown from player_stats when present (for exact score auditing)."""
+    if not isinstance(stat_row, dict):
+        return None
+    out = {}
+    for src, dst, cast in SC_STAT_FIELDS:
+        val = stat_row.get(src)
+        if val is None or val == "":
+            continue
+        try:
+            out[dst] = cast(val)
+        except (TypeError, ValueError):
+            continue
+    return out or None
 
 
 def build_round_dataset(

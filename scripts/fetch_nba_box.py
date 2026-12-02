@@ -42,6 +42,22 @@ def sc_of(s):
             - (s.get("freeThrowsAttempted", 0) - s.get("freeThrowsMade", 0)))
 
 
+def stat_vec(s):
+    """Compact raw box-score stat vector: [pts, reb, ast, stl, blk, tov, fgm, fga, ftm, fta]."""
+    return [
+        int(s.get("points") or 0),
+        int(s.get("reboundsTotal") or 0),
+        int(s.get("assists") or 0),
+        int(s.get("steals") or 0),
+        int(s.get("blocks") or 0),
+        int(s.get("turnovers") or 0),
+        int(s.get("fieldGoalsMade") or 0),
+        int(s.get("fieldGoalsAttempted") or 0),
+        int(s.get("freeThrowsMade") or 0),
+        int(s.get("freeThrowsAttempted") or 0),
+    ]
+
+
 def parse(box, gid, t):
     rows = []
     g = (box or {}).get("game") or {}
@@ -51,10 +67,52 @@ def parse(box, gid, t):
             s = pl.get("statistics") or {}
             mins = str(s.get("minutes") or "PT00M00.00S")
             played = pl.get("played") == "1"
-            rows.append({"g": gid, "t": t, "team": team.get("teamTricode"), "pid": str(pl.get("personId")),
-                         "name": pl.get("name") or f"{pl.get('firstName', '')} {pl.get('familyName', '')}".strip(),
-                         "played": played, "min": mins, "sc": sc_of(s) if played else 0})
+            row = {"g": gid, "t": t, "team": team.get("teamTricode"), "pid": str(pl.get("personId")),
+                   "name": pl.get("name") or f"{pl.get('firstName', '')} {pl.get('familyName', '')}".strip(),
+                   "played": played, "min": mins, "sc": sc_of(s) if played else 0}
+            if played:
+                row["s"] = stat_vec(s)
+            rows.append(row)
     return rows
+
+
+def merge_revisions(old_rows, new_rows, old_at, now_iso):
+    """Keep revision history v[] on any row whose score, played flag or raw stat vector changed on re-check.
+
+    Returns how many scores changed (printed by main). v[0] is the first saved value (stamped old_at).
+    """
+    old_by_pid = {r["pid"]: r for r in (old_rows or [])}
+    changed = 0
+    for r in new_rows:
+        prev = old_by_pid.get(r["pid"])
+        if not prev:
+            continue
+        hist = list(prev.get("v") or [])
+        # A played <-> did-not-play flip is a correction too (the score goes to/from 0); old rows saved before
+        # stat vectors existed have no "s", so stats only compare when both sides have them (no false revisions).
+        either = r["played"] or bool(prev.get("played"))
+        sc_diff = either and int(prev.get("sc") or 0) != int(r["sc"] or 0)
+        flip = bool(prev.get("played")) != bool(r["played"])
+        stat_diff = (prev.get("s") is not None and r.get("s") is not None and prev.get("s") != r.get("s"))
+        if sc_diff or flip or stat_diff:
+            if not hist:
+                first = {"at": old_at, "sc": prev.get("sc", 0)}
+                if flip:
+                    first["played"] = bool(prev.get("played"))
+                if prev.get("s") is not None:
+                    first["s"] = prev["s"]
+                hist.append(first)
+            cur = {"at": now_iso, "sc": r["sc"]}
+            if flip:
+                cur["played"] = r["played"]
+            if r.get("s") is not None:
+                cur["s"] = r["s"]
+            hist.append(cur)
+            if sc_diff:
+                changed += 1
+        if hist:
+            r["v"] = hist
+    return changed
 
 
 def main():
@@ -91,13 +149,22 @@ def main():
             rows = parse(box, gid, t)
             if not rows:
                 continue
+            now_iso = now.isoformat(timespec="seconds")
+            prev_meta = data["games"].get(gid) or {}
+            old_at = None
             if again:
-                old = {r["pid"]: r["sc"] for r in by_game.get(gid, [])}
-                changed += sum(1 for r in rows if r["played"] and old.get(r["pid"]) != r["sc"])
+                # v[0] = the value first saved, so stamp it with when the game was first saved (at0)
+                old_at = prev_meta.get("at0") or prev_meta.get("at") or data.get("updated") or now_iso
+                changed += merge_revisions(by_game.get(gid, []), rows, old_at, now_iso)
                 rechecked += 1
             else:
                 new += 1
-            data["games"][gid] = {"t": t, "teams": [g.get("homeTeam", {}).get("teamTricode"), g.get("awayTeam", {}).get("teamTricode")]}
+            data["games"][gid] = {
+                "t": t,
+                "teams": [g.get("homeTeam", {}).get("teamTricode"), g.get("awayTeam", {}).get("teamTricode")],
+                "at0": prev_meta.get("at0") or (old_at if again else now_iso),
+                "at": now_iso,
+            }
             by_game[gid] = rows
     data["rows"] = [r for gid in sorted(by_game, key=lambda x: (data["games"].get(x, {}).get("t") or "", x)) for r in by_game[gid]]
     data["updated"] = now.isoformat()

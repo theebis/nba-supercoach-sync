@@ -13,7 +13,10 @@
   "use strict";
   const URL_ = "https://zbhvwaunbnwggqsfxxtk.supabase.co";
   const KEY = "sb_publishable_oXmNp0gQYezY9Y74mHcHng_Ksr-g51B";
-  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  // The real file from the package (already minified). Not ".min.js": jsDelivr generates that one on the fly, and a
+  // generated file must never be pinned with SRI. SRI = the browser refuses the script if its bytes ever change.
+  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+  const LIB_SRI = "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o";
   const SYNC_KEYS = ["schoops_terminal_v3", "schoops_h2h_v1", "schoops_rivals_v1", "schoops_season_v1", "schoops_squad_history_v1"];
   const META = "schoops_sync_meta"; // { user, at: last synced ISO time, hash }
   const SITE = "https://theebis.github.io/nba-supercoach-sync/";
@@ -52,7 +55,7 @@
     if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
     return new Promise((ok, fail) => {
       const s = document.createElement("script");
-      s.src = LIB; s.async = true;
+      s.src = LIB; s.async = true; s.integrity = LIB_SRI; s.crossOrigin = "anonymous";
       s.onload = () => ok(window.supabase);
       s.onerror = () => fail(new Error("Couldn't load the sign-in library. Check your connection."));
       document.head.appendChild(s);

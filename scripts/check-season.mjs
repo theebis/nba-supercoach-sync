@@ -5,6 +5,7 @@
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import { startServer } from "./serve.mjs";
+import { cspSafeWaits } from "./lib/csp_wait.mjs";
 
 const PORT = 8813;
 const hist = (r) => JSON.parse(readFileSync(new URL(`../history/round_${r}.json`, import.meta.url), "utf8"));
@@ -36,7 +37,7 @@ try {
   for (const [vp, size] of Object.entries({ desktop: [1440, 900], wide: [2560, 1300], phone: [390, 844] })) {
     const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: vp === "phone" ? 2 : 1, isMobile: vp === "phone", hasTouch: vp === "phone",
       userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0" });
-    const page = await ctx.newPage();
+    const page = cspSafeWaits(await ctx.newPage());
     page.on("pageerror", (e) => problems.push(`${vp}: page error ${e.message}`));
     page.on("dialog", (d) => d.accept());
     await page.goto(`http://localhost:${PORT}/#season=${b64}`, { waitUntil: "load" });

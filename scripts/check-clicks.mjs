@@ -6,6 +6,7 @@
 // Uses the local data file and live ESPN data (Live steps are skipped politely if no games are loaded).
 import { chromium } from "playwright";
 import { startServer } from "./serve.mjs";
+import { cspSafeWaits } from "./lib/csp_wait.mjs";
 
 const PORT = 8798;
 const BASE = process.env.SCHOOPS_URL || `http://localhost:${PORT}/`;
@@ -37,7 +38,7 @@ const nav = async (page, name) => {
 async function suite(label, ctxOpts) {
   results.push(`${label}:`);
   const browser = await chromium.launch({ channel: "msedge" }).catch(() => chromium.launch());
-  const page = await (await browser.newContext(ctxOpts)).newPage();
+  const page = cspSafeWaits(await (await browser.newContext(ctxOpts)).newPage());
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { const where = (m.location() || {}).url || ""; if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()) || re.test(where))) errors.push(m.text()); });
@@ -231,7 +232,7 @@ async function suite(label, ctxOpts) {
     const want = await p.evaluate(() => window.SCHOOPS.getSquadPlayers().map((x) => x.id).sort().join(","));
     // A fresh device (empty storage) opens the link
     const other = await p.context().browser().newContext(ctxOpts);
-    const q = await other.newPage();
+    const q = cspSafeWaits(await other.newPage());
     await q.goto(BASE + link.slice(link.indexOf("#")));
     await q.waitForSelector("[data-sh-load]", { timeout: 30000 });
     await q.locator("[data-sh-load]").click(); await q.waitForTimeout(400);

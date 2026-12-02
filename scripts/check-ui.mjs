@@ -7,6 +7,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { startServer } from "./serve.mjs";
+import { cspSafeWaits } from "./lib/csp_wait.mjs";
 
 const OUT = resolve(import.meta.dirname, "..", ".checks");
 const PORT = 8799;
@@ -264,7 +265,7 @@ try {
           if (at) await context.clock.setFixedTime(at);
         }
       }
-      const page = await context.newPage();
+      const page = cspSafeWaits(await context.newPage());
       page.on("console", (m) => {
         const where = m.location()?.url || "";
         if (m.type() === "error" && !ignored(m.text()) && !ignored(where)) problems.push(`${tag} console: ${m.text()} ${where}`);

@@ -12,6 +12,7 @@ import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { startServer } from "./serve.mjs";
+import { cspSafeWaits } from "./lib/csp_wait.mjs";
 
 const OUT = resolve(import.meta.dirname, "..", ".checks");
 const PORT = 8797;
@@ -152,7 +153,7 @@ try {
       if (m && summaries[m[1]]) return route.fulfill({ json: summaries[m[1]] });
       return route.continue();
     });
-    const page = await ctx.newPage();
+    const page = cspSafeWaits(await ctx.newPage());
     page.on("pageerror", (e) => problems.push(`${vpName}: page error ${e.message}`));
     await page.goto(BASE, { waitUntil: "load" });
     await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
