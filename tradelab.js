@@ -1519,10 +1519,10 @@
         <span class="ta-pri-go">${on ? "Showing" : side === "out" ? "Find replacements" : "Find who to sell"}</span>
       </button>`;
     };
-    // Phones (Batch 3A): folded by default, one compact line; tap to open. Its own remembered choice per screen size.
+    // Open by default on both desktop and phones, foldable via tapping the summary bar (owner, 3 Dec)
     const phone = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
-    let open = !phone;
-    try { const v = localStorage.getItem(phone ? "schoops_ta_pri_m" : "schoops_ta_pri"); if (v !== null) open = v !== "0"; } catch (e) {}
+    let open = true;
+    try { const v = localStorage.getItem(phone ? "schoops_ta_pri_m2" : "schoops_ta_pri"); if (v !== null) open = v !== "0"; } catch (e) {}
     return `<details class="ta-pri-fold" ${open ? "open" : ""} data-ta-prifold>
       <summary><span class="ta-pri-sum">Sell first <b>${sells.length}</b> · Hot buys <b>${buys.length}</b>${watch.length ? ` · Keep an eye on <b>${watch.length}</b>` : ""}</span><span class="ta-pri-chev" aria-hidden="true"></span></summary>
       <div class="ta-pri">
@@ -2171,7 +2171,7 @@
       root.addEventListener("toggle", (e) => {
         if (!(e.target.matches && e.target.matches("[data-ta-prifold]"))) return;
         const phone = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
-        try { localStorage.setItem(phone ? "schoops_ta_pri_m" : "schoops_ta_pri", e.target.open ? "1" : "0"); } catch (err) {}
+        try { localStorage.setItem(phone ? "schoops_ta_pri_m2" : "schoops_ta_pri", e.target.open ? "1" : "0"); } catch (err) {}
       }, true);
       root.addEventListener("change", handleChange);
       root.addEventListener("input", handleInput);

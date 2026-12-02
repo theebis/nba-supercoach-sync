@@ -60,8 +60,10 @@
     s.textContent = `
       .m-tabs, .m-market { display: none; }
       @media ${PHONE} {
-        /* Room for the tab bar under everything */
-        .app-shell { padding-bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+        /* Room for the iPhone status bar / safe area on top and the tab bar on the bottom */
+        .app-shell { padding-top: env(safe-area-inset-top) !important; padding-bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+        .sidebar { padding-top: calc(12px + env(safe-area-inset-top)) !important; }
+        .view-header { padding-top: 12px !important; }
         /* The side menu (Settings, Install, Guide, About...) opens from ☰ top-left; the 5th tab is Versus */
         .mobile-menu-btn { display: inline-flex !important; width: 34px; height: 34px; flex-shrink: 0; margin-right: 2px; border-radius: 9px; }
         .mobile-menu-btn svg { width: 17px; height: 17px; }
@@ -86,16 +88,16 @@
           gap: 0 2px; padding: 0 12px 0 0; height: 42px; background: rgba(12, 12, 14, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
           border-bottom: 1px solid var(--border-subtle); }
         /* (2 Dec, Option B) quick views as chips in the same bar as Sort: one bar, scrolls sideways, columns stay put */
-        .m-chips { display: flex; align-items: center; gap: 6px; min-width: 0; height: 42px; padding: 0 10px; overflow-x: auto; scrollbar-width: none;
-          -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+        .m-chips { display: flex; align-items: center; gap: 4px; min-width: 0; height: 42px; padding: 0 10px 0 8px; overflow-x: auto; scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); }
         .m-chips::-webkit-scrollbar { display: none; }
-        .m-chip { flex-shrink: 0; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);
-          font-family: var(--sans); font-size: 12px; font-weight: 550; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+        .m-chip { flex-shrink: 0; height: 28px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary);
+          font-family: var(--sans); font-size: 11.5px; font-weight: 550; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
         .m-chip:active { transform: scale(0.97); }
         .m-chip.on { background: var(--bg-active); color: var(--text-primary); border-color: rgba(52, 211, 153, 0.55); box-shadow: inset 0 -2px 0 var(--pos-bright); }
         .m-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-        .m-sortsel { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 999px;
-          border: 1px solid var(--border-default); color: var(--text-secondary); font-size: 12px; font-weight: 550; }
+        .m-sortsel { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 7px; border-radius: 999px;
+          border: 1px solid var(--border-default); color: var(--text-secondary); font-size: 11.5px; font-weight: 550; }
         .m-sortsel b { color: var(--text-primary); font-weight: 600; }
         .m-sortsel svg { width: 11px; height: 11px; }
         .m-sortsel select { position: absolute; inset: 0; opacity: 0; font-size: 16px; }
@@ -255,7 +257,7 @@
       }
       @media ${PHONE} {
         /* "How it works": a full-width panel under the header, scrolls if long (it ran off the right edge on iPhones) */
-        .guide-popover { position: fixed !important; left: 10px !important; right: 10px !important; top: 60px !important; width: auto !important; max-width: none !important;
+        .guide-popover { position: fixed !important; left: 10px !important; right: 10px !important; top: calc(64px + env(safe-area-inset-top)) !important; width: auto !important; max-width: none !important;
           max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; transform-origin: top center !important; z-index: 95 !important; }
         /* Live alerts don't pop up over the page on phones: they wait in the bell (owner's call, 30 Nov) */
         .nt-toasts { display: none !important; }

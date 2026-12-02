@@ -38,7 +38,6 @@
     if (!id) return null;
     const out = { id, name: txtOf(l.name, 24) || "League", open: !!l.open, opp: cleanSide(l.opp), oppName: txtOf(l.oppName, 24) || "Opponent" };
     if (l.kind === "watch") { out.kind = "watch"; out.a = cleanSide(l.a); out.aName = txtOf(l.aName, 24) || "Team A"; }
-    if (l.edit) out.edit = true;
     if (l.cvEdit) out.cvEdit = true;
     return out;
   }
@@ -288,7 +287,8 @@
         ${gamesHtml(t, label)}
       </div>`;
     const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
-    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-editmode="${esc(l.id)}" aria-pressed="${!!l.edit}">${l.edit ? "Hide teams" : "Teams & screenshots"}</button><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button></div>`;
+    const cogSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button><button type="button" class="ghost-btn hh-cog ${l.edit ? "on" : ""}" data-hh-editmode="${esc(l.id)}" aria-expanded="${!!l.edit}" aria-label="Matchup settings" title="Edit league, team names & screenshots">${cogSvg}</button></div>`;
     return `<section class="hh-league ${l.cvEdit ? "cv-on" : ""} ${l.edit ? "edit-on" : ""}">${head}${tools}${names}
       ${warn.length ? `<div class="hh-old" role="status">${warn.join(" ")} Import this round's team${warn.length > 1 ? "s" : ""} to see Round ${round}.</div>` : ""}
       ${B.assumed || (watch && A.assumed) ? `<div class="hh-old" role="status">A lineup is assumed (the screenshot didn't show the bench). Use Edit lineup to set it.</div>` : ""}
@@ -340,6 +340,7 @@
         setSide(l, key, { ids: ids.slice(0, 15), c: (roles && roles.c) || (lineupOnly ? prev.c : null) || null, v: (roles && roles.v) || (lineupOnly ? prev.v : null) || null,
           bench: roles && Array.isArray(roles.bench) ? roles.bench : (lineupOnly ? prev.bench : null) || null, round: lineupOnly ? prev.round || st.round : st.round });
         l.open = true;
+        l.edit = false;
         save();
         R().setView("h2h");
       } });
@@ -501,11 +502,13 @@
       @media (hover: hover) { .hh-cv button:not(:disabled):not(.on):hover { border-color: var(--border-strong); color: var(--text-primary); } }
       .hh-cv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .hh-cvtoggle { display: none; }
-      /* Owner, 2 Dec: names / New screenshot / Edit lineup were out of place. Folded behind one small button */
+      /* Owner, 3 Dec: league/team edit panel tucked behind a compact settings cog button */
       .hh-names { display: none; }
       .hh-league.edit-on .hh-names { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
-      .hh-tools { display: flex; justify-content: flex-end; gap: 6px; margin: -2px 0 4px; }
+      .hh-tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -2px 0 4px; }
       .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; }
+      .hh-tools .hh-cog { width: 28px; padding: 0; justify-content: center; color: var(--text-tertiary); }
+      .hh-tools .hh-cog.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
       .hh-tools [data-hh-cvmode] { display: none; }
       .hh-nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: inherit; }
       @media (hover: hover) { .hh-nmb:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--text-tertiary); } }
@@ -536,13 +539,13 @@
         .hh-league.cv-on .hh-pn small, .hh-league.cv-on .hh-nm .hh-c, .hh-league.cv-on .hh-nm .hh-vc { display: none; }
         .hh-cv.ghost { width: 28px; }
         .hh-names { display: none !important; }
-        .hh-league.edit-on .hh-names { display: grid !important; }
-        .hh-tools { display: flex; justify-content: flex-start; gap: 6px; margin: 0 0 6px; }
-        .hh-tools button { height: 30px; font-size: 12px; }
+        .hh-league.edit-on .hh-names { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .hh-tools { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 0 0 6px; }
+        .hh-tools button { height: 32px; font-size: 12px; }
+        .hh-tools .hh-cog { width: 36px; height: 32px; }
         .hh-tools [data-hh-cvmode] { display: inline-flex; }
         .hh-cvtoggle { display: none; }
         .hh-cv button { width: 28px; height: 22px; }
-        .hh-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .hh-names label { flex-direction: column; align-items: stretch; gap: 3px; font-size: 11px; }
         .hh-names input { width: 100%; }
         .hh-acts { grid-column: 1 / -1; margin-left: 0; }

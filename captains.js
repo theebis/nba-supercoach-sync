@@ -8,16 +8,18 @@
 (function () {
   "use strict";
 
-  const HIDE_KEY = "schoops_captains_hidden";
+  const HIDE_KEY_DESKTOP = "schoops_captains_hidden";
+  const HIDE_KEY_PHONE = "schoops_captains_hidden_m2";
   const MODE_KEY = "schoops_captains_mode";
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (err) { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (err) {} }
   };
   const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+  const hideKey = () => (isPhone() ? HIDE_KEY_PHONE : HIDE_KEY_DESKTOP);
   const isOut = (p) => !!p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out");
 
-  let collapsed = store.get(HIDE_KEY) === null ? null : store.get(HIDE_KEY) === "1"; // null = not chosen yet
+  let collapsed = store.get(hideKey()) === "1";
   let mode = store.get(MODE_KEY) || "team";
   let simCache = { key: "", chances: {} };
   const LOCK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
@@ -256,7 +258,8 @@
     const { escapeHtml, renderAvatar } = window.SCHOOPS;
     const hasSquad = Object.values(state.computedById).some((p) => p.inSquad);
     const mode = effectiveMode(state);
-    const isMin = collapsed === null ? isPhone() : collapsed;
+    // Open by default on both desktop and phones (owner, 3 Dec: captain picks are key info; users can still Hide)
+    const isMin = collapsed === true;
     const res = pickCaptains(state, mode);
     const { top, cap, vc, chances, pool } = res;
     const pct = (p) => `${Math.round((chances[p.id] || 0) * 100)}%`;
@@ -329,9 +332,8 @@
     el.addEventListener("click", (e) => {
       const state = window.SCHOOPS.getState();
       if (e.target.closest("[data-cp-toggle]")) {
-        const isMin = collapsed === null ? isPhone() : collapsed;
-        collapsed = !isMin;
-        store.set(HIDE_KEY, collapsed ? "1" : "0");
+        collapsed = !collapsed;
+        store.set(hideKey(), collapsed ? "1" : "0");
         render();
         return;
       }
