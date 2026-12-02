@@ -58,11 +58,13 @@ async function suite(label, ctxOpts) {
 
   await run("Market: sorting by a column changes the order", page, async (p) => {
     await nav(p, "market");
-    const before = await p.locator(ROW).first().innerText();
+    // The first 8 rows, not just the first: one player can top both columns (2 Dec: Wembanyama, dearest AND biggest riser)
+    const top = async () => (await p.locator(ROW).allInnerTexts()).slice(0, 8).join("|");
+    const before = await top();
     const th = isPhone ? p.locator("[data-m-col]").nth(1) : p.locator("th[data-sort]").nth(1);
     await th.click(); await p.waitForTimeout(250);
-    const after = await p.locator(ROW).first().innerText();
-    expect(before !== after, "first row did not change after sorting");
+    const after = await top();
+    expect(before !== after, "the order didn't change after sorting");
   });
 
   await run("Market: Cash / Points switch changes the columns and sort, and is remembered", page, async (p) => {
