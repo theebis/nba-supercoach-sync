@@ -2,41 +2,49 @@
   "params": {
     "decay": 0.7,
     "k": 2.0,
-    "w_sc": 0.2,
     "avail_prior": 0.8,
     "avail_strength": 2.0,
-    "sc_alpha": 0.25,
+    "w_sc": 0.0,
     "range_q": [
       [
         0,
         0.0,
-        2.243
+        2.241
       ],
       [
         40,
-        0.351,
-        1.45
+        0.363,
+        1.443
       ],
       [
         80,
-        0.513,
-        1.228
+        0.491,
+        1.219
       ]
     ],
     "ppg_sd": [
       [
         0,
-        0.7073
+        0.1983,
+        0.7257
       ],
       [
         15,
-        0.3603
+        0.0,
+        0.3689
       ],
       [
         25,
-        0.2828
+        0.0357,
+        0.1282
       ]
-    ]
+    ],
+    "ppg_z": {
+      "1": 2.5,
+      "2": 1.8757,
+      "3": 1.1969,
+      "4": 1.2431
+    }
   },
   "fit_rounds": [
     2,
@@ -58,7 +66,7 @@
     {
       "round": 3,
       "n": 442,
-      "ours_mae": 14.93,
+      "ours_mae": 14.9,
       "sc_n": 0,
       "ours_mae_sc_rows": null,
       "sc_mae": null
@@ -82,9 +90,9 @@
     {
       "round": 6,
       "n": 433,
-      "ours_mae": 13.32,
+      "ours_mae": 13.04,
       "sc_n": 433,
-      "ours_mae_sc_rows": 13.32,
+      "ours_mae_sc_rows": 13.04,
       "sc_mae": 16.11
     }
   ],
@@ -92,6 +100,25 @@
   "range_coverage": 0.835,
   "range_coverage_cv": 0.834,
   "range_level": 0.8,
-  "ppg_range_coverage_cv": 0.753,
+  "ppg_range_coverage_cv": 0.786,
+  "ppg_range_coverage_cv_by_games": {
+    "1": {
+      "n": 246,
+      "coverage": 0.695
+    },
+    "2": {
+      "n": 360,
+      "coverage": 0.811
+    },
+    "3": {
+      "n": 831,
+      "coverage": 0.798
+    },
+    "4": {
+      "n": 494,
+      "coverage": 0.791
+    }
+  },
+  "ppg_range_coverage_cv_expected_games": 0.779,
   "ppg_range_level": 0.8
 }

@@ -13,6 +13,9 @@
 //     --workers 4           parallel browser pages
 //     --tag NAME            output lab_rN_NAME.json (e.g. --tag main for the baseline)
 //     --code GIT_REF        test the advisor as it was at GIT_REF (e.g. origin/main), on the same data and squads
+//     --code-model          with --code: ALSO recreate projections with GIT_REF's projection_model.py (walk-forward,
+//                           same as the current run), so model changes are A/B tested too; without it both sides
+//                           get the same (current) projections and only the advisor code differs
 //     --needed              only rounds not in the lab yet (or whose 3-round results became final): the weekly run
 //     --out DIR             where results go (default .private/lab, or $SCHOOPS_LAB_OUT)
 //     --report              no new runs: rebuild the report from the saved files
@@ -25,6 +28,7 @@ import { resolve, join } from "node:path";
 import { tmpdir, cpus } from "node:os";
 import { startServer } from "./serve.mjs";
 import { loadReplay, liveRound, ROOT } from "./lib/replay_round.mjs";
+import { mean, sd, clusteredMean } from "./lib/lab_stats.mjs";
 
 // ---------- arguments ----------
 const argv = process.argv.slice(2);
@@ -99,7 +103,7 @@ async function runRound(round, siteRoot) {
   const rows = parts.flatMap((p) => p.rows), squads = parts.flatMap((p) => p.squads);
   const key = (x) => `${x.arch}:${x.i}`;
   squads.sort((a, b) => key(a).localeCompare(key(b)));
-  return { round, code: CODE || "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection, injuries: R.injuries },
+  return { round, code: CODE || "working copy", model: process.env.SCHOOPS_MODEL_ROOT ? `${CODE}` : "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection, injuries: R.injuries },
     rounds3: R.later.length === 2, ran: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), squads, rows };
 }
 
@@ -208,7 +212,7 @@ async function labSquad({ job, act, later, round, configs }) {
       bankAfter: Math.round(bankAfter / 1000) * 1000,
       hold: typeof r.hold === "boolean" ? r.hold : typeof r.pBetter === "number" && r.pBetter < 0.6,
       pPts: r.dPts, pPtsRaw: r.dPtsRaw, pPts3: r.dPts3, pCash: r.dCash, pCash3: r.dCash3,
-      p1: r.p1, p1Raw: r.p1Raw, pB: r.pBetter,
+      p1: r.p1, p1Raw: r.p1Raw, pB: r.pBetter, p1Pts: r.p1Pts,
       g1: L.score - base.score,
       c1: r.trades.reduce((t, x) => t + cashOf(x.inId, act) - cashOf(x.outId, act), 0),
       // why it worked or didn't: each trade's players, and the captain before/after
@@ -225,8 +229,6 @@ async function labSquad({ job, act, later, round, configs }) {
 }
 
 // ---------- judging ----------
-const mean = (v) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : null);
-const sd = (v) => { const m = mean(v); return v.length > 1 ? Math.sqrt(v.reduce((t, x) => t + (x - m) ** 2, 0) / (v.length - 1)) : 0; };
 const goalValue = (goal, pts, cash) => (goal === "points" ? pts : goal === "cash" ? cash / CASH_PER_POINT : pts + cash / CASH_PER_POINT);
 // What the advice is judged on: its own goal and horizon (3-round advice over 3 rounds once they're final)
 function judge(row) {
@@ -242,17 +244,23 @@ function summarise(rows) {
   const got = J.filter((x) => x.j);
   const vals = got.map((x) => x.j.value);
   const helped = got.filter((x) => x.j.value > 0).length;
-  // "Chance it helps" is about points: does the trade score more than holding?
-  const bins = Array.from({ length: 10 }, (_, k) => ({ lo: k / 10, said: [], hit: 0 }));
-  got.forEach(({ j }) => {
-    if (typeof j.said !== "number") return;
-    const b = bins[Math.min(9, Math.floor(j.said * 10))];
-    b.said.push(j.said); if (j.helpedPts) b.hit++;
-  });
-  const cal = bins.filter((b) => b.said.length).map((b) => ({ band: `${Math.round(b.lo * 100)}-${Math.round(b.lo * 100) + 10}%`, n: b.said.length, said: mean(b.said), helped: b.hit / b.said.length }));
-  const calN = cal.reduce((t, b) => t + b.n, 0);
-  const ece = calN ? cal.reduce((t, b) => t + b.n * Math.abs(b.said - b.helped), 0) / calN : null;
-  const worstBin = cal.filter((b) => b.n >= 30).reduce((m, b) => Math.max(m, Math.abs(b.said - b.helped)), 0);
+  // "Chance it helps" is about the question's goal: did the trade beat holding on points / balanced / cash? (Before
+  // 2 Dec 2026 it was checked against points on every goal, while the advisor's chance was also points-only.)
+  // ecePts = the same on "Most points" questions only, where old and new versions mean the same thing.
+  const calib = (items, hit) => {
+    const bins = Array.from({ length: 10 }, (_, k) => ({ lo: k / 10, said: [], hit: 0 }));
+    items.forEach(({ j }) => {
+      if (typeof j.said !== "number") return;
+      const b = bins[Math.min(9, Math.floor(j.said * 10))];
+      b.said.push(j.said); if (hit(j)) b.hit++;
+    });
+    const cal = bins.filter((b) => b.said.length).map((b) => ({ band: `${Math.round(b.lo * 100)}-${Math.round(b.lo * 100) + 10}%`, n: b.said.length, said: mean(b.said), helped: b.hit / b.said.length }));
+    const calN = cal.reduce((t, b) => t + b.n, 0);
+    return { cal, ece: calN ? cal.reduce((t, b) => t + b.n * Math.abs(b.said - b.helped), 0) / calN : null,
+      worstBin: cal.filter((b) => b.n >= 30).reduce((m, b) => Math.max(m, Math.abs(b.said - b.helped)), 0) };
+  };
+  const { cal, ece, worstBin } = calib(got, (j) => j.value > 0);
+  const ecePts = calib(got.filter((x) => x.r.goal === "points"), (j) => j.helpedPts).ece;
   // Following the advice = take the top trade unless it said "holding looks just as good"
   const follow = got.map((x) => (x.r.hold ? 0 : x.j.value));
   return {
@@ -265,7 +273,7 @@ function summarise(rows) {
     holdRate: got.length ? got.filter((x) => x.r.hold).length / got.length : null,
     illegal: got.filter((x) => !x.r.legal).length,
     said: mean(got.map((x) => x.j.said).filter((v) => typeof v === "number")),
-    ece, worstBin, cal
+    ece, ecePts, worstBin, cal
   };
 }
 
@@ -334,7 +342,7 @@ function report(results) {
   table("By round", results.map((R) => [`Round ${R.round}${R.data.reconstructed ? "*" : ""}${R.rounds3 ? " (3 rds)" : ""}`, all.filter((r) => r.round === R.round)]));
   table("By question", CONFIGS.map((c) => [`${c.n} trade${c.n > 1 ? "s" : ""} · ${c.goal} · ${c.h === 3 ? "3 rounds" : "this round"}`, all.filter((r) => r.n === c.n && r.goal === c.goal && r.h === c.h)]));
   table("By squad type", ARCHETYPES.map((a) => [a.label, all.filter((r) => r.a === a.key)]));
-  lines.push(`## "Chance it helps" vs what happened (all questions)`, ``, `| Said | Questions | Average said | Helped |`, `|---|---|---|---|`);
+  lines.push(`## "Chance it helps" vs what happened (all questions; helped = beat holding on the question's own goal)`, ``, `| Said | Questions | Average said | Helped |`, `|---|---|---|---|`);
   S.cal.forEach((b) => lines.push(`| ${b.band} | ${b.n} | ${pct(b.said)} | ${pct(b.helped)} |`));
   lines.push(``);
 
@@ -365,10 +373,12 @@ function report(results) {
 }
 
 // ---------- A/B gate: no advisor change ships if it does worse on the same squads ----------
+// Error bars are clustered by squad (scripts/lib/lab_stats.mjs explains why): the 24 questions asked of one squad
+// rise and fall together, so they aren't 24 independent tests.
 function gate(current, baseline) {
   const lines = [`# Advisor lab gate: ${TAG || "working copy"} vs ${GATE}`, ``];
-  let fail = [];
-  const diffs = [], byGoal = { points: [], balanced: [], cash: [] };
+  const fail = [], flags = [];
+  const items = [];            // { c: squad, d: goal-value difference, h: helped difference, goal, round }
   const cur = [], base = [];
   for (const C of current) {
     const B = baseline.find((x) => x.round === C.round);
@@ -385,26 +395,52 @@ function gate(current, baseline) {
       if (!b) return;
       const jc = judge(r), jb = judge(b);
       const vc = jc ? jc.value : 0, vb = jb ? jb.value : 0;
-      diffs.push(vc - vb); byGoal[r.goal].push(vc - vb);
+      // "helped" as summarise() counts it (no suggestion = didn't help)
+      const hc = jc && jc.value > 0 ? 1 : 0, hb = jb && jb.value > 0 ? 1 : 0;
+      items.push({ c: `${C.round}:${k}`, d: vc - vb, h: hc - hb, goal: r.goal, round: C.round });
       cur.push(r); base.push(b);
     });
   }
   const sc = summarise(cur), sb = summarise(base);
-  const se = (v) => (v.length > 1 ? sd(v) / Math.sqrt(v.length) : Infinity);
-  const m = mean(diffs) || 0, t = m / se(diffs);
+  const all = clusteredMean(items);
+  const m = all.mean || 0, t = all.t;
+  const sgn = (x, d = 2) => `${x >= 0 ? "+" : ""}${x.toFixed(d)}`;
+  const ci = (s, k = 1) => `${sgn(s.mean * k)} ± ${(1.96 * s.se * k).toFixed(2)}`;
   lines.push(``, `| | Baseline | This version |`, `|---|---|---|`,
     `| Avg gain (goal pts) | ${sb.avgValue?.toFixed(2)} | ${sc.avgValue?.toFixed(2)} |`,
     `| Helped | ${(sb.helped * 100).toFixed(1)}% | ${(sc.helped * 100).toFixed(1)}% |`,
     `| Illegal trades | ${sb.illegal} | ${sc.illegal} |`,
-    `| Chance off by (avg) | ${(sb.ece * 100).toFixed(1)} | ${(sc.ece * 100).toFixed(1)} |`, ``,
-    `Paired difference on ${diffs.length} identical questions: ${m >= 0 ? "+" : ""}${m.toFixed(2)} goal pts (t = ${t.toFixed(1)}).`);
-  Object.entries(byGoal).forEach(([g, v]) => { if (v.length) lines.push(`- ${g}: ${mean(v) >= 0 ? "+" : ""}${mean(v).toFixed(2)} (t = ${(mean(v) / se(v)).toFixed(1)})`); });
+    `| Chance off by (avg, judged on each question's goal) | ${(sb.ece * 100).toFixed(1)} | ${(sc.ece * 100).toFixed(1)} |`,
+    `| Chance off by (avg, "Most points" questions only) | ${sb.ecePts === null ? "-" : (sb.ecePts * 100).toFixed(1)} | ${sc.ecePts === null ? "-" : (sc.ecePts * 100).toFixed(1)} |`, ``,
+    `Paired difference on ${all.n} identical questions in ${all.clusters} squads: ${ci(all)} goal pts (95%, clustered by squad; t = ${t.toFixed(1)}; `
+      + `the old question-by-question t would say ${(all.naiveSe > 0 ? m / all.naiveSe : 0).toFixed(1)}).`);
+  const byGoal = {};
+  GOALS.forEach((g) => {
+    const s = clusteredMean(items.filter((x) => x.goal === g));
+    byGoal[g] = s;
+    if (s.n) lines.push(`- ${g}: ${ci(s)} (t = ${s.t.toFixed(1)}, ${s.clusters} squads)`);
+  });
+  const helpedDiff = clusteredMean(items.map((x) => ({ c: x.c, d: x.h })));
+  lines.push(`- helped: ${sgn(helpedDiff.mean * 100, 1)} pts ± ${(1.96 * helpedDiff.se * 100).toFixed(1)} (t = ${helpedDiff.t.toFixed(1)})`);
+  // Round by round: a change that's worse on average should not also be worse in most rounds
+  const rounds = [...new Set(items.map((x) => x.round))].sort((a, b) => a - b);
+  const perRound = rounds.map((r) => ({ r, s: clusteredMean(items.filter((x) => x.round === r)) }));
+  const worseRounds = perRound.filter((x) => x.s.mean < 0).length;
+  lines.push(``, `By round: ${perRound.map((x) => `R${x.r} ${ci(x.s)}`).join(" · ")} (worse in ${worseRounds} of ${rounds.length})`);
+
   if (sc.illegal > sb.illegal) fail.push(`more illegal trades (${sc.illegal} vs ${sb.illegal})`);
-  if (m < 0 && t < -2) fail.push(`clearly worse on average (${m.toFixed(2)}, t ${t.toFixed(1)})`);
-  Object.entries(byGoal).forEach(([g, v]) => { if (v.length > 30 && mean(v) < -1 && mean(v) / se(v) < -2) fail.push(`clearly worse for the ${g} goal`); });
-  if (sc.helped < sb.helped - 0.02) fail.push(`helps less often (${(sc.helped * 100).toFixed(1)}% vs ${(sb.helped * 100).toFixed(1)}%)`);
+  if (m < 0 && t < -2) fail.push(`clearly worse on average (${m.toFixed(2)}, clustered t ${t.toFixed(1)})`);
+  Object.entries(byGoal).forEach(([g, s]) => { if (s.n > 30 && s.mean < -1 && s.t < -2) fail.push(`clearly worse for the ${g} goal (${s.mean.toFixed(2)}, clustered t ${s.t.toFixed(1)})`); });
+  // Helps 2+ pts less often: fails when the drop is past 2 pts AND beyond squad-level noise; a drop past 2 pts that's
+  // within the noise is flagged for a look instead
+  if (helpedDiff.mean < -0.02) {
+    if (helpedDiff.t < -2) fail.push(`helps less often (${(sc.helped * 100).toFixed(1)}% vs ${(sb.helped * 100).toFixed(1)}%, clustered t ${helpedDiff.t.toFixed(1)})`);
+    else flags.push(`helps ${(-helpedDiff.mean * 100).toFixed(1)} pts less often, but within squad-level noise (t ${helpedDiff.t.toFixed(1)})`);
+  }
   if (sc.ece > sb.ece + 0.02) fail.push(`"chance it helps" less honest (${(sc.ece * 100).toFixed(1)} vs ${(sb.ece * 100).toFixed(1)} pts off)`);
+  if (m < 0 && worseRounds > 1) flags.push(`worse on average and worse in ${worseRounds} of ${rounds.length} rounds`);
   lines.push(``, fail.length ? `**FAIL**: ${fail.join("; ")}. Don't ship this advisor change.` : `**PASS**: not worse on any test.`);
+  if (flags.length) lines.push(``, `**FLAG** (doesn't fail the gate; look before shipping): ${flags.join("; ")}.`);
   return { text: lines.join("\n") + "\n", pass: !fail.length };
 }
 
@@ -427,6 +463,7 @@ if (todo.length) {
     tmp = mkdtempSync(join(tmpdir(), "schoops-lab-"));
     execFileSync("git", ["worktree", "add", "--detach", tmp, CODE], { cwd: ROOT, stdio: "ignore" });
     siteRoot = tmp;
+    if (flag("code-model")) process.env.SCHOOPS_MODEL_ROOT = tmp;
   }
   try {
     for (const r of todo) {

@@ -5,12 +5,17 @@ SCHOOPS projection model (v2): projected round score = expected points-per-game 
 expected ppg  = a blend of
   - recent form: exponentially weighted points-per-game over finished rounds (recent rounds count more)
   - price-implied ppg: price / magic number (the market's long-run rating, includes last season)
-  - SuperCoach's own projection, per scheduled game
   with recent form trusted more the more games it's based on (shrinkage: n / (n + k)).
+  (SuperCoach's own projection is no longer an input: w_sc = 0 since 2 Dec 2026. Its real pre-round number only
+  exists from Round 5, and the fitted weight leaned on rounds where it still leaked post-round numbers. Old params
+  files with a w_sc still work in project().)
 expected games = scheduled games x availability, where availability is the player's smoothed share of
   scheduled games actually played so far; for the live round the ESPN injury report overrides it
   (Out for the round -> 0, Day-To-Day -> one game fewer).
 range (likely, middle 80%: 1 in 10 above, 1 in 10 below) = projection x empirical quantiles of actual/projected from the backtest.
+per-game range "if he plays" = expected ppg x exp(+-z x sd), where the spread of a g-game average follows
+  sd^2 = tau^2 + s^2 / g (model error that doesn't average out + game-to-game noise that does), per scoring band,
+  scaled by the player's own consistency; z is calibrated so the range holds ~80% of real per-game averages.
 
 Run directly to fit + backtest:  python projection_model.py   (writes model/projection_params.json + prints report)
 The scraper imports project_player() to add proj_v2 / proj_lo / proj_hi / exp_games to the live data.
@@ -28,8 +33,10 @@ PARAMS_FILE = os.path.join(ROOT, "model", "projection_params.json")
 MAGIC = 712000
 SC_GAMES = 3          # SuperCoach's projection behaves like a ~3-game number whatever the schedule (see project())
 
-DEFAULT_PARAMS = {"decay": 0.7, "k": 6.0, "w_sc": 0.35, "avail_prior": 0.85, "avail_strength": 3.0,
-                  "range_q": [[0, 0.62, 1.30]]}
+# Un-tuned prior: used before there are enough finished rounds to fit (walk-forward replays of Rounds 2-3) and when
+# the params file can't be read
+PRIOR_PARAMS = {"decay": 0.7, "k": 4.0, "w_sc": 0.0, "avail_prior": 0.85, "avail_strength": 3.0}
+DEFAULT_PARAMS = dict(PRIOR_PARAMS, range_q=[[0, 0.62, 1.30]])
 
 
 def load_history():
@@ -75,7 +82,8 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
 
     trust = n_games / (n_games + params["k"]) if form_ppg is not None else 0.0
     base = trust * form_ppg + (1 - trust) * price_ppg if form_ppg is not None else price_ppg
-    ppg = (1 - params["w_sc"]) * base + params["w_sc"] * sc_ppg if sc_ppg is not None else base
+    w_sc = params.get("w_sc", 0.0)   # 0 since 2 Dec 2026; older params files may still carry a weight
+    ppg = (1 - w_sc) * base + w_sc * sc_ppg if (sc_ppg is not None and w_sc) else base
 
     # availability: smoothed share of scheduled games actually played
     played = sum(gp for _, gp, _ in past)
@@ -140,11 +148,9 @@ def mae(params, rows):
 
 GRID = {
     "decay": [0.5, 0.7, 0.85, 1.0],
-    "k": [2.0, 6.0, 12.0, 24.0],
-    "w_sc": [0.0, 0.2, 0.35, 0.5, 0.7],
+    "k": [2.0, 4.0, 6.0, 12.0, 24.0],
     "avail_prior": [0.8, 0.9],
     "avail_strength": [2.0, 4.0, 8.0],
-    "sc_alpha": [0.0, 0.25, 0.5, 0.75, 1.0],
 }
 
 
@@ -152,7 +158,7 @@ def fit(rows):
     best, best_err = None, None
     keys = list(GRID)
     for combo in itertools.product(*(GRID[k] for k in keys)):
-        params = dict(zip(keys, combo))
+        params = dict(zip(keys, combo), w_sc=0.0)
         err = mae(params, rows)
         if best_err is None or err < best_err:
             best, best_err = params, err
@@ -174,47 +180,146 @@ def range_quantiles(params, rows):
     return out or DEFAULT_PARAMS["range_q"]
 
 
-# Per-game range "if he plays": middle 80% of his per-game average, from a league-wide spread blended with
-# the player's own round-to-round consistency (more weight on his own as his history grows).
-PPG_Z = 1.2816          # middle 80%
+# Per-game range "if he plays": middle 80% of his per-game average this round. The spread of a g-game average is
+# sd^2 = tau^2 + s^2 / g per scoring band (tau = how far the expected ppg itself is off, which more games don't fix;
+# s = one game's swing, which averages out over g games), scaled by the player's own consistency (blended with the
+# league's, more weight on his own as his history grows), times a multiplier z calibrated on finished rounds so the
+# range holds ~80%. Before 2 Dec 2026 one pooled spread (biased population sd) served every game count, so 1-2 game
+# averages fell outside far more often than 4-game ones.
+PPG_Z = 1.2816          # middle 80% of a normal; the fitted ppg_z replaces it
 PPG_OWN_K = 3.0         # rounds of league-wide spread blended in
-
-
+PPG_TARGET = 0.80
 PPG_BUCKETS = [0, 15, 25]   # per-game scoring bands: low scorers swing far more (relatively) than stars
 
 
-def ppg_log_sd(params, rows):
-    """League spread (log scale) of actual vs projected per-game average, per scoring band: [[from_ppg, sd], ...]."""
-    vals = {b: [] for b in PPG_BUCKETS}
+def _ppg_devs(params, rows):
+    """(band, games played, log(actual ppg / projected ppg)) for every row where he played and scored > 0."""
+    out = []
     for x in rows:
         if x.get("gp", 0) > 0 and x["actual"] > 0:
             ppg = project(params, x["price"], x["sc"], x["g"], x["past"])[2]
             if ppg > 0:
-                b = max(v for v in PPG_BUCKETS if ppg >= v)
-                vals[b].append(math.log((x["actual"] / x["gp"]) / ppg))
-    return [[b, round(st.pstdev(v), 4) if len(v) > 20 else 0.45] for b, v in vals.items()]
+                out.append((max(v for v in PPG_BUCKETS if ppg >= v), x["gp"], math.log((x["actual"] / x["gp"]) / ppg)))
+    return out
 
 
-def band_sd(table, ppg):
+def ppg_log_sd(params, rows):
+    """League spread table per scoring band: [[from_ppg, tau2, s2], ...], var(log ratio | g games) = tau2 + s2 / g.
+    Least squares of the squared deviation on 1/g (both parts kept >= 0); a thin band borrows the pooled fit."""
+    devs = _ppg_devs(params, rows)
+
+    def fit_var(items):
+        if len(items) < 20:
+            return None
+        xs = [1.0 / g for _, g, _ in items]
+        ys = [d * d for _, _, d in items]
+        n = len(items)
+        mx, my = sum(xs) / n, sum(ys) / n
+        sxx = sum((x - mx) ** 2 for x in xs)
+        b = max(0.0, sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx) if sxx > 1e-12 else 0.0
+        a = my - b * mx
+        if a < 0:  # all of it is game-to-game noise
+            a, b = 0.0, my / mx
+        return round(a, 4), round(b, 4)
+
+    pooled = fit_var(devs) or (0.1, 0.2)
+    return [[band] + list(fit_var([d for d in devs if d[0] == band]) or pooled) for band in PPG_BUCKETS]
+
+
+def band_var(table, ppg, games=3):
+    """League variance (log scale) of a `games`-game per-game average. Also reads the old tables ([[from, sd]] or one
+    number), which had no game-count term."""
     if isinstance(table, (int, float)):
-        return float(table)
-    sd = table[0][1]
-    for b, v in table:
-        if ppg >= b:
-            sd = v
-    return sd
+        return float(table) ** 2
+    row = table[0]
+    for r in table:
+        if ppg >= r[0]:
+            row = r
+    if len(row) == 2:
+        return row[1] ** 2
+    return row[1] + row[2] / max(1.0, float(games))
 
 
-def ppg_range(ppg, past, league_table):
-    """(low, high) per-game average he usually lands in when he plays."""
+def band_sd(table, ppg, games=3):
+    return math.sqrt(band_var(table, ppg, games))
+
+
+def _own_factor(ppg, past, table):
+    """How much more (or less) his per-game average swings than the league's: the unbiased variance of his own log
+    deviations, each scaled by the league variance for that round's game count, blended with 1 (= league) using
+    PPG_OWN_K rounds of prior."""
+    own = [(math.log((pts / gp) / ppg), gp) for pts, gp, _ in past if gp > 0 and pts > 0]
+    n = len(own)
+    if n < 2:
+        return 1.0
+    mean = sum(d for d, _ in own) / n
+    ratio = sum((d - mean) ** 2 / max(1e-6, band_var(table, ppg, gp)) for d, gp in own) / (n - 1)
+    return (n * ratio + PPG_OWN_K) / (n + PPG_OWN_K)
+
+
+def z_for(z, games):
+    """The multiplier for a `games`-game average: the fitted table ({"1": z1, ... "4": z4}), one number, or the default."""
+    if isinstance(z, dict):
+        return float(z.get(str(min(4, max(1, int(round(games))))), PPG_Z))
+    return PPG_Z if z is None else float(z)
+
+
+def ppg_range(ppg, past, league_table, games=3, z=None):
+    """(low, high) per-game average he usually lands in over `games` games when he plays."""
     if ppg <= 0:
         return 0.0, 0.0
-    league_sd = band_sd(league_table, ppg)
-    own = [math.log((pts / gp) / ppg) for pts, gp, _ in past if gp > 0 and pts > 0]
-    n = len(own)
-    own_var = st.pvariance(own) if n >= 2 else league_sd ** 2
-    sd = math.sqrt((n * own_var + PPG_OWN_K * league_sd ** 2) / (n + PPG_OWN_K))
-    return ppg * math.exp(-PPG_Z * sd), ppg * math.exp(PPG_Z * sd)
+    z = z_for(z, games)
+    sd = math.sqrt(_own_factor(ppg, past, league_table) * band_var(league_table, ppg, games))
+    return ppg * math.exp(-z * sd), ppg * math.exp(z * sd)
+
+
+def _ppg_cases(params, rows, table):
+    """(multiplier needed to cover the real per-game average, games played) for every row where he played.
+    0 or negative points can't sit inside a range above 0: infinite."""
+    out = []
+    for x in rows:
+        gp = x.get("gp", 0)
+        if gp <= 0:
+            continue
+        ppg = project(params, x["price"], x["sc"], x["g"], x["past"])[2]
+        if ppg <= 0:
+            continue
+        if x["actual"] <= 0:
+            out.append((math.inf, gp))
+            continue
+        sd = math.sqrt(_own_factor(ppg, x["past"], table) * band_var(table, ppg, gp))
+        out.append((abs(math.log((x["actual"] / gp) / ppg)) / sd if sd > 0 else math.inf, gp))
+    return out
+
+
+PPG_Z_MAX = 2.5   # ~99% of a normal. 1-game rounds: ~29% score 0 or less (garbage-time cameos), which no range above
+                  # 0 can hold, so their 80% isn't reachable; the cap stops the range swallowing everything chasing it
+
+
+def calibrate_ppg_z(params, rows, table, target=PPG_TARGET):
+    """Multiplier per games played ({"1": z1, ..., "4": z4}, 4 = 4+): the smallest that holds `target` of these rows'
+    real per-game averages over that many games (a game count with < 30 rows uses the pooled one)."""
+    cases = _ppg_cases(params, rows, table)
+
+    def q(needs):
+        s = sorted(needs)
+        z = s[min(len(s) - 1, int(math.ceil(target * len(s))) - 1)]
+        return round(min(z, PPG_Z_MAX), 4)
+
+    if len(cases) < 30:
+        return PPG_Z
+    pooled = q([z for z, _ in cases])
+    out = {}
+    for g in (1, 2, 3, 4):
+        sub = [z for z, gp in cases if min(gp, 4) == g]
+        out[str(g)] = q(sub) if len(sub) >= 30 else pooled
+    return out
+
+
+def fit_ranges(params, rows):
+    """Range fields fitted on `rows` only (walk-forward replays and the honesty checks build them from the past)."""
+    table = ppg_log_sd(params, rows)
+    return {"range_q": range_quantiles(params, rows), "ppg_sd": table, "ppg_z": calibrate_ppg_z(params, rows, table)}
 
 
 def load_params():
@@ -236,7 +341,8 @@ def project_player(params, live_player, pid, live_round, hist, round_end=None, g
     for b_lo, q25, q75 in params.get("range_q", DEFAULT_PARAMS["range_q"]):
         if proj >= b_lo:
             lo_r, hi_r = q25, q75
-    g_lo, g_hi = ppg_range(ppg, f["past"], params.get("ppg_sd", 0.45))
+    # Over the games he's expected to play (at least one: the range is "if he plays")
+    g_lo, g_hi = ppg_range(ppg, f["past"], params.get("ppg_sd", 0.45), max(1, round(eg)), params.get("ppg_z"))
     return {"proj_v2": round(proj), "proj_lo": round(proj * lo_r), "proj_hi": round(proj * hi_r),
             "exp_games": round(eg, 1), "exp_ppg": round(ppg, 1), "ppg_lo": round(g_lo), "ppg_hi": round(g_hi)}
 
@@ -311,30 +417,44 @@ def _finish(all_rows, done, cv, verbose):
             for r in done for x in all_rows if x["r"] == r]
     range_cv = round(sum(held) / len(held), 3) if held else None
 
-    # Per-game range, tested the same honest way (spread from the other rounds only)
+    # Per-game range, tested the same honest way (spread and multiplier from the other rounds only), overall and by
+    # games played (the old pooled spread held 1-game averages far less often than 4-game ones)
     params["ppg_sd"] = ppg_log_sd(params, all_rows)
-    g_held = []
+    params["ppg_z"] = calibrate_ppg_z(params, all_rows, params["ppg_sd"])
+    g_held, by_gp, live_held = [], {}, []
     for r in done:
-        sd_r = ppg_log_sd(params, [y for y in all_rows if y["r"] != r])
+        train_r = [y for y in all_rows if y["r"] != r]
+        tab_r = ppg_log_sd(params, train_r)
+        z_r = calibrate_ppg_z(params, train_r, tab_r)
+        for need, gp in _ppg_cases(params, [x for x in all_rows if x["r"] == r], tab_r):
+            ok = need <= z_for(z_r, gp)
+            g_held.append(ok)
+            by_gp.setdefault(min(gp, 4), []).append(ok)
+        # As the site shows it: built for the games he was EXPECTED to play (what's known before the round)
         for x in all_rows:
             if x["r"] != r or x.get("gp", 0) <= 0:
                 continue
-            ppg = project(params, x["price"], x["sc"], x["g"], x["past"])[2]
-            if ppg <= 0:
-                continue
-            lo, hi = ppg_range(ppg, x["past"], sd_r)
-            g_held.append(lo <= x["actual"] / x["gp"] <= hi)
+            _, eg, ppg = project(params, x["price"], x["sc"], x["g"], x["past"])
+            if ppg > 0:
+                lo, hi = ppg_range(ppg, x["past"], tab_r, max(1, round(eg)), z_r)
+                live_held.append(lo <= x["actual"] / x["gp"] <= hi)
     ppg_cv = round(sum(g_held) / len(g_held), 3) if g_held else None
+    ppg_cv_live = round(sum(live_held) / len(live_held), 3) if live_held else None
+    ppg_cv_gp = {str(g): {"n": len(v), "coverage": round(sum(v) / len(v), 3)} for g, v in sorted(by_gp.items())}
     os.makedirs(os.path.dirname(PARAMS_FILE), exist_ok=True)
     with open(PARAMS_FILE, "w", encoding="utf-8") as f:
         json.dump({"params": params, "fit_rounds": done, "rows": len(all_rows), "honest_test": cv,
                    "in_sample_mae": round(err, 2), "range_coverage": round(inside / len(all_rows), 3),
                    "range_coverage_cv": range_cv, "range_level": round(RANGE_HI_Q - RANGE_LO_Q, 2),
-                   "ppg_range_coverage_cv": ppg_cv, "ppg_range_level": 0.8}, f, indent=2)
+                   "ppg_range_coverage_cv": ppg_cv, "ppg_range_coverage_cv_by_games": ppg_cv_gp,
+                   "ppg_range_coverage_cv_expected_games": ppg_cv_live,
+                   "ppg_range_level": PPG_TARGET}, f, indent=2)
     if verbose:
         print(f"Final params: {params}")
         print(f"Likely range holds the actual score {inside / len(all_rows):.0%} of the time ({range_cv:.0%} on rounds it wasn't built from).")
-        print(f"Per-game range (if he plays) held {ppg_cv:.0%} on rounds it wasn't built from.")
+        print(f"Per-game range (if he plays) held {ppg_cv:.1%} on rounds it wasn't built from; by games played: "
+              + ", ".join(f"{g} {v['coverage']:.1%} (n={v['n']})" for g, v in ppg_cv_gp.items())
+              + f"; built for the games he was expected to play (as the site shows it): {ppg_cv_live:.1%}")
     return params
 
 

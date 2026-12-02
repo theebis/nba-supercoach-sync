@@ -7,6 +7,8 @@ import { resolve } from "node:path";
 
 export const ROOT = resolve(import.meta.dirname, "..", "..");
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+// Windows has "python" (python3 there is a Store alias that only prints an error); Linux CI has python3. $PYTHON wins.
+export const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 
 export function liveRound() {
   return Number(JSON.parse(readFileSync(resolve(ROOT, "supercoach_data.json"), "utf8")).round);
@@ -83,7 +85,7 @@ export function loadReplay(round) {
   // 14.6 -> 14.2 pts mean miss, flagged players 19 -> 15 (1 Dec 2026). SCHOOPS_INJURY_PROXY=0 turns it off.
   let injuries = "ESPN injury report as saved before lockout";
   if (!pre.players.some((p) => p.injury_status) && process.env.SCHOOPS_INJURY_PROXY !== "0") {
-    const fl = JSON.parse(execFileSync("python3", [resolve(ROOT, "scripts", "injury_proxy.py"), String(round), new Date(lockMs).toISOString()],
+    const fl = JSON.parse(execFileSync(PYTHON, [resolve(ROOT, "scripts", "injury_proxy.py"), String(round), new Date(lockMs).toISOString()],
       { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
     let n = 0;
     pre.players.forEach((p) => {
@@ -100,10 +102,17 @@ export function loadReplay(round) {
     // Round end = its last fixture (Sydney date); Round 7 runs two weeks around the NBA Cup break
     const lastTip = Math.max(...(((pre.fixtures || actual.fixtures || {})[String(round)] || []).map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x))));
     const endSyd = new Date((Number.isFinite(lastTip) ? lastTip : lockMs + 6 * 864e5) + 11 * 3600e3).toISOString().slice(0, 10);
-    const args = [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd].concat(reconstructed ? ["--sc-pre-only"] : []);
-    pre = JSON.parse(execFileSync("python3", args,
-      { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));
-    projection = reconstructed ? "SCHOOPS model, recreated on a RECONSTRUCTED pre-round file (no injury news)" : "SCHOOPS model, recreated (the data then only had SuperCoach's projections)";
+    // Walk-forward (default; SCHOOPS_WALK_FORWARD=0 turns it off): the model's settings are fitted only on rounds
+    // before this one, so nothing from the round being replayed leaks in. SCHOOPS_MODEL_ROOT = another checkout's
+    // projection_model.py (the lab's --code-model baseline replays the old model the same honest way).
+    const walk = process.env.SCHOOPS_WALK_FORWARD !== "0";
+    const modelRoot = process.env.SCHOOPS_MODEL_ROOT || "";
+    const args = [resolve(ROOT, "scripts", "project_round.py"), String(round), endSyd].concat(reconstructed ? ["--sc-pre-only"] : [])
+      .concat(walk ? ["--walk-forward"] : []).concat(modelRoot ? ["--model-root", modelRoot] : []);
+    pre = JSON.parse(execFileSync(PYTHON, args,
+      { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["pipe", "pipe", "inherit"] }));
+    projection = (reconstructed ? "SCHOOPS model, recreated on a RECONSTRUCTED pre-round file (no injury news)" : "SCHOOPS model, recreated (the data then only had SuperCoach's projections)")
+      + (walk ? ", settings fitted on earlier rounds only (walk-forward)" : ", today's settings") + (modelRoot ? `, model code from ${modelRoot}` : "");
   }
 
   const act = {};

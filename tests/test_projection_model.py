@@ -91,3 +91,56 @@ def test_out_player_misses_his_next_game_even_if_the_return_date_passed():
     days = ["2026-12-02", "2026-12-04", "2026-12-13"]
     stale = pm.project(P, 20_000_000, 100, 3, [(120, 3, 3)], "Out", "2026-11-30", "2026-12-14", days)
     assert stale[1] <= 2.0
+
+
+def test_supercoach_projection_is_not_an_input_any_more():
+    # w_sc = 0 since 2 Dec 2026: params without a weight ignore SuperCoach's number entirely
+    params = {k: v for k, v in pm.PRIOR_PARAMS.items() if k != "w_sc"}
+    past = [(60, 3, 3)]
+    assert pm.project(params, 10_000_000, 90, 3, past) == pm.project(params, 10_000_000, 0, 3, past)
+    assert "w_sc" not in pm.GRID and "sc_alpha" not in pm.GRID
+    import json
+    with open(pm.PARAMS_FILE, encoding="utf-8") as f:
+        assert json.load(f)["params"].get("w_sc", 0.0) == 0.0
+
+
+def test_per_game_range_narrows_with_more_games():
+    table = [[0, 0.2, 0.7], [15, 0.0, 0.37], [25, 0.04, 0.13]]
+    one = pm.ppg_range(20, [], table, 1, 1.28)
+    four = pm.ppg_range(20, [], table, 4, 1.28)
+    assert one[0] < four[0] < 20 < four[1] < one[1]
+    # the fitted multiplier table is read by games played (4 = 4 or more)
+    z = {"1": 2.5, "2": 1.9, "3": 1.2, "4": 1.25}
+    assert pm.z_for(z, 1) == 2.5 and pm.z_for(z, 6) == 1.25 and pm.z_for(None, 3) == pm.PPG_Z and pm.z_for(1.1, 2) == 1.1
+
+
+def test_old_per_game_spread_tables_still_work():
+    # params files saved before 2 Dec 2026: [[from_ppg, sd], ...] or one number, no game-count term
+    lo, hi = pm.ppg_range(20, [], [[0, 0.7], [15, 0.36], [25, 0.28]])
+    assert abs(hi / 20 - __import__("math").exp(pm.PPG_Z * 0.36)) < 1e-9 and lo < 20
+    assert pm.ppg_range(20, [], 0.45)[1] > 20
+
+
+def test_saved_per_game_range_is_honest_for_every_game_count():
+    # Out-of-sample (leave-one-round-out) coverage of the "middle 80%" per-game range, by games played. 1-game rounds
+    # can't reach 80%: ~29% of them score 0 or less, which no range above 0 holds.
+    import json
+    with open(pm.PARAMS_FILE, encoding="utf-8") as f:
+        info = json.load(f)
+    by = info["ppg_range_coverage_cv_by_games"]
+    for g in ("2", "3", "4"):
+        assert 0.74 <= by[g]["coverage"] <= 0.86, (g, by[g])
+    assert by["1"]["coverage"] >= 0.6
+    assert 0.76 <= info["ppg_range_coverage_cv"] <= 0.84
+
+
+def test_walk_forward_replay_fits_only_on_earlier_rounds():
+    import json
+    import subprocess
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "project_round.py")
+    run = lambda rnd: subprocess.run([sys.executable, script, str(rnd), "2026-11-20", "--walk-forward"], input='{"players": []}',
+                                     capture_output=True, text=True, check=True)
+    r4 = run(4)
+    assert "refit on Rounds 2-3" in r4.stderr and json.loads(r4.stdout)["projectionModel"]["walkForward"] is True
+    r2 = run(2)
+    assert "prior settings" in r2.stderr and '"k": 4.0' in r2.stderr and '"w_sc": 0.0' in r2.stderr

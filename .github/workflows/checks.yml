@@ -26,7 +26,7 @@ jobs:
         run: pip install curl_cffi==0.17.0 pytest pyyaml
 
       - name: Price model tests (incl. backtest on real price changes)
-        run: node --test tests/pricing.test.js tests/importmatch.test.js
+        run: node --test tests/pricing.test.js tests/importmatch.test.js tests/lab_stats.test.js
 
       - name: Scraper unit tests
         env:

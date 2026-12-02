@@ -604,7 +604,8 @@
 
   // ---------- trade advisor ----------
   // Ranks this round's trades for your squad. Scores use the exact best-9-of-10 + 2x captain solver.
-  // "Chance it helps" = P(trade scores more), from how far projections typically miss (likely ranges).
+  // "Chance it helps" = P(the trade beats holding on your goal: points, price rise, or both), from how far
+  // projections typically miss (likely ranges).
   const CASH_PER_POINT = 50000; // Balanced goal: $50K of projected price rise counts as 1 point
   // 3-round advice is hidden until it has been judged on real 3-round results (owner, 1 Dec: reconvene after Round
   // 7); ?threerounds=1 shows it. scripts/advisor_lab.mjs still tests both horizons (it passes horizon explicitly).
@@ -644,15 +645,38 @@
     const drop = lu.starters.length === 10 && nonCap.length ? Math.min(...nonCap) : 0;
     return v.reduce((t, x) => t + x, 0) - drop + (draw[lu.cap] || 0);
   }
-  function simChance(before, after, state, n = 400) {
+  // Price change per extra point he scores this round: SuperCoach's formula moves price by $653,444/42 a point times
+  // the round's scale, unless his price can't move (no games, under 3 season games, at the floor). Measured on the
+  // exact formula itself (+-20 pts around his projection), so the floor and the frozen rule are respected.
+  function cashSlope(p) {
+    const P = window.SchoopsPricing;
+    const g = Number(p.games) || 0;
+    if (!P || g <= 0 || p.isInactive) return 0;
+    const m = Math.max(0, p.proj || 0);
+    return Math.max(0, (P.projectPrice(p, m + 20, g) - P.projectPrice(p, Math.max(0, m - 20), g)) / (m + 20 - Math.max(0, m - 20)));
+  }
+  // Goal value of a points + cash difference, in points (the lab judges advice the same way: $50K = 1 pt on balanced)
+  const rawGoal = (goal, dPts, dCash) => (goal === "points" ? dPts : goal === "cash" ? dCash / CASH_PER_POINT : dPts + dCash / CASH_PER_POINT);
+  // "Chance it helps" is about the goal you picked: more points, more price rise, or both ($50K = 1 pt). Before 2 Dec
+  // 2026 it was always the chance of more points, even on "Most cash" (Gemini audit). Each draw's price change for the
+  // traded players = his expected change (exact formula) + cashSlope x (drawn score - projection): the same draw
+  // drives both points and cash, so a cold week costs both.
+  function simChance(before, after, state, n = 400, goal = advisor.goal) {
     const A = lineupOf(before, state), B = lineupOf(after, state);
     if (!A || !B) return null;
     const ps = new Map();
     before.concat(after).forEach((p) => ps.set(p.id, p));
+    const beforeIds = new Set(before.map((p) => p.id)), afterIds = new Set(after.map((p) => p.id));
+    // Only the traded players' cash differs between the two squads
+    const cashSide = [];
+    ps.forEach((p, id) => {
+      const side = afterIds.has(id) && !beforeIds.has(id) ? 1 : beforeIds.has(id) && !afterIds.has(id) ? -1 : 0;
+      if (side) cashSide.push({ id, side, base: exactPc(p), slope: goal === "points" ? 0 : cashSlope(p), m: p.proj || 0 });
+    });
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(2 * Math.PI * rnd());
-    let wins = 0, sum = 0, sq = 0;
+    let wins = 0, sum = 0, sq = 0, gWins = 0, gSum = 0, gSq = 0;
     // Antithetic pairs: every draw z is followed by its mirror -z (half the noise for the same number of draws)
     let zs = null;
     for (let k = 0; k < n; k++) {
@@ -677,9 +701,16 @@
       const d = teamScore(B, draw) - teamScore(A, draw);
       sum += d; sq += d * d;
       wins += d > 0 ? 1 : d === 0 ? 0.5 : 0;
+      let dCash = 0;
+      cashSide.forEach((c) => { dCash += c.side * (c.base + c.slope * ((draw[c.id] || 0) - (c.m > 0 ? c.m : 0))); });
+      const v = rawGoal(goal, d, dCash);
+      gSum += v; gSq += v * v;
+      gWins += v > 1e-9 ? 1 : v > -1e-9 ? 0.5 : 0;
     }
-    const mean = sum / n;
-    return { p: wins / n, mean, sd: Math.sqrt(Math.max(0, sq / n - mean * mean)) };
+    const mean = sum / n, gMean = gSum / n;
+    // p = chance on your goal; pPts = chance of more points (the same as p on "Most points")
+    return { p: gWins / n, pPts: wins / n, mean, sd: Math.sqrt(Math.max(0, sq / n - mean * mean)),
+      gMean, gSd: Math.sqrt(Math.max(0, gSq / n - gMean * gMean)) };
   }
 
   // Honesty corrections learned from replays of past advice (scripts/fit_advisor.py -> model/advisor_params.json):
@@ -974,21 +1005,29 @@
     }
     results.forEach((r) => {
       const after = squad.filter((p) => !r.trades.some((t) => t.o.id === p.id)).concat(r.trades.map((t) => t.i));
-      const sim = simChance(squad, after, state);
-      r.p1 = sim ? sim.p : normCdf(r.dPts / r.sd);          // this round
-      r.sdTeam = sim ? Math.max(1, sim.sd) : r.sd;
-      if (advisor.horizon === 3) {
-        // the next two rounds: the traded players' own ranges, a little wider (lineups and news can change)
-        const ahead = r.dPts3 - r.dPts;
-        r.pBetter = normCdf(((sim ? sim.mean : r.dPts) + ahead) / Math.hypot(r.sdTeam, r.sd * 1.6));
-      } else r.pBetter = r.p1;
-      // Apply what replays of past advice taught us (raw numbers kept for the tooltip).
-      // Exact-formula cash delta for display (matches Market, My Squad and Your plan); ranking still used pc().
+      // Exact-formula cash delta (display: matches Market, My Squad and Your plan; and the chance below). Ranking
+      // still used pc().
       const dCashExactRaw = r.trades.reduce((t, { o, i }) => t + exactPc(i) - exactPc(o), 0);
       const dCash3ExactRaw = dCashExactRaw + Math.round(r.trades.reduce((t, { o, i }) => {
         const hi = horizon(i, state), ho = horizon(o, state);
         return t + ((hi.cashAheadExact ?? hi.cashAhead) - (ho.cashAheadExact ?? ho.cashAhead));
       }, 0) / 10000) * 10000;
+      const goal = advisor.goal;
+      // A point of score moves the goal by this much (cash: a point is ~$15.8K of price = 0.32 goal pts)
+      const perPt = goal === "points" ? 1 : (goal === "cash" ? 0 : 1) + (window.SchoopsPricing ? (window.SchoopsPricing.BASE_MAGIC / window.SchoopsPricing.SMOOTHING_GAMES) * window.SchoopsPricing.BASE_SCALE : 15758) / CASH_PER_POINT;
+      const sim = simChance(squad, after, state, 400, goal);
+      // this round, on your goal
+      r.p1 = sim ? sim.p : normCdf(rawGoal(goal, r.dPts, dCashExactRaw) / Math.max(1e-6, r.sd * perPt));
+      r.p1Pts = sim ? sim.pPts : normCdf(r.dPts / r.sd);
+      r.sdTeam = sim ? Math.max(1, sim.sd) : r.sd;
+      if (advisor.horizon === 3) {
+        // the next two rounds: the traded players' own ranges, a little wider (lineups and news can change)
+        const ahead = rawGoal(goal, r.dPts3 - r.dPts, dCash3ExactRaw - dCashExactRaw);
+        const now = sim ? sim.gMean : rawGoal(goal, r.dPts, dCashExactRaw);
+        const sdNow = sim ? Math.max(0.05, sim.gSd) : r.sd * perPt;
+        r.pBetter = normCdf((now + ahead) / Math.max(1e-6, Math.hypot(sdNow, r.sd * 1.6 * perPt)));
+      } else r.pBetter = r.p1;
+      // Apply what replays of past advice taught us (raw numbers kept for the tooltip).
       r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
       r.p1 = honestChance(r.p1);
       r.pBetter = honestChance(r.pBetter);
@@ -1020,6 +1059,7 @@
           dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter, p1: r.p1,
           // before the honesty corrections (what scripts/fit_advisor.py learns from)
           dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw, dCashRaw: r.dCashRaw,
+          p1Pts: r.p1Pts, // chance of more points this round (p1 / pBetter are on the chosen goal)
           hold: holdAdvice(r) // the "Holding looks just as good" banner
         }));
       } finally {
@@ -1177,7 +1217,7 @@
     return hold + shown.map((r, idx) => {
       const [cls, label] = confOf(r.pBetter);
       const pct = Math.min(99, Math.round(r.pBetter * 100)); // never claim certainty
-      const tip = `<div class="tip-h">${label}: ${pct}% chance it helps</div><div class="tip-row"><span>Expected gain this round</span><b class="${r.dPts >= 0 ? "tip-pos" : "tip-neg"}">${r.dPts > 0 ? "+" : ""}${r.dPts} pts</b></div>${honesty.shrink < 1 && r.dPtsRaw !== undefined ? `<div class="tip-row"><span>If every projection were right</span><b>${r.dPtsRaw > 0 ? "+" : ""}${r.dPtsRaw} pts</b></div>` : ""}<div class="tip-row"><span>Typical swing either way</span><b>±${Math.round(r.sdTeam || r.sd)} pts</b></div><div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
+      const tip = `<div class="tip-h">${label}: ${pct}% chance it helps</div><div class="tip-row"><span>Expected gain this round</span><b class="${r.dPts >= 0 ? "tip-pos" : "tip-neg"}">${r.dPts > 0 ? "+" : ""}${r.dPts} pts</b></div>${honesty.shrink < 1 && r.dPtsRaw !== undefined ? `<div class="tip-row"><span>If every projection were right</span><b>${r.dPtsRaw > 0 ? "+" : ""}${r.dPtsRaw} pts</b></div>` : ""}<div class="tip-row"><span>Typical swing either way</span><b>±${Math.round(r.sdTeam || r.sd)} pts</b></div><div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} Helps = ${advisor.goal === "points" ? "more points" : advisor.goal === "cash" ? "more price rise" : "more points + price rise ($50K = 1 pt)"} than keeping your team. From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
       const multi = r.trades.length > 1;
       const allIn = r.trades.every(({ o, i }) => inPlan(o, i));
       const swaps = r.trades.map(({ o, i }, k) => {
