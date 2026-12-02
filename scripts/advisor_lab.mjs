@@ -16,6 +16,7 @@
 //     --code-model          with --code: ALSO recreate projections with GIT_REF's projection_model.py (walk-forward,
 //                           same as the current run), so model changes are A/B tested too; without it both sides
 //                           get the same (current) projections and only the advisor code differs
+//     --query "a=1&b=2"     open the site with this query (lab switches, e.g. advprice=exact, simgames=1)
 //     --needed              only rounds not in the lab yet (or whose 3-round results became final): the weekly run
 //     --out DIR             where results go (default .private/lab, or $SCHOOPS_LAB_OUT)
 //     --report              no new runs: rebuild the report from the saved files
@@ -34,7 +35,7 @@ import { mean, sd, clusteredMean } from "./lib/lab_stats.mjs";
 const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : def; };
 const flag = (name) => argv.includes(`--${name}`);
-const valued = new Set(["--scale", "--workers", "--tag", "--code", "--gate", "--out"]);
+const valued = new Set(["--scale", "--workers", "--tag", "--code", "--gate", "--out", "--query"]);
 const positional = argv.filter((a, i) => !a.startsWith("--") && !valued.has(argv[i - 1])).map(Number).filter(Boolean);
 const LIVE = liveRound();
 const rounds = positional.length ? positional : Array.from({ length: Math.max(0, LIVE - 2) }, (_, k) => k + 2);
@@ -43,6 +44,7 @@ const WORKERS = Number(opt("workers", Math.max(1, Math.min(4, cpus().length))));
 const TAG = opt("tag", "");
 const CODE = opt("code", "");
 const GATE = opt("gate", "");
+const QUERY = opt("query", "");
 const OUT = resolve(opt("out", process.env.SCHOOPS_LAB_OUT || resolve(ROOT, ".private", "lab")));
 const fileFor = (r, tag) => join(OUT, `lab_r${r}${tag ? `_${tag}` : ""}.json`);
 mkdirSync(OUT, { recursive: true });
@@ -84,8 +86,10 @@ async function runRound(round, siteRoot) {
     await ctx.route(/^https:\/\/(?!localhost)/, (r) => r.abort());
     const page = await ctx.newPage();
     page.on("pageerror", (e) => console.error(`page error: ${e.message}`));
-    await page.goto(`http://localhost:${port}/`, { waitUntil: "domcontentloaded" });
+    await page.goto(`http://localhost:${port}/${QUERY ? `?${QUERY}` : ""}`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#tableBody tr", { timeout: 60000, state: "attached" });
+    // ...and the players are in (under a heavy load the table's placeholder row can arrive first: no squads to build)
+    await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 60000 });
     const mine = plan.filter((_, k) => k % WORKERS === w);
     const rows = [], squads = [];
     // One squad per call, so progress can be shown and a crash loses little
@@ -103,7 +107,7 @@ async function runRound(round, siteRoot) {
   const rows = parts.flatMap((p) => p.rows), squads = parts.flatMap((p) => p.squads);
   const key = (x) => `${x.arch}:${x.i}`;
   squads.sort((a, b) => key(a).localeCompare(key(b)));
-  return { round, code: CODE || "working copy", model: process.env.SCHOOPS_MODEL_ROOT ? `${CODE}` : "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection, injuries: R.injuries },
+  return { round, code: CODE || "working copy", query: QUERY, model: process.env.SCHOOPS_MODEL_ROOT ? `${CODE}` : "working copy", data: { at: R.pre.lastUpdated, sha: R.preSha, reconstructed: R.reconstructed, projection: R.projection, injuries: R.injuries },
     rounds3: R.later.length === 2, ran: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), squads, rows };
 }
 

@@ -612,8 +612,16 @@
   const THREE_ON = /[?&]threerounds=1/.test(location.search);
   // Price change the advisor RANKS on: the old model's estimate (better trade picks in the lab for now; see
   // pricing.js projectPriceLegacy). Displayed dollar figures everywhere use SuperCoach's exact formula (`exactPc`).
-  const pc = (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
+  // Lab switches (Batch 2 Stage 2A, 2 Dec 2026), so scripts/advisor_lab.mjs --query can A/B them on the same code:
+  //   ?advprice=exact|legacy  the price model trades are RANKED on (ADV_PRICE below is what ships)
+  //   ?simgames=1|0           "chance it helps" draws how many games each player plays (SIM_GAMES below ships)
+  const qs = (k) => { const m = new RegExp(`[?&]${k}=([^&]*)`).exec(location.search); return m ? m[1] : null; };
+  const ADV_PRICE = qs("advprice") || "legacy";
+  const SIM_GAMES = qs("simgames") !== null ? qs("simgames") === "1" : false;
   const exactPc = (p) => (p ? (p.priceChange ?? 0) : 0);
+  const pc = ADV_PRICE === "exact" ? exactPc : (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
+  // Price rise over the next two rounds on the same model as pc()
+  const cA = (h) => (ADV_PRICE === "exact" ? (h.cashAheadExact ?? h.cashAhead) : h.cashAhead);
   const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
@@ -672,22 +680,49 @@
     const cashSide = [];
     ps.forEach((p, id) => {
       const side = afterIds.has(id) && !beforeIds.has(id) ? 1 : beforeIds.has(id) && !afterIds.has(id) ? -1 : 0;
-      if (side) cashSide.push({ id, side, base: exactPc(p), slope: goal === "points" ? 0 : cashSlope(p), m: p.proj || 0 });
+      if (side) cashSide.push({ id, side, p, base: exactPc(p), slope: goal === "points" ? 0 : cashSlope(p), m: p.proj || 0 });
+    });
+    // SIM_GAMES: each draw first draws how many of his g games he plays (binomial, chance expected games / g each),
+    // then his per-game average; 0 games = 0 points AND no price change, and the price change is SuperCoach's exact
+    // formula for that score over that many games. The per-game spread is set so his round total keeps the same
+    // calibrated spread as before (sigma^2 = Var(games) x ppg^2 + (Var(games) + eg^2) x sdAvg^2), so the chance only
+    // changes where games and cash move together.
+    const P = window.SchoopsPricing;
+    const gInfo = new Map();
+    if (SIM_GAMES) ps.forEach((p, id) => {
+      const m = p.proj || 0, g = Math.round(Number(p.games) || 0);
+      const eg = Math.min(g, Number(p.projIsOurs ? (p.expGames ?? g) : (p.priceGames ?? g)) || 0);
+      if (m <= 0 || g <= 0 || eg <= 0) return gInfo.set(id, null);
+      const a = eg / g, ppg = m / eg, vk = g * a * (1 - a), sig = sigmaOf(p);
+      const sdAvg = Math.sqrt(Math.max(0, (sig * sig - vk * ppg * ppg) / (vk + eg * eg)));
+      gInfo.set(id, { g, a, ppg, sdAvg });
     });
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rnd()))) * Math.cos(2 * Math.PI * rnd());
     let wins = 0, sum = 0, sq = 0, gWins = 0, gSum = 0, gSq = 0;
     // Antithetic pairs: every draw z is followed by its mirror -z (half the noise for the same number of draws)
-    let zs = null;
+    let zs = null, us = null;
+    const kOf = {};
     for (let k = 0; k < n; k++) {
       const draw = {};
       const mirror = k % 2 === 1;
-      if (!mirror) zs = new Map();
+      if (!mirror) { zs = new Map(); us = new Map(); }
       ps.forEach((p, id) => {
         const m = p.proj || 0;
         if (!mirror) zs.set(id, gauss());
         const z = mirror ? -zs.get(id) : zs.get(id);
+        if (SIM_GAMES) {
+          const gi = gInfo.get(id);
+          if (!gi) { draw[id] = 0; kOf[id] = 0; return; }
+          if (!mirror) us.set(id, Array.from({ length: gi.g }, rnd));
+          const u = us.get(id);
+          let played = 0;
+          for (let j = 0; j < gi.g; j++) if ((mirror ? 1 - u[j] : u[j]) < gi.a) played++;
+          kOf[id] = played;
+          draw[id] = played ? Math.max(-5, played * (gi.ppg + gi.sdAvg * z)) : 0;
+          return;
+        }
         let v = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * z);
         // On the injury report: he misses his next game with chance q. His projection already averages that in, so
         // shift by one game's points either way around the same average: wider, not lower (honest "chance it helps")
@@ -703,7 +738,10 @@
       sum += d; sq += d * d;
       wins += d > 0 ? 1 : d === 0 ? 0.5 : 0;
       let dCash = 0;
-      cashSide.forEach((c) => { dCash += c.side * (c.base + c.slope * ((draw[c.id] || 0) - (c.m > 0 ? c.m : 0))); });
+      if (SIM_GAMES) {
+        // exact price change for the games he played and what he scored in them (0 games: no change)
+        if (goal !== "points") cashSide.forEach((c) => { const g = kOf[c.id] || 0; dCash += c.side * (g && P ? P.projectPrice(c.p, draw[c.id] || 0, g) - c.p.price : 0); });
+      } else cashSide.forEach((c) => { dCash += c.side * (c.base + c.slope * ((draw[c.id] || 0) - (c.m > 0 ? c.m : 0))); });
       const v = rawGoal(goal, d, dCash);
       gSum += v; gSq += v * v;
       gWins += v > 1e-9 ? 1 : v > -1e-9 ? 0.5 : 0;
@@ -839,7 +877,7 @@
         if (advisor.focusIn && i.id !== advisor.focusIn && !used.size) return;
         const hi = horizon(i, state);
         const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
-        const cash = (pc(i) - pc(o)) + (ahead ? hi.cashAhead - ho.cashAhead : 0);
+        const cash = (pc(i) - pc(o)) + (ahead ? cA(hi) - cA(ho) : 0);
         pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) + riskCost(o, state) });
       });
     });
@@ -851,7 +889,7 @@
       const dCash = m.cashGen - base.cashGen;
       const hi = horizon(i, state), ho = horizon(o, state);
       const dAhead = advisor.horizon === 3 ? Math.round((aheadScore(sim, state) - aheadScore(squad, state)) * AHEAD_WEIGHT) : 0;
-      const dCashAhead = Math.round((hi.cashAhead - ho.cashAhead) / 10000) * 10000;
+      const dCashAhead = Math.round((cA(hi) - cA(ho)) / 10000) * 10000;
       const dPts3 = dPts + dAhead, dCash3 = dCash + dCashAhead;
       const sd = Math.hypot(sigmaOf(i), sigmaOf(o));
       const useAhead = advisor.horizon === 3;
@@ -872,7 +910,7 @@
     let cashAhead = 0, var2 = 0;
     trades.forEach(({ o, i }) => {
       const hi = horizon(i, state), ho = horizon(o, state);
-      cashAhead += hi.cashAhead - ho.cashAhead;
+      cashAhead += cA(hi) - cA(ho);
       var2 += sigmaOf(i) ** 2 + sigmaOf(o) ** 2;
     });
     const dPts3 = dPts + Math.round(ahead), dCash3 = dCash + Math.round(cashAhead / 10000) * 10000;
@@ -891,7 +929,7 @@
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
-      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (pc(p) || 0) + (ahead ? h.cashAhead : 0) });
+      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (pc(p) || 0) + (ahead ? cA(h) : 0) });
     });
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
     const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state) + riskCost(o, state);
