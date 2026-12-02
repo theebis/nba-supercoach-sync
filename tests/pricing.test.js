@@ -49,6 +49,18 @@ test("window walks back over rounds with no games until 6 games (Capela, Round 6
   assert.equal(projectPrice(capela, 9, 1, undefined, 1.01118), 6570000); // SuperCoach: $6.57M
 });
 
+test("a likely-to-miss player: expected price over 0-3 games played, not a fractional game count", () => {
+  const P2 = globalThis.SchoopsPricing;
+  // full availability = the plain formula
+  assert.equal(P2.expectedPrice(jokic, 110, 3, 3), projectPrice(jokic, 110, 3));
+  // 0 expected games = no change
+  assert.equal(P2.expectedPrice(jokic, 0, 0, 3), jokic.price);
+  // 2.8 of 3 games: between "plays 2" and "plays 3", never the fractional-window number
+  const e = P2.expectedPrice(jokic, 37 * 2.8, 2.8, 3);
+  const lo = Math.min(projectPrice(jokic, 74, 2), projectPrice(jokic, 111, 3)), hi = Math.max(projectPrice(jokic, 74, 2), projectPrice(jokic, 111, 3));
+  assert.ok(e >= lo - 10000 && e <= hi + 10000, `expected ${e} outside ${lo}-${hi}`);
+});
+
 test("price can't move until 3 games this season", () => {
   const rookie = { price: 5000000, r_minus_1: 0, prevGames: 0, formHistory: [[5, 0, 0, 5000000], [6, 30, 1, 5000000]] };
   assert.equal(projectPrice(rookie, 40, 1), rookie.price);           // 1 + 1 = 2 games: frozen

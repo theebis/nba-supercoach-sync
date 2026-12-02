@@ -2410,7 +2410,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=4"></script>
+  <script src="pricing.js?v=5"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2880,7 +2880,9 @@
       const gamesThisRound = useOurs ? (base.expGames ?? base.games) : ((isOut || isLikelyDnp) ? 0 : base.games);
       const be = isInactive ? null : (base.officialBe !== null ? Math.round(base.officialBe) : calcBreakeven(base, magic));
       const dist = (be === null) ? null : (proj - be);
-      const newPrice = isInactive ? price : projectPrice(base, gamesThisRound ? proj : 0, gamesThisRound, magic);
+      // Expected price over how many games he really plays (pricing.js expectedPrice; a fractional game count fed
+      // straight into the formula invented rises: +$1.45M on one squad, 2 Dec)
+      const newPrice = isInactive ? price : window.SchoopsPricing.expectedPrice(base, gamesThisRound ? proj : 0, gamesThisRound, base.games, magic);
       const priceChange = newPrice - price;
       // The Trade Advisor still picks trades on the old model's estimate (pricing.js projectPriceLegacy explains why)
       const priceChangeAdv = isInactive ? 0 : window.SchoopsPricing.projectPriceLegacy(base, gamesThisRound ? proj : 0, gamesThisRound, magic) - price;
@@ -4237,7 +4239,7 @@
       const out = !!L.injury && String(L.injury).toLowerCase().startsWith("out");
       const games = ours ? Number(L.exp_games ?? p.games) : ((out || p.isLikelyDnp) ? 0 : p.games);
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
-      const newPrice = p.isInactive ? p.price : projectPrice(p, games ? proj : 0, games, magic);
+      const newPrice = p.isInactive ? p.price : window.SchoopsPricing.expectedPrice(p, games ? proj : 0, games, p.games, magic);
       return { ...p, proj: Math.round(proj), projLo: ours ? (L.lo ?? null) : null, projHi: ours ? (L.hi ?? null) : null,
         expGames: games, newPrice, priceChange: newPrice - p.price, frozen: true, frozenAt: L.at || null, frozenApprox: !!L.approx };
     }

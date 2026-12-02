@@ -79,6 +79,23 @@
     return Math.max(0, r10k(step1Price(p, roundScore, g) * scale));
   }
 
+  // Expected price after the round when he may not play every game (outside audit, 2 Dec 2026: feeding the formula
+  // a fractional game count like 2.8 shrank the 6-game window and invented price rises, +$1.45M on one squad).
+  // Each scheduled game is played with chance expGames / games at his per-game projection, and SuperCoach's formula
+  // is applied to every outcome (0, 1, 2, 3... games; 0 = no change), weighted by its chance.
+  function expectedPrice(p, roundScore, expGames, games, magic = DEFAULT_MAGIC_NUMBER, scale = BASE_SCALE) {
+    const g = Math.round(Number(games) || 0), eg = Math.min(g, Number(expGames) || 0);
+    if (g <= 0 || eg <= 0) return p.price;
+    if (eg >= g - 1e-9) return projectPrice(p, roundScore, g, magic, scale);
+    const a = eg / g, ppg = (Number(roundScore) || 0) / eg;
+    let e = 0, c = 1;
+    for (let k = 0; k <= g; k++) {
+      if (k > 0) c = (c * (g - k + 1)) / k; // g choose k
+      e += c * a ** k * (1 - a) ** (g - k) * projectPrice(p, ppg * k, k, magic, scale);
+    }
+    return r10k(e);
+  }
+
   // The OLD one-round model, kept ONLY for the Trade Advisor's trade picking (2 Dec 2026). The advisor lab showed the
   // exact formula fed with our projections picks worse cash trades (-4.6 goal pts a question on Balanced / Most cash,
   // Rounds 2-6): our projections under-rate breakout players on 4-game weeks, and the old model's "x games this round"
@@ -101,5 +118,5 @@
   }
 
   root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
-    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, projectPriceLegacy, calcBreakeven };
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, projectPriceLegacy, calcBreakeven };
 })(typeof window !== "undefined" ? window : globalThis);
