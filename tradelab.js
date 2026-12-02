@@ -206,6 +206,24 @@
       .ta-lock.open { background: var(--pos-bg); color: var(--pos-bright); }
       .ta-lock.open i { background: var(--pos-bright); }
       .ta-lock.open b { color: var(--pos-bright); }
+      /* Locked mid-round: amber, "plan now" (Batch 3A) */
+      .ta-lock.locked { background: var(--warn-bg); color: var(--warn-bright); }
+      .ta-lock.locked i { background: var(--warn-bright); }
+      .ta-lock.locked b { color: var(--warn-bright); }
+      .ta-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(255, 196, 0, 0.28); color: var(--warn-bright); font-size: 12.5px; line-height: 1.45; }
+      .ta-banner b { color: var(--text-primary); font-weight: 600; }
+      .ta-banner .ghost-btn { flex-shrink: 0; }
+      /* Why: the basketball reason, from data/player_signals.json */
+      .ta-why { display: flex; gap: 8px; align-items: baseline; font-size: 12px; line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+      .ta-why-l { flex-shrink: 0; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+      .ta-why b { color: var(--text-primary); font-weight: 600; }
+      .ta-alts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-tertiary); }
+      .ta-alt { height: 24px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); font: 500 11.5px var(--sans); cursor: pointer; white-space: nowrap; transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, transform 160ms var(--ease-press); }
+      .ta-alt:active { transform: scale(0.97); }
+      .ta-alt-v { margin-left: 3px; font-family: var(--mono); font-size: 11px; color: var(--pos-bright); }
+      .ta-alt.done { border-color: rgba(52, 211, 153, 0.4); color: var(--pos-bright); }
+      @media (hover: hover) { .ta-alt:hover { color: var(--text-primary); border-color: var(--border-strong); background: var(--bg-hover); } }
+      .ta-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .ta-ctrls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
       .ta-seg { display: inline-grid; grid-auto-flow: column; align-items: center; gap: 2px; padding: 3px; border-radius: 9px; background: var(--bg-input); border: 1px solid var(--border-subtle); }
       .ta-seg button { height: 30px; padding: 0 13px; border: none; border-radius: 6px; background: transparent; color: var(--text-tertiary); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: color 120ms ease, background-color 120ms ease; }
@@ -406,6 +424,9 @@
         .ta-sub { display: none; }
         .ta-top { align-items: center; }
         .ta-lock { height: 28px; font-size: 11px; padding: 0 10px; }
+        .ta-lock-x { display: none; }
+        .ta-banner { flex-direction: column; align-items: stretch; }
+        .ta-pri-fold > summary { height: 34px; font-size: 12px; }
         .ta-ctrls { flex-wrap: wrap; gap: 8px; }
         .ta-ctrls::-webkit-scrollbar { display: none; }
         .ta-seg { flex-shrink: 0; }
@@ -624,6 +645,51 @@
   const cA = (h) => (ADV_PRICE === "exact" ? (h.cashAheadExact ?? h.cashAhead) : h.cashAhead);
   const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
+
+  // ---------- basketball reasons (data/player_signals.json, built by scripts/player_signals.py) ----------
+  // Each player: [{k, t, n, w, d}] = kind, plain sentence (every number in it is from the data), numbers, weight,
+  // direction (+1 = reason to buy, -1 = reason to sell). Display only: never changes which trades are ranked where.
+  const signals = { data: null, loading: false };
+  function loadSignals() {
+    if (signals.data || signals.loading) return;
+    signals.loading = true;
+    const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+    const url = local ? `${location.origin}/data/player_signals.json` : "https://raw.githubusercontent.com/theebis/nba-supercoach-sync/main/data/player_signals.json";
+    fetch(`${url}?t=${Math.floor(Date.now() / 600000)}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      signals.data = j && j.players ? j.players : {};
+      renderTradeLab();
+    }).catch(() => { signals.data = {}; });
+  }
+  const surnameOf = (name) => {
+    const parts = String(name || "").split(/\s+/).filter((w) => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w));
+    return parts.length ? parts[parts.length - 1] : String(name || "");
+  };
+  // Strongest reason in one direction, only about the round being traded for (a breakeven or 4-game note about a
+  // round that's already locked doesn't help this decision)
+  function topSignal(p, dir, round) {
+    const list = (signals.data && signals.data[p.id]) || [];
+    return list.filter((s) => s.d === dir && (s.n && s.n.round !== undefined ? s.n.round === round : true))
+      .sort((a, b) => b.w - a.w)[0] || null;
+  }
+  function whyHtml(r, state) {
+    const { escapeHtml } = window.SCHOOPS;
+    const w = window.SCHOOPS.tradeWindow ? window.SCHOOPS.tradeWindow() : null;
+    const round = (w && w.round) || state.round;
+    const lines = r.trades.slice(0, 2).map(({ o, i }) => {
+      const so = topSignal(o, -1, round), si = topSignal(i, 1, round);
+      const bits = [];
+      if (so) bits.push(`<b>${escapeHtml(surnameOf(o.name))}</b> ${escapeHtml(so.t)}`);
+      if (si) bits.push(`<b>${escapeHtml(surnameOf(i.name))}</b> ${escapeHtml(si.t)}`);
+      if (!bits.length) {
+        // No basketball news either way: the projections are the reason
+        const po = Math.round(o.proj || 0), pi = Math.round(i.proj || 0);
+        if (pi > po) bits.push(`<b>${escapeHtml(surnameOf(i.name))}</b> projected ${pi} vs ${po} for ${escapeHtml(surnameOf(o.name))}`);
+        else return "";
+      }
+      return bits.join("; ");
+    }).filter(Boolean);
+    return lines.length ? `<div class="ta-why"><span class="ta-why-l">Why</span><span>${lines.join("<br>")}</span></div>` : "";
+  }
 
   function sigmaOf(p) {
     if (window.SCHOOPS.projSigma) return window.SCHOOPS.projSigma(p);
@@ -1255,7 +1321,6 @@
     const cls = (v) => (v >= 0 ? "tip-pos" : "tip-neg");
     const row = (k, v, c = "") => `<div class="tip-row"><span>${k}</span><b${c ? ` class="${c}"` : ""}>${v}</b></div>`;
     const cash = r.dCashDisp ?? r.dCash ?? 0, cashRaw = r.dCashExactRaw;
-    const kSwing = (v) => (Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000)}K`);
     const showRaw = (goal !== "cash" && honesty.shrink < 1 && r.dPtsRaw !== undefined) || (goal !== "points" && (honesty.cashShrink || 1) !== 1 && cashRaw !== undefined);
     let rows = "", raw = "";
     if (goal !== "cash") rows += row("Expected gain this round", `${sgn(r.dPts)}${r.dPts} pts`, cls(r.dPts));
@@ -1266,13 +1331,10 @@
       if (goal !== "points" && cashRaw !== undefined) parts.push(formatMoney(Math.round(cashRaw)));
       raw = `<div class="tip-dim">If every projection were right: ${parts.join(" · ")}</div>`;
     }
-    const sdG = r.sdGoal ?? (r.sdTeam || r.sd);
-    if (goal === "points") rows += row("Typical swing either way", `±${Math.round(r.sdTeam || r.sd)} pts`);
-    else if (goal === "cash") rows += row("Typical swing either way", `±${kSwing(sdG * CASH_PER_POINT)}`);
-    else rows += row("Typical swing either way", `±${Math.round(sdG)} pts`);
+    // Batch 3A (owner, 2 Dec): no ± "typical swing" row: the % already says how sure it is
     rows += raw;
     const helps = goal === "points" ? "more points" : goal === "cash" ? "more price rise" : "more points + price rise ($50K = 1 pt)";
-    return `<div class="tip-h">${label}: ${pct}% chance it helps</div>${rows}<div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} Helps = ${helps} than keeping your team.${goal === "balanced" ? " The swing is in those combined points." : ""} From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
+    return `<div class="tip-h">${label}: ${pct}% chance it helps</div>${rows}<div class="tip-dim" style="margin-top:4px">${advisor.horizon === 3 ? "Over this round and the next two." : "This round."} Helps = ${helps} than keeping your team. From simulating your whole team hundreds of times (every player's likely range, best 9 + captain each time), so lineup and captain swings count. Strong is 75%+, Lean 60%+.</div>`;
   }
 
   function renderSuggestions(state, plan) {
@@ -1286,9 +1348,47 @@
     const hold = best && holdAdvice(best) ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> ${advisor.goal === "cash"
       ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? (best.dCash3Disp ?? best.dCash3) : (best.dCashDisp ?? best.dCash)))}.`
       : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
-    const shown = advisor.showAll ? advisor.results : advisor.results.slice(0, TOP_IDEAS);
-    const more = advisor.results.length - shown.length;
-    return hold + shown.map((r, idx) => {
+    // Diversified top 4 (Batch 3A): #1 is always the advisor's #1. Later cards skip a player you'd already be selling
+    // in a card above; those trades become "Also good for X: → Y" buttons on that card. Display only: the ranking
+    // (and the lab's test of it) is untouched. "Show more" and a focused player list keep the plain ranked order.
+    const plain = advisor.showAll || advisor.focusOut || advisor.focusIn;
+    let picks;
+    if (plain) picks = advisor.results.map((r, idx) => ({ r, idx, alts: [] }));
+    else {
+      picks = [];
+      const soldBy = new Map(); // out id -> card that sells him
+      advisor.results.forEach((r, idx) => {
+        if (picks.length >= TOP_IDEAS && idx > 40) return;
+        const outs = r.trades.map(({ o }) => o.id);
+        const home = idx ? outs.map((id) => soldBy.get(id)).find(Boolean) : null;
+        if (home) {
+          if (r.trades.length === 1 && home.r.trades.length === 1 && home.alts.length < 2) home.alts.push({ r, idx });
+          return;
+        }
+        if (picks.length >= TOP_IDEAS) return;
+        const card = { r, idx, alts: [] };
+        picks.push(card);
+        outs.forEach((id) => soldBy.set(id, card));
+      });
+    }
+    const shown = advisor.showAll || plain ? picks.slice(0, advisor.showAll ? picks.length : TOP_IDEAS) : picks;
+    const more = advisor.results.length - shown.length - shown.reduce((s, c) => s + c.alts.length, 0);
+    const goalVal = (r) => {
+      const three = advisor.horizon === 3;
+      const P = three ? r.dPts3 : r.dPts, C = three ? (r.dCash3Disp ?? r.dCash3) : (r.dCashDisp ?? r.dCash);
+      return advisor.goal === "cash" ? formatMoney(C) : `${P > 0 ? "+" : ""}${P} pts`;
+    };
+    const altsHtml = (card) => {
+      if (!card.alts.length) return "";
+      const o = card.r.trades[0].o;
+      return `<div class="ta-alts"><span class="ta-alts-l">Also good for ${escapeHtml(surnameOf(o.name))}:</span>${card.alts.map(({ r: a, idx: ai }) => {
+        const i = a.trades[0].i;
+        const done = inPlan(a.trades[0].o, i);
+        return `<button type="button" class="ta-alt ${done ? "done" : ""}" data-adv-addall="${ai}" title="${done ? "In your plan. Click to take it out." : `Add ${escapeHtml(o.name)} → ${escapeHtml(i.name)} to ${escapeHtml(plan.name)}`}">→ ${escapeHtml(i.name)} <span class="ta-alt-v">${done ? "✓" : goalVal(a)}</span></button>`;
+      }).join("")}</div>`;
+    };
+    return hold + shown.map((card) => {
+      const r = card.r, idx = card.idx;
       const [cls, label] = confOf(r.pBetter);
       const pct = Math.min(99, Math.round(r.pBetter * 100)); // never claim certainty
       const tip = chanceTip(r, label, pct);
@@ -1306,7 +1406,7 @@
         </div>`;
       }).join("");
       return `<article class="ta-sug ${allIn ? "inplan" : ""}">
-        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}</div>
+        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}${whyHtml(r, state)}${altsHtml(card)}</div>
         ${(() => {
           // One number: the expected gain for your goal (owner, 1 Dec: less clutter); the rest is under Details
           const three = advisor.horizon === 3;
@@ -1331,7 +1431,7 @@
           ${swingNoteHtml(r.trades, state)}
         </div>` : ""}
       </article>`;
-    }).join("") + (more > 0 ? `<button type="button" class="ta-showmore" data-adv-showall>Show ${more} more idea${more === 1 ? "" : "s"}</button>`
+    }).join("") + (!advisor.showAll && more > 0 ? `<button type="button" class="ta-showmore" data-adv-showall>Show ${more} more idea${more === 1 ? "" : "s"}</button>`
       : advisor.showAll && advisor.results.length > TOP_IDEAS ? `<button type="button" class="ta-showmore" data-adv-showall>Show the top ${TOP_IDEAS} only</button>` : "");
   }
 
@@ -1415,8 +1515,10 @@
         <span class="ta-pri-go">${on ? "Showing" : side === "out" ? "Find replacements" : "Find who to sell"}</span>
       </button>`;
     };
-    let open = true;
-    try { open = localStorage.getItem("schoops_ta_pri") !== "0"; } catch (e) {}
+    // Phones (Batch 3A): folded by default, one compact line; tap to open. Its own remembered choice per screen size.
+    const phone = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+    let open = !phone;
+    try { const v = localStorage.getItem(phone ? "schoops_ta_pri_m" : "schoops_ta_pri"); if (v !== null) open = v !== "0"; } catch (e) {}
     return `<details class="ta-pri-fold" ${open ? "open" : ""} data-ta-prifold>
       <summary><span class="ta-pri-sum">Sell first <b>${sells.length}</b> · Hot buys <b>${buys.length}</b>${watch.length ? ` · Keep an eye on <b>${watch.length}</b>` : ""}</span><span class="ta-pri-chev" aria-hidden="true"></span></summary>
       <div class="ta-pri">
@@ -1447,8 +1549,9 @@
     const when = (ms) => new Date(ms).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
     const tip = w.open
       ? `<div class="tip-h">Trades are open</div><div>Round ${w.round} locks at the first tip-off: ${when(w.lockMs)}.</div>`
-      : `<div class="tip-h">Trades are closed</div><div>They reopen after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Round ${w.round} then locks ${when(w.lockMs)}.</div>`;
-    return `<span class="ta-lock ${w.open ? "open" : ""}" data-tip="${S.escapeHtml(tip)}"><i></i>${w.open ? "Trades open · locks in" : "Trades closed · next lockout in"} <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
+      : `<div class="tip-h">Round ${w.round - 1} is locked</div><div>Trades reopen after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Plan your Round ${w.round} trades now: they're checked against Round ${w.round}'s games. Round ${w.round} locks ${when(w.lockMs)}.</div>`;
+    if (w.open) return `<span class="ta-lock open" data-tip="${S.escapeHtml(tip)}"><i></i>Trades open · locks in <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
+    return `<span class="ta-lock locked" data-tip="${S.escapeHtml(tip)}"><i></i><span>Locked for Round ${w.round - 1}<span class="ta-lock-x"> · plan now</span> · next lockout <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span></span>`;
   }
 
   // ---------- rendering ----------
@@ -1725,7 +1828,10 @@
       return;
     }
     ensureAdvisor(state, squad);
+    loadSignals();
     const sign = (v) => (v > 0 ? "+" : "");
+    const SQUAD_N = 15;
+    const emptySpots = Math.max(0, SQUAD_N - squad.length);
     const filled = plan.trades.filter((t) => t.outId && t.inId);
     const faces = filled.map((t) => state.computedById[t.inId]).filter(Boolean).slice(0, 4).map((p) => window.SCHOOPS.renderAvatar(p, 28)).join("");
 
@@ -1750,6 +1856,7 @@
           ${advisor.focusOut || advisor.focusIn ? (() => { const fp = state.computedById[advisor.focusOut || advisor.focusIn]; return fp ? `<button type="button" class="ta-focus" data-ta-unfocus>${advisor.focusOut ? "Selling" : "Buying"} ${escapeHtml(fp.name)} <span aria-hidden="true">×</span><span class="sr-only">Show all trades</span></button>` : ""; })() : ""}
           ${advisor.flash ? `<span class="ta-flash" role="status">${escapeHtml(advisor.flash)}</span>` : ""}
         </div>
+        ${emptySpots ? `<div class="ta-banner" role="status"><span><b>Your squad has ${emptySpots} empty spot${emptySpots === 1 ? "" : "s"}.</b> Trades here are checked against the ${squad.length} players you have, so fill ${emptySpots === 1 ? "it" : "them"} first for the best advice.</span><button type="button" class="ghost-btn" data-go-court="1">Fill in My Squad</button></div>` : ""}
         ${renderPriorities(state, squad)}
         <div class="ta-grid">
           <section class="ta-list ${advisor.busy && advisor.results ? "is-stale" : ""}" aria-label="Suggested trades" aria-busy="${advisor.busy ? "true" : "false"}">
@@ -1767,8 +1874,12 @@
               </div>
             </div>
             <div class="ta-score">
-              <div data-tip="${escapeHtml(`<div class="tip-h">Expected gain this round</div><div class="tip-row"><span>Expected (what past advice really delivered)</span><b>${sign(ev.ptsExp)}${ev.ptsExp} pts · ${formatMoney(ev.cashExp)}</b></div><div class="tip-row"><span>If every projection were right</span><b>${sign(ev.ptsDelta)}${ev.ptsDelta} pts · ${formatMoney(ev.cashGenDelta)}</b></div><div class="tip-dim">Same basis as the suggestion cards. Projections run a little high on the trades that look best, so the expected numbers are scaled by what replays of past rounds actually delivered.</div>`)}"><span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsExp > 0 ? "pos-text" : ev.ptsExp < 0 ? "neg-text" : ""}">${ev.validCount ? `${sign(ev.ptsExp)}${ev.ptsExp}` : "0"}</span><span class="ta-note">${ev.optScore} total · C ${escapeHtml(ev.captainName)}</span></div>
-              <div><span class="ta-l">Price change</span><span class="ta-big ${ev.cashExp > 0 ? "pos-text" : ev.cashExp < 0 ? "neg-text" : ""}">${ev.validCount ? formatMoney(ev.cashExp) : "$0"}</span><span class="ta-note">squad ${formatMoney(ev.cashGen)} this round</span></div>
+              <div data-tip="${escapeHtml(`<div class="tip-h">Expected gain this round</div><div class="tip-row"><span>Expected (what past advice really delivered)</span><b>${sign(ev.ptsExp)}${ev.ptsExp} pts · ${formatMoney(ev.cashExp)}</b></div><div class="tip-row"><span>If every projection were right</span><b>${sign(ev.ptsDelta)}${ev.ptsDelta} pts · ${formatMoney(ev.cashGenDelta)}</b></div><div class="tip-dim">Same basis as the suggestion cards. Projections run a little high on the trades that look best, so the expected numbers are scaled by what replays of past rounds actually delivered.</div>`)}">${ev.validCount
+                ? `<span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsExp > 0 ? "pos-text" : ev.ptsExp < 0 ? "neg-text" : ""}">${sign(ev.ptsExp)}${ev.ptsExp}</span><span class="ta-note">${ev.optScore} total · C ${escapeHtml(ev.captainName)}</span>`
+                : `<span class="ta-l">Your team now</span><span class="ta-big">${baseline.optScore}</span><span class="ta-note">projected · C ${escapeHtml(baseline.captainName)}</span>`}</div>
+              <div>${ev.validCount
+                ? `<span class="ta-l">Price change</span><span class="ta-big ${ev.cashExp > 0 ? "pos-text" : ev.cashExp < 0 ? "neg-text" : ""}">${formatMoney(ev.cashExp)}</span><span class="ta-note">squad ${formatMoney(ev.cashGen)} this round</span>`
+                : `<span class="ta-l">Cash gen now</span><span class="ta-big ${baseline.exactCashGen > 0 ? "pos-text" : baseline.exactCashGen < 0 ? "neg-text" : ""}">${formatMoney(baseline.exactCashGen)}</span><span class="ta-note">your squad's price change</span>`}</div>
             </div>
             <div class="ta-trades">
               ${plan.trades.map((_, i) => renderTrade(plan, i, squad, state)).join("")}
@@ -1795,11 +1906,11 @@
         ${compareHtml}
 
         <!-- Phones: the plan as a tray along the bottom; Review jumps to the full plan -->
-        <div class="ta-tray" aria-label="Plan summary">
+        ${ev.validCount ? `<div class="ta-tray" aria-label="Plan summary">
           <span class="ta-tray-faces">${faces}</span>
           <span class="ta-tray-txt"><b>${escapeHtml(plan.name)} · ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}</b><span><span class="${ev.ptsExp >= 0 ? "pos-text" : "neg-text"}">${sign(ev.ptsExp)}${ev.ptsExp} pts</span> · ${formatMoney(ev.cashExp)} · bank ${formatMoney(ev.remainingBank).replace("+", "")}</span></span>
           <button type="button" class="ta-tray-btn" data-ta-review>Review</button>
-        </div>
+        </div>` : ""}
       </div>`;
 
     if (tlUi.openPicker && tlUi.openPicker.side === "in") {
@@ -2053,7 +2164,11 @@
     const root = document.getElementById("tradeLabViewRoot");
     if (root) {
       root.addEventListener("click", handleClick);
-      root.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches("[data-ta-prifold]")) { try { localStorage.setItem("schoops_ta_pri", e.target.open ? "1" : "0"); } catch (err) {} } }, true);
+      root.addEventListener("toggle", (e) => {
+        if (!(e.target.matches && e.target.matches("[data-ta-prifold]"))) return;
+        const phone = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+        try { localStorage.setItem(phone ? "schoops_ta_pri_m" : "schoops_ta_pri", e.target.open ? "1" : "0"); } catch (err) {}
+      }, true);
       root.addEventListener("change", handleChange);
       root.addEventListener("input", handleInput);
       root.addEventListener("keydown", handleKey);

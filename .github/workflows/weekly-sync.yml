@@ -81,6 +81,10 @@ jobs:
       - name: Run SuperCoach Scraper
         run: python update_supercoach.py ${{ steps.mode.outputs.args }}
 
+      - name: Player signals for the Trade Advisor's "Why" lines (minutes, shots, starts, injured teammates, breakevens)
+        continue-on-error: true
+        run: python scripts/player_signals.py
+
       - name: Check data before publishing (blocks the commit if anything looks wrong)
         run: python scripts/check_data.py
 
@@ -91,6 +95,7 @@ jobs:
           # model/ too: when a round finishes the scraper refits the projection model (model/projection_params.json).
           # Leaving it unstaged made "git pull --rebase" refuse and the Round 7 rollover never published (30 Nov).
           git add supercoach_data.json history/ model/
+          git add data/player_signals.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "chore: SuperCoach data refresh"
           # --autostash: any other file the scraper touched can never block the save again.
