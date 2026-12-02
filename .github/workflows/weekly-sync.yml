@@ -71,6 +71,8 @@ jobs:
         id: mode
         run: |
           if [ "${{ inputs.espn_only }}" = "true" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (manual)"; exit 0; fi
+          # A scraper change pushed to main refreshes ESPN-only (2 Dec: pushes were reading SuperCoach mid-week)
+          if [ "${{ github.event_name }}" = "push" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (code change)"; exit 0; fi
           case "${{ github.event.schedule }}" in
             "0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
             "0 4-12 * * 1")

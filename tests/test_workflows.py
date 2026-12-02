@@ -47,6 +47,7 @@ def test_supercoach_read_only_at_the_weekly_rollover():
     text = open(path, encoding="utf-8").read()
     assert '"0 15 * * 1"|"") echo "args="' in text
     assert "python scripts/rollover_due.py" in text
+    assert 'github.event_name }}" = "push" ]; then echo "args=--espn-only"' in text  # code pushes never read SuperCoach
     assert '"30 7 * * *"|' not in text  # the evening syncs no longer read SuperCoach
     assert "--espn-only" in text
 
