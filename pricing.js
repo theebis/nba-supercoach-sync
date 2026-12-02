@@ -108,6 +108,48 @@
     return Math.max(0, d / (hi - lo));
   }
 
+  // Expected price mid-round: he has already banked `pts` across `gp` games, and each remaining unplayed game i
+  // has its own play chance `odds[i]` at `ppg` points per game. Exact Poisson-binomial distribution over k = 0..m
+  // additional games played, applying SuperCoach's exact price formula to each integer outcome (gp + k).
+  // When gp = 0, pts = 0 and all odds equal a, this matches expectedPrice() to the dollar.
+  function expectedPriceMid(p, { pts = 0, gp = 0, odds = [], ppg = 0 } = {}, magic = DEFAULT_MAGIC_NUMBER, scale = BASE_SCALE) {
+    if (!p) return 0;
+    const basePts = Number(pts) || 0;
+    const baseGp = Math.max(0, Math.round(Number(gp) || 0));
+    const rate = Math.max(0, Number(ppg) || 0);
+    const list = Array.isArray(odds) ? odds : [];
+    let dp = [1];
+    for (let i = 0; i < list.length; i++) {
+      const c = Math.max(0, Math.min(1, Number(list[i]) || 0));
+      const next = new Array(dp.length + 1).fill(0);
+      for (let k = 0; k < dp.length; k++) {
+        next[k] += dp[k] * (1 - c);
+        next[k + 1] += dp[k] * c;
+      }
+      dp = next;
+    }
+    let e = 0;
+    for (let k = 0; k < dp.length; k++) {
+      if (dp[k] <= 0) continue;
+      e += dp[k] * projectPrice(p, basePts + rate * k, baseGp + k, magic, scale);
+    }
+    return r10k(e);
+  }
+
+  // Price change per extra point scored over remaining games (mid-round version of cashSlope).
+  // Matches cashSlope() identically when gp = 0, pts = 0 and odds are uniform.
+  function cashSlopeMid(p, { pts = 0, gp = 0, odds = [], ppg = 0 } = {}, scale = BASE_SCALE) {
+    if (!p) return 0;
+    const list = Array.isArray(odds) ? odds : [];
+    const rem = list.reduce((s, c) => s + Math.max(0, Math.min(1, Number(c) || 0)), 0);
+    if (rem <= 1e-9) return 0;
+    const m = Math.max(0, (Number(ppg) || 0) * rem), hi = m + 20, lo = Math.max(0, m - 20);
+    if (hi <= lo) return 0;
+    const pHi = expectedPriceMid(p, { pts, gp, odds: list, ppg: hi / rem }, DEFAULT_MAGIC_NUMBER, scale);
+    const pLo = expectedPriceMid(p, { pts, gp, odds: list, ppg: lo / rem }, DEFAULT_MAGIC_NUMBER, scale);
+    return Math.max(0, (pHi - pLo) / (hi - lo));
+  }
+
   // The OLD one-round model, kept ONLY for the Trade Advisor's trade picking (2 Dec 2026). The advisor lab showed the
   // exact formula fed with our projections picks worse cash trades (-4.6 goal pts a question on Balanced / Most cash,
   // Rounds 2-6): our projections under-rate breakout players on 4-game weeks, and the old model's "x games this round"
@@ -130,5 +172,5 @@
   }
 
   root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
-    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, cashSlope, projectPriceLegacy, calcBreakeven };
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, expectedPriceMid, cashSlope, cashSlopeMid, projectPriceLegacy, calcBreakeven };
 })(typeof window !== "undefined" ? window : globalThis);

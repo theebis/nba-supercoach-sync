@@ -9,6 +9,7 @@ Checks:
 - round chaining: a player's price during round N equals his price after round N-1,
   and round N's "last round" score/games equal what he actually did in round N-1
 - the live file matches the newest snapshot
+- live-round projections agree with the games already played (check_live_projections: 6 checks, 3 Dec 2026)
 - the data never goes backwards: the new file's round can't be lower than the last committed one
   (24 Nov: a sync briefly saved Round 5 again after Round 6 had started, and nothing stopped it)
 """
@@ -105,6 +106,110 @@ def common_fields(players):
     return {k for k, n in counts.items() if n >= len(players) / 2}
 
 
+def _box_done_by_team(data):
+    """{team: finished round games with a box score} from data/games.json + nba_games.json, the scraper's own rule.
+    Only used when a file has no `progress` block (made before 3 Dec 2026), so the checks below still bite."""
+    try:
+        sys.path.insert(0, ROOT)
+        import update_supercoach as sc
+    except Exception as e:
+        warnings.append(f"can't read box scores to count finished games ({e})")
+        return None
+    rnd = data.get("round")
+    fixtures = (data.get("fixtures") or {}).get(str(rnd)) or []
+    done = sc.finished_fixtures(data, rnd)
+    out = {}
+    for i in done:
+        for tm in (fixtures[i].get("home"), fixtures[i].get("away")):
+            out[tm] = out.get(tm, 0) + 1
+    return out
+
+
+def check_live_projections(path, data, box_done=None):
+    """Live-round projections must agree with the games already played (3 Dec 2026: Wembanyama sat Game 1 and was
+    projected for 2.8 games with 2 left; Castle scored 35 then went Out and was projected 22; nothing checked it).
+    1. games played <= games done <= games, and played <= expected games <= played + games left
+    2. team finished all its games: expected games = played, projection = low = high = points so far
+    3. projection = points so far + expected ppg x expected games still to come (before his team plays:
+       expected ppg x expected games)
+    4. low <= projection <= high, 0 <= avail <= 1
+    5. Out with no return date: expected games = played
+    6. the tip-off lock is a pre-round number: lock proj = lock ppg x lock games, lock games <= games
+    Rounding: exp_games has 1 decimal (0.05 x 60 ppg = 3 pts), so the tolerance grows with ppg."""
+    found = {}
+
+    def bad(check, p, msg):
+        found.setdefault(check, []).append(f"{p.get('name')} ({msg})")
+
+    players = data.get("players") or []
+    missing_progress = sum(1 for p in players if not isinstance(p.get("progress"), dict))
+    if missing_progress:
+        bad("missing mid-round fields", {"name": f"{missing_progress} players"}, "no progress block: rerun the sync")
+        if box_done is None:
+            box_done = _box_done_by_team(data)
+    for p in players:
+        games = int(p.get("games") or 0)
+        gp = int(p.get("games_played") or 0)
+        actual = int(p.get("actual_points") or 0)
+        prog = p.get("progress") if isinstance(p.get("progress"), dict) else None
+        if prog:
+            done, left = int(prog.get("done") or 0), int(prog.get("left") or 0)
+        elif box_done is not None:
+            done = min(games, max(box_done.get(p.get("team"), 0), gp))
+            left = max(0, games - done)
+        else:
+            done, left = gp, max(0, games - gp)
+        eg, pv, lo, hi = p.get("exp_games"), p.get("proj_v2"), p.get("proj_lo"), p.get("proj_hi")
+        ppg = float(p.get("exp_ppg") or 0.0)
+        tol = max(1.5, 0.055 * abs(ppg) + 1.0)
+        if games <= 0 or eg is None or pv is None:
+            continue
+        mid = done > 0 or gp > 0
+        # 1
+        if prog and not (gp <= done <= games and done + left == games):
+            bad(1, p, f"played {gp}, done {done}, left {left}, games {games}")
+        if not (gp - 0.05 - 1e-9 <= eg <= gp + left + 0.05 + 1e-9):
+            bad(1, p, f"expected games {eg} but played {gp} with {left} left")
+        # 2
+        if mid and left == 0 and not (abs(eg - gp) < 1e-9 and pv == lo == hi == actual):
+            bad(2, p, f"all games done: {actual} scored, projected {pv} ({lo}-{hi}), expected games {eg}")
+        # 3
+        if mid:
+            odds = p.get("game_odds")
+            if isinstance(odds, list) and prog:
+                rest = sum(float(c) for _, c in odds)
+                if abs(pv - (actual + ppg * rest)) > 1.5:
+                    bad(3, p, f"projected {pv} but {actual} so far + {ppg} x {rest:.2f} games to come")
+            if abs(pv - (actual + ppg * (eg - gp))) > tol:
+                bad(3, p, f"projected {pv} but {actual} so far + {ppg} x {eg - gp:.1f} games to come")
+        elif abs(pv - ppg * eg) > tol:
+            bad(3, p, f"projected {pv} but {ppg} x {eg} games")
+        # 4
+        if lo is not None and hi is not None and not (lo <= pv <= hi):
+            bad(4, p, f"range {lo}-{hi} doesn't hold projection {pv}")
+        av = p.get("avail")
+        if av is not None and not (0 <= float(av) <= 1):
+            bad(4, p, f"avail {av}")
+        # 5
+        if str(p.get("injury_status") or "").lower().startswith("out") and not p.get("injury_return") \
+                and abs(eg - gp) > 0.05 + 1e-9:
+            bad(5, p, f"Out with no return date but expected games {eg} (played {gp})")
+        # 6
+        lock = p.get("lock") if isinstance(p.get("lock"), dict) else None
+        if lock and lock.get("proj") is not None and lock.get("exp_games") is not None and lock.get("exp_ppg") is not None:
+            lppg, leg = float(lock["exp_ppg"]), float(lock["exp_games"])
+            if abs(lock["proj"] - lppg * leg) > max(1.5, 0.055 * abs(lppg) + 1.0):
+                bad(6, p, f"lock {lock['proj']} isn't {lppg} x {leg} games: not a pre-round number")
+            if leg > games + 0.05:
+                bad(6, p, f"lock expects {leg} games of {games}")
+    names = {1: "expected games outside games played..played+left", 2: "finished team's projection isn't the final score",
+             3: "projection isn't points so far + games to come", 4: "range/avail out of bounds",
+             5: "Out (no date) still expected to play", 6: "tip-off lock isn't a pre-round projection"}
+    for k, items in found.items():
+        errors.append(f"{path}: {len(items)} players: {names.get(k, k)}: {'; '.join(items[:5])}")
+    return found
+
+
 def check_history_kept(r, new, old):
     """A rebuilt snapshot may update values but must not drop fields most players had (30 Nov: the Round 7
     rollover rebuilt Round 6 and lost the tip-off locks + SCHOOPS projections the scorecard relies on)."""
@@ -131,6 +236,7 @@ def main():
     live = load("supercoach_data.json")
     check_file("supercoach_data.json", live)
     check_not_backwards(live, committed_live())
+    check_live_projections("supercoach_data.json", live)
     newest = rounds[-1]
     if live.get("round") != newest:
         errors.append(f"live round {live.get('round')} != newest snapshot {newest}")

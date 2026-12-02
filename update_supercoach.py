@@ -1042,13 +1042,17 @@ def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
     data["lastUpdated"] = now.isoformat()
     data["injurySource"] = "ESPN" if injury_map else data.get("injurySource")
     rnd = int(data.get("round") or 0)
-    attach_projections(data, rnd)
-    attach_locks(data, existing, rnd, now=now)
+    # Order matters (3 Dec 2026): scores first, so the mid-round step sees this round's games so far; projections
+    # are always the pure pre-round model; locks freeze that pre-round number; THEN the mid-round step turns it into
+    # "points so far + the games still to come" (Wembanyama sat Game 1 and was still projected for 3 games).
     try:
         filled = espn_round_scores(data, rnd)
     except Exception as e:  # never let the score top-up block an injury refresh
         filled = 0
         print(f"ESPN round scores skipped: {e}")
+    attach_projections(data, rnd)
+    attach_locks(data, existing, rnd, now=now)
+    apply_round_progress(data, rnd)
     print(f"ESPN-only refresh for Round {rnd}: {matched} injury reports matched; {filled} players' round scores "
           f"updated from ESPN box scores; SuperCoach not contacted.")
     return data
@@ -1149,6 +1153,152 @@ def espn_round_scores(data, rnd, games_path=None):
     if changed:
         data["scoresUpdated"] = datetime.now(timezone.utc).isoformat()
     return changed
+
+
+def _iso_ts(t):
+    t = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp()
+
+
+def _sydney_day(t):
+    t = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    return (t.astimezone(timezone.utc) + timedelta(hours=11)).strftime("%Y-%m-%d")
+
+
+def finished_fixtures(data, rnd, games_path=None, nba_path=None):
+    """Indexes into fixtures[str(rnd)] of the round's games that have a COMPLETED box score saved (data/games.json:
+    ESPN, completed games only; data/nba_games.json: NBA.com, gameStatus 3 only). Same matching rule as
+    espn_round_scores (both teams + tip-off within 3 h). A game that tipped off hours ago with no box score yet is NOT
+    finished: it stays "to come" rather than being counted as missed (we never guess from the clock)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    games_path = games_path or os.path.join(here, "data", "games.json")
+    nba_path = nba_path or os.path.join(os.path.dirname(games_path), "nba_games.json")
+    fixtures = (data.get("fixtures") or {}).get(str(rnd)) or []
+    fx = []
+    for i, g in enumerate(fixtures):
+        try:
+            fx.append((i, _iso_ts(g["t"]), {g.get("home"), g.get("away")}))
+        except Exception:
+            continue
+    done = set()
+    for path, team_map in ((games_path, ESPN_TO_SC_TEAM), (nba_path, {})):
+        if not fx or not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                box = json.load(f)
+        except Exception as e:
+            print(f"Box scores unreadable ({os.path.basename(path)}): {e}")
+            continue
+        for g in (box.get("games") or {}).values():
+            try:
+                t = _iso_ts(g["t"])
+            except Exception:
+                continue
+            teams = {team_map.get(x, x) for x in g.get("teams") or []}
+            for i, ft, fteams in fx:
+                if abs(t - ft) <= 3 * 3600 and teams == fteams:
+                    done.add(i)
+    return done
+
+
+def apply_round_progress(data, rnd, games_path=None, nba_path=None, params=None):
+    """Mid-round projections (3 Dec 2026). attach_projections gives the pre-round number over ALL the round's games;
+    once a player's team has played, that's wrong both ways: Wembanyama sat Game 1, came off the injury report and
+    was projected for 2.8 games with 2 left (126); Castle scored 35 in Game 1, went Out and was projected 22.
+    Per player: games done = his team's round games with a completed box score (or SuperCoach's games played if
+    that's more), the chance he plays each game still to come (base availability; Out = misses his next game, then
+    plays games on/after his return date; Day-To-Day = the note-based miss on his next game only), and
+        proj_v2 = points so far + expected ppg x expected games still to come
+    with the range = points so far + the rest-of-round projection x the usual range ratios. Before his team's first
+    game (nothing done, nothing played) the pre-round numbers are left exactly as they are. Adds to every player:
+    avail, game_odds [[tip-off, chance], ...] for the games still to come, progress {done, left, pts, gp, src}.
+    The pre-game lock (attach_locks) is never touched. Range calibration mid-round is untested."""
+    try:
+        import projection_model as pm
+    except Exception as err:
+        print(f"Mid-round projections skipped (model unavailable): {err}")
+        return 0
+    if params is None:
+        params = pm.load_params()
+    fixtures = (data.get("fixtures") or {}).get(str(rnd)) or []
+    done_idx = finished_fixtures(data, rnd, games_path, nba_path)
+    team_fx = {}
+    for i, g in enumerate(fixtures):
+        try:
+            ts = _iso_ts(g["t"])
+        except Exception:
+            continue
+        for team in (g.get("home"), g.get("away")):
+            if team:
+                team_fx.setdefault(team, []).append((ts, i, g["t"]))
+    for v in team_fx.values():
+        v.sort()
+    round_end = (data.get("projectionModel") or {}).get("roundEnd")
+    moved = 0
+    for p in data.get("players", []):
+        games = int(p.get("games") or 0)
+        gp = int(p.get("games_played") or 0)
+        actual = int(p.get("actual_points") or 0)
+        tf = team_fx.get(p.get("team"), [])
+        team_done = sum(1 for _, i, _ in tf if i in done_idx)
+        done = min(games, max(team_done, gp))
+        left = max(0, games - done)
+        # games still to come: his team's fixtures without a box score; when SuperCoach is ahead of the box files
+        # (or he was traded mid-round) the earliest ones go first; missing fixtures = no tip-off time
+        unplayed = [t for _, i, t in tf if i not in done_idx][max(0, gp - team_done):]
+        if left == 0:
+            rem = []
+        elif len(unplayed) >= left:
+            rem = unplayed[len(unplayed) - left:]
+        else:
+            rem = unplayed + [None] * (left - len(unplayed))
+        if p.get("avail") is not None:
+            a = float(p["avail"])
+        else:
+            a = min(1.0, float(p.get("exp_games") or 0) / games) if games > 0 else 0.0
+        a = min(1.0, max(0.0, a))
+        days = [_sydney_day(t) if t else None for t in rem]
+        status = str(p.get("injury_status") or "").lower()
+        ret = p.get("injury_return")
+        note = p.get("injury_note")
+        if status.startswith("out"):
+            if ret and rem and all(days):
+                # "Out" = out for his NEXT game, even if the return date has passed (Cade Cunningham, 1 Dec)
+                odds = [0.0 if i == 0 else (a if d >= ret else 0.0) for i, d in enumerate(days)]
+            elif ret and round_end and ret <= round_end and len(rem) > 1:
+                share = min(a, max(0.0, left * a - 1.5) / (len(rem) - 1))
+                odds = [0.0] + [share] * (len(rem) - 1)
+            else:
+                odds = [0.0] * len(rem)   # Out with no date, or back after the round
+        elif "day" in status:
+            miss = {"clear": 0.0, "past": 0.25, "probable": 0.1}.get(note, 1.0)
+            odds = [max(0.0, a * (1.0 - miss)) if i == 0 else a for i in range(len(rem))]
+        else:
+            odds = [a] * len(rem)
+        odds = [round(min(1.0, max(0.0, c)), 3) for c in odds]
+        p["avail"] = round(a, 4)
+        p["game_odds"] = [[t, c] for t, c in zip(rem, odds)]
+        p["progress"] = {"done": done, "left": left, "pts": actual, "gp": gp,
+                         "src": p.get("score_src") or ("sc" if gp > 0 else "")}
+        if done == 0 and gp == 0:
+            continue   # his team hasn't played yet: the pre-round projection stands, bit for bit
+        rem_exp = sum(odds)
+        exp_ppg = float(p.get("exp_ppg") or 0.0)
+        p["exp_games"] = round(gp + rem_exp, 1)
+        if rem_exp <= 1e-9:
+            p["proj_v2"] = p["proj_lo"] = p["proj_hi"] = actual
+        else:
+            rem_proj = exp_ppg * rem_exp
+            p["proj_v2"] = int(round(actual + rem_proj))
+            lo_r, hi_r = pm.range_ratios(params, rem_proj)
+            p["proj_lo"] = min(p["proj_v2"], int(round(actual + rem_proj * lo_r)))
+            p["proj_hi"] = max(p["proj_v2"], int(round(actual + rem_proj * hi_r)))
+        moved += 1
+    print(f"Mid-round projections: {moved} players now = points so far + games to come "
+          f"({len(done_idx)} of {len(fixtures)} round games have a box score).")
+    return moved
 
 
 # SuperCoach name -> box-score name for the few that differ (NBA.com and ESPN use the short forms)
@@ -1314,6 +1464,7 @@ def main():
     attach_snapshot_trends(available_rounds, target_round)
     attach_projections(live_data, target_round)
     attach_locks(live_data, existing_data, target_round)
+    apply_round_progress(live_data, target_round)
     # Keep the live round's snapshot in step with the live file (it now carries our projections too)
     with open(current_snap_path, "w", encoding="utf-8") as f:
         json.dump(live_data, f, indent=2)

@@ -165,3 +165,59 @@ def test_model_root_replays_old_code_on_todays_history(tmp_path):
     assert "refit on Rounds 2-3" in run.stderr, run.stderr
     assert "old_checkout" in run.stderr
     assert json.loads(run.stdout)["projectionModel"]["walkForward"] is True
+
+
+# ---------- 3 Dec 2026: avail + range_ratios exposed for the mid-round step; pre-round numbers unchanged ----------
+def test_project_player_adds_avail_and_keeps_every_pre_round_number():
+    params = dict(pm.DEFAULT_PARAMS, range_q=[[0, 0.6, 1.3], [40, 0.7, 1.2]])
+    hist = {5: {1: {"actual_points": 120, "games_played": 3, "games": 4}},
+            6: {1: {"actual_points": 80, "games_played": 2, "games": 3}}}
+    live = {"price": 20_000_000, "proj": 0, "games": 3, "injury_status": None}
+    days = ["2026-12-01", "2026-12-03", "2026-12-05"]
+    out = pm.project_player(params, live, 1, 7, hist, "2026-12-14", days)
+    past = pm.features(1, 7, hist)["past"]
+    proj, eg, ppg = pm.project(params, 20_000_000, 0, 3, past, None, None, "2026-12-14", days, None)
+    lo_r, hi_r = pm.range_ratios(params, proj)
+    assert (lo_r, hi_r) == ((0.7, 1.2) if proj >= 40 else (0.6, 1.3))
+    assert out["proj_v2"] == round(proj) and out["proj_lo"] == round(proj * lo_r) and out["proj_hi"] == round(proj * hi_r)
+    assert out["exp_games"] == round(eg, 1) and out["exp_ppg"] == round(ppg, 1)
+    # avail = the smoothed share of scheduled games played (the formula project() always used)
+    a0, s0 = params["avail_prior"], params["avail_strength"]
+    assert out["avail"] == round(min(1.0, (5 + a0 * s0) / (7 + s0)), 4)
+    assert abs(eg - 3 * out["avail"]) < 1e-3
+    # injuries change expected games, never avail (= chance he plays a game, before injuries)
+    hurt = pm.project_player(params, dict(live, injury_status="Out"), 1, 7, hist, "2026-12-14", None)
+    assert hurt["exp_games"] == 0 and hurt["avail"] == out["avail"]
+
+
+def test_project_round_output_unchanged_apart_from_avail(tmp_path):
+    """Replays (advisor lab/backtest) project a file saved before lockout: every number must match the code before the
+    3 Dec change; the only difference is the new avail field. Needs git history (skipped in a shallow clone)."""
+    import json
+    import shutil
+    import subprocess
+    import pytest
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    old_src = subprocess.run(["git", "show", "6dba90d:projection_model.py"], cwd=root, capture_output=True)
+    if old_src.returncode != 0:
+        pytest.skip("pre-change code not in this clone's git history")
+    old = tmp_path / "old"
+    old.mkdir()
+    (old / "projection_model.py").write_bytes(old_src.stdout)
+    shutil.copytree(os.path.join(root, "model"), old / "model")
+    with open(os.path.join(root, "history", "round_6.json"), encoding="utf-8") as f:
+        snap = json.load(f)
+    keep = ("id", "name", "team", "price", "proj", "games", "injury_status", "injury_return")
+    data = json.dumps({"players": [{k: p.get(k) for k in keep} for p in snap["players"]]})
+    script = os.path.join(root, "scripts", "project_round.py")
+
+    def run(extra):
+        r = subprocess.run([sys.executable, script, "6", "2026-11-30", "--walk-forward"] + extra, input=data,
+                           capture_output=True, text=True, check=True)
+        return json.loads(r.stdout)["players"]
+    new, before = run([]), run(["--model-root", str(old)])
+    assert len(new) == len(before) > 500
+    for a, b in zip(new, before):
+        assert "avail" in a and "avail" not in b
+        a = {k: v for k, v in a.items() if k != "avail"}
+        assert a == b, a["name"]

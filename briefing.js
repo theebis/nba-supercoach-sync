@@ -106,6 +106,8 @@
     const all = Object.values(state.computedById || {});
     const squad = all.filter((p) => p.inSquad);
 
+    const beGamesOf = (p) => (p.roundFinish && p.roundFinish.activeGames > 0 ? p.roundFinish.activeGames : p.games);
+    const bankedOf = (p) => (p.roundFinish && p.roundFinish.gpBase > 0 ? ` (${Math.round(p.roundFinish.soFar)} banked)` : "");
     // 1. Your squad: injuries first, then big projected moves, then players well below breakeven
     const alerts = [];
     squad.forEach((p) => {
@@ -114,9 +116,10 @@
           note: `${escapeHtml(p.injuryDetail || p.injury || "Injury")}${returnTxt(p)}${isOut(p) ? " Holds price if he sits all round." : ""}`,
           right: money(p.priceChange) });
       } else if (p.priceChange <= -300000) {
-        alerts.push({ p, sev: "bad", rank: 2, note: `Projected to drop: needs ${p.be} over ${p.games} games, projected ${p.proj}.`, right: money(p.priceChange) });
+        const bg = beGamesOf(p);
+        alerts.push({ p, sev: "bad", rank: 2, note: `Projected to drop: needs ${p.be} over ${bg} game${bg === 1 ? "" : "s"}${bankedOf(p)}, projected ${p.proj}.`, right: money(p.priceChange) });
       } else if (p.priceChange >= 300000) {
-        alerts.push({ p, sev: "good", rank: 3, note: `Projected to rise: needs ${p.be}, projected ${p.proj}.`, right: money(p.priceChange) });
+        alerts.push({ p, sev: "good", rank: 3, note: `Projected to rise: needs ${p.be}${bankedOf(p)}, projected ${p.proj}.`, right: money(p.priceChange) });
       }
     });
     alerts.sort((a, b) => a.rank - b.rank || Math.abs(b.p.priceChange) - Math.abs(a.p.priceChange));
@@ -167,7 +170,10 @@
         ${fallers.length ? `
         <div class="bf-sec">
           <div class="bf-sec-title">Popular players about to drop <span>owned 10%+</span></div>
-          ${fallers.map((p) => item(p, p.injuryStatus ? escapeHtml(p.injury) : `Needs ${p.be} over ${p.games} games, projected ${p.proj}.`, money(p.priceChange), "bad")).join("")}
+          ${fallers.map((p) => {
+            const bg = beGamesOf(p);
+            return item(p, p.injuryStatus ? escapeHtml(p.injury) : `Needs ${p.be} over ${bg} game${bg === 1 ? "" : "s"}${bankedOf(p)}, projected ${p.proj}.`, money(p.priceChange), "bad");
+          }).join("")}
         </div>` : ""}
         <div class="bf-sec">
           <div class="bf-sec-title">Injury report <span>owned 2%+ or $9M+ · <button type="button" class="bf-link" data-bf-go="injured">See all ${all.filter((p) => p.injuryStatus).length}</button></span></div>

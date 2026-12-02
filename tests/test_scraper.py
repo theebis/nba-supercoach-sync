@@ -198,3 +198,180 @@ def test_injury_note_about_a_game_already_played_is_past():
     assert us.injury_note_status("Gafford (shoulder) has been upgraded to probable for Monday's game.", None, now) == "probable"
     assert us.injury_note_status("Reese will be available for New Orleans' game on Monday.", None, now) == "clear"
     assert us.injury_note_status("Smith is not expected to play Wednesday.", "2026-11-30T15:00Z", now) is None
+
+
+# ---------- 3 Dec 2026: mid-round projections (apply_round_progress) ----------
+import copy  # noqa: E402
+import json  # noqa: E402
+
+RANGE = {"range_q": [[0, 0.62, 1.30]]}
+SAS_FIX = {"7": [{"t": "2026-12-01T12:00:00+11:00", "home": "SAS", "away": "MIL"},
+                 {"t": "2026-12-03T12:00:00+11:00", "home": "SAS", "away": "LAL"},
+                 {"t": "2026-12-14T11:00:00+11:00", "home": "DEN", "away": "SAS"},
+                 {"t": "2026-12-02T11:00:00+11:00", "home": "BOS", "away": "NYK"}]}
+GAME1 = ("2026-12-01T01:00Z", ["SA", "MIL"])   # ESPN codes: SA = SAS
+
+
+def _box(tmp_path, games):
+    """data/games.json with completed games [(tip, [ESPN team codes])]; no NBA.com file."""
+    path = tmp_path / "games.json"
+    path.write_text(json.dumps({"games": {f"e{i}": {"t": t, "teams": tm} for i, (t, tm) in enumerate(games)},
+                                "rows": []}), encoding="utf-8")
+    return str(path), str(tmp_path / "missing_nba.json")
+
+
+def _player(**kw):
+    p = {"id": 1, "name": "Victor Wembanyama", "team": "SAS", "games": 3, "games_played": 0, "actual_points": 0,
+         "proj_v2": 126, "proj_lo": 78, "proj_hi": 164, "exp_games": 2.8, "exp_ppg": 44.8, "avail": 0.94,
+         "injury_status": None, "injury_return": None, "injury_note": None,
+         "lock": {"proj": 92, "lo": 44, "hi": 114, "exp_games": 1.9, "exp_ppg": 48.9}}
+    p.update(kw)
+    return p
+
+
+def _progress(tmp_path, players, games=(GAME1,), round_end="2026-12-14"):
+    data = {"round": 7, "fixtures": SAS_FIX, "projectionModel": {"roundEnd": round_end}, "players": players}
+    g, n = _box(tmp_path, list(games))
+    sc.apply_round_progress(data, 7, g, n, params=RANGE)
+    return data
+
+
+def test_missed_game_one_then_healthy_projects_only_the_games_left(tmp_path):
+    """Wembanyama, 2 Dec: sat Game 1, off the injury report for the other two -> was 126 (2.8 games). Max 2 games now."""
+    p = _progress(tmp_path, [_player()])["players"][0]
+    assert p["progress"] == {"done": 1, "left": 2, "pts": 0, "gp": 0, "src": ""}
+    assert p["game_odds"] == [["2026-12-03T12:00:00+11:00", 0.94], ["2026-12-14T11:00:00+11:00", 0.94]]
+    assert p["exp_games"] <= 2.0 and p["exp_games"] == 1.9
+    assert p["proj_v2"] == round(44.8 * 1.88) == 84
+    assert p["proj_lo"] == round(44.8 * 1.88 * 0.62) and p["proj_hi"] == round(44.8 * 1.88 * 1.30)
+    assert p["avail"] == 0.94                                                  # unchanged
+    assert p["lock"] == _player()["lock"]                                      # tip-off record untouched
+
+
+def test_scored_then_out_with_no_date_projects_the_points_banked(tmp_path):
+    """Castle-style: 35 in Game 1, then Out with no return date -> was 22. Now exactly 35."""
+    p = _progress(tmp_path, [_player(name="Stephon Castle", games_played=1, actual_points=35, exp_ppg=22.5,
+                                     avail=0.98, injury_status="Out")])["players"][0]
+    assert p["exp_games"] == 1.0
+    assert p["proj_v2"] == p["proj_lo"] == p["proj_hi"] == 35
+    assert [c for _, c in p["game_odds"]] == [0.0, 0.0]
+
+
+def test_played_once_healthy_is_points_so_far_plus_the_rest(tmp_path):
+    p = _progress(tmp_path, [_player(games_played=1, actual_points=70, exp_ppg=45.0, avail=0.9)])["players"][0]
+    rem_exp = sum(c for _, c in p["game_odds"])
+    assert abs(rem_exp - 1.8) < 1e-9 and p["exp_games"] == 2.8
+    assert p["proj_v2"] == round(70 + rem_exp * 45.0) == 151
+    assert p["proj_lo"] == round(70 + 81 * 0.62) and p["proj_hi"] == round(70 + 81 * 1.30)
+
+
+def test_team_finished_all_its_games_projects_the_final_score(tmp_path):
+    games = [GAME1, ("2026-12-03T01:00Z", ["SA", "LAL"]), ("2026-12-14T00:00Z", ["DEN", "SA"])]
+    p = _progress(tmp_path, [_player(games_played=2, actual_points=50)], games)["players"][0]
+    assert p["progress"]["done"] == 3 and p["progress"]["left"] == 0 and p["game_odds"] == []
+    assert p["exp_games"] == 2 and p["proj_v2"] == p["proj_lo"] == p["proj_hi"] == 50
+
+
+def test_no_box_score_yet_means_still_to_come_never_missed(tmp_path):
+    """Game 1 tipped off 5 h ago but its box score isn't saved: it's still to come, and nothing pre-round moves."""
+    pre = _player(proj_v2=126, exp_games=2.8)
+    p = _progress(tmp_path, [copy.deepcopy(pre)], games=[])["players"][0]
+    assert p["progress"]["done"] == 0 and p["progress"]["left"] == 3 and len(p["game_odds"]) == 3
+    for k in ("proj_v2", "proj_lo", "proj_hi", "exp_games", "exp_ppg", "lock"):
+        assert p[k] == pre[k], k
+
+
+def test_pre_round_numbers_are_bit_for_bit_untouched(tmp_path):
+    """A team that hasn't played (BOS here, while SAS has) keeps every pre-round field exactly."""
+    pre = _player(id=2, name="Jayson Tatum", team="BOS", games=1, proj_v2=40, proj_lo=25, proj_hi=52, exp_games=1.0,
+                  exp_ppg=41.3, avail=0.97)
+    p = _progress(tmp_path, [copy.deepcopy(pre)])["players"][0]
+    assert {k: v for k, v in p.items() if k not in ("game_odds", "progress")} == pre
+    assert p["progress"]["done"] == 0 and p["game_odds"] == [["2026-12-02T11:00:00+11:00", 0.97]]
+
+
+def test_supercoach_ahead_of_the_box_files(tmp_path):
+    """SuperCoach says he played 1 but no box score is saved yet: done = max(team done, played), earliest game out."""
+    p = _progress(tmp_path, [_player(games_played=1, actual_points=40, avail=1.0)], games=[])["players"][0]
+    assert p["progress"]["done"] == 1 and p["progress"]["left"] == 2
+    assert [t for t, _ in p["game_odds"]] == ["2026-12-03T12:00:00+11:00", "2026-12-14T11:00:00+11:00"]
+    assert p["exp_games"] == 3.0 and p["proj_v2"] == round(40 + 2 * 44.8)
+
+
+def test_out_with_a_return_date_skips_his_next_game_then_counts_games_after_it(tmp_path):
+    base = dict(games_played=1, actual_points=35, exp_ppg=22.5, avail=0.98, injury_status="Out")
+    p = _progress(tmp_path, [_player(**base, injury_return="2026-12-04")])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.0, 0.98]
+    assert p["exp_games"] == 2.0 and p["proj_v2"] == round(35 + 22.5 * 0.98)
+    # return date already passed: "Out" still means out for his NEXT game (Cade Cunningham, 1 Dec)
+    p = _progress(tmp_path, [_player(**base, injury_return="2026-11-30")])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.0, 0.98]
+    # back after the round: no more games
+    p = _progress(tmp_path, [_player(**base, injury_return="2026-12-20")])["players"][0]
+    assert p["proj_v2"] == p["proj_lo"] == p["proj_hi"] == 35
+
+
+def test_day_to_day_only_touches_his_next_game(tmp_path):
+    base = dict(games_played=1, actual_points=30, exp_ppg=30.0, avail=0.9, injury_status="Day-To-Day")
+    p = _progress(tmp_path, [_player(**base, injury_note="probable")])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.81, 0.9]
+    p = _progress(tmp_path, [_player(**base, injury_note=None)])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.0, 0.9]
+
+
+def test_nba_box_scores_count_as_finished_too(tmp_path):
+    g, _ = _box(tmp_path, [])
+    nba = tmp_path / "nba_games.json"
+    nba.write_text(json.dumps({"games": {"n1": {"t": "2026-12-01T01:00Z", "teams": ["SAS", "MIL"]}}, "rows": []}),
+                   encoding="utf-8")
+    data = {"round": 7, "fixtures": SAS_FIX, "players": [_player()]}
+    assert sc.finished_fixtures(data, 7, g, str(nba)) == {0}
+    # 4 h away from the fixture's tip-off = a different game: no match
+    nba.write_text(json.dumps({"games": {"n1": {"t": "2026-12-01T05:00Z", "teams": ["SAS", "MIL"]}}}), encoding="utf-8")
+    assert sc.finished_fixtures(data, 7, g, str(nba)) == set()
+
+
+def test_espn_refresh_reads_scores_before_projections_locks_and_progress(monkeypatch):
+    calls = []
+    for name in ("espn_round_scores", "attach_projections", "attach_locks", "apply_round_progress"):
+        monkeypatch.setattr(sc, name, (lambda n: lambda *a, **kw: calls.append(n) or 0)(name))
+    sc.refresh_from_espn({"round": 7, "players": []}, {}, {}, now=datetime(2026, 12, 3, tzinfo=timezone.utc))
+    assert calls == ["espn_round_scores", "attach_projections", "attach_locks", "apply_round_progress"]
+    # the full SuperCoach sync runs projections -> locks -> progress in the same order
+    import inspect
+    src = inspect.getsource(sc.main)
+    order = [src.index(f"{n}(live_data") for n in ("attach_trends", "attach_projections", "attach_locks", "apply_round_progress")]
+    assert order == sorted(order)
+
+
+def _check_data_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_data", os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "scripts", "check_data.py"))
+    cd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cd)
+    return cd
+
+
+def test_data_check_catches_impossible_mid_round_projections(tmp_path):
+    """The 2 Dec numbers (Wembanyama 126 over 2.8 games with 2 left; Castle 22 after scoring 35) must fail the data
+    check; the same players after apply_round_progress must pass."""
+    cd = _check_data_module()
+    broken = [_player(),
+              _player(id=3, name="Stephon Castle", games_played=1, actual_points=35, proj_v2=22, proj_lo=0, proj_hi=50,
+                      exp_games=1.0, exp_ppg=22.5, injury_status="Out")]
+    cd.errors.clear()
+    found = cd.check_live_projections("t", {"round": 7, "players": copy.deepcopy(broken)}, box_done={"SAS": 1, "MIL": 1})
+    assert any("Victor Wembanyama" in x for x in found.get(1, []))
+    assert any("Stephon Castle" in x for x in found.get(3, []))
+    assert cd.errors
+    fixed = _progress(tmp_path, copy.deepcopy(broken))
+    cd.errors.clear()
+    assert cd.check_live_projections("t", fixed) == {} and cd.errors == []
+    # Out with no date but still expected to play
+    bad5 = copy.deepcopy(fixed)
+    bad5["players"][1].update(exp_games=2.0, proj_v2=57, proj_hi=60)
+    assert any("Stephon Castle" in x for x in cd.check_live_projections("t", bad5).get(5, []))
+    # a lock built from mid-round numbers (35 so far + a game) isn't a pre-round projection
+    fixed["players"][1]["lock"] = {"proj": 57, "exp_games": 2.0, "exp_ppg": 22.5}
+    assert any("Stephon Castle" in x for x in cd.check_live_projections("t", fixed).get(6, []))

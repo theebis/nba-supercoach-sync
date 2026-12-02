@@ -57,6 +57,24 @@ def features(pid, rnd, hist):
     }
 
 
+def availability(params, past):
+    """Smoothed share of scheduled games actually played (before this round). Can exceed 1 only in theory; callers
+    clamp it. `past` = [(points, games_played, games_scheduled), ...]."""
+    played = sum(gp for _, gp, _ in past)
+    sched = sum(gs for _, _, gs in past)
+    a0, s0 = params["avail_prior"], params["avail_strength"]
+    return (played + a0 * s0) / (sched + s0)
+
+
+def range_ratios(params, proj):
+    """(low, high) multipliers of the likely range for a projection of `proj` points (fitted quantile bands)."""
+    lo_r, hi_r = 0.62, 1.30
+    for b_lo, q25, q75 in params.get("range_q", DEFAULT_PARAMS["range_q"]):
+        if proj >= b_lo:
+            lo_r, hi_r = q25, q75
+    return lo_r, hi_r
+
+
 def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None, game_days=None,
             injury_note=None):
     """Returns (projection, expected_games, expected_ppg). `past` = [(points, games_played, games_scheduled), ...] oldest first."""
@@ -85,11 +103,7 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
     w_sc = params.get("w_sc", 0.0)   # 0 since 2 Dec 2026; older params files may still carry a weight
     ppg = (1 - w_sc) * base + w_sc * sc_ppg if (sc_ppg is not None and w_sc) else base
 
-    # availability: smoothed share of scheduled games actually played
-    played = sum(gp for _, gp, _ in past)
-    sched = sum(gs for _, _, gs in past)
-    a0, s0 = params["avail_prior"], params["avail_strength"]
-    avail = (played + a0 * s0) / (sched + s0)
+    avail = availability(params, past)
     exp_games = games_sched * min(1.0, avail)
 
     status = str(injury_status or "").lower()
@@ -337,14 +351,14 @@ def project_player(params, live_player, pid, live_round, hist, round_end=None, g
     proj, eg, ppg = project(params, live_player["price"], live_player.get("proj", 0), live_player.get("games", 0), f["past"],
                             live_player.get("injury_status"), live_player.get("injury_return"), round_end, game_days,
                             live_player.get("injury_note"))
-    lo_r, hi_r = 0.62, 1.30
-    for b_lo, q25, q75 in params.get("range_q", DEFAULT_PARAMS["range_q"]):
-        if proj >= b_lo:
-            lo_r, hi_r = q25, q75
+    lo_r, hi_r = range_ratios(params, proj)
     # Over the games he's expected to play (at least one: the range is "if he plays")
     g_lo, g_hi = ppg_range(ppg, f["past"], params.get("ppg_sd", 0.45), max(1, round(eg)), params.get("ppg_z"))
     return {"proj_v2": round(proj), "proj_lo": round(proj * lo_r), "proj_hi": round(proj * hi_r),
-            "exp_games": round(eg, 1), "exp_ppg": round(ppg, 1), "ppg_lo": round(g_lo), "ppg_hi": round(g_hi)}
+            "exp_games": round(eg, 1), "exp_ppg": round(ppg, 1), "ppg_lo": round(g_lo), "ppg_hi": round(g_hi),
+            # chance he plays any one game, before injuries (the site uses it for future rounds; the scraper's
+            # apply_round_progress uses it for this round's games still to come)
+            "avail": round(max(0.0, min(1.0, availability(params, f["past"]))), 4)}
 
 
 def train(hist, live_round, verbose=True):

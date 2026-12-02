@@ -2491,7 +2491,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=6"></script>
+  <script src="pricing.js?v=7"></script>
   <script>
     // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2888,6 +2888,10 @@
         ppgHi: p.ppg_hi ?? null,
         expPpg: p.exp_ppg ?? null,
         expGames: (p.exp_games !== undefined && p.exp_games !== null) ? Number(p.exp_games) : null,
+        // Clean pre-round availability (never distorted by games already missed this round) and mid-round progress
+        avail: (p.avail !== undefined && p.avail !== null) ? Number(p.avail) : null,
+        gameOdds: Array.isArray(p.game_odds) ? p.game_odds : null,
+        progress: (p.progress && typeof p.progress === "object") ? p.progress : null,
         // SuperCoach's official score so far this round and how many games it covers (lags real time)
         scRoundGames: Number(p.games_played) || 0,
         scRoundPoints: Number(p.actual_points) || 0,
@@ -2930,14 +2934,152 @@
     // Price model lives in pricing.js (shared with the tests)
     const { projectPrice, calcBreakeven } = window.SchoopsPricing;
 
-    function computeRow(base) {
+    // Single mid-round projection + price helper shared by Market, Player Profile, Live and My Squad cash gen.
+    // Combines points/games already banked (from live ESPN when available, else supercoach_data.json) with per-game
+    // play chances for remaining unplayed games, so every view agrees on projected finish, breakeven and price change.
+    function roundFinish(base, liveRaw) {
+      const useOurs = state.projSource !== "sc" && base.projV2 !== null && base.projV2 !== undefined;
+      const scProj = base.scProj ?? base.proj ?? 0;
+      const isInactive = (base.r_minus_2 === 0 && base.r_minus_1 === 0 && scProj === 0);
+      const hasRecentAvg5 = (base.avg5 !== null && !Number.isNaN(base.avg5) && base.avg5 > 0);
+      const isOut = !!base.injuryStatus && String(base.injuryStatus).toLowerCase().startsWith("out");
+      const isLikelyDnp = !isInactive && base.r_minus_1 === 0 && base.r_minus_2 === 0 && !hasRecentAvg5 && (base.prevGames === null || base.prevGames === 0);
+      const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
+      const sched = Number(base.games) || 0;
+
+      // Per-game scoring rate (clean expPpg when using SCHOOPS; never derived by dividing mid-round proj by expGames)
+      let ppg = 0;
+      if (useOurs && base.expPpg !== null && base.expPpg !== undefined) {
+        ppg = Math.max(0, Number(base.expPpg) || 0);
+      } else if (!useOurs) {
+        ppg = sched > 0 ? Math.max(0, (Number(scProj) || 0) / sched) : 0;
+      } else if (sched > 0) {
+        ppg = Math.max(0, (Number(base.projV2 ?? scProj) || 0) / Math.max(1, Number(base.expGames || sched)));
+      }
+
+      // Clean pre-round availability (used only as fallback when gameOdds isn't present)
+      const baseAvail = (base.avail !== null && base.avail !== undefined)
+        ? Math.max(0, Math.min(1, Number(base.avail)))
+        : (sched > 0 && base.expGames !== null && base.expGames !== undefined ? Math.max(0, Math.min(1, base.expGames / sched)) : 0.92);
+
+      // Per-remaining-game play chances, matched by tip-off time when liveRaw provides live remaining games
+      function oddsFor(preTips, count) {
+        if (!useOurs) {
+          const c = (isOut || isLikelyDnp || isInactive) ? 0 : 1;
+          return Array.from({ length: Math.max(0, count) }, () => c);
+        }
+        const saved = Array.isArray(base.gameOdds) ? base.gameOdds : null;
+        if (saved && !preTips) {
+          return saved.map((x) => Math.max(0, Math.min(1, Number(Array.isArray(x) ? x[1] : x) || 0)));
+        }
+        if (saved && preTips) {
+          const parsed = saved.map((x) => ({ ms: Array.isArray(x) && x[0] ? Date.parse(x[0]) : NaN, c: Math.max(0, Math.min(1, Number(Array.isArray(x) ? x[1] : x) || 0)) }));
+          const outNoReturn = isOut && !base.injuryReturn;
+          return preTips.map((tipMs) => {
+            const hit = parsed.find((o) => Number.isFinite(o.ms) && Math.abs(o.ms - tipMs) <= 3 * 3600000);
+            if (hit) return hit.c;
+            return outNoReturn ? 0 : baseAvail;
+          });
+        }
+        // Fallback for older snapshots without gameOdds
+        const eg = base.expGames !== null && base.expGames !== undefined ? Number(base.expGames) : sched;
+        const outAll = isOut && eg <= 0.05;
+        const c = outAll ? 0 : baseAvail;
+        return Array.from({ length: Math.max(0, count) }, () => c);
+      }
+
+      const P = window.SchoopsPricing;
+      const hasProgress = !!(base.progress && typeof base.progress === "object");
+      // Prefer live ESPN unless the saved box scores already know about MORE finished games (guards unmatched fixtures)
+      const espnBehindData = !!(hasProgress && liveRaw && Number(base.progress.done || 0) > Number(liveRaw.done || 0));
+      const useLive = !!(liveRaw && !espnBehindData && !state.isHistorical && Number(state.round) === Number(state.liveRound) && (liveRaw.total > 0 || liveRaw.played > 0));
+
+      let soFar = 0, gp = 0, done = 0, left = sched, inProgress = false, inGameRem = 0, gpBase = 0, ptsBase = 0;
+      let odds = [], remExp = 0, proj = 0, expGames = 0, newPrice = base.price, allDone = false, source = "legacy";
+
+      if (useLive) {
+        source = "live";
+        soFar = Number(liveRaw.sc) || 0;
+        gp = Number(liveRaw.played) || 0;
+        done = Number(liveRaw.done) || 0;
+        left = Number(liveRaw.left) || 0;
+        inProgress = !!liveRaw.now;
+        odds = oddsFor(liveRaw.preTips || [], left);
+        remExp = odds.reduce((s, c) => s + c, 0);
+        const remSaved = Array.isArray(base.gameOdds) ? base.gameOdds.reduce((s, x) => s + (Number(x[1]) || 0), 0) : (base.expGames ?? sched);
+        const isOutNow = isOut && !liveRaw.inGame && remSaved <= 0.05;
+        const elapsed = inProgress ? Math.max(0, Math.min(48, Number(liveRaw.elapsed) || 0)) : 0;
+        const countTonight = inProgress && !liveRaw.liveDnp && !isOutNow && (liveRaw.inGame || elapsed < 36);
+        if (countTonight) {
+          inGameRem = ppg * Math.max(0, (48 - elapsed) / 48);
+          ptsBase = soFar + inGameRem;
+          gpBase = liveRaw.inGame ? gp : gp + 1;
+        } else {
+          ptsBase = soFar;
+          gpBase = gp;
+        }
+        proj = Math.round(ptsBase + remExp * ppg);
+        expGames = Math.round((gpBase + remExp) * 10) / 10;
+        allDone = !inProgress && left === 0;
+        newPrice = isInactive ? base.price : P.expectedPriceMid(base, { pts: ptsBase, gp: gpBase, odds, ppg }, magic);
+      } else if (hasProgress) {
+        source = "data";
+        soFar = Number(base.progress.pts) || 0;
+        gp = Number(base.progress.gp) || 0;
+        done = Number(base.progress.done) || 0;
+        left = Number(base.progress.left) || 0;
+        odds = oddsFor(null, left);
+        remExp = odds.reduce((s, c) => s + c, 0);
+        gpBase = gp;
+        ptsBase = soFar;
+        allDone = left === 0;
+        if (done === 0 && gp === 0) {
+          proj = useOurs ? Number(base.projV2) : Number(scProj);
+          expGames = useOurs ? (base.expGames ?? sched) : ((isOut || isLikelyDnp) ? 0 : sched);
+          newPrice = isInactive ? base.price
+            : (useOurs && odds.length ? P.expectedPriceMid(base, { pts: 0, gp: 0, odds, ppg }, magic)
+              : P.expectedPrice(base, expGames ? proj : 0, expGames, sched, magic));
+        } else {
+          proj = useOurs && base.projV2 !== null && base.projV2 !== undefined ? Number(base.projV2) : Math.round(soFar + remExp * ppg);
+          expGames = useOurs && base.expGames !== null && base.expGames !== undefined ? Number(base.expGames) : Math.round((gp + remExp) * 10) / 10;
+          newPrice = isInactive ? base.price : P.expectedPriceMid(base, { pts: soFar, gp, odds, ppg }, magic);
+        }
+      } else {
+        // Legacy fallback for historical snapshots (Rounds 1-6) that predate progress/game_odds
+        proj = useOurs ? Number(base.projV2) : Number(scProj);
+        expGames = useOurs ? (base.expGames ?? sched) : ((isOut || isLikelyDnp) ? 0 : sched);
+        newPrice = isInactive ? base.price : P.expectedPrice(base, expGames ? proj : 0, expGames, sched, magic);
+        gpBase = 0; ptsBase = 0; left = sched;
+        odds = oddsFor(null, sched);
+        remExp = expGames;
+      }
+
+      const activeLeft = odds.filter((c) => c > 0.01).length;
+      const activeGames = gpBase + activeLeft;
+      let be = null;
+      if (!isInactive) {
+        if (base.officialBe !== null && base.officialBe !== undefined) {
+          be = Math.round(base.officialBe);
+        } else if (source !== "legacy") {
+          const beGames = activeGames > 0 ? activeGames : (allDone ? 0 : (gpBase + left));
+          be = calcBreakeven(base, magic, beGames);
+        } else {
+          be = calcBreakeven(base, magic);
+        }
+      }
+      const dist = (be === null) ? null : (proj - be);
+      const beNeed = (be !== null && (done > 0 || inProgress) && gpBase > 0 && (activeLeft > 0 || inProgress)) ? (be - soFar) : null;
+      return { soFar, gp, gpBase, ptsBase, done, left, inProgress, inGameRem, odds, remExp, ppg, proj, expGames,
+        newPrice, priceChange: newPrice - base.price, be, dist, beNeed, activeGames, activeLeft, allDone, source };
+    }
+
+    function computeRow(base, liveRaw) {
       const price = base.price;
       const r2 = base.r_minus_2;
       const r1 = base.r_minus_1;
       // Projection source: our model (default, see projection_model.py) or SuperCoach's own
       const useOurs = state.projSource !== "sc" && base.projV2 !== null && base.projV2 !== undefined;
       const scProj = base.proj;
-      const proj = useOurs ? base.projV2 : scProj;
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
 
       const inSquad = !!state.squadIds[base.id];
@@ -2950,21 +3092,16 @@
         hasRecentAvg5 || price >= RELEVANT_OUT_PRICE || !!base.injury || base.owned >= RELEVANT_OUT_OWN || inSquad || inWatchlist
       );
       const isFringeDnp = isInactive && !isRelevantOut;
-      const rolling3 = (r2 + r1 + proj) / 3;
-
-      // Games expected this round: 0 if ruled Out (a player who doesn't play keeps his price)
-      const isOut = !!base.injuryStatus && String(base.injuryStatus).toLowerCase().startsWith("out");
-      // No games in either of the last two rounds and no recent average: SuperCoach still projects
-      // a score for many of these, but they almost never play, so assume the price holds.
       const isLikelyDnp = !isInactive && r1 === 0 && r2 === 0 && !hasRecentAvg5 && (base.prevGames === null || base.prevGames === 0);
-      // Our model already expects fewer games for injured / rarely-used players; SuperCoach's doesn't
-      const gamesThisRound = useOurs ? (base.expGames ?? base.games) : ((isOut || isLikelyDnp) ? 0 : base.games);
-      const be = isInactive ? null : (base.officialBe !== null ? Math.round(base.officialBe) : calcBreakeven(base, magic));
-      const dist = (be === null) ? null : (proj - be);
-      // Expected price over how many games he really plays (pricing.js expectedPrice; a fractional game count fed
-      // straight into the formula invented rises: +$1.45M on one squad, 2 Dec)
-      const newPrice = isInactive ? price : window.SchoopsPricing.expectedPrice(base, gamesThisRound ? proj : 0, gamesThisRound, base.games, magic);
-      const priceChange = newPrice - price;
+
+      const rf = roundFinish(base, liveRaw);
+      const proj = rf.proj;
+      const rolling3 = (r2 + r1 + proj) / 3;
+      const gamesThisRound = rf.expGames;
+      const be = rf.be;
+      const dist = rf.dist;
+      const newPrice = rf.newPrice;
+      const priceChange = rf.priceChange;
       // The Trade Advisor still picks trades on the old model's estimate (pricing.js projectPriceLegacy explains why)
       const priceChangeAdv = isInactive ? 0 : window.SchoopsPricing.projectPriceLegacy(base, gamesThisRound ? proj : 0, gamesThisRound, magic) - price;
 
@@ -2977,6 +3114,7 @@
       const row = {
         ...base,
         price, r_minus_2: r2, r_minus_1: r1, proj, scProj, projIsOurs: useOurs, priceChangeAdv,
+        expGames: gamesThisRound, roundFinish: rf,
         avg3: rolling3,
         be, dist, newPrice, priceChange, priceGames: isInactive ? 0 : gamesThisRound,
         inSquad, inWatchlist,
@@ -3020,13 +3158,16 @@
         if (ret > w.start) return Math.max(0, (w.end - ret) / (w.end - w.start));
         return 1;
       }
-      // Healthy (or day-to-day after this round): his usual share of games played
-      const usual = p.games && p.expGames !== null && p.expGames !== undefined && !st ? Math.min(1, p.expGames / p.games) : 0.92;
+      // Healthy (or day-to-day after this round): his usual share of games played (clean pre-round avail, never
+      // distorted by games already missed this round)
+      const usual = (p.avail !== null && p.avail !== undefined)
+        ? Math.min(1, Number(p.avail))
+        : (p.games && p.expGames !== null && p.expGames !== undefined && !st ? Math.min(1, p.expGames / p.games) : 0.92);
       return Math.max(0.5, usual);
     }
     const horizonMemo = new Map();
     function horizonOf(p) {
-      const key = `${p.id}|${state.round}|${state.roundEnd}|${state.projSource}|${p.proj}|${p.games}|${p.expGames}|${p.expPpg}|${p.priceChange}|${p.priceChangeAdv}|${p.isInactive}|${p.isLikelyDnp}|${p.injuryStatus}|${p.injuryReturn}|${p.gamesNext}|${p.gamesAfter}`;
+      const key = `${p.id}|${state.round}|${state.roundEnd}|${state.projSource}|${p.proj}|${p.games}|${p.expGames}|${p.avail}|${p.expPpg}|${p.priceChange}|${p.priceChangeAdv}|${p.isInactive}|${p.isLikelyDnp}|${p.injuryStatus}|${p.injuryReturn}|${p.gamesNext}|${p.gamesAfter}`;
       if (horizonMemo.has(key)) return horizonMemo.get(key);
       if (horizonMemo.size > 4000) horizonMemo.clear();
       const ppg = p.expPpg || (p.games ? (p.proj || 0) / Math.max(1, p.expGames || p.games) : 0);
@@ -3465,13 +3606,29 @@
       return `about ${e} of ${g}`;
     }
 
-    // Tooltip for a projection: the number, his usual per-game range, games he's expected to play, SuperCoach's figure
+    // Tooltip for a projection: the number, mid-round progress when games have been played, his usual per-game range,
+    // games he's expected to play, and SuperCoach's figure
     function projTipHtml(p) {
       const head = `<div class="tip-h">Round ${state.round} projection</div>`;
       if (!p.projIsOurs || p.projLo === null) {
         return `${head}<div class="tip-row"><span>SuperCoach</span><b>${p.proj}</b></div><div class="tip-dim">Switch to SCHOOPS projections in Settings for ranges.</div>`;
       }
-      const rows = [`<div class="tip-row"><span>SCHOOPS</span><b>${p.proj}</b></div>`];
+      const rf = p.roundFinish;
+      const mid = !!(rf && (rf.done > 0 || rf.inProgress));
+      const rows = [`<div class="tip-row"><span>${mid ? (rf.allDone ? "Final" : "Heading for") : "SCHOOPS"}</span><b>${p.proj}</b></div>`];
+      if (mid) {
+        const remPts = Math.max(0, Math.round(p.proj - rf.soFar));
+        const remCount = rf.left + (rf.inProgress ? 1 : 0);
+        const startedCount = rf.done + (rf.inProgress ? 1 : 0);
+        rows.push(`<div class="tip-row"><span>Scored so far</span><b>${Math.round(rf.soFar)} (${rf.gp}/${startedCount} played)</b></div>`);
+        if (remCount > 0) {
+          rows.push(`<div class="tip-row"><span>Remaining</span><b>~${remPts} from ${remCount} game${remCount === 1 ? "" : "s"} left</b></div>`);
+        }
+        const tipLock = p.lock && p.lock.proj !== null && p.lock.proj !== undefined ? Math.round(Number(p.lock.proj)) : null;
+        if (tipLock !== null) {
+          rows.push(`<div class="tip-row"><span>At tip-off</span><b class="tip-dim">${tipLock}</b></div>`);
+        }
+      }
       // Per game when he plays (the range), shown on a per-game bar with his projected average marked
       if (p.ppgLo !== null && p.ppgHi !== null && p.expPpg) {
         const lo = p.ppgLo, hi = Math.max(p.ppgHi, lo + 1);
@@ -3484,8 +3641,11 @@
       rows.push(`<div class="tip-row"><span>SuperCoach</span><b class="tip-dim">${p.scProj}</b></div>`);
       if (p.injuryStatus) rows.push(`<div class="tip-neg">${escapeHtml(p.injury || p.injuryStatus)}</div>`);
       const held = state.ppgCoverage ? Math.round(state.ppgCoverage * 100) : 80;
+      const foot = mid
+        ? `Mid-round total = points already banked + about ${p.expPpg ? Math.round(p.expPpg) : "?"} a game × expected remaining games. The per-game range held ${held}% of the time in testing.`
+        : `Projection = about ${p.expPpg ? Math.round(p.expPpg) : "?"} a game × the games he's expected to play. The range is what his average per game this round usually lands in when he plays (held ${held}% of the time in testing); a single game can swing wider.`;
       return `${head}${rows.join("")}
-        <div class="tip-dim" style="margin-top:4px">Projection = about ${p.expPpg ? Math.round(p.expPpg) : "?"} a game × the games he's expected to play. The range is what his average per game this round usually lands in when he plays (held ${held}% of the time in testing); a single game can swing wider.</div>`;
+        <div class="tip-dim" style="margin-top:4px">${foot}</div>`;
     }
 
     // Points mode: the 3-round total split by round, with games and any injury return
@@ -3596,7 +3756,6 @@
       const pl = e.target.closest("[data-yr-player]");
       if (pl) openInspector(pl.dataset.yrPlayer);
     });
-    document.addEventListener("schoops:live", () => { if (state.activeNav === "market") renderYourRound(Object.values(state.computedById || {}).filter((p) => p.inSquad)); });
 
     // The squad drives everything personal on the site, so importing it is front and centre until it's full
     let importBannerShown = null;
@@ -3758,14 +3917,13 @@
       // This round, live: his score so far (from the Live tracker) and where it's heading. Only for the live round.
       const isLiveRound = state.round === state.liveRound;
       const lv = isLiveRound && window.SchoopsLive ? window.SchoopsLive.player(p.id) : null;
-      const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
-      const beVal = p.be === null ? 0 : p.be;
-      const finish = lv ? lv.finish : (p.proj || 0);
-      const allDone = lv && lv.left === 0 && !lv.now;
-      const gamesForPrice = allDone ? lv.played : p.games;
+      const rf = (lv && lv.roundFinish) || p.roundFinish || roundFinish(p, null);
+      const beVal = rf.be === null ? 0 : rf.be;
+      const finish = lv ? lv.finish : (rf.proj || 0);
+      const allDone = lv ? (lv.left === 0 && !lv.now) : !!rf.allDone;
       const ptsDiff = finish - beVal;
-      const liveNewPrice = gamesForPrice ? projectPrice(p, finish, gamesForPrice, magic) : p.price;
-      const liveCash = liveNewPrice - p.price;
+      const liveNewPrice = rf.newPrice;
+      const liveCash = rf.priceChange;
       let liveStatus;
       if (!lv) liveStatus = isLiveRound ? "Live scores appear here once his games tip off. Until then these use his projection." : "";
       // Playing now: where he is + the game clock on one line, this game's box score as a tidy strip under it (owner,
@@ -3950,7 +4108,10 @@
     function render() {
       applyDensityAndSidebar();
 
-      const allComputed = state.players.map(computeRow);
+      const liveMap = (!state.isHistorical && Number(state.round) === Number(state.liveRound)
+        && window.SchoopsLive && window.SchoopsLive.ready && window.SchoopsLive.ready() && window.SchoopsLive.rawStatus)
+        ? window.SchoopsLive.rawStatus(state.players) : null;
+      const allComputed = state.players.map((b) => computeRow(b, liveMap ? liveMap[b.id] : null));
       state.computedById = {};
       allComputed.forEach((p) => { state.computedById[p.id] = p; });
       // Top Scorers view: the 50 players expected to score the most over the next 3 rounds
@@ -4034,10 +4195,26 @@
               if (c.key === "form") return `<td class="num mono muted-text">${p.r_minus_2} / ${p.r_minus_1}</td>`;
               if (c.key === "games") return `<td class="center">${renderSchedStrip(p, state.round)}</td>`;
               if (c.key === "be") {
+                const rf = p.roundFinish;
+                let beTip = "";
+                if (p.be !== null && rf && (rf.done > 0 || rf.inProgress)) {
+                  const rows = [];
+                  if (rf.activeGames > 0 && rf.activeGames < p.games) {
+                    const skipped = p.games - rf.activeGames;
+                    rows.push(`<div class="tip-row"><span>${rf.activeGames}-game breakeven</span><b>${p.be}</b></div><div class="tip-dim">${skipped} game${skipped === 1 ? "" : "s"} skipped this round</div>`);
+                  }
+                  if (rf.beNeed !== null) {
+                    const remG = rf.activeLeft + (rf.inProgress ? 1 : 0);
+                    rows.push(rf.beNeed <= 0
+                      ? `<div class="tip-pos">Already beat breakeven (+${Math.round(Math.abs(rf.beNeed))} banked)</div>`
+                      : `<div class="tip-row"><span>Needs (${remG} left)</span><b>${Math.round(rf.beNeed)}</b></div><div class="tip-dim">${Math.round(rf.soFar)} banked so far</div>`);
+                  }
+                  if (rows.length) beTip = ` data-tip="${escapeHtml(`<div class="tip-h">Breakeven</div>${rows.join("")}`)}"`;
+                }
                 const beHtml = p.be === null
                   ? `<span class="dim-text">—</span>`
                   : `<span class="be-num">${p.be}</span><span class="be-diff ${distClass}">${distSign}${p.dist}</span>`;
-                return `<td class="num mono col-be-cell">${beHtml}</td>`;
+                return `<td class="num mono col-be-cell"${beTip}>${beHtml}</td>`;
               }
               if (c.key === "proj") return `<td class="num mono"><span class="proj-tip" data-tip="${escapeHtml(projTipHtml(p))}">${p.proj}</span></td>`;
               if (c.key === "avg3") return `<td class="num mono muted-text">${p.avg3.toFixed(1)}</td>`;
@@ -4332,6 +4509,7 @@
 
     window.SCHOOPS = {
       roundLock: { isLocked: isGameLocked, frozen: frozenRow, tips: firstTipByTeam },
+      roundFinish,
       TEAM_COLORS,
       getTeamColor,
       renderAvatar,
@@ -4707,8 +4885,12 @@
       document.querySelectorAll("[data-countdown]").forEach((el) => { el.textContent = window.SCHOOPS.formatCountdown(Number(el.dataset.countdown)); });
     }, 20000);
 
-    // New live scores: refresh the open player profile
-    document.addEventListener("schoops:live", () => { if (state.inspectorId) renderInspector(); });
+    // New live scores: recompute mid-round Market / Profile projections & cash from ESPN box scores
+    document.addEventListener("schoops:live", () => {
+      if (!state.isHistorical && Number(state.round) === Number(state.liveRound) && state.players.length) {
+        if (state.activeNav === "market" || state.inspectorId) render();
+      }
+    });
 
     // Settings Modal
     const settingsOverlay = document.getElementById("settingsOverlay");
@@ -4956,14 +5138,14 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=42"></script>
-  <script src="tradelab.js?v=52"></script>
+  <script src="court.js?v=43"></script>
+  <script src="tradelab.js?v=53"></script>
   <script src="planner.js?v=7"></script>
   <script src="account.js?v=6"></script>
-  <script src="briefing.js?v=5"></script>
+  <script src="briefing.js?v=6"></script>
   <script src="captains.js?v=7"></script>
-  <script src="live.js?v=33"></script>
-  <script src="notify.js?v=3"></script>
+  <script src="live.js?v=35"></script>
+  <script src="notify.js?v=4"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=20"></script>
   <script src="share.js?v=4"></script>

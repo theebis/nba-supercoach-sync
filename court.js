@@ -1636,22 +1636,19 @@
     const c = state.court;
     return solveWithLocks(frozenSquad, c.lockedBenchIds, gameLocked, { slots: c.slots, captainId: c.captainId, viceCaptainId: c.viceCaptainId });
   }
-  // Cash gen if every player finishes on his "heading for" score: live score so far + projection for games left.
-  // Players not in the live lineup (overflow) keep their projected change.
+  // Cash gen if every player finishes on his "heading for" score: exact mid-round expectedPriceMid from the shared
+  // roundFinish helper (so Market, Profile, Live and My Squad cash gen never disagree).
   function liveCash(frozenSquad, liveTeam, state) {
-    const { projectPrice, DEFAULT_MAGIC_NUMBER } = window.SchoopsPricing;
-    const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
     let total = 0;
     const rows = [];
     frozenSquad.forEach((p) => {
       const lp = liveTeam.players[p.id];
       const cur = state.computedById[p.id] || p;
       let chg = p.priceChange || 0;
-      if (lp) {
-        const stillToPlay = lp.left + (lp.now && !lp.nowLine ? 1 : 0);
-        const canPlay = (cur.proj || 0) > 0 && !(cur.injuryStatus && String(cur.injuryStatus).toLowerCase().startsWith("out"));
-        const games = lp.played + (canPlay ? stillToPlay : 0);
-        chg = p.isInactive ? 0 : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price;
+      if (lp && lp.priceChange !== null && lp.priceChange !== undefined) {
+        chg = p.isInactive ? 0 : lp.priceChange;
+      } else if (cur && cur.roundFinish) {
+        chg = p.isInactive ? 0 : cur.roundFinish.priceChange;
       }
       total += chg;
       rows.push({ p, chg, was: p.priceChange || 0 });

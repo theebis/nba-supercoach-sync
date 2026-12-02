@@ -726,6 +726,10 @@
   function cashSlope(p) {
     const P = window.SchoopsPricing;
     if (!P || !P.cashSlope || !p || p.isInactive) return 0;
+    const rf = p.roundFinish;
+    if (P.cashSlopeMid && rf && rf.source !== "legacy" && Array.isArray(rf.odds)) {
+      return P.cashSlopeMid(p, { pts: rf.ptsBase, gp: rf.gpBase, odds: rf.odds, ppg: rf.ppg });
+    }
     const g = Number(p.games) || 0;
     const eg = p.priceGames ?? p.expGames ?? g;
     return P.cashSlope(p, p.proj || 0, eg, g);

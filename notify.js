@@ -169,7 +169,7 @@
     const silent = firstEver && liveRuns === 0;
     liveRuns++;
     squad.forEach((p) => {
-      const ppg = p.proj && (p.expGames || p.games) ? p.proj / (p.expGames || p.games) : 0;
+      const ppg = (p.expPpg !== null && p.expPpg !== undefined) ? Number(p.expPpg) : (p.proj && (p.expGames || p.games) ? p.proj / (p.expGames || p.games) : 0);
       (L.games(p.id) || []).forEach((g) => {
         const base = `${g.eventId}-${p.id}`;
         if (g.state === "in" && g.played && ppg > 0 && g.sc >= ppg + 12 && g.sc >= ppg * 1.35) {

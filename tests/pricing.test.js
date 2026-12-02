@@ -176,3 +176,51 @@ test("cashSlope: a player stuck on the $3.75M floor has no slope; above it he do
   assert.equal(P.cashSlope(cheap, 0, 3, 3), 0);
   assert.ok(P.cashSlope(cheap, 150, 3, 3) > 0);
 });
+
+test("expectedPriceMid: matches expectedPrice to the dollar when gp=0 and odds are uniform", () => {
+  for (const [g, a, ppg] of [[3, 0.9, 45], [4, 0.75, 32], [2, 1.0, 50], [3, 0.0, 40]]) {
+    const odds = Array.from({ length: g }, () => a);
+    const mid = P.expectedPriceMid(jokic, { pts: 0, gp: 0, odds, ppg });
+    const pre = P.expectedPrice(jokic, ppg * g * a, g * a, g);
+    assert.equal(mid, pre, `g=${g} a=${a} ppg=${ppg}: mid=${mid} vs pre=${pre}`);
+  }
+});
+
+test("expectedPriceMid: matches brute-force enumeration over arbitrary per-game odds", () => {
+  const odds = [0.25, 0.9, 0.65];
+  const pts = 38, gp = 1, ppg = 44.8;
+  let brute = 0;
+  for (let mask = 0; mask < (1 << odds.length); mask++) {
+    let prob = 1, k = 0;
+    for (let i = 0; i < odds.length; i++) {
+      if (mask & (1 << i)) { prob *= odds[i]; k++; }
+      else prob *= (1 - odds[i]);
+    }
+    brute += prob * projectPrice(jokic, pts + k * ppg, gp + k);
+  }
+  const expected = Math.round(brute / 10000) * 10000;
+  assert.equal(P.expectedPriceMid(jokic, { pts, gp, odds, ppg }), expected);
+});
+
+test("expectedPriceMid: mid-round cases (Castle Out after 35, Wemby 2 left, finished 0 games)", () => {
+  // Castle: banked 35 in 1 game, now Out for remaining 2 games -> exact 1-game price
+  const castle = { price: 14230000, games: 3, formHistory: [[5, 80, 3, 13800000], [6, 95, 3, 14230000]] };
+  assert.equal(P.expectedPriceMid(castle, { pts: 35, gp: 1, odds: [0, 0], ppg: 28 }), projectPrice(castle, 35, 1));
+  // Finished all games with 0 played -> price unchanged
+  assert.equal(P.expectedPriceMid(jokic, { pts: 0, gp: 0, odds: [], ppg: 45 }), jokic.price);
+  // Wemby: missed game 1, healthy for 2 left (odds [0.93, 0.93]) -> strictly between 0-game and 2-game outcomes
+  const wemby = { price: 28050000, games: 3, formHistory: [[5, 144, 3, 27190000], [6, 141, 3, 28050000]] };
+  const wp = P.expectedPriceMid(wemby, { pts: 0, gp: 0, odds: [0.93, 0.93], ppg: 44.8 });
+  assert.ok(wp > wemby.price && wp <= projectPrice(wemby, 89.6, 2) + 10000, `wemby mid price ${wp}`);
+});
+
+test("cashSlopeMid: matches cashSlope when gp=0 and returns 0 when no active games remain", () => {
+  const odds = [0.8, 0.8, 0.8];
+  const ppg = 40;
+  assert.equal(
+    P.cashSlopeMid(jokic, { pts: 0, gp: 0, odds, ppg }),
+    P.cashSlope(jokic, ppg * 2.4, 2.4, 3)
+  );
+  assert.equal(P.cashSlopeMid(jokic, { pts: 35, gp: 1, odds: [0, 0], ppg: 30 }), 0);
+  assert.equal(P.cashSlopeMid(jokic, { pts: 90, gp: 3, odds: [], ppg: 30 }), 0);
+});

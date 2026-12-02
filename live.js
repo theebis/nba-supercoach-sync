@@ -509,6 +509,7 @@
         await refreshBoxes(true);
         live.lastFetch = Date.now();
         if (isOpen()) render();
+        document.dispatchEvent(new CustomEvent("schoops:live"));
         schedule();
       }, POLL_LIVE_MS);
     }
@@ -519,9 +520,10 @@
   const normName = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
 
-  function playerIndex(state) {
+  function playerIndex(state, listOverride) {
     const byEspn = {}, byName = {};
-    Object.values(state.computedById || {}).forEach((p) => {
+    const list = listOverride || (Object.keys(state.computedById || {}).length ? Object.values(state.computedById) : (state.players || []));
+    list.forEach((p) => {
       const m = /\/full\/(\d+)\.png/.exec(p.photo || "");
       if (m) byEspn[m[1]] = p;
       byName[`${normName(p.name)}|${p.team}`] = p;
@@ -531,8 +533,9 @@
   }
 
   // Everything the views need, built from the latest box scores
-  function compute(state) {
-    const find = playerIndex(state);
+  function compute(state, listOverride) {
+    const find = playerIndex(state, listOverride);
+    const byId = listOverride ? Object.fromEntries(listOverride.map((p) => [p.id, p])) : (state.computedById || {});
     const perPlayer = {};   // SC id -> {sc, played, lines: [{game, row}]}
     const perEvent = {};    // eventId -> rows with .p (SC player or null)
     live.games.forEach((g) => {
@@ -557,7 +560,7 @@
     // or when the ESPN-only refresh last filled this round's scores from NBA.com's box scores (state.scoresUpdated)
     const savedMs = Math.max(Date.parse(state.scUpdated || state.lastUpdated || "") || 0, Date.parse(state.scoresUpdated || "") || 0);
     Object.entries(perPlayer).forEach(([id, e]) => {
-      const p = state.computedById[id];
+      const p = byId[id];
       if (!p || !p.scRoundGames) return;
       const done = e.lines.filter((l) => l.game.state === "post" && !l.row.dnp);
       const inPlay = e.lines.filter((l) => l.game.state !== "post" && !l.row.dnp);
@@ -566,6 +569,7 @@
       if (done.length && p.scRoundGames === done.length && savedAfterFinal) {
         e.ourSc = e.sc;
         e.sc = p.scRoundPoints + inPlay.reduce((s, l) => s + l.row.sc, 0);
+        e.played = Math.max(e.played, p.scRoundGames + inPlay.length);
         e.official = true;
       }
     });
@@ -574,28 +578,19 @@
 
   const teamGames = (team) => live.games.filter((g) => g.home === team || g.away === team);
 
-  function playerStatus(p, perPlayer) {
+  function rawPlayerStatus(p, perPlayer) {
     const tg = teamGames(p.team);
     const e = perPlayer[p.id] || { sc: 0, played: 0, lines: [] };
-    const now = tg.find((g) => g.state === "in");
-    const left = tg.filter((g) => g.state === "pre");
+    const now = tg.find((g) => g.state === "in") || null;
+    const leftGames = tg.filter((g) => g.state === "pre");
+    const done = tg.filter((g) => g.state === "post").length;
     const nowLine = now ? e.lines.find((l) => l.game.key === now.key) : null;
-    const ppg = (p.proj && (p.expGames || p.games)) ? p.proj / (p.expGames || p.games) : 0;
-    // Projected finish: what he has + the rest of tonight's game + his remaining games.
-    // Avoid double-penalizing an already-missed game: if he missed a completed game, credit that against expected misses.
-    const sched = Number(p.games) || tg.length || 0;
-    const eg = p.expGames !== null && p.expGames !== undefined ? Number(p.expGames) : sched;
-    const postPlayed = e.lines.filter((l) => l.game.state === "post" && !l.row.dnp).length;
-    const postMissed = Math.max(0, tg.filter((g) => g.state === "post").length - postPlayed);
-    const isOutAll = String(p.injuryStatus || "").toLowerCase().startsWith("out") && eg === 0;
-    const share = isOutAll ? 0 : (sched > 0 ? Math.min(1, (eg + Math.min(postMissed, Math.max(0, sched - eg))) / sched) : 1);
-    let rest = left.length * ppg * share;
-    const liveDnp = !!(nowLine && nowLine.row.dnp);
-    if (now && !liveDnp && !isOutAll) {
-      // Period 0 (pre-tip delay) clamps to 0 elapsed; OT (period > 4) has 0 regulation time left so don't add full-game ppg
-      const elapsed = now.period > 4 ? 48 : Math.max(0, Math.min(48, (Math.max(1, now.period || 1) - 1) * 12 + (12 - clockMins(now.clock))));
-      rest += ppg * Math.max(0, (48 - elapsed) / 48);
-    }
+    // While a game is in progress, only ESPN's real didNotPlay flag counts as DNP: bench players waiting to sub in
+    // have an all-zero line and shouldn't lose their game from projections/prices until the game ends.
+    const liveDnp = !!(nowLine && nowLine.row.espnDnp);
+    const inGame = !!(nowLine && !nowLine.row.dnp);
+    // Period 0 (pre-tip delay) clamps to 0 elapsed; OT (period > 4) has 0 regulation time left so don't add full-game ppg
+    const elapsed = now ? (now.period > 4 ? 48 : Math.max(0, Math.min(48, (Math.max(1, now.period || 1) - 1) * 12 + (12 - clockMins(now.clock))))) : 0;
     const pips = tg.map((g) => {
       const l = e.lines.find((x) => x.game.key === g.key);
       if (g.state === "in") return "now";
@@ -606,8 +601,19 @@
     const liveRow = now && nowLine && !nowLine.row.dnp ? nowLine.row : null;
     const gameSc = liveRow ? liveRow.sc : null;
     const onCourt = !!(now && nowLine && nowLine.row.onCourt && !atBreak(now));
-    return { sc: e.sc, official: !!e.official, played: e.played, total: tg.length, left: left.length, now, nowLine, next: left[0] || null,
-      finish: Math.round(e.sc + rest), pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt) };
+    return {
+      sc: e.sc, official: !!e.official, played: e.played, total: tg.length, done,
+      left: leftGames.length, preTips: leftGames.map((g) => g.ms),
+      now, nowLine, next: leftGames[0] || null, liveDnp, hasNowRow: !!nowLine, inGame, elapsed,
+      pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt)
+    };
+  }
+
+  function playerStatus(p, perPlayer) {
+    const raw = rawPlayerStatus(p, perPlayer);
+    const rf = window.SCHOOPS && window.SCHOOPS.roundFinish ? window.SCHOOPS.roundFinish(p, raw) : null;
+    const finish = rf ? rf.proj : Math.round(raw.sc);
+    return { ...raw, finish, roundFinish: rf };
   }
 
   const shortClock = (d) => {
@@ -843,11 +849,12 @@
 
     if (g.state === "pre" || !rows.length) {
       // Before tip-off: each team's SuperCoach players with their projection per game
+      const ppgOf = (p) => (p.expPpg !== null && p.expPpg !== undefined) ? Number(p.expPpg) : (p.proj / Math.max(1, p.expGames || p.games));
       const col = (code) => {
-        const sc = Object.values(state.computedById).filter((p) => p.team === code && !p.isInactive && (p.proj || 0) > 0)
-          .sort((a, b) => b.proj / (b.games || 1) - a.proj / (a.games || 1)).slice(0, 12);
+        const sc = Object.values(state.computedById).filter((p) => p.team === code && !p.isInactive && (p.expPpg || p.proj || 0) > 0)
+          .sort((a, b) => ppgOf(b) - ppgOf(a)).slice(0, 12);
         const items = sc.map((p) => {
-          const per = Math.round(p.proj / ((p.expGames || p.games) || 1));
+          const per = Math.round(ppgOf(p));
           const yours = p.inSquad ? `<span class="lv-sq">YOURS</span>` : "";
           return `<button type="button" class="lv-prow ${p.inSquad ? "mine" : ""}" data-lv-player="${esc(p.id)}">${window.SCHOOPS.renderAvatar(p, 22)}<span class="nm"><span>${esc(p.name)}</span>${yours}</span><span class="v" style="color:var(--text-secondary);font-weight:500">${per}</span></button>`;
         }).join("");
@@ -1075,7 +1082,8 @@
         const s = playerStatus(p, perPlayer);
         players[p.id] = { sc: s.sc, finish: s.finish, official: s.official, played: s.played, total: s.total, left: s.left,
           now: s.now ? s.now.detail : null, nowLine: s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : null, pips: s.pips,
-          onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc };
+          onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc,
+          priceChange: s.roundFinish ? s.roundFinish.priceChange : null };
       });
       let cap = ev.captain;
       const c = cap && players[cap.id];
@@ -1101,6 +1109,20 @@
       window.SCHOOPS.setActiveNav("live");
       setTimeout(() => { const el = document.querySelector(".lv-gc"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80);
     },
+    // Raw live status for every player in one pass (used by Market computeRow before computedById is built;
+    // cached per ESPN fetch so sorting/filtering Market doesn't re-index all 644 players on every click)
+    rawStatus(players) {
+      const state = window.SCHOOPS.getState();
+      if (!live.games.length) return null;
+      const list = Array.isArray(players) ? players : Object.values(state.computedById || {});
+      const key = `${live.lastFetch}|${live.games.length}|${list.length}|${state.scUpdated || ""}|${state.scoresUpdated || ""}`;
+      if (live._rawCache && live._rawCache.key === key) return live._rawCache.out;
+      const { perPlayer } = compute(state, list);
+      const out = {};
+      list.forEach((p) => { if (p) out[p.id] = rawPlayerStatus(p, perPlayer); });
+      live._rawCache = { key, out };
+      return out;
+    },
     // Many players at once (Rivals table): one pass over the box scores instead of one per player
     players(ids) {
       const state = window.SCHOOPS.getState();
@@ -1124,6 +1146,7 @@
       const s = playerStatus(p, perPlayer);
       if (!s.total) return null;
       return { sc: s.sc, official: s.official, played: s.played, total: s.total, left: s.left, finish: s.finish,
+        roundFinish: s.roundFinish,
         now: s.now ? s.now.detail : null, nowLine: s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : null,
         done: s.total - s.left - (s.now ? 1 : 0), onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc,
         // this game's numbers, for the player profile's stat strip
