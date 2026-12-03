@@ -6,6 +6,15 @@ name: Live site check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'supercoach_data.json'
+      - 'push_key.json'
+      - 'history/**'
+      - 'data/**'
+      - 'model/**'
+      - 'debug/**'
+      - 'docs/**'
+      - '*.md'
   schedule:
     - cron: '17 5 * * *'   # 4:17 PM AEDT, a quiet time
   workflow_dispatch:

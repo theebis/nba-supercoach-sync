@@ -663,8 +663,7 @@
   function loadSignals() {
     if (signals.data || signals.loading) return;
     signals.loading = true;
-    const local = ["localhost", "127.0.0.1"].includes(location.hostname);
-    const url = local ? `${location.origin}/data/player_signals.json` : "https://raw.githubusercontent.com/theebis/nba-supercoach-sync/main/data/player_signals.json";
+    const url = new URL("data/player_signals.json", location.href).href;
     fetch(`${url}?t=${Math.floor(Date.now() / 600000)}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
       signals.data = j && j.players ? j.players : {};
       renderTradeLab();

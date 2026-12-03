@@ -1,9 +1,20 @@
 name: Checks
 
-# Runs the price-model tests, scraper unit tests and data sanity checks on every push.
+# Runs the price-model tests, scraper unit tests and data sanity checks on every code push and PR
+# (skips data-only sync commits, which already run check_data.py inside weekly-sync.yml).
 on:
   push:
+    paths-ignore:
+      - 'supercoach_data.json'
+      - 'push_key.json'
+      - 'history/**'
+      - 'data/**'
+      - 'model/**'
+      - 'debug/**'
+      - 'docs/**'
+      - '*.md'
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

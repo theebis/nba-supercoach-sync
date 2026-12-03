@@ -5,8 +5,6 @@ name: UI preview
 # Also records the outside traffic (ESPN scores and photos) so a session can replay it with
 # SCHOOPS_HAR=replay npm run check:ui. Download: the "ui-shots" artifact on the run.
 on:
-  push:
-    branches-ignore: [main]
   workflow_dispatch:
     inputs:
       view:

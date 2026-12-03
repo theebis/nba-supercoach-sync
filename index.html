@@ -2596,11 +2596,9 @@
 
   <script src="pricing.js?v=7"></script>
   <script>
-    // Live site reads the data committed to main; a local preview (npm run serve) reads the working copy
+    // Read data from the same origin (works on localhost, public GitHub Pages, private GitHub Pages, and custom domains)
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-    const DATA_URL = IS_LOCAL
-      ? `${location.origin}/supercoach_data.json`
-      : "https://raw.githubusercontent.com/theebis/nba-supercoach-sync/main/supercoach_data.json";
+    const DATA_URL = new URL("supercoach_data.json", location.href).href;
     // Price model fitted to 1,231 real SuperCoach NBA price changes (2026-27 Rounds 3-5):
     //   avg       = points per game over last round + this round (total points / total games)
     //   new price = price + PER_GAME_RATE x games played this round x (MAGIC x avg - price)
@@ -4316,11 +4314,30 @@
       setActiveNav("market", "squad");
     });
 
+    const NAV_HASH_RE = /^#?(market|court|tradelab|live|versus|h2h|tracked|season)?$/;
+    function syncUrlHash() {
+      try {
+        const cur = location.hash || "";
+        if (!NAV_HASH_RE.test(cur)) return; // never overwrite #squad=, #season=, or auth tokens
+        let want = "";
+        if (state.activeNav === "versus") {
+          const rv = (window.SchoopsRivals && window.SchoopsRivals.view && window.SchoopsRivals.view()) || localStorage.getItem("schoops_court_view") || "h2h";
+          want = rv === "rivals" ? "#tracked" : rv === "season" ? "#season" : "#h2h";
+        } else if (state.activeNav && state.activeNav !== "market") {
+          want = `#${state.activeNav}`;
+        }
+        if (cur !== want) {
+          history.replaceState(null, "", location.pathname + location.search + want);
+        }
+      } catch (e) {}
+    }
+
     function setActiveNav(navName, optionalView) {
       state.activeNav = navName;
       if (optionalView) state.activeView = optionalView;
       document.getElementById("guideAnchor").classList.remove("open");
       closeMobileSidebar();
+      syncUrlHash();
       render();
     }
 
@@ -5377,11 +5394,19 @@
     loadSavedPrefs();
     applyDensityAndSidebar();
     initResizers();
-    // Deep-link hash routing (e.g. #court from late-out push notifications)
+    // Deep-link hash routing (keeps active tab on refresh and supports #court / #live / #h2h / #tracked / #season)
     const applyHashNav = () => {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus") setActiveNav(h);
-      else if ((h === "h2h" || h === "tracked" || h === "season") && window.SchoopsRivals) window.SchoopsRivals.setView(h === "tracked" ? "rivals" : h);
+      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus") {
+        setActiveNav(h);
+      } else if (h === "h2h" || h === "tracked" || h === "season") {
+        const v = h === "tracked" ? "rivals" : h;
+        if (window.SchoopsRivals) window.SchoopsRivals.setView(v);
+        else {
+          try { localStorage.setItem("schoops_court_view", v); } catch (e) {}
+          setActiveNav("versus");
+        }
+      }
     };
     applyHashNav();
     window.addEventListener("hashchange", applyHashNav);
@@ -5389,7 +5414,7 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=47"></script>
-  <script src="tradelab.js?v=58"></script>
+  <script src="tradelab.js?v=59"></script>
   <script src="planner.js?v=9"></script>
   <script src="account.js?v=7"></script>
   <script src="briefing.js?v=8"></script>

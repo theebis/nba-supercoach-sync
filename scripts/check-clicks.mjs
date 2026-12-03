@@ -239,7 +239,17 @@ async function suite(label, ctxOpts) {
     const got = await q.evaluate(() => ({ ids: window.SCHOOPS.getSquadPlayers().map((x) => x.id).sort().join(","), nav: window.SCHOOPS.getState().activeNav, hash: location.hash }));
     await other.close();
     expect(got.ids === want, "loaded squad differs from the sent one");
-    expect(got.nav === "court" && !got.hash, `after load: ${got.nav} ${got.hash}`);
+    expect(got.nav === "court" && !/#s=/.test(got.hash) && got.hash === "#court", `after load: ${got.nav} ${got.hash}`);
+  });
+
+  await run("Refresh keeps your active tab (#live stays on Live)", page, async (p) => {
+    await nav(p, "live");
+    const hashBefore = await p.evaluate(() => location.hash);
+    expect(hashBefore === "#live", `expected #live, got ${hashBefore}`);
+    await p.reload();
+    await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+    const after = await p.evaluate(() => ({ nav: window.SCHOOPS.getState().activeNav, hash: location.hash }));
+    expect(after.nav === "live" && after.hash === "#live", `after reload: ${after.nav} ${after.hash}`);
   });
 
   await run("Trade Advisor: goal + trade count recalculate, + Add puts a trade in the plan and takes it out", page, async (p) => {
