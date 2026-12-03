@@ -243,9 +243,23 @@
     const se = RV && RV.seasonOf ? RV.seasonOf(id) : null;
     if (!se) return "";
     const nm = (pid) => { const p = S().getState().computedById[pid]; return p ? p.name : "?"; };
-    const rows = se.rows.map((h) => {
+    const byRound = {};
+    se.rows.forEach((h) => { byRound[h.round] = h; });
+    const maxR = Math.max(se.now || 1, ...se.rows.map((h) => h.round));
+    const allRounds = [];
+    for (let k = 1; k <= maxR; k++) allRounds.push(k);
+    const rows = allRounds.map((k) => {
+      const h = byRound[k];
+      const isLive = k === se.now;
+      if (!h) {
+        return `<div class="se-tr se-rrow se-rmiss" role="row">
+          <span>R${k}${isLive ? ` <em class="se-now">now</em>` : ""}</span>
+          <span class="se-dim">–</span><span class="se-dim">–</span><span class="se-dim">–</span><span class="se-dim">Not imported</span>
+          <span class="se-ract"><button type="button" class="se-rbtn" data-ss-rreplace="${esc(id)}" data-round="${k}">Import</button></span>
+        </div>`;
+      }
       const s = snap(h.round);
-      if (!s) return `<div class="se-tr" role="row"><span>R${h.round}</span><span class="se-dim">loading…</span></div>`;
+      if (!s) return `<div class="se-tr se-rrow" role="row"><span>R${h.round}</span><span class="se-dim">loading…</span><span></span><span></span><span></span><span></span></div>`;
       const ps = h.ids.map((pid) => s.byId[String(pid)]).filter(Boolean);
       const tv = ps.reduce((t, p) => t + (p.price || 0), 0);
       const pts = rivalPoints(h, s);
@@ -253,25 +267,21 @@
       const bank = b && b.amount !== undefined ? M(b.amount) : b && b.gap ? `<small class="se-dim">needs R${b.gap}</small>` : `<small class="se-dim">–</small>`;
       const t = Array.isArray(h.trades) ? h.trades : null;
       const tlist = t && t.length ? `<span class="se-rtrades">${t.map((x) => `${esc(x.out ? nm(x.out) : "–")} → ${esc(x.in ? nm(x.in) : "–")}`).join("<br>")}</span>` : "";
-      const isLive = h.round === se.now;
       return `<div class="se-tr se-rrow" role="row">
         <span>R${h.round}${isLive ? ` <em class="se-now">now</em>` : ""}</span>
         <span class="mono">${pts !== null ? `${pts.toLocaleString()}${isLive ? "<small> so far</small>" : ""}` : `<small class="se-dim" title="Needs their bench (import a screenshot that shows it)">–</small>`}</span>
         <span class="mono">${M(tv)}</span>
         <span class="mono">${bank}</span>
         <span class="mono">${t ? t.length : `<small class="se-dim" title="Needs their squad from the round before">–</small>`}${tlist}</span>
+        <span class="se-ract"><button type="button" class="se-rbtn" data-ss-rreplace="${esc(id)}" data-round="${h.round}" title="Import or replace ${esc(se.name)}'s Round ${h.round} screenshot">Re-import</button></span>
       </div>`;
     }).join("");
-    const first = se.rows.length ? se.rows[0].round : se.now;
-    const missing = [];
-    for (let k = 1; k < first; k++) missing.push(k);
     return `<section class="se-card se-main">
       <div class="se-h"><h3>${esc(se.name)}'s season</h3><span class="se-dim">From the screenshots you've imported of their team, one per round. Trades are worked out from the difference between rounds; prices are SuperCoach's.</span></div>
       <div class="se-table se-rtable" role="table" aria-label="${esc(se.name)}'s season, round by round">
-        <div class="se-tr se-th" role="row"><span>Round</span><span>Points</span><span>Team Value</span><span>Bank</span><span>Trades</span></div>
+        <div class="se-tr se-th" role="row"><span>Round</span><span>Points</span><span>Team Value</span><span>Bank</span><span>Trades</span><span></span></div>
         ${rows}
       </div>
-      ${missing.length ? `<div class="se-radd"><label>Add an earlier round <select data-ss-raddround="${esc(id)}"><option value="">Round…</option>${missing.reverse().map((k) => `<option value="${k}">Round ${k}</option>`).join("")}</select></label><span class="se-dim">From a screenshot of their team that round (SuperCoach keeps past rounds on their team page).</span></div>` : ""}
     </section>`;
   }
 
@@ -472,6 +482,12 @@
     if (!t.closest || !t.closest(".se-wrap, [data-se-backup], .se-restore")) return;
     const w = t.closest("[data-ss-who]");
     if (w) { who = w.dataset.ssWho; openRound = null; S().render(); return; }
+    const rr = t.closest("[data-ss-rreplace]");
+    if (rr) {
+      const k = Number(rr.dataset.round);
+      if (k && window.SchoopsRivals && window.SchoopsRivals.addRound) window.SchoopsRivals.addRound(rr.dataset.ssRreplace, k);
+      return;
+    }
     const o = t.closest("[data-se-open]");
     if (o) {
       const r = Number(o.dataset.seOpen);
@@ -585,8 +601,11 @@
       .se-who button { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
       .se-who button.on { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-default); }
       .se-who button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .se-rtable .se-tr { grid-template-columns: 70px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); cursor: default; padding-top: 6px; padding-bottom: 6px; }
+      .se-rtable .se-tr { grid-template-columns: 70px repeat(3, minmax(0, 1fr)) minmax(0, 2fr) auto; cursor: default; padding-top: 6px; padding-bottom: 6px; }
       .se-rtable .se-tr:hover { background: transparent; }
+      .se-ract { text-align: right; }
+      .se-rbtn { border: 0; background: none; padding: 2px 0; color: var(--text-tertiary); font: 500 12px/1.3 var(--sans); text-decoration: underline; text-decoration-color: var(--border-default); text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+      @media (hover: hover) { .se-rbtn:hover { color: var(--text-primary); } }
       .se-rtrades { display: block; margin-top: 2px; font-family: var(--sans); font-size: 11.5px; color: var(--text-tertiary); line-height: 1.45; }
       .se-radd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
       .se-radd select { height: 30px; margin-left: 6px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: inherit; }
@@ -619,6 +638,9 @@
         .se-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .se-tr { grid-template-columns: 44px repeat(3, minmax(0, 1fr)); font-size: 12.5px; padding: 0 4px; }
         .se-tr > span:nth-child(3), .se-tr > span:nth-child(6) { display: none; }
+        .se-rtable .se-tr { grid-template-columns: 44px repeat(2, minmax(0, 1fr)) auto; }
+        .se-rtable .se-tr > span:nth-child(3), .se-rtable .se-tr > span:nth-child(5) { display: none; }
+        .se-rtable .se-tr > span:nth-child(6) { display: block; }
         .se-empty { grid-template-columns: 44px 1fr; }
       }
     `;

@@ -2201,7 +2201,7 @@
     @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
-  <link rel="stylesheet" href="sclab.css?v=3" />
+  <link rel="stylesheet" href="sclab.css?v=4" />
   <script src="grain.js?v=1"></script>
 </head>
 <body>
@@ -2630,23 +2630,6 @@
             <input type="text" class="text-input" id="importSquadCodeInput" placeholder="Paste SCH1-... code" style="flex:1;" />
             <button type="button" class="ghost-btn" id="loadSquadCodeBtn">Load</button>
           </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label">Projections</div>
-          <div class="seg-2" id="projSourceSeg">
-            <button type="button" class="chip-btn" data-proj-source="schoops">SC Lab</button>
-            <button type="button" class="chip-btn" data-proj-source="sc">SuperCoach</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label">Visit counting</div>
-          <div class="seg-2" id="countSeg">
-            <button type="button" class="chip-btn" data-count="on">Count my visits</button>
-            <button type="button" class="chip-btn" data-count="off">Don't count me</button>
-          </div>
-          <div class="field-hint">Anonymous page counts only: no cookies, nothing personal.</div>
         </div>
 
         <div class="divider"></div>
@@ -5345,29 +5328,34 @@
     });
     window.SCHOOPS.openInfo = openInfo;
 
-    // "Don't count my visits": the counter isn't even loaded in this browser from the next page load
+    // "Don't count my visits": guarded if control is absent from simplified Settings
     const countSeg = document.getElementById("countSeg");
-    const paintCount = () => {
-      let off = false;
-      try { off = localStorage.getItem("schoops_no_count") === "1"; } catch (err) {}
-      countSeg.querySelectorAll("[data-count]").forEach((b) => b.classList.toggle("active", (b.dataset.count === "off") === off));
-    };
-    paintCount();
-    countSeg.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-count]");
-      if (!b) return;
-      try { b.dataset.count === "off" ? localStorage.setItem("schoops_no_count", "1") : localStorage.removeItem("schoops_no_count"); } catch (err) {}
+    if (countSeg) {
+      const paintCount = () => {
+        let off = false;
+        try { off = localStorage.getItem("schoops_no_count") === "1"; } catch (err) {}
+        countSeg.querySelectorAll("[data-count]").forEach((b) => b.classList.toggle("active", (b.dataset.count === "off") === off));
+      };
       paintCount();
-    });
+      countSeg.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-count]");
+        if (!b) return;
+        try { b.dataset.count === "off" ? localStorage.setItem("schoops_no_count", "1") : localStorage.removeItem("schoops_no_count"); } catch (err) {}
+        paintCount();
+      });
+    }
 
-    document.getElementById("projSourceSeg").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-proj-source]");
-      if (!b) return;
-      state.projSource = b.dataset.projSource;
-      savePrefs();
-      syncProjSourceButtons();
-      render();
-    });
+    const projSourceSeg = document.getElementById("projSourceSeg");
+    if (projSourceSeg) {
+      projSourceSeg.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-proj-source]");
+        if (!b) return;
+        state.projSource = b.dataset.projSource;
+        savePrefs();
+        syncProjSourceButtons();
+        render();
+      });
+    }
     function syncProjSourceButtons() {
       document.querySelectorAll("[data-proj-source]").forEach((el) => el.classList.toggle("active", el.dataset.projSource === state.projSource));
     }
@@ -5511,9 +5499,9 @@
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=22"></script>
   <script src="share.js?v=6"></script>
-  <script src="rivals.js?v=19"></script>
+  <script src="rivals.js?v=20"></script>
   <script src="h2h.js?v=26"></script>
-  <script src="season.js?v=11"></script>
+  <script src="season.js?v=12"></script>
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=3"></script>
   <script src="mobile.js?v=15"></script>

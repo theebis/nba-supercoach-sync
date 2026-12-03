@@ -349,6 +349,13 @@ html.sclab .lc-hsub { font: 400 13px/1.3 var(--ui) !important; color: var(--ink-
 html.sclab .lc-hstat + .lc-hstat { border-left: 1px solid var(--line) !important; }
 html.sclab .lc-hstat { display: flex !important; flex-direction: column; gap: 9px !important; padding: 2px 22px !important; }
 html.sclab .lc-hero-score { gap: 8px !important; }
+@media (min-width: 761px) {
+  html.sclab .lc-hero-score { flex: 0 0 196px !important; width: 196px !important; }
+  html.sclab .lc-hero-score .lc-hero-label { height: 18px !important; line-height: 18px !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important; }
+  html.sclab .lc-hstat .lc-hsub { height: 17px !important; line-height: 17px !important; }
+  html.sclab .lc-board-card .lc-tile, html.sclab .lc-bench-panel .lc-tile { min-height: 102px !important; }
+  html.sclab .lc-tile .lc-foot { min-height: 24px !important; align-items: center !important; }
+}
 html.sclab #courtOptimiseBtn {
   background: var(--sel) !important; border: 1px solid var(--brand-ink) !important; color: var(--ink) !important; border-radius: 0 !important;
   box-shadow: none !important; font: 600 13px/1 var(--ui) !important; height: 38px !important; padding: 0 16px !important;
@@ -604,6 +611,12 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
   /* Live: compact strip, single-line My team head, tight scoreboard and player rows */
   html.sclab .lv-strip-wrap { padding: 6px 8px !important; border-radius: 8px !important; }
   html.sclab .hh-league { padding: 8px 10px 14px !important; }
+}
+@media (max-width: 760px) and (display-mode: standalone) {
+  /* iOS Home Screen PWA (status-bar-style="black") reports 0px for safe-area-inset-top while still
+     blurring/overlapping the top ~16px; keep top clearance above the masthead without double-padding. */
+  html.sclab .app-shell { padding-top: max(env(safe-area-inset-top), 20px) !important; }
+  html.sclab .sidebar { padding-top: calc(12px + max(env(safe-area-inset-top), 20px)) !important; }
 }
 @media (max-width: 920px) and (min-width: 761px) {
   html.sclab .app-shell { padding: 0 20px !important; }

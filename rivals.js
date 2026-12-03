@@ -609,9 +609,18 @@
     ensureHistory(r);
     I.open({ target: "rival", title: `${r.name}'s Round ${k} team`, saveLabel: `Save Round ${k}`, round: k,
       onSave(ids, roles) {
-        r.history[k] = { ids: ids.slice(0, 15), c: (roles && roles.c) || null, v: (roles && roles.v) || null,
+        const entry = { ids: ids.slice(0, 15), c: (roles && roles.c) || null, v: (roles && roles.v) || null,
           bench: roles && Array.isArray(roles.bench) ? roles.bench : null };
-        save(); openId = r.id; setView("rivals");
+        r.history[k] = entry;
+        if (k === curRound()) {
+          r.ids = entry.ids.slice();
+          if (entry.c) r.c = entry.c;
+          if (entry.v) r.v = entry.v;
+          if (entry.bench) r.bench = entry.bench.slice();
+        }
+        save();
+        if (view === "season") S().render();
+        else { openId = r.id; setView("rivals"); }
       } });
   }
 
