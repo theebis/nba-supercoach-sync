@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-03T01:59:54.793282+00:00",
+  "lastUpdated": "2026-12-03T02:01:39.741807+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -57203,11 +57203,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.07,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Jackson-Davis (illness) isn't listed on the injury report for Sunday's game against New York, Zulfi Sheikh of Sportsnet.ca reports.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-03T01:54Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431684.png",
       "status": "watchlist",
       "trend": [
@@ -57248,14 +57248,14 @@
           5280000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 19,
+      "injury_note": "past",
+      "proj_v2": 13,
       "proj_lo": 7,
-      "proj_hi": 32,
-      "exp_games": 2.3,
+      "proj_hi": 20,
+      "exp_games": 1.7,
       "exp_ppg": 8.9,
-      "ppg_lo": 2,
-      "ppg_hi": 16,
+      "ppg_lo": 1,
+      "ppg_hi": 17,
       "lock": {
         "proj": 23,
         "lo": 0,
@@ -57273,7 +57273,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.66
+          0.0
         ],
         [
           "2026-12-14T07:30:00+11:00",
@@ -57290,8 +57290,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_source": "espn",
+      "missed_streak": 0
     },
     {
       "id": "503",
