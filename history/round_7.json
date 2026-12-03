@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-03T13:36:39.299699+00:00",
+  "lastUpdated": "2026-12-03T20:58:27.451972+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -10791,11 +10791,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.14,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Miller (hamstring) is questionable for Thursday's game against the Cavaliers.",
-      "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-02T20:21Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "trend": [
@@ -10836,11 +10836,11 @@
           6340000
         ]
       ],
-      "injury_note": "probable",
+      "injury_note": "clear",
       "proj_v2": 6,
       "proj_lo": 0,
-      "proj_hi": 12,
-      "exp_games": 0.8,
+      "proj_hi": 13,
+      "exp_games": 0.9,
       "exp_ppg": 6.9,
       "ppg_lo": 1,
       "ppg_hi": 13,
@@ -10861,7 +10861,7 @@
       "game_odds": [
         [
           "2026-12-04T12:00:00+11:00",
-          0.41
+          0.432
         ],
         [
           "2026-12-14T10:00:00+11:00",
@@ -10875,9 +10875,9 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Probable",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Right Hamstring Tightness / Soreness",
+      "injury_official_reason": "-",
       "injury_source": "nba",
       "missed_streak": 6
     },
@@ -23562,9 +23562,9 @@
       "owned": 0.11,
       "injury": "Day-To-Day \u00b7 Foot",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Jackson (foot) is questionable to return to Wednesday's game against Atlanta.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-03T03:10Z",
+      "injury_detail": "Jackson did not return to Wednesday's 127-119 win over Atlanta due to left foot soreness, logging 14 minutes.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-03T15:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
       "trend": [
@@ -23605,7 +23605,7 @@
           8470000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "left_game",
       "proj_v2": 33,
       "proj_lo": 29,
       "proj_hi": 37,
@@ -25500,9 +25500,9 @@
       "owned": 1.53,
       "injury": "Day-To-Day \u00b7 Groin",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Garland (groin) is questionable to return to Wednesday's game against Minnesota, Ohm Youngmisuk of ESPN.com reports.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-03T05:46Z",
+      "injury_detail": "Garland did not return to Wednesday's 124-122 loss to Minnesota due to right groin soreness, finishing with eight points, three rebounds and eight assists in 20 minutes.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-03T15:05Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
       "status": "watchlist",
       "trend": [
@@ -25543,7 +25543,7 @@
           12720000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "left_game",
       "proj_v2": 46,
       "proj_lo": 39,
       "proj_hi": 53,
@@ -34184,9 +34184,9 @@
       "owned": 0.4,
       "injury": "Out \u00b7 Coach's Decision",
       "injury_status": "Out",
-      "injury_detail": "Jakucionis (ankle) is starting the Wisconsin Herd's game against the Cleveland Charge on Wednesday.",
+      "injury_detail": "Milwaukee recalled Jakucionis from the G League's Wisconsin Herd on Wednesday.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T19:03Z",
+      "injury_updated": "2026-12-03T15:34Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png",
       "status": "watchlist",
       "trend": [
@@ -35260,7 +35260,7 @@
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
       "injury_detail": "Ryan contributed 14 points (4-9 FG, 3-7 3Pt, 3-5 FT), six rebounds and one steal in 26 minutes during Wednesday's 125-104 preseason defeat against the Bulls.",
-      "injury_return": "2026-12-02",
+      "injury_return": "2026-12-05",
       "injury_updated": "2026-12-02T16:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
       "status": "watchlist",
@@ -37947,11 +37947,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.19,
-      "injury": "Day-To-Day \u00b7 Hip",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Dia was transferred Monday from the G League's Laketown Squadron to New Orleans.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-02T15:47Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712862.png",
       "status": "watchlist",
       "trend": [
@@ -37992,11 +37992,11 @@
           3750000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 0,
+      "injury_note": null,
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 1,
-      "exp_games": 0.1,
+      "proj_hi": 2,
+      "exp_games": 0.3,
       "exp_ppg": 3.7,
       "ppg_lo": 0,
       "ppg_hi": 7,
@@ -38017,7 +38017,7 @@
       "game_odds": [
         [
           "2026-12-14T13:00:00+11:00",
-          0.102
+          0.268
         ]
       ],
       "progress": {
@@ -38030,8 +38030,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 8
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "338",
@@ -43110,7 +43110,7 @@
       "injury": "Out \u00b7 Back",
       "injury_status": "Out",
       "injury_detail": "Williams (back) is listed as out for Wednesday's game against Brooklyn.",
-      "injury_return": "2026-12-09",
+      "injury_return": "2026-12-10",
       "injury_updated": "2026-12-01T23:35Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432823.png",
       "status": "watchlist",
@@ -71295,8 +71295,8 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_30AM.pdf",
-    "published": "2026-12-03T08:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_03_45PM.pdf",
+    "published": "2026-12-03T15:45",
     "rows": 21,
     "matched": 21,
     "used": 21
