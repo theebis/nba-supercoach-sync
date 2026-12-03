@@ -89,7 +89,7 @@
       /* Phones / narrow: My team, game, top scorers stacked. Wide: My team + top scorers on the left, game on the right */
       .lv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
       @media (min-width: 1300px) {
-        .lv-grid { grid-template-columns: minmax(400px, 0.8fr) minmax(0, 1.5fr); grid-template-areas: "team game" "top game"; }
+        .lv-grid { grid-template-columns: clamp(390px, 29%, 440px) minmax(0, 1fr); grid-template-areas: "team game" "top game"; }
         .lv-grid > .lv-myteam { grid-area: team; }
         .lv-grid > .lv-gc { grid-area: game; }
         .lv-grid > .lv-top { grid-area: top; }
@@ -214,7 +214,16 @@
       .lv-sec { display: flex; align-items: center; gap: 8px; padding: 6px 14px; margin-top: 0; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
         background: rgba(var(--th-ink, 255, 255, 255), 0.025); border-top: 1px solid var(--border-subtle); }
       .lv-sec b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
-      .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
+      .lv-sec > span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
+      .lv-sec.lv-sec-cols { display: grid; grid-template-columns: 36px minmax(0, 1fr) 38px 64px 66px; gap: 0 10px; align-items: center; }
+      .lv-sec.lv-sec-cols > span { margin-left: 0; }
+      .lv-sec.lv-sec-cols .lv-sec-title { grid-column: 1 / 3; font-weight: 600; color: var(--text-primary); }
+      .lv-sec.lv-sec-cols .lv-sec-title b { margin-left: 5px; }
+      .lv-sec.lv-sec-cols .lv-sec-g { text-align: right; }
+      .lv-sec.lv-sec-cols .lv-sec-t { text-align: right; padding-right: 4px; }
+      @container (max-width: 519px) {
+        .lv-sec.lv-sec-cols { grid-template-columns: 36px minmax(0, 1fr) 38px 60px 62px; gap: 0 8px; }
+      }
       .lv-sec.bench { margin-top: 4px; }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
       /* [photo][name + status][game pips][THIS GAME][total]. Owner, 3 Dec: no pace bar; the pips column is exactly 4 pips
@@ -669,7 +678,7 @@
     const onCourt = !!(now && nowLine && nowLine.row.onCourt && !atBreak(now));
     return {
       sc: e.sc, official: !!e.official, played: e.played, total: tg.length, done,
-      left: leftGames.length, preTips: leftGames.map((g) => g.ms),
+      left: leftGames.length, leftGames, preTips: leftGames.map((g) => g.ms),
       now, nowLine, next: leftGames[0] || null, liveDnp, liveOut, absentReason, hasNowRow: !!nowLine, inGame, elapsed,
       pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt && !liveOut)
     };
@@ -853,22 +862,30 @@
       const flash = prev !== undefined && prev !== s.sc ? "lv-flash" : "";
       live.prevScores[p.id] = s.sc;
       const mult = isCapRow ? 2 : 1;
-      const tip = tipBox(`${p.name}${isCapRow ? " (captain ×2)" : ""}`, [
-        ["So far", `${s.sc * mult} · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"}`],
-        ["Games left", s.now ? `${s.left} + playing now` : String(s.left)],
-        ["Heading for", String(s.finish * mult), "tip-pos"],
-        ["Projected (at tip-off)", String(Math.round((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj * mult))]
-      ], s.official ? "Finished games use SuperCoach's official scores." : "Live scores can be a point or two off until SuperCoach publishes them.");
+      const remRows = [];
+      if (s.now) {
+        const opp = s.now.home === p.team ? `vs ${s.now.away}` : `@ ${s.now.home}`;
+        remRows.push(["Now", `${opp} (${shortClock(s.now.detail) || "Live"})`, "tip-pos"]);
+      }
+      (s.leftGames || []).forEach((g) => {
+        const opp = g.home === p.team ? `vs ${g.away}` : `@ ${g.home}`;
+        remRows.push([`${dayFmt(g.ms)}, ${timeFmt(g.ms)}`, opp]);
+      });
+      const gamesTip = tipBox(
+        remRows.length ? "Remaining games this round" : (s.total ? "All games played" : "No games this round"),
+        remRows,
+        !remRows.length && s.total ? `${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played.` : ""
+      );
       // This game's score sits beside the round total, in the live colour, labelled so the two can't be mixed up
       const gamePill = s.gameSc !== null && s.gameSc !== undefined
         ? `<span class="sc-tile ${s.onCourt ? "on" : "bn"}" title="${esc(`Scored in this game${isCapRow ? " (×2 as captain)" : ""}. The big number is his round total so far.`)}"><b>${s.gameSc * mult}</b><small>this game</small></span>`
         : "";
       const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
       const started = s.played > 0 || !!s.now;
-      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
+      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
         <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep"> </span>${esc(stats)}</span>` : ""}</span></span>
-        <span class="lv-pcol"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
+        <span class="lv-pcol" data-tip="${gamesTip}"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
       </button>`;
@@ -896,13 +913,13 @@
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
       ${h2hStrip}
-      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count games total</span></div>
+      <div class="lv-sec lv-sec-cols"><span class="lv-sec-title">Starters <b>${ev.starters.length}</b></span><span class="lv-sec-g">Games</span><span></span><span class="lv-sec-t">Total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
   }
 
-  const DAY_HUES = ["110, 123, 242", "45, 190, 150", "232, 170, 60", "200, 110, 230", "70, 170, 230"];
+  const DAY_HUES = ["91, 134, 240", "95, 195, 154", "217, 178, 106", "149, 228, 236", "232, 115, 90"];
   function renderStrip(perEvent, squadIds) {
     if (!live.games.length) return "";
     const days = [];
@@ -1285,11 +1302,11 @@
       TAB_GUIDES.live = {
         title: "How Live works",
         bullets: [
-          "Live SuperCoach scores for this round, from ESPN box scores, refreshed every 30 seconds while games are on.",
-          "<strong>My team</strong> adds up your starting 10 the SuperCoach way: best 9 of 10 count and your captain scores double.",
-          "<strong>Heading for</strong> = points so far + the rest of tonight's game + his remaining games at his projected points per game.",
-          "Tap a game in the strip at the top to open it: both teams' box scores with SuperCoach points, and the <strong>SC feed</strong> of every play that moved a score, by quarter. <strong>My players</strong> filters the feed to your team.",
-          "Your players are highlighted everywhere. Live scores can be a point or two off until SuperCoach publishes them; finished games then show SuperCoach's official score."
+          "Scores update every 30 seconds during NBA games using live box scores.",
+          "<strong>My team</strong> totals your best 9 of 10 starters, with your captain doubled.",
+          "<strong>Heading for</strong> adds what a player has already scored to what he's expected to score in the rest of his games this round.",
+          "Click any game at the top to open both box scores and the play-by-play feed. Use <strong>My players</strong> to filter the feed to your squad.",
+          "Hover the little game squares next to a player to see his remaining games this week."
         ]
       };
     }

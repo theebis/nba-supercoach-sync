@@ -22,7 +22,6 @@ html.sclab .workspace-frame {
   width: 100%; max-width: 1520px; flex: 1; min-height: 0; padding-bottom: 16px;
   background: transparent !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; gap: 0;
 }
-html.sclab body[data-nav="live"] .workspace-frame { max-width: 1740px; }
 html.sclab .main-column { overflow: visible !important; min-height: 0; }
 @media (min-width: 921px) {
   html.sclab .sidebar { display: none !important; }
@@ -339,61 +338,61 @@ html.sclab #courtViewRoot, html.sclab #tradeLabViewRoot, html.sclab #liveViewRoo
 html.sclab .lc-wrap { background: transparent !important; }
 html.sclab .lc-hero, html.sclab .lc-wrap.is-live .lc-hero {
   background: var(--surface) var(--panel-grain) repeat !important; border: 1px solid var(--line) !important; border-radius: 10px !important;
-  box-shadow: var(--island-shadow) !important; padding: 18px 22px !important; margin: 0 0 16px !important;
+  box-shadow: var(--island-shadow) !important; padding: 12px 20px !important; margin: 0 0 10px !important;
 }
-html.sclab .lc-hero-big { font: 400 40px/1 var(--num) !important; letter-spacing: -0.03em; color: var(--ink) !important; }
+html.sclab .lc-hero-big { font: 400 36px/1 var(--num) !important; letter-spacing: -0.03em; color: var(--ink) !important; }
 html.sclab .lc-hero-big small { font: 400 14px var(--ui) !important; color: var(--ink-3) !important; margin-left: 6px; }
-html.sclab .lc-hero-label { font: 500 13px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.sclab .lc-hv { font: 400 24px/1.1 var(--num) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
-html.sclab .lc-hsub { font: 400 13px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .lc-hero-label { font: 500 12.5px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
+html.sclab .lc-hv { font: 400 22px/1.1 var(--num) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+html.sclab .lc-hsub { font: 400 12.5px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
 html.sclab .lc-hstat + .lc-hstat { border-left: 1px solid var(--line) !important; }
-html.sclab .lc-hstat { display: flex !important; flex-direction: column; gap: 9px !important; padding: 2px 22px !important; }
-html.sclab .lc-hero-score { gap: 8px !important; }
+html.sclab .lc-hstat { display: flex !important; flex-direction: column; gap: 5px !important; padding: 2px 18px !important; }
+html.sclab .lc-hero-score { gap: 5px !important; }
 @media (min-width: 761px) {
   html.sclab .lc-hero-score { flex: 0 0 196px !important; width: 196px !important; }
   html.sclab .lc-hero-score .lc-hero-label { height: 18px !important; line-height: 18px !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important; }
-  html.sclab .lc-hstat .lc-hsub { height: 17px !important; line-height: 17px !important; }
-  html.sclab .lc-board-card .lc-tile, html.sclab .lc-bench-panel .lc-tile { min-height: 102px !important; }
-  html.sclab .lc-tile .lc-foot { min-height: 24px !important; align-items: center !important; }
+  html.sclab .lc-hstat .lc-hsub { height: 16px !important; line-height: 16px !important; }
+  html.sclab .lc-board-card .lc-tile, html.sclab .lc-bench-panel .lc-tile { min-height: 78px !important; padding: 7px 12px 6px !important; gap: 3px !important; }
+  html.sclab .lc-tile .lc-foot { min-height: 22px !important; align-items: center !important; }
 }
 html.sclab #courtOptimiseBtn {
   background: var(--sel) !important; border: 1px solid var(--brand-ink) !important; color: var(--ink) !important; border-radius: 0 !important;
-  box-shadow: none !important; font: 600 13px/1 var(--ui) !important; height: 38px !important; padding: 0 16px !important;
+  box-shadow: none !important; font: 600 13px/1 var(--ui) !important; height: 36px !important; padding: 0 16px !important;
 }
 html.sclab #courtOptimiseBtn svg { color: var(--brand-ink) !important; }
 html.sclab #courtOptimiseBtn:hover:not(:disabled) { background: rgba(91, 134, 240, 0.16) !important; }
-html.sclab .lc-grid { padding: 0 !important; gap: 16px !important; grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 440px); }
+html.sclab .lc-grid { padding: 0 !important; gap: 14px !important; grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 440px); }
 @media (max-width: 1140px) { html.sclab .lc-grid { grid-template-columns: minmax(0, 1fr); } }
-html.sclab .lc-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-html.sclab .lc-board-card { padding: 20px 22px 24px !important; }
-html.sclab .lc-section-head { border: 0 !important; margin: 0 0 6px !important; padding: 0 0 12px !important; border-bottom: 1px solid var(--line) !important; background: transparent !important; }
+html.sclab .lc-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+html.sclab .lc-board-card { padding: 13px 18px 14px !important; }
+html.sclab .lc-section-head { border: 0 !important; margin: 0 0 2px !important; padding: 0 0 8px !important; border-bottom: 1px solid var(--line) !important; background: transparent !important; }
 html.sclab .lc-section-head::before, html.sclab .lc-section-head::after { display: none !important; }
-html.sclab .lc-section-title { font: 400 22px/1.1 var(--serif) !important; letter-spacing: -0.02em !important; color: var(--ink) !important; text-transform: none !important; }
-html.sclab .lc-section-hint { font: 400 13px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .lc-section-title { font: 400 20px/1.1 var(--serif) !important; letter-spacing: -0.02em !important; color: var(--ink) !important; text-transform: none !important; }
+html.sclab .lc-section-hint { font: 400 12.5px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
 html.sclab .lc-formation { max-width: none !important; gap: 0 !important; }
-html.sclab .lc-formation > div { padding: 12px 0 14px; }
+html.sclab .lc-formation > div { padding: 6px 0 7px; }
 html.sclab .lc-formation > div + div { border-top: 1px solid var(--line); }
-html.sclab .lc-pair-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px 14px !important; }
+html.sclab .lc-pair-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 8px 12px !important; }
 html.sclab .lc-pair-row > .lc-pos-lbl { grid-column: 1 / -1; margin-bottom: -2px !important; }
 html.sclab .lc-center-row { justify-content: center; }
-html.sclab .lc-center-wrap { width: calc(50% - 7px) !important; }
+html.sclab .lc-center-wrap { width: calc(50% - 6px) !important; }
 html.sclab .lc-pos-lbl, html.sclab .lc-center-wrap .lc-pos-lbl {
   position: static !important; transform: none !important; display: block !important;
-  text-align: center !important; font: 400 19px/1.1 var(--serif) !important; letter-spacing: -0.015em; color: var(--ink) !important; margin: 0 0 10px !important;
+  text-align: center !important; font: 400 16px/1.1 var(--serif) !important; letter-spacing: -0.015em; color: var(--ink) !important; margin: 0 0 5px !important;
   text-transform: none !important; background: none !important; padding: 0 !important;
 }
-html.sclab .lc-tile { background: var(--field) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; min-height: 0 !important; padding: 11px 14px 10px !important; gap: 6px !important; }
+html.sclab .lc-tile { background: var(--field) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; min-height: 0 !important; padding: 8px 12px 7px !important; gap: 4px !important; }
 html.sclab .lc-tile::before, html.sclab .lc-tile::after { display: none !important; }
 html.sclab .lc-tile:hover { border-color: var(--line-2) !important; }
 html.sclab .lc-tile.is-cap, html.sclab .lc-tile.is-vc, html.sclab .lc-tile.selected { border-color: var(--line-2) !important; }
 html.sclab .lc-tile.is-empty { background: transparent !important; border-style: dashed !important; }
-html.sclab .lc-name { font: 500 15px/1.25 var(--ui) !important; }
-html.sclab .lc-sub { font: 400 12.5px/1.2 var(--ui) !important; color: var(--ink-3) !important; }
-html.sclab .lc-pts { font: 400 24px/1 var(--num) !important; letter-spacing: -0.02em; }
-html.sclab .lc-foot { font: 400 12.5px var(--num) !important; color: var(--ink-3) !important; gap: 8px; }
+html.sclab .lc-name { font: 500 14.5px/1.2 var(--ui) !important; }
+html.sclab .lc-sub { font: 400 12px/1.15 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .lc-pts { font: 400 22px/1 var(--num) !important; letter-spacing: -0.02em; }
+html.sclab .lc-foot { font: 400 12px var(--num) !important; color: var(--ink-3) !important; gap: 8px; }
 html.sclab .lc-fin { gap: 0 !important; }
 html.sclab .lc-fin-chg { margin-left: 8px; }
-html.sclab .lc-bench-panel { padding: 20px 18px 18px !important; border-style: solid !important; }
+html.sclab .lc-bench-panel { padding: 13px 16px 14px !important; border-style: solid !important; }
 html.sclab .lc-drop-strip {
   background: transparent !important; border: 0 !important; color: var(--ink-3) !important; font: 500 11px/1 var(--ui) !important; letter-spacing: 0.04em;
   top: 10px !important; left: auto !important; right: 58px !important; transform: none !important; padding: 0 !important; text-transform: uppercase;
@@ -439,12 +438,12 @@ html.sclab .sc-chip, html.sclab .lv-pill, html.sclab .hh-pill, html.sclab .lv-ch
 html.sclab .sc-chip .ck { border-left: 0 !important; padding-left: 4px !important; color: var(--ink-2) !important; font-family: var(--num) !important; }
 html.sclab .sc-chip .dot { box-shadow: none !important; width: 5px !important; height: 5px !important; }
 html.sclab .sc-tile { font-family: var(--num) !important; border-radius: 0 !important; }
-html.sclab .lv-strip-wrap { padding: 14px 18px 12px; }
-html.sclab .lv-strip { gap: 0 !important; padding-bottom: 2px !important; scrollbar-width: none; }
+html.sclab .lv-strip-wrap { padding: 12px 14px 10px; }
+html.sclab .lv-strip { gap: 10px !important; padding-bottom: 2px !important; scrollbar-width: none; }
 html.sclab .lv-strip::-webkit-scrollbar { display: none; }
-html.sclab .lv-day { border: 0 !important; background: transparent !important; border-radius: 0 !important; padding: 0 !important; gap: 8px !important; }
-html.sclab .lv-day-label { color: var(--ink-2) !important; font: 600 12px/1 var(--ui) !important; }
-html.sclab .lv-day + .lv-day { border-left: 1px solid var(--line) !important; padding-left: 14px !important; margin-left: 14px; }
+html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 6px 8px 7px !important; gap: 6px !important; }
+html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 12px/1 var(--ui) !important; }
+html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 8px !important; margin-left: 0 !important; }
 html.sclab .lv-game { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 html.sclab .lv-game + .lv-game { border-left: 1px solid var(--line) !important; }
 html.sclab .lv-game.sel, html.sclab .lv-game.on, html.sclab .lv-game[aria-pressed="true"], html.sclab .lv-game.active { background: var(--sel) !important; }
@@ -671,9 +670,9 @@ html.sclab .ta-alts { gap: 14px !important; }
   /* every island on the same 10px gutter as the masthead */
   html.sclab .lv { padding: 0 0 16px !important; gap: 8px !important; }
   html.sclab .lv-grid { gap: 8px !important; }
-  html.sclab .lv-strip { margin: 0 !important; padding-bottom: 0 !important; }
-  html.sclab .lv-day { gap: 3px !important; }
-  html.sclab .lv-day + .lv-day { padding-left: 10px !important; margin-left: 10px !important; }
+  html.sclab .lv-strip { margin: 0 !important; gap: 8px !important; padding-bottom: 0 !important; }
+  html.sclab .lv-day { gap: 3px !important; padding: 5px 6px !important; }
+  html.sclab .lv-day + .lv-day { padding-left: 6px !important; margin-left: 0 !important; }
   html.sclab .lv-day-label { font-size: 10.5px !important; }
   html.sclab .lv-game { width: 130px !important; padding: 4px 8px !important; }
   html.sclab .lv-g-status { font-size: 9.5px !important; margin-bottom: 2px !important; }
@@ -723,7 +722,9 @@ html.sclab .ta-alts { gap: 14px !important; }
   html.sclab .lv-sum-v small { font-size: 11px !important; margin-left: 4px !important; }
   html.sclab .lv-prog { margin-top: 4px !important; }
   html.sclab .lv-h2h-main { padding: 5px 11px !important; font-size: 11px !important; }
-  html.sclab .lv-sec { padding: 4px 11px !important; font-size: 11px !important; }
+  html.sclab .lv-sec { padding: 4px 10px !important; font-size: 11px !important; }
+  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 30px minmax(0, 1fr) 26px 48px 48px !important; gap: 0 6px !important; }
+  html.sclab .lv-sec.lv-sec-cols .lv-sec-g { visibility: hidden; }
   html.sclab .lv-row { grid-template-columns: 30px minmax(0, 1fr) 26px 48px 48px !important; gap: 2px 6px !important; padding: 5px 10px !important; }
   html.sclab .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
   html.sclab .lv-name { font-size: 12.5px !important; line-height: 1.15 !important; gap: 4px !important; }

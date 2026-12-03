@@ -2201,7 +2201,7 @@
     @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
-  <link rel="stylesheet" href="sclab.css?v=4" />
+  <link rel="stylesheet" href="sclab.css?v=5" />
   <script src="grain.js?v=1"></script>
 </head>
 <body>
@@ -2608,14 +2608,7 @@
         <div class="divider"></div>
 
         <div class="field-group">
-          <div class="field-label">Data</div>
-          <div class="inline-row">
-            <button type="button" class="ghost-btn" id="syncBtn">
-              <span class="sync-dot" id="syncDot"></span>
-              <span id="syncText">Sync now</span>
-            </button>
-            <span class="field-hint" id="syncMetaHint">Not synced yet</span>
-          </div>
+          <div class="field-label">Account</div>
           <div class="lab-acct-slot" id="labAcctSlot"></div>
         </div>
 
@@ -2708,51 +2701,55 @@
       market: {
         title: "How the Market works",
         bullets: [
-          "<strong>Cash / Points</strong> (top right) switches the lens. <strong>Cash</strong> shows breakevens and price changes. <strong>Points</strong> ranks players by points expected over the next 3 rounds (points per game × games × chance of playing, injury return dates included) and shows <strong>Pts / $1M</strong>, points for every $1M of price. Your choice is remembered.",
-          "<strong>BE</strong> (breakeven) is the round total a player needs over this round's games to hold his price. The small number beside it is his projection minus his BE.",
-          "Prices move after every round: each game played moves a player 4.15% of the way towards $712k × his points per game over the last two rounds. No games, no change.",
-          "<strong>Captain picks</strong> (top of the page) suggest your Captain and Vice-Captain, with each player's chance of top-scoring. <strong>Use C &amp; VC</strong> sets them in My Squad.",
-          "The tiles under the title show your <strong>squad value</strong>, <strong>projected cash generation</strong> and the <strong>top cash cow</strong>. Click one to dig in.",
-          "Use <strong>+</strong> to add a player to your squad and <strong>☆</strong> to watch him (left of each row). Click a row (or press <strong>Enter</strong>) for his profile, including his live score this round.",
-          "Hover any number with a dotted underline, the games boxes or the Form chart for details. Drag a column header edge to resize it; double-click to reset."
+          "<strong>Cash</strong> shows breakevens and projected price changes. <strong>Points</strong> ranks players by expected points over the next 3 rounds, plus points per $1M.",
+          "<strong>BE</strong> (breakeven) is the round score a player needs this week to hold his price. Score above it and his price goes up; below it and he drops.",
+          "Prices update after every round based on how a player scores over his recent games. If he doesn't play, his price stays put.",
+          "<strong>Who to captain</strong> at the top picks your best Captain and Vice-Captain options and shows each player's chance of top-scoring this round.",
+          "Click <strong>+</strong> to add a player to your squad, <strong>☆</strong> to watch him, or click any row to open his full profile and schedule."
         ],
-        // Phones (mobile.js shows the Market as cards)
         phoneBullets: [
-          "<strong>Cash / Points</strong> switches the lens. <strong>Cash</strong>: breakevens and price changes. <strong>Points</strong>: points expected over the next 3 rounds and points per $1M.",
-          "Each card shows three numbers. Cash: <strong>BE</strong> (round total he needs to hold his price; the small number is his projection minus BE), <strong>Proj</strong> (with his games) and projected price <strong>Chg</strong>.",
-          "Tap a column label to sort by it (tap again to flip), or <strong>Sort</strong> for price, ownership and more.",
-          "Tap a player for his profile: live score, schedule, and <strong>Add to Squad</strong>. Your squad players have a ring on their photo.",
-          "Prices move after every round: each game played moves a player 4.15% of the way towards $712k × his points per game over the last two rounds."
+          "<strong>Cash</strong> shows breakevens and price changes. <strong>Points</strong> shows expected points over the next 3 rounds and points per $1M.",
+          "<strong>BE</strong> is the score a player needs this round to hold his price. <strong>Proj</strong> is his expected score, and <strong>Chg</strong> is his projected price move.",
+          "Tap any column heading to sort by it, or use <strong>Sort</strong> for price, ownership and more.",
+          "Tap any player to see his live score, upcoming games, and <strong>Add to squad</strong>."
         ]
       },
       court: {
         title: "How My Squad works",
-        tip: "Click two cards to swap them Import team or Add players (top right) to build your squad",
+        tip: "Click two players to swap them, or use Import squad / Add players top right",
         bullets: [
-          "Scoring follows NBA SuperCoach rules: your <strong>best 9 of 10 starters</strong> count, your <strong>Captain scores double</strong>, and the bench scores nothing.",
-          "Build your squad with <strong>Import team</strong> (a screenshot of your SuperCoach team, or a list of names) or <strong>Add players</strong>, top right. Click <strong>×</strong> on a card to remove a player.",
-          "Click two cards to swap them. Use <strong>C</strong> / <strong>VC</strong> on a card to pick your Captain and Vice-Captain, and the lock to pin an injured player to the bench.",
-          "When the green <strong>Optimise lineup</strong> button appears, it shows how many points the best legal lineup would add. Click it to apply that lineup.",
-          "<strong>Send to phone</strong> (<strong>Share</strong> on phones) shows a QR code and link that open your squad on another device. The squad travels inside the link, so nothing is uploaded and no sign-in is needed."
+          "Your <strong>best 9 of 10 starters</strong> count each round, your <strong>Captain scores double</strong>, and bench players don't score unless covering a zero.",
+          "Use <strong>Import squad</strong> (screenshot or paste names) or <strong>Add players</strong> top right to set up your team. Click <strong>×</strong> on a card to remove someone.",
+          "Click two players to swap spots. Use <strong>C</strong> / <strong>VC</strong> on a card to pick your captain and vice-captain, or pin an injured player to the bench.",
+          "Switch between <strong>Projected</strong> and <strong>Live</strong> at the top left to see how your team is tracking against pre-round expectations.",
+          "Click <strong>Optimise</strong> whenever it shows up to automatically set the highest-scoring legal lineup from your unlocked players.",
+          "<strong>Send to phone</strong> creates a link and QR code to open your squad on another device without signing in."
         ],
         phoneBullets: [
           "Your <strong>best 9 of 10 starters</strong> count, your <strong>Captain scores double</strong>, and the bench scores nothing.",
-          "Tap a player for his options: <strong>Make captain</strong>, <strong>vice-captain</strong>, <strong>Move or swap</strong> (then tap where he goes), pin to the bench, profile or remove.",
-          "<strong>Projected</strong> is frozen at each player's tip-off; <strong>Live</strong> shows the real scores and what you're heading for, so you can see if you're ahead or behind.",
-          "<strong>Optimise</strong> only moves players who haven't played yet (SuperCoach locks each one at his first game). Once everyone has played it shows <strong>Lineup locked</strong>.",
-          "<strong>Share</strong> opens your squad on another device with a QR code or link. Nothing is uploaded."
+          "Tap any player to make him captain or vice-captain, move or swap him, pin him to the bench, view his profile, or remove him.",
+          "<strong>Projected</strong> freezes at tip-off; <strong>Live</strong> tracks real scores and what you're heading for.",
+          "<strong>Optimise</strong> rearranges unlocked players for the highest score. Once everyone has played it shows <strong>Lineup locked</strong>.",
+          "<strong>Share</strong> gives you a link or QR code to open your squad on another device."
+        ]
+      },
+      versus: {
+        title: "How Versus works",
+        bullets: [
+          "<strong>H2H Matchups</strong> compares your team head-to-head against a league opponent, with live scores and win odds.",
+          "<strong>Tracked</strong> lets you follow friends' teams by importing a screenshot of their squad each round.",
+          "<strong>Season</strong> tracks your round-by-round scores, team value, bank and trades, plus any tracked coach's season. Click <strong>Re-import</strong> on any round to fix or replace a screenshot."
         ]
       },
       tradelab: {
         title: "How the Trade Advisor works",
-        tip: "Pick trades on the left your plan on the right adds them up",
+        tip: "Add trades on the left and compare plans on the right",
         bullets: [
-          "Choose a goal (<strong>Most points</strong>, <strong>Balanced</strong> or <strong>Most cash</strong>) and how many trades (1 to 4). The list shows the best trades for your squad this round.",
-          "<strong>+ Add</strong> puts a trade into your plan; click it again (<strong>✓</strong>) to take it out. Mix trades from different suggestions. On phones, <strong>Review</strong> in the bottom bar jumps to your plan.",
-          "<strong>Your plan</strong> (right-hand panel; below the list on phones) adds up the points and price change, and checks <strong>Your bank</strong> (type your unspent cash there). <strong>Add a trade yourself</strong> lets you pick any players.",
-          "Plans A, B, C… sit in the tabs at the top of the plan. <strong>+</strong> starts a new one and <strong>Copy to compare</strong> duplicates this one; with two or more, <strong>Compare plans</strong> appears below.",
-          "The pill at the top right counts down to the next lockout. Trading opens after each round ends (Monday afternoon) and locks at the first tip-off.",
-          "When you're happy, <strong>Apply to my squad</strong> swaps the players in your saved squad."
+          "Pick what you're chasing (<strong>Most points</strong>, <strong>Balanced</strong> or <strong>Most cash</strong>) and how many trades (1 to 4) to see the best moves for your squad.",
+          "Click <strong>+ Add</strong> to put a trade into your plan, or mix and match from different suggestions. You can also build any custom trade yourself.",
+          "Enter your remaining cash under <strong>Your bank</strong> so the planner checks what you can afford.",
+          "Use the tabs at the top of your plan (Plan A, B, C) to test different trade combos side by side.",
+          "Once you're happy with a plan, click <strong>Apply to my squad</strong> to update your saved team."
         ]
       }
     };
@@ -5234,12 +5231,13 @@
     document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
     document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsOverlay.classList.remove("open"));
     settingsOverlay.addEventListener("click", (e) => { if (e.target === settingsOverlay) settingsOverlay.classList.remove("open"); });
-    document.getElementById("syncBtn").addEventListener("click", syncFromGitHub);
+    const syncBtnEl = document.getElementById("syncBtn");
+    if (syncBtnEl) syncBtnEl.addEventListener("click", syncFromGitHub);
 
     // Feedback: the owner's Tally form as a pop-up (falls back to opening it in a new tab), with the page filled in
     const FEEDBACK_FORM = "xVJAvG";
     function openFeedback() {
-      const pages = { market: "Market", court: "My Squad", tradelab: "Trade Advisor", live: "Live" };
+      const pages = { market: "Market", court: "My Squad", versus: "Versus", tradelab: "Trade Advisor", live: "Live" };
       const page = pages[state.activeNav] || "Other";
       const fallback = () => window.open(`https://tally.so/r/${FEEDBACK_FORM}?page=${encodeURIComponent(page)}`, "_blank", "noopener");
       const open = () => {
@@ -5288,7 +5286,6 @@
           <li><b>Screenshot import</b> reads your image inside your browser. The image is never uploaded.</li>
           <li><b>Send to phone</b> puts your squad inside the link itself. Nothing is uploaded.</li>
           <li><b>Feedback</b> goes through a Tally form. Only what you type in it is sent.</li>
-          <li><b>Visit counting</b> is anonymous, with no cookies. Turn it off in Settings ("Don't count me").</li>
         </ul>` },
       terms: { title: "Terms", html: `
         <h3>Free and as is</h3>
@@ -5494,7 +5491,7 @@
   <script src="account.js?v=8"></script>
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
-  <script src="live.js?v=42"></script>
+  <script src="live.js?v=43"></script>
   <script src="notify.js?v=7"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=22"></script>
