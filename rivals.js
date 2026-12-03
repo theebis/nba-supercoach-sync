@@ -119,7 +119,7 @@
     // playing) is replaced by the bench player in his position, as SuperCoach does (owner, 1 Dec: Boozer)
     const zero = (p) => {
       const cur = st.computedById[p.id] || p, lp = live && live[p.id];
-      const out = /^(out|susp)/i.test(String(cur.injuryStatus || "")) && Number(cur.expGames ?? 1) === 0;
+      const out = (S().isOutNow ? S().isOutNow(cur) : /^(out|susp)/i.test(String(cur.injuryStatus || ""))) && Number(cur.expGames ?? 1) === 0;
       if (lp && lp.total > 0) return lp.played === 0 && !lp.inGame && !lp.now && (lp.left === 0 || out);
       return (Number(cur.games) || 0) === 0 || out;
     };
@@ -148,7 +148,7 @@
       const lp = live && live[p.id];
       if (lp && started) {
         const cur = st.computedById[p.id] || p;
-        const canPlay = (cur.proj || 0) > 0 && !/^(out|susp)/i.test(String(cur.injuryStatus || ""));
+        const canPlay = (cur.proj || 0) > 0 && Number(cur.expGames ?? 1) > 0;
         const games = lp.played + (canPlay ? lp.left + (lp.now && !lp.inGame ? 1 : 0) : 0);
         const ch = p.isInactive ? 0 : (lp.roundFinish ? lp.roundFinish.priceChange : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price);
         cashLive += ch;
@@ -186,7 +186,7 @@
     if (!t.started) return `<span class="${c(g)}" title="Projected: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round">${fmtM(g)}</span>`;
     const locked = t.cashLocked || 0, toCome = g - locked;
     const tip = `Live estimate: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round. Locked = players whose games this round are all done.`;
-    return `<span class="rv-val" title="${tip}">${locked ? `<span class="${c(locked)}">${fmtM(locked)}</span> <small>locked</small> · ` : ""}<span class="${c(toCome)}">${fmtM(toCome)}</span> <small>to come</small></span>`;
+    return `<span class="rv-val" title="${tip}"><span class="rv-val-desk">${locked ? `<span class="${c(locked)}">${fmtM(locked)}</span> <small>locked</small> · ` : ""}<span class="${c(toCome)}">${fmtM(toCome)}</span> <small>to come</small></span><span class="rv-val-mob ${c(g)}">${fmtM(g)}</span></span>`;
   }
   function mine() {
     const st = S().getState();
@@ -640,6 +640,7 @@
       .rv-switch button.on { background: var(--bg-active); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
       .rv-switch b { margin-left: 3px; font-size: 11px; color: var(--accent); }
       .rv-short-l { display: none; }
+      .rv-val-mob { display: none; }
       .rv-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .rv-bigs4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
       @media (max-width: 760px) {
@@ -779,6 +780,9 @@
         .rv-long { display: none; } .rv-short-l { display: inline; }
         .rv-wrap { padding: 10px; gap: 10px; }
         .rv-card { padding: 12px; }
+        .rv-table th, .rv-table td { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+        .rv-val-desk { display: none; }
+        .rv-val-mob { display: inline; }
         .rv-hide-s { display: none; }
         .rv-bigs { grid-template-columns: 1fr; gap: 6px; }
         .rv-big { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 8px 10px; }

@@ -558,7 +558,17 @@
       return ok;
     };
   }
-  const isOut = (p) => !!p.injuryStatus && /^(out|susp)/i.test(String(p.injuryStatus));
+  // Out right now: the site-wide rule (index.html SCHOOPS.isOutNow), so the advisor never suggests buying someone the
+  // rest of the site shows as out. The official NBA report wins: "Available"/"Probable" = playing even while ESPN still
+  // says Out; an official single-game "Out" (no ESPN entry) = out, so he's not a 1-round buy either. Same rule inline
+  // for the moment before index.html has defined it.
+  const isOut = (p) => {
+    const S = window.SCHOOPS;
+    if (S && typeof S.isOutNow === "function") return S.isOutNow(p);
+    const off = String(p.injuryOfficial || "").trim().toLowerCase();
+    if (off) return off === "out";
+    return /^(out|susp)/i.test(String(p.injuryStatus || ""));
+  };
 
   function evaluateSquadMetrics(players, lockedBenchIds) {
     const byId = {};
@@ -677,9 +687,14 @@
     const round = (w && w.round) || state.round;
     const lines = r.trades.slice(0, 2).map(({ o, i }) => {
       const so = topSignal(o, -1, round), si = topSignal(i, 1, round);
+      // Timing cues: selling a cash cow at his peak, buying ahead of a 2G -> 4G jump (the jump only matters to the
+      // 3-round view, or when there's no basketball news to show instead)
+      const peak = cashCowPeak(o, state), jump = scheduleJump(i);
       const bits = [];
-      if (so) bits.push(`<b>${escapeHtml(surnameOf(o.name))}</b> ${escapeHtml(so.t)}`);
-      if (si) bits.push(`<b>${escapeHtml(surnameOf(i.name))}</b> ${escapeHtml(si.t)}`);
+      const oTxt = [so && so.t, peak && peakText(peak)].filter(Boolean).join(" · ");
+      const iTxt = [si && si.t, jump && (advisor.horizon === 3 || !si) && jumpText(jump)].filter(Boolean).join(" · ");
+      if (oTxt) bits.push(`<b>${escapeHtml(surnameOf(o.name))}</b> ${escapeHtml(oTxt)}`);
+      if (iTxt) bits.push(`<b>${escapeHtml(surnameOf(i.name))}</b> ${escapeHtml(iTxt)}`);
       if (!bits.length) {
         // No basketball news either way: the projections are the reason
         const po = Math.round(o.proj || 0), pi = Math.round(i.proj || 0);
@@ -835,7 +850,16 @@
     for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (normCdf(mid) < q) lo = mid; else hi = mid; }
     return (lo + hi) / 2;
   }
-  const honestChance = (p) => normCdf(normInv(p) / (honesty.temperature || 1));
+  const honestChance = (p, t = honesty.temperature || 1) => normCdf(normInv(p) / t);
+  // This round's chance (simChance) gets a sharper temperature than the replay-fitted one. The replays (30 squads' top
+  // pick, 450 suggestions) fitted 1.35; the advisor lab (27,600 questions on real Rounds 2-6 + 4,344 on rebuilt
+  // 2024-25/2025-26 seasons, 3 Dec 2026) says 1.35 leaves this-round chances 3-5 pts timid ("said 76%, helped 81%"),
+  // and 1.2 is the most honest without tipping any band overconfident by more than ~1 pt: this-round ECE 1.6 -> 1.2
+  // (real), 7.0 -> 5.0 (past seasons). The 3-round chance stays on the replay temperature (it's already honest; no
+  // wider/sharper setting helped both). Only the number shown changes: picks don't read it, and the "Holding looks
+  // just as good" banner keeps its old trigger (pHold below). min(): never wider than what the replays fit.
+  const ROUND_CHANCE_TEMP = 1.2;
+  const roundChanceTemp = () => Math.min(honesty.temperature || 1, ROUND_CHANCE_TEMP);
 
   // Ranks on what trades really delivered: "balanced" weighs points and cash by how much of each past advice
   // actually earned (cash predictions ran ~2.4x high in Round 6, so cash-heavy trades were overrated)
@@ -1161,8 +1185,9 @@
       } else r.pBetter = r.p1;
       // Apply what replays of past advice taught us (raw numbers kept for the tooltip).
       r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
-      r.p1 = honestChance(r.p1);
-      r.pBetter = honestChance(r.pBetter);
+      r.pHold = honestChance(r.pBetter); // the banner's trigger, unchanged by the this-round calibration
+      r.p1 = honestChance(r.p1, roundChanceTemp());
+      r.pBetter = advisor.horizon === 3 ? honestChance(r.pBetter) : r.p1;
       r.dPts = Math.round(r.dPts * honesty.shrink);
       r.dPts3 = Math.round(r.dPts3 * honesty.shrink);
       r.dCash = Math.round(r.dCash * honesty.cashShrink);
@@ -1330,7 +1355,8 @@
   // (advisor lab, Rounds 2-6, 1 Dec 2026), so cash advice holds only when it adds under $50K.
   function holdAdvice(r) {
     if (advisor.goal === "cash") return (advisor.horizon === 3 ? r.dCash3 : r.dCash) < 50000;
-    return r.pBetter < 0.6;
+    // On the chance before the this-round calibration (3 Dec 2026), so the banner shows for exactly the same trades
+    return (r.pHold ?? r.pBetter) < 0.6;
   }
 
   // "Chance it helps" tooltip, in the units of the goal it's about (2 Dec 2026: Most cash showed points, e.g. "-64 pts"
@@ -1370,7 +1396,7 @@
     const best = advisor.results[0];
     const hold = best && holdAdvice(best) ? `<div class="ta-hold" role="status"><b>Holding looks just as good.</b> ${advisor.goal === "cash"
       ? `No trade makes much money${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below adds about ${money(Math.max(0, advisor.horizon === 3 ? (best.dCash3Disp ?? best.dCash3) : (best.dCashDisp ?? best.dCash)))}.`
-      : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round(best.pBetter * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
+      : `No trade clearly beats keeping your team${advisor.horizon === 3 ? " over the next 3 rounds" : " this round"}: the best idea below has a ${Math.round((best.pHold ?? best.pBetter) * 100)}% chance of helping.`} Saving the trade is a fine choice.</div>` : "";
     // Diversified top 4 (Batch 3A): #1 is always the advisor's #1. Later cards skip a player you'd already be selling
     // in a card above; those trades become "Also good for X: → Y" buttons on that card. Display only: the ranking
     // (and the lab's test of it) is untouched. "Show more" and a focused player list keep the plain ranked order.
@@ -1466,6 +1492,54 @@
     const last = t[t.length - 1];
     return last[1] / last[2];
   }
+  // ---------- coaching cues (display only: no ranking reads these; shared with Market & Mobile via SCHOOPS) ----------
+  const CASH_COW_LOW = 5000000, CASH_COW_GAIN = 700000;
+  function nextRoundRise(p, state) {
+    const S = window.SCHOOPS;
+    if (S && typeof S.nextRoundRise === "function") return S.nextRoundRise(p, state);
+    const P = window.SchoopsPricing;
+    if (!P || !P.expectedPrice || !p || p.isInactive || p.isLikelyDnp || p.isFringeDnp) return null;
+    const g = Number(p.gamesNext);
+    if (!(g > 0)) return null;
+    const magic = state.magicNumber || P.DEFAULT_MAGIC_NUMBER;
+    const g0 = Number(p.games) || 0, played0 = p.expGames ?? g0, pts0 = p.proj || 0;
+    const played0Int = Math.max(0, Math.round(played0));
+    const next = p.newPrice ?? (p.price + (exactPc(p) || 0));
+    let season = P.seasonGamesBefore ? P.seasonGamesBefore(p) : null;
+    if (season !== null) season += played0Int;
+    const hist = (Array.isArray(p.formHistory) ? p.formHistory.map((h) => h.slice()) : []).concat([[Number(state.round), pts0, played0Int, next]]);
+    const a = S.availIn ? S.availIn(p, 1) : 0.9;
+    const ppg = p.expPpg || (g0 ? pts0 / Math.max(1, p.expGames || g0) : 0);
+    const implied = p.price / magic;
+    const played = g * a, pts = Math.max(0, implied + (ppg - implied) * 0.75) * played;
+    const after = P.expectedPrice({ price: next, r_minus_1: pts0, prevGames: played0Int, seasonGames: season, formHistory: hist }, pts, played, g, magic);
+    return after - next;
+  }
+  function cashCowPeak(p, state) {
+    const S = window.SCHOOPS;
+    if (S && typeof S.cashCowPeak === "function") return S.cashCowPeak(p, state);
+    if (!p || p.isInactive || isOut(p) || !((p.expGames ?? p.games) > 0)) return null;
+    const prices = (p.formHistory || []).map((r) => Number(r[3])).filter((x) => x > 0).concat([p.price]);
+    const low = Math.min(...prices);
+    if (!(low <= CASH_COW_LOW) || p.price - low < CASH_COW_GAIN) return null;
+    const now = exactPc(p) || 0;
+    if (now < 0 || now > 150000) return null;
+    const next = nextRoundRise(p, state);
+    if (next === null || next >= 50000) return null;
+    return { low, up: p.price - low, now, next };
+  }
+  const scheduleJump = (p) => {
+    const S = window.SCHOOPS;
+    if (S && typeof S.scheduleJump === "function") return S.scheduleJump(p);
+    return (!p || p.isInactive || p.isFringeDnp || isOut(p)) ? null
+      : ((Number(p.games) || 0) <= 2 && (Number(p.gamesNext) || 0) >= 4 ? { from: Number(p.games) || 0, to: Number(p.gamesNext) } : null);
+  };
+  const jumpText = (j) => `${j.from}G → ${j.to}G jump next round`;
+  const peakText = (c) => {
+    const { formatMoney } = window.SCHOOPS;
+    return `rise running out (${formatMoney(c.now)} this round, ${formatMoney(c.next)} next): cash out near peak`;
+  };
+
   function sellPriorities(squad, state) {
     const { formatMoney } = window.SCHOOPS;
     // The league's top 12 projected scorers this round (captain-calibre): a small price dip or one quiet round is no
@@ -1486,6 +1560,7 @@
         return { p, score: 0, watch: true, tag: status,
           why: out ? `Out, back about ${fmtDate(h.ret)}: ${games} · projected ${p.proj}` : `${cap(games)} this round · projected ${p.proj}` };
       }
+      let peak = null;
       if (st.startsWith("out")) {
         score = 1000 + h.roundsOut * 100;
         tag = "Injured";
@@ -1495,6 +1570,11 @@
         score = 400 + -exactPc(p) / 10000;
         tag = "Price falling";
         why = `Projected ${formatMoney(exactPc(p))} this round: needs ${p.be} but projected ${p.proj}`;
+      } else if ((peak = cashCowPeak(p, state))) {
+        // Below a falling price (that's already selling), above a quiet round: a timing call, not an emergency
+        score = 250 + peak.up / 100000;
+        tag = "Peak";
+        why = `Cash out near peak: ${formatMoney(peak.now)} this round, ${formatMoney(peak.next)} next · up ${formatMoney(peak.up).replace("+", "")}`;
       } else if (form !== null && h.ppg > 0 && form < h.ppg * (elite.has(p.id) ? 0.5 : 0.75)) {
         score = 100 + (h.ppg - form);
         tag = "Form down";
@@ -1517,7 +1597,9 @@
         const bits = [];
         if ((exactPc(p) || 0) >= 200000) bits.push(`${formatMoney(exactPc(p))} rise this round`);
         if (form !== null && h.ppg && form >= h.ppg * 1.15) bits.push(`${Math.round(form)} a game last round`);
-        if ((p.gamesNext ?? 0) >= 4) bits.push(`4 games next round`);
+        const jump = scheduleJump(p);
+        if (jump) bits.unshift(jumpText(jump)); // the clearest timing cue goes first
+        else if ((p.gamesNext ?? 0) >= 4) bits.push(`4 games next round`);
         else if (p.games >= 4) bits.push(`4 games this round`);
         if (!bits.length) bits.push(`projected ${p.proj} at ${(p.price / 1e6).toFixed(2)}M`);
         return { p, score, tag: "Hot", why: bits.slice(0, 2).join(" · ") };

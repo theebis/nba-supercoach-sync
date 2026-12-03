@@ -1545,6 +1545,8 @@
     .micro-tag.dtd { background: rgba(255, 196, 0, 0.10); color: #e8c25a; }
     .micro-tag.dnp { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); }
     .micro-tag.g0 { background: var(--neg-bg); color: var(--neg-soft); }
+    .micro-tag.peak { background: rgba(255, 196, 0, 0.11); color: #e8c25a; }
+    .micro-tag.surge { background: rgba(52, 211, 153, 0.11); color: var(--pos-bright); }
 
     /* Compact Schedule Strip (R6 · R7 · R8) */
     .sched-strip {
@@ -2917,6 +2919,15 @@
     }
 
     const isInjuryListed = (p) => !!p.injuryStatus || (!!p.injuryOfficial && p.injuryOfficial !== "Available");
+    // Shared out-for-next-game helper: when the official NBA injury report lists the player for his next game
+    // (refreshed every sync; note it stays on that game's status until the next sync), it overrides ESPN — so an
+    // official Questionable/Probable/Available clears a stale ESPN Out, and official Out marks him out.
+    function isOutNow(p) {
+      if (!p) return false;
+      const off = String(p.injuryOfficial || "").trim().toLowerCase();
+      if (off) return off === "out";
+      return /^(out|susp)/i.test(String(p.injuryStatus || ""));
+    }
 
     function formatReturnDate(iso) {
       if (!iso) return "";
@@ -2958,7 +2969,7 @@
       const scProj = base.scProj ?? base.proj ?? 0;
       const isInactive = (base.r_minus_2 === 0 && base.r_minus_1 === 0 && scProj === 0);
       const hasRecentAvg5 = (base.avg5 !== null && !Number.isNaN(base.avg5) && base.avg5 > 0);
-      const isOut = !!base.injuryStatus && /^(out|susp)/i.test(String(base.injuryStatus));
+      const isOut = isOutNow(base);
       const isLikelyDnp = !isInactive && base.r_minus_1 === 0 && base.r_minus_2 === 0 && !hasRecentAvg5 && (base.prevGames === null || base.prevGames === 0);
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
       const sched = Number(base.games) || 0;
@@ -3023,9 +3034,9 @@
         odds = oddsFor(liveRaw.preTips || [], left);
         remExp = odds.reduce((s, c) => s + c, 0);
         const remSaved = Array.isArray(base.gameOdds) ? base.gameOdds.reduce((s, x) => s + (Number(x[1]) || 0), 0) : (base.expGames ?? sched);
-        const isOutNow = isOut && !liveRaw.inGame && remSaved <= 0.05;
+        const outTonight = isOut && !liveRaw.inGame && remSaved <= 0.05;
         const elapsed = inProgress ? Math.max(0, Math.min(48, Number(liveRaw.elapsed) || 0)) : 0;
-        const countTonight = inProgress && !liveRaw.liveDnp && !isOutNow && (liveRaw.inGame || elapsed < 36);
+        const countTonight = inProgress && !liveRaw.liveDnp && !outTonight && (liveRaw.inGame || elapsed < 36);
         if (countTonight) {
           inGameRem = ppg * Math.max(0, (48 - elapsed) / 48);
           ptsBase = soFar + inGameRem;
@@ -3154,7 +3165,55 @@
       row.games3 = known.length ? known.reduce((s, g) => s + g, 0) : null;
       row.ptsPerM = price > 0 ? Math.round((row.pts3 / (price / 1000000)) * 10) / 10 : null;
       row.horizon = h;
+      // Coaching cues (Wave 2): shared single source of truth with Trade Advisor & Mobile
+      const peak = cashCowPeak(row, state);
+      const jump = scheduleJump(row);
+      row.cashPeak = !!peak;
+      row.peakInfo = peak;
+      row.nextRise = peak ? peak.next : null;
+      row.schedJump4 = !!jump;
       return row;
+    }
+
+    // ---------- Shared coaching cues (display only: Market, Mobile & Trade Advisor) ----------
+    const CASH_COW_LOW = 5000000, CASH_COW_GAIN = 700000;
+    function nextRoundRise(p, st = state) {
+      const P = window.SchoopsPricing;
+      if (!P || !P.expectedPrice || !p || p.isInactive || p.isLikelyDnp || p.isFringeDnp) return null;
+      const g = Number(p.gamesNext);
+      if (!(g > 0)) return null;
+      const magic = (st && st.magicNumber) || P.DEFAULT_MAGIC_NUMBER;
+      const g0 = Number(p.games) || 0, played0 = p.expGames ?? g0, pts0 = p.proj || 0;
+      const played0Int = Math.max(0, Math.round(played0));
+      const next = p.newPrice ?? (p.price + (p.priceChange || 0));
+      let season = P.seasonGamesBefore ? P.seasonGamesBefore(p) : null;
+      if (season !== null) season += played0Int;
+      const hist = (Array.isArray(p.formHistory) ? p.formHistory.map((h) => h.slice()) : []).concat([[Number((st && st.round) || state.round), pts0, played0Int, next]]);
+      const a = availIn(p, 1);
+      const ppg = p.expPpg || (g0 ? pts0 / Math.max(1, p.expGames || g0) : 0);
+      const implied = p.price / magic;
+      const played = g * a, pts = Math.max(0, implied + (ppg - implied) * 0.75) * played;
+      const after = P.expectedPrice({ price: next, r_minus_1: pts0, prevGames: played0Int, seasonGames: season, formHistory: hist }, pts, played, g, magic);
+      return after - next;
+    }
+    // A cash cow at his peak: lowest price this season <= $5M, up $700K+ since, still rising slightly ($0 to +$150K)
+    // this round, but next round's rise under $50K.
+    function cashCowPeak(p, st = state) {
+      if (!p || p.isInactive || isOutNow(p) || !((p.expGames ?? p.games) > 0)) return null;
+      const prices = (p.formHistory || []).map((r) => Number(r[3])).filter((x) => x > 0).concat([p.price]);
+      const low = Math.min(...prices);
+      if (!(low <= CASH_COW_LOW) || p.price - low < CASH_COW_GAIN) return null;
+      const now = Number(p.priceChange) || 0;
+      if (now < 0 || now > 150000) return null;
+      const next = nextRoundRise(p, st);
+      if (next === null || next >= 50000) return null;
+      return { low, up: p.price - low, now, next };
+    }
+    // Schedule jump: <=2 games this round to 4+ next round (active, not out right now)
+    function scheduleJump(p) {
+      if (!p || p.isInactive || p.isFringeDnp || isOutNow(p)) return null;
+      const from = Number(p.games) || 0, to = Number(p.gamesNext) || 0;
+      return (from <= 2 && to >= 4) ? { from, to } : null;
     }
 
     // ---------- Looking ahead: this round + the next two ----------
@@ -3755,8 +3814,8 @@
       const team = window.SchoopsLive && window.SchoopsLive.ready() ? window.SchoopsLive.team() : null;
       const live = team && team.started;
       const capLive = live && cap && team.players[cap.id];
-      const out = squad.filter((p) => /^(out|susp)/i.test(String(p.injuryStatus || "")) || /^out$/i.test(String(p.injuryOfficial || "")));
-      const dtd = squad.filter((p) => isInjuryListed(p) && !/^(out|susp)/i.test(String(p.injuryStatus || "")) && !/^out$/i.test(String(p.injuryOfficial || "")));
+      const out = squad.filter((p) => isOutNow(p));
+      const dtd = squad.filter((p) => isInjuryListed(p) && !isOutNow(p));
       const w = S.tradeWindow ? S.tradeWindow() : null;
       const lock = w && w.lockMs ? `<span class="yr-lock ${w.open ? "open" : ""}">${w.open ? "Trades lock in" : "Next lockout in"} <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>` : "";
       const alerts = [];
@@ -4188,11 +4247,15 @@
             if (state.selectedRowId === p.id) rowClasses.push("row-selected");
 
             const injTag = renderInjuryTag(p);
+            const cueTag = !injTag && !p.isRelevantOut && !p.isFringeDnp && !p.isLikelyDnp && !p.isZeroGames
+              ? (p.cashPeak ? `<span class="micro-tag peak" title="Cash cow near peak — next round est. ${formatMoney(p.nextRise || 0)} (good sell window)">PEAK</span>`
+                : p.schedJump4 ? `<span class="micro-tag surge" title="Jumps from ${p.games}G this round to ${p.gamesNext}G next round">→${p.gamesNext}G</span>` : "")
+              : "";
             const tagHtml = injTag
               || (p.isRelevantOut ? `<span class="micro-tag out" title="No recent scores">OUT</span>`
               : (p.isFringeDnp ? `<span class="micro-tag dnp">DNP</span>`
               : (p.isLikelyDnp ? `<span class="micro-tag dnp" title="No games in the last two rounds, so projected to hold price">DNP</span>`
-              : (p.isZeroGames ? `<span class="micro-tag g0">0G</span>` : ""))));
+              : (p.isZeroGames ? `<span class="micro-tag g0">0G</span>` : cueTag))));
 
             const cells = cols.map((c) => {
               if (c.key === "name") {
@@ -4547,6 +4610,11 @@
     window.SCHOOPS = {
       roundLock: { isLocked: isGameLocked, frozen: frozenRow, tips: firstTipByTeam },
       roundFinish,
+      isOutNow,
+      isInjuryListed,
+      nextRoundRise,
+      cashCowPeak,
+      scheduleJump,
       TEAM_COLORS,
       getTeamColor,
       renderAvatar,
@@ -5175,21 +5243,21 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=44"></script>
-  <script src="tradelab.js?v=56"></script>
+  <script src="court.js?v=45"></script>
+  <script src="tradelab.js?v=57"></script>
   <script src="planner.js?v=8"></script>
   <script src="account.js?v=6"></script>
-  <script src="briefing.js?v=6"></script>
-  <script src="captains.js?v=9"></script>
-  <script src="live.js?v=37"></script>
+  <script src="briefing.js?v=7"></script>
+  <script src="captains.js?v=10"></script>
+  <script src="live.js?v=38"></script>
   <script src="notify.js?v=4"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=20"></script>
   <script src="share.js?v=4"></script>
-  <script src="rivals.js?v=16"></script>
-  <script src="h2h.js?v=22"></script>
+  <script src="rivals.js?v=17"></script>
+  <script src="h2h.js?v=23"></script>
   <script src="season.js?v=8"></script>
-  <script src="mobile.js?v=12"></script>
+  <script src="mobile.js?v=13"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

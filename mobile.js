@@ -122,6 +122,7 @@
         .m-tag.out { background: var(--neg-bg); color: #FCA5A5; }
         .m-tag.dtd { background: rgba(255, 196, 0, 0.12); color: #e8c25a; }
         .m-tag.dnp { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); }
+        .m-tag.surge { background: rgba(52, 211, 153, 0.12); color: var(--pos-bright); }
         .m-num { text-align: right; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; line-height: 1.15; }
         .m-num.on { color: var(--text-primary); font-weight: 650; }
         /* Owner, 2 Dec: a rise is ALWAYS green and a fall ALWAYS red, sorted or not */
@@ -278,6 +279,7 @@
            without double-padding devices that report a real inset. */
         .app-shell { padding-top: max(env(safe-area-inset-top), 16px) !important; }
         .sidebar { padding-top: calc(12px + max(env(safe-area-inset-top), 16px)) !important; }
+        .inspector.open { padding-top: max(env(safe-area-inset-top), 16px) !important; }
         .guide-popover { top: calc(64px + max(env(safe-area-inset-top), 16px)) !important; }
         .nt-panel { top: calc(12px + max(env(safe-area-inset-top), 16px)) !important; }
       }
@@ -339,6 +341,8 @@
       return `<span class="m-tag out">INJ</span>`;
     }
     if (p.isLikelyDnp || p.isFringeDnp) return `<span class="m-tag dnp">DNP</span>`;
+    if (p.cashPeak) return `<span class="m-tag dtd">PEAK</span>`;
+    if (p.schedJump4) return `<span class="m-tag surge">→${p.gamesNext}G</span>`;
     return "";
   }
 

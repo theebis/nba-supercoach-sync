@@ -12,6 +12,7 @@
 (function () {
   const KEY = "schoops_h2h_v1";
   let leagues = [];
+  let pinnedId = null;
 
   const S = () => window.SCHOOPS;
   const R = () => window.SchoopsRivals;
@@ -42,9 +43,30 @@
     return out;
   }
   function load() {
-    try { leagues = ((JSON.parse(localStorage.getItem(KEY) || "{}") || {}).leagues || []).map(cleanLeague).filter(Boolean); } catch (e) { leagues = []; }
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+      leagues = (raw.leagues || []).map(cleanLeague).filter(Boolean);
+      pinnedId = idOf(raw.pinnedId);
+    } catch (e) { leagues = []; pinnedId = null; }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ leagues })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ leagues, pinnedId })); } catch (e) {} }
+  function pinLeague(id) {
+    const clean = idOf(id);
+    if (!clean || !leagues.some((x) => x.id === clean && !isWatch(x) && x.opp)) return;
+    pinnedId = pinnedId === clean ? null : clean;
+    save();
+    S().render();
+  }
+  function cyclePinned(dir = 1) {
+    const list = leagues.filter((x) => !isWatch(x) && x.opp);
+    if (list.length < 2) return;
+    const cur = list.findIndex((x) => x.id === pinnedId);
+    const base = cur >= 0 ? cur : Math.max(0, list.findIndex((x) => x.open));
+    const next = list[(base + (dir < 0 ? -1 : 1) + list.length) % list.length];
+    pinnedId = next.id;
+    save();
+    S().render();
+  }
   const uid = () => `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   function addLeague(kind) {
     const n = leagues.length + 1;
@@ -57,7 +79,7 @@
   }
 
   // ---------- one player's line ----------
-  const isOut = (p) => /^(out|susp)/i.test(String(p.injuryStatus || ""));
+  const isOut = (p) => (S() && S().isOutNow ? S().isOutNow(p) : /^(out|susp)/i.test(String(p.injuryStatus || "")));
   function injuryPillOf(cur, lp) {
     if (lp && lp.liveOut) return { cls: "out", txt: "OUT", tip: lp.absentReason || cur.injuryOfficialReason || cur.injury || "Out tonight" };
     if (lp && lp.inGame) return null; // actively playing tonight
@@ -334,7 +356,10 @@
       </div>`;
     const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
     const cogSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
-    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button><button type="button" class="ghost-btn hh-cog ${l.edit ? "on" : ""}" data-hh-editmode="${esc(l.id)}" aria-expanded="${!!l.edit}" aria-label="Matchup settings" title="Edit league, team names & screenshots">${cogSvg}</button></div>`;
+    const pinSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+    const isPinned = !watch && pinnedId === l.id;
+    const pinBtn = !watch ? `<button type="button" class="ghost-btn hh-pin ${isPinned ? "on" : ""}" data-hh-pin="${esc(l.id)}" aria-pressed="${isPinned}" title="${isPinned ? "Pinned to Live My team (click to unpin)" : "Pin this matchup to Live My team"}">${pinSvg}<span>${isPinned ? "Pinned on Live" : "Pin to Live"}</span></button>` : "";
+    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button>${pinBtn}<button type="button" class="ghost-btn hh-cog ${l.edit ? "on" : ""}" data-hh-editmode="${esc(l.id)}" aria-expanded="${!!l.edit}" aria-label="Matchup settings" title="Edit league, team names & screenshots">${cogSvg}</button></div>`;
     return `<section class="hh-league ${l.cvEdit ? "cv-on" : ""} ${l.edit ? "edit-on" : ""}">${head}${tools}${names}
       ${warn.length ? `<div class="hh-old" role="status">${warn.join(" ")} Import this round's team${warn.length > 1 ? "s" : ""} to see Round ${round}.</div>` : ""}
       ${B.assumed || (watch && A.assumed) ? `<div class="hh-old" role="status">A lineup is assumed (the screenshot didn't show the bench). Use Edit lineup to set it.</div>` : ""}
@@ -398,6 +423,8 @@
     if (t.closest("[data-hh-addwatch]")) { addLeague("watch"); S().render(); return; }
     const edm = t.closest("[data-hh-editmode]");
     if (edm) { const l = find(edm.dataset.hhEditmode); if (l) { l.edit = !l.edit; S().render(); } return; }
+    const pin = t.closest("[data-hh-pin]");
+    if (pin) { pinLeague(pin.dataset.hhPin); return; }
     const cvm = t.closest("[data-hh-cvmode]");
     if (cvm) { const l = find(cvm.dataset.hhCvmode); if (l) { l.cvEdit = !l.cvEdit; S().render(); } return; }
     const setc = t.closest("[data-hh-setc], [data-hh-setv]");
@@ -418,7 +445,7 @@
     const lu = t.closest("[data-hh-lineup]");
     if (lu) { const [id, key] = lu.dataset.hhLineup.split(":"); openImporter(find(id), key || "b", true); return; }
     const del = t.closest("[data-hh-del]");
-    if (del) { const l = find(del.dataset.hhDel); if (l && window.confirm(`Remove ${l.name}? This can't be undone.`)) { leagues = leagues.filter((x) => x !== l); save(); S().render(); } return; }
+    if (del) { const l = find(del.dataset.hhDel); if (l && window.confirm(`Remove ${l.name}? This can't be undone.`)) { leagues = leagues.filter((x) => x !== l); if (pinnedId === l.id) pinnedId = null; save(); S().render(); } return; }
     const pl = t.closest("[data-hh-player]");
     if (pl) { S().openInspector(pl.dataset.hhPlayer); }
   }
@@ -571,7 +598,8 @@
       .hh-tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -2px 0 4px; }
       .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; }
       .hh-tools .hh-cog { width: 28px; padding: 0; justify-content: center; color: var(--text-tertiary); }
-      .hh-tools .hh-cog.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
+      .hh-tools .hh-cog.on, .hh-tools .hh-pin.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
+      .hh-tools .hh-pin { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); }
       .hh-tools [data-hh-cvmode] { display: none; }
       .hh-nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: inherit; }
       @media (hover: hover) { .hh-nmb:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--text-tertiary); } }
@@ -627,10 +655,19 @@
     if (!rv) return null;
     const me = rv.mine();
     if (!me) return null;
-    const l = leagues.find((x) => !isWatch(x) && x.opp && x.open) || leagues.find((x) => !isWatch(x) && x.opp);
-    if (!l) return null;
-    const B = sideStats(l.opp);
-    if (!B) return null;
+    const mineList = leagues.filter((x) => !isWatch(x) && x.opp);
+    if (!mineList.length) return null;
+    const ordered = [
+      ...mineList.filter((x) => x.id === pinnedId),
+      ...mineList.filter((x) => x.id !== pinnedId && x.open),
+      ...mineList.filter((x) => x.id !== pinnedId && !x.open)
+    ];
+    let l = null, B = null;
+    for (const cand of ordered) {
+      const stats = sideStats(cand.opp);
+      if (stats) { l = cand; B = stats; break; }
+    }
+    if (!l || !B) return null;
     const sim = rv.winChance(me, B);
     const started = !!(me.started || B.started);
     const gl = [gamesInfo(me), gamesInfo(B)];
@@ -639,6 +676,7 @@
     const tone = over ? (me.finish > B.finish ? "win" : me.finish < B.finish ? "lose" : "even") : pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
     const result = me.finish > B.finish ? "Won" : me.finish < B.finish ? "Lost" : "Draw";
     return { id: l.id, leagueName: l.name, oppName: l.oppName || "Opponent",
+      count: mineList.length, idx: mineList.indexOf(l) + 1, pinned: l.id === pinnedId,
       mySoFar: me.soFar, myFinish: me.finish, myProj: me.proj,
       oppSoFar: B.soFar, oppFinish: B.finish, oppProj: B.proj,
       started, over, pct, tone, result };
@@ -651,7 +689,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsH2H = { render, gridHtml, primarySummary, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
+    window.SchoopsH2H = { render, gridHtml, primarySummary, pin: pinLeague, cyclePin: cyclePinned, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -57,9 +57,11 @@ test("index.html and mobile.js implement likely-games BE fallback, at-floor tag,
   assert.match(mob, /if \(d === null \|\| d === undefined\) return `<span class="\$\{cls\}">\$\{p\.be\}<\/span>`;/);
 });
 
-test("tradelab.js uses official-NBA 3-season injury miss rates, missed-streak split, and treats Suspension as Out", () => {
+test("tradelab.js uses official-NBA 3-season injury miss rates, missed-streak split, and shared isOutNow", () => {
   const tl = read("tradelab.js");
-  assert.match(tl, /const isOut = \(p\) => !!p\.injuryStatus && \/\^\(out\|susp\)\/i\.test\(String\(p\.injuryStatus\)\);/);
+  assert.match(tl, /if \(S && typeof S\.isOutNow === "function"\) return S\.isOutNow\(p\);/);
+  assert.match(tl, /if \(off\) return off === "out";/);
+  assert.match(tl, /return \/\^\(out\|susp\)\/i\.test\(String\(p\.injuryStatus \|\| ""\)\);/);
   assert.match(tl, /function questionableMiss\(p\)/);
   assert.match(tl, /if \(ms <= 0\) return 0\.50;/);
   assert.match(tl, /if \(ms <= 4\) return 0\.37;/);
@@ -68,6 +70,9 @@ test("tradelab.js uses official-NBA 3-season injury miss rates, missed-streak sp
   assert.match(tl, /doubtful\|not expected to play\|won't play\|will not play\|ruled out\/\.test\(d\) \? \{ miss: 0\.98/);
   assert.match(tl, /questionable\|game-time\/\.test\(d\) \? \{ miss: questionableMiss\(p\)/);
   assert.match(tl, /probable\|expected to play\/\.test\(d\) \? \{ miss: 0\.05/);
+  assert.match(tl, /Math\.round\(\(best\.pHold \?\? best\.pBetter\) \* 100\)/);
+  assert.match(tl, /S && typeof S\.cashCowPeak === "function"/);
+  assert.match(tl, /S && typeof S\.scheduleJump === "function"/);
 });
 
 test("live.js and h2h.js expose THIS GAME pills, liveOut detection, official NBA badges, and Live H2H strip", () => {
@@ -76,10 +81,32 @@ test("live.js and h2h.js expose THIS GAME pills, liveOut detection, official NBA
   assert.match(lv, /@container \(max-width: 519px\)/);
   assert.match(lv, /window\.SchoopsH2H && window\.SchoopsH2H\.primarySummary/);
   assert.match(lv, /liveOut: s\.liveOut, absentReason: s\.absentReason, gameSc: s\.gameSc/);
+  assert.match(lv, /st\[p\.id\]\.now && !st\[p\.id\]\.liveOut/);
   const hh = read("h2h.js");
   assert.match(hh, /function gamePillOf\(p, t, side\)/);
   assert.match(hh, /function primarySummary\(\)/);
   assert.match(hh, /function injuryPillOf\(cur, lp\)/);
+  assert.match(hh, /function pinLeague\(id\)/);
+  assert.match(hh, /function cyclePinned\(dir = 1\)/);
+  assert.match(hh, /!isWatch\(x\) && x\.opp/);
+  assert.match(lv, /data-lv-h2h-cycle/);
+});
+
+test("Wave 2 shared isOutNow, unified PEAK/4G cues, and mobile standalone inspector + rivals polish", () => {
+  const html = read("index.html");
+  assert.match(html, /function isOutNow\(p\)/);
+  assert.match(html, /if \(off\) return off === "out";/);
+  assert.match(html, /function cashCowPeak\(p, st = state\)/);
+  assert.match(html, /function scheduleJump\(p\)/);
+  assert.match(html, /row\.cashPeak = !!peak;/);
+  assert.match(html, /row\.schedJump4 = !!jump;/);
+  const mob = read("mobile.js");
+  assert.match(mob, /\.inspector\.open \{ padding-top: max\(env\(safe-area-inset-top\), 16px\) !important; \}/);
+  assert.doesNotMatch(mob, /\.inspector-panel/);
+  assert.match(mob, /if \(p\.cashPeak\) return `<span class="m-tag dtd">PEAK<\/span>`;/);
+  const rv = read("rivals.js");
+  assert.match(rv, /\.rv-val-desk \{ display: none; \}/);
+  assert.match(rv, /Number\(cur\.expGames \?\? 1\) > 0/);
 });
 
 test("rivals.js uses linear mid-round spread shrink (not sqrt) and Suspension Out handling", () => {

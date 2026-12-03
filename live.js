@@ -184,10 +184,14 @@
       .lv-prog i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transform-origin: left; }
       @media (prefers-reduced-motion: no-preference) { .lv-prog i { transition: transform 400ms var(--ease-out); } }
       /* Compact live H2H matchup bar inside My team (shown when an H2H opponent is set) */
-      .lv-h2h { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px; border: none;
-        border-bottom: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); font-family: var(--sans);
-        font-size: 12px; cursor: pointer; text-align: left; transition: background-color 100ms ease; }
-      @media (hover: hover) { .lv-h2h:hover { background: var(--bg-hover); } }
+      .lv-h2h { width: 100%; display: flex; align-items: stretch; border-bottom: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.02); }
+      .lv-h2h-main { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px; border: none;
+        background: transparent; color: var(--text-primary); font-family: var(--sans); font-size: 12px; cursor: pointer; text-align: left; transition: background-color 100ms ease; }
+      @media (hover: hover) { .lv-h2h-main:hover { background: var(--bg-hover); } }
+      .lv-h2h-sw { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; border: none; border-left: 1px solid var(--border-subtle);
+        background: transparent; color: var(--text-tertiary); font-family: var(--mono); font-size: 11px; cursor: pointer; transition: color 100ms ease, background-color 100ms ease; }
+      @media (hover: hover) { .lv-h2h-sw:hover { color: var(--text-primary); background: var(--bg-hover); } }
+      .lv-h2h-sw:focus-visible, .lv-h2h-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
       .lv-h2h-side { display: inline-flex; align-items: baseline; gap: 5px; font-family: var(--mono); white-space: nowrap; }
       .lv-h2h-who { font-family: var(--sans); font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.03em; }
       .lv-h2h-side b { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
@@ -335,7 +339,8 @@
         .lv-row .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
         .lv-row .lv-stats-sep { display: none; }
         .lv-row .lv-stats { flex-basis: 100%; }
-        .lv-h2h { padding: 7px 12px; gap: 6px; font-size: 11.5px; }
+        .lv-h2h-main { padding: 7px 12px; gap: 6px; font-size: 11.5px; }
+        .lv-h2h-sw { min-height: 36px; }
         .lv-h2h-vs, .lv-h2h-side small { display: none; }
         .lv-gsc { min-width: 0; width: 46px; padding: 2px 3px 1px; }
         .lv-gsc small { font-size: 7.5px; letter-spacing: 0.02em; white-space: nowrap; }
@@ -843,15 +848,15 @@
       </button>`;
     };
     const h2hSum = window.SchoopsH2H && window.SchoopsH2H.primarySummary ? window.SchoopsH2H.primarySummary() : null;
-    const h2hStrip = h2hSum ? `<button type="button" class="lv-h2h" data-lv-go="h2h" title="Open your live H2H matchup in Versus">
+    const h2hStrip = h2hSum ? `<div class="lv-h2h"><button type="button" class="lv-h2h-main" data-lv-go="h2h" title="${esc(`${h2hSum.leagueName}: open your live H2H matchup in Versus`)}">
       <span class="lv-h2h-side"><span class="lv-h2h-who">You</span><b>${h2hSum.started ? h2hSum.mySoFar : h2hSum.myProj}</b>${h2hSum.started ? `<small>→ ${h2hSum.myFinish}</small>` : ""}</span>
       <span class="lv-h2h-mid"><span class="lv-h2h-pct ${h2hSum.tone}">${h2hSum.over ? h2hSum.result : `${h2hSum.pct}% win`}</span><span class="lv-h2h-vs">vs ${esc(h2hSum.oppName)}</span><span class="lv-h2h-go">H2H →</span></span>
       <span class="lv-h2h-side">${h2hSum.started ? `<small>${h2hSum.oppFinish} ←</small>` : ""}<b>${h2hSum.started ? h2hSum.oppSoFar : h2hSum.oppProj}</b><span class="lv-h2h-who">Opp</span></span>
-    </button>` : "";
+    </button>${h2hSum.count > 1 ? `<button type="button" class="lv-h2h-sw" data-lv-h2h-cycle="1" aria-label="Switch pinned H2H matchup" title="Switch pinned matchup (${h2hSum.idx} of ${h2hSum.count})">${h2hSum.idx}/${h2hSum.count} ⇄</button>` : ""}</div>` : "";
     // Sort by what each player actually adds: the captain counts double
     const eff = (p) => st[p.id].sc * (cap && p.id === cap.id ? 2 : 1);
-    // On the floor first, then playing tonight, then by points
-    const rank = (p) => (st[p.id].onCourt ? 2 : st[p.id].now ? 1 : 0);
+    // On the floor first, then active in tonight's live game (not OUT tonight), then by points
+    const rank = (p) => (st[p.id].onCourt ? 2 : (st[p.id].now && !st[p.id].liveOut) ? 1 : 0);
     const order = (arr) => [...arr].sort((a, b) => rank(b) - rank(a) || eff(b) - eff(a));
     return `<section class="lv-card lv-myteam" aria-label="My team live">
       <div class="lv-card-head"><div><div class="lv-card-title">My team</div>
@@ -1272,6 +1277,14 @@
       if (e.target.closest("[data-lv-mine]")) { live.feedMine = !live.feedMine; render(); return; }
       if (e.target.closest('[data-lv-go="court"]')) { window.SCHOOPS.setActiveNav("court"); return; }
       if (e.target.closest('[data-lv-go="h2h"]')) { if (window.SchoopsRivals) window.SchoopsRivals.setView("h2h"); else window.SCHOOPS.setActiveNav("versus"); return; }
+      if (e.target.closest("[data-lv-h2h-cycle]")) {
+        if (window.SchoopsH2H && window.SchoopsH2H.cyclePin) {
+          window.SchoopsH2H.cyclePin(1);
+          const sw = root.querySelector("[data-lv-h2h-cycle]");
+          if (sw) sw.focus();
+        }
+        return;
+      }
       const p = e.target.closest("[data-lv-player]");
       if (p) window.SCHOOPS.openInspector(p.dataset.lvPlayer);
     });

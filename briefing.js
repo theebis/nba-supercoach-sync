@@ -58,11 +58,12 @@
     document.head.appendChild(style);
   }
 
-  const isOut = (p) => !!p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out");
+  const isOut = (p) => (window.SCHOOPS && window.SCHOOPS.isOutNow ? window.SCHOOPS.isOutNow(p) : /^(out|susp)/i.test(String(p.injuryStatus || "")));
+  const isListed = (p) => (window.SCHOOPS && window.SCHOOPS.isInjuryListed ? window.SCHOOPS.isInjuryListed(p) : !!p.injuryStatus);
 
   function item(p, note, right, sev) {
     const { escapeHtml, renderAvatar } = window.SCHOOPS;
-    const tag = p.injuryStatus ? `<span class="micro-tag ${isOut(p) ? "out" : "dtd"}">${isOut(p) ? "OUT" : "DTD"}</span>` : "";
+    const tag = isListed(p) ? `<span class="micro-tag ${isOut(p) ? "out" : "dtd"}">${isOut(p) ? "OUT" : "DTD"}</span>` : "";
     return `
       <button type="button" class="bf-item ${sev ? `sev-${sev}` : ""}" data-bf-player="${escapeHtml(p.id)}">
         ${renderAvatar(p, 30)}
@@ -111,9 +112,9 @@
     // 1. Your squad: injuries first, then big projected moves, then players well below breakeven
     const alerts = [];
     squad.forEach((p) => {
-      if (p.injuryStatus) {
+      if (isListed(p)) {
         alerts.push({ p, sev: isOut(p) ? "bad" : "warn", rank: isOut(p) ? 0 : 1,
-          note: `${escapeHtml(p.injuryDetail || p.injury || "Injury")}${returnTxt(p)}${isOut(p) ? " Holds price if he sits all round." : ""}`,
+          note: `${escapeHtml(p.injuryOfficialReason || p.injuryDetail || p.injury || p.injuryOfficial || "Injury")}${returnTxt(p)}${isOut(p) ? " Holds price if he sits all round." : ""}`,
           right: money(p.priceChange) });
       } else if (p.priceChange <= -300000) {
         const bg = beGamesOf(p);
@@ -126,13 +127,13 @@
 
     // 2. League injury report: players people actually own or might buy
     const injuries = all
-      .filter((p) => p.injuryStatus && !p.inSquad && (p.owned >= 2 || p.price >= 9000000))
+      .filter((p) => isListed(p) && !p.inSquad && (p.owned >= 2 || p.price >= 9000000))
       .sort((a, b) => b.owned - a.owned)
       .slice(0, 8);
 
     // 3. Cash cows you don't own (fit, playing, biggest projected rise)
     const cows = all
-      .filter((p) => !p.inSquad && !p.injuryStatus && !p.isLikelyDnp && !p.isInactive && p.games > 0)
+      .filter((p) => !p.inSquad && !isListed(p) && !p.isLikelyDnp && !p.isInactive && p.games > 0)
       .sort((a, b) => b.priceChange - a.priceChange)
       .slice(0, 5);
 
@@ -176,8 +177,8 @@
           }).join("")}
         </div>` : ""}
         <div class="bf-sec">
-          <div class="bf-sec-title">Injury report <span>owned 2%+ or $9M+ · <button type="button" class="bf-link" data-bf-go="injured">See all ${all.filter((p) => p.injuryStatus).length}</button></span></div>
-          ${injuries.map((p) => item(p, `${escapeHtml(p.injuryDetail || p.injury)}${returnTxt(p)}`, `<span class="muted-text">${p.owned.toFixed(1)}%</span>`)).join("") || `<div class="bf-empty">No injuries to note.</div>`}
+          <div class="bf-sec-title">Injury report <span>owned 2%+ or $9M+ · <button type="button" class="bf-link" data-bf-go="injured">See all ${all.filter(isListed).length}</button></span></div>
+          ${injuries.map((p) => item(p, `${escapeHtml(p.injuryOfficialReason || p.injuryDetail || p.injury || p.injuryOfficial || "")}${returnTxt(p)}`, `<span class="muted-text">${p.owned.toFixed(1)}%</span>`)).join("") || `<div class="bf-empty">No injuries to note.</div>`}
         </div>
         <div class="bf-sec">
           <div class="bf-sec-title">Cash cows to watch <span>biggest projected rises</span></div>
