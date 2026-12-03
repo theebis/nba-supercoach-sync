@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install Dependencies
-        run: pip install curl_cffi==0.17.0
+        run: pip install curl_cffi==0.17.0 pypdf==7.2.0
 
       - name: Inspect feed
         run: python update_supercoach.py --inspect

@@ -58,18 +58,44 @@
 
   // ---------- one player's line ----------
   const isOut = (p) => /^(out|susp)/i.test(String(p.injuryStatus || ""));
+  function injuryPillOf(cur, lp) {
+    if (lp && lp.liveOut) return { cls: "out", txt: "OUT", tip: lp.absentReason || cur.injuryOfficialReason || cur.injury || "Out tonight" };
+    if (lp && lp.inGame) return null; // actively playing tonight
+    const off = String(cur.injuryOfficial || "").toLowerCase();
+    if (off === "available") return null;
+    const tip = [off ? `NBA official: ${cur.injuryOfficial}${cur.injuryOfficialReason ? ` (${cur.injuryOfficialReason})` : ""}` : "", cur.injury, cur.injuryDetail].filter(Boolean).join(" — ") || cur.injuryStatus || cur.injuryOfficial || "";
+    if (off === "out") return { cls: "out", txt: "OUT", tip };
+    if (off === "doubtful") return { cls: "out", txt: "DOUBT", tip };
+    if (off === "questionable") return { cls: "q", txt: "Q", tip };
+    if (off === "probable") return { cls: "prob", txt: "PROB", tip };
+    const s = String(cur.injuryStatus || "").toLowerCase();
+    if (!s || cur.injuryNote === "clear") return null;
+    if (s.startsWith("susp")) return { cls: "out", txt: "SUSP", tip };
+    if (s.startsWith("out")) return { cls: "out", txt: "OUT", tip };
+    const det = `${s} ${String(cur.injuryDetail || "").toLowerCase()}`;
+    if (cur.injuryNote === "doubtful" || cur.injuryNote === "out" || /doubtful|ruled out|not expected/.test(det)) return { cls: "out", txt: "DOUBT", tip };
+    if (cur.injuryNote === "probable" || /probable|expected to play/.test(det)) return { cls: "prob", txt: "PROB", tip };
+    if (cur.injuryNote === "questionable" || /questionable|game-time/.test(det)) return { cls: "q", txt: "Q", tip };
+    return { cls: "q", txt: "DTD", tip };
+  }
   function status(p, t) {
     const lp = t.live && t.live[p.id];
     const f = t.byId[p.id] || p;
-    // game clock in red beside it, as on the Live page (owner, 1 Dec)
-    if (lp && lp.inGame) return lp.onCourt ? { cls: "on", txt: "On court", clock: lp.clock } : { cls: "inbench", txt: "Bench", clock: lp.clock };
-    if (lp && lp.now && lp.clock) return { cls: "", txt: "Yet to check in", clock: lp.clock };
+    const cur = S().getState().computedById[p.id] || f;
+    const clk = lp ? (lp.shortClock || lp.clock || "") : "";
+    const inj = injuryPillOf(cur, lp);
+    if (lp && lp.liveOut) return { cls: "out", pill: { cls: "out", txt: "OUT", tip: lp.absentReason || cur.injury || "Out tonight" }, txt: lp.absentReason || "", clock: clk };
+    // game clock in red beside it, as on the Live page
+    if (lp && lp.inGame) return lp.onCourt
+      ? { cls: "on", pill: { cls: "on", txt: "● On court" }, txt: "", clock: clk }
+      : { cls: "inbench", pill: { cls: "bn", txt: "Bench" }, txt: "", clock: clk };
+    if (lp && lp.now && clk) return { cls: "inbench", pill: { cls: "bn", txt: "Bench" }, txt: "yet to check in", clock: clk };
     if (lp && lp.left === 0 && lp.played > 0 && !lp.now) return { cls: "done", txt: "Done" };
-    if (isOut(S().getState().computedById[p.id] || f) && (f.proj || 0) <= 0) return { cls: "out", txt: "Out" };
+    if (isOut(cur) && (f.proj || 0) <= 0) return { cls: "out", pill: inj || { cls: "out", txt: "OUT" }, txt: "" };
     const nx = nextGame(f.team);
-    if (lp && lp.total) return { cls: "", txt: `${lp.left} left`, next: lp.left > 0 ? nx : "" };
+    if (lp && lp.total) return { cls: "", pill: inj, txt: `${lp.left} left`, next: lp.left > 0 ? nx : "" };
     const g = Number(f.games) || 0;
-    return { cls: "", txt: `${g} game${g === 1 ? "" : "s"}`, next: g > 0 ? nx : "" };
+    return { cls: "", pill: inj, txt: `${g} game${g === 1 ? "" : "s"}`, next: g > 0 ? nx : "" };
   }
   // His team's next game this round, e.g. "Thu 11am v LAL" / "@ BOS" (from the saved fixture list), "" if none left
   function nextGame(team) {
@@ -102,8 +128,19 @@
         <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain" title="${fixTip}">C</button>
         <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain" title="${fixTip}">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
+    const stPill = st.pill ? `<span class="hh-pill ${st.pill.cls}"${st.pill.tip ? ` title="${esc(st.pill.tip)}"` : ""}>${esc(st.pill.txt)}</span>` : "";
+    const metaBits = [
+      `<span class="hh-team">${esc(p.team)}</span>`,
+      st.clock ? `<span class="hh-clock">${esc(st.clock)}</span>` : "",
+      st.txt ? `<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}">${esc(st.txt)}</span>` : "",
+      st.next ? `<span class="hh-next">${esc(st.next)}</span>` : "",
+      ctx.drop ? `<span>lowest</span>` : ""
+    ].filter(Boolean).join(`<span class="hh-dot">·</span>`);
+    const subHtml = side === "a"
+      ? `${stPill}${metaBits}${subNote(p, t)}`
+      : `${metaBits}${subNote(p, t)}${stPill}`;
     const name = `<span class="hh-pn"><span class="hh-nm"><button type="button" class="hh-nmb" data-hh-player="${esc(p.id)}" title="Open ${esc(p.name)}'s profile"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span></button>${badge}</span>
-        <small>${esc(p.team)}<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}"> · ${st.txt}</span>${st.clock ? ` <span class="hh-clock">${esc(st.clock)}</span>` : ""}${st.next ? `<span class="hh-next"> · ${esc(st.next)}</span>` : ""}${ctx.drop ? " · lowest, doesn't count" : ""}${subNote(p, t)}</small></span>`;
+        <small class="hh-subline">${subHtml}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
     return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
   }
@@ -113,6 +150,15 @@
     if (!sub) return "";
     const last = (n) => esc(String(n).split(" ").slice(-1)[0]);
     return sub.in.id === p.id ? ` · <span class="hh-emg">emergency for ${last(sub.out.name)}</span>` : ` · <span class="hh-emg">no games, ${last(sub.in.name)} in</span>`;
+  }
+  function gamePillOf(p, t, side) {
+    if (!p || !t.started || !t.live) return `<span class="hh-gcol ${side}"></span>`;
+    const lp = t.live[p.id];
+    if (!lp || lp.gameSc === null || lp.gameSc === undefined) return `<span class="hh-gcol ${side}"></span>`;
+    const isCap = !!(t.captain && t.captain.id === p.id);
+    const mult = isCap ? 2 : 1;
+    const tip = `Scored in this game${isCap ? " (×2 as captain)" : ""}. The middle score is the round total so far.`;
+    return `<span class="hh-gcol ${side}"><span class="hh-gsc ${lp.onCourt ? "on" : ""}" title="${esc(tip)}"><b>${lp.gameSc * mult}</b><small>this game</small></span></span>`;
   }
   function scoreOf(p, t) {
     if (!p) return `<span class="hh-sc empty"></span>`;
@@ -190,7 +236,7 @@
     let h = "";
     for (let k = 0; k < n; k++) {
       const pa = listA[k], pb = listB[k];
-      h += `<div class="hh-row">${cell(pa, A, "a", { ...ctxA, drop: pa && pa.id === ctxA.dropId, starter: pa && A.starterIds.has(pa.id) })}${scoreOf(pa, A)}${scoreOf(pb, B)}${cell(pb, B, "b", { ...ctxB, drop: pb && pb.id === ctxB.dropId, starter: pb && B.starterIds.has(pb.id) })}</div>`;
+      h += `<div class="hh-row">${cell(pa, A, "a", { ...ctxA, drop: pa && pa.id === ctxA.dropId, starter: pa && A.starterIds.has(pa.id) })}${gamePillOf(pa, A, "a")}${scoreOf(pa, A)}${scoreOf(pb, B)}${gamePillOf(pb, B, "b")}${cell(pb, B, "b", { ...ctxB, drop: pb && pb.id === ctxB.dropId, starter: pb && B.starterIds.has(pb.id) })}</div>`;
     }
     return h;
   }
@@ -227,7 +273,7 @@
     const commonB = common.map((p) => B.byId[p.id] || p);
     const ctxA = { lid: o.lid, key: "a", editable: !!o.editA, dropId: sa.drop, attr: o.attr }, ctxB = { lid: o.lid, key: "b", editable: !!o.editB, dropId: sb.drop, attr: o.attr };
     return `<div class="hh-grid" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
-        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span></span><span></span><span class="hh-cell b">${esc(bName)}</span></div>
+        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span class="hh-gcol a"></span><span></span><span></span><span class="hh-gcol b"></span><span class="hh-cell b">${esc(bName)}</span></div>
         ${band("Unique", Math.max(uA.length, uB.length), uA, uB, A, B)}${rows(uA, uB, A, B, ctxA, ctxB)}
         ${common.length ? band("Common", common.length, common, commonB, A, B) + rows(common, commonB, A, B, ctxA, ctxB) : ""}
         ${band("Not counting", Math.max(sa.non.length, sb.non.length), sa.non, sb.non, A, B)}${rows(sa.non, sb.non, A, B, ctxA, ctxB)}
@@ -456,9 +502,26 @@
       .hh-head4 { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
       .hh-head4 b { font-size: 18px; font-weight: 650; color: var(--text-primary); }
       .hh-side.them .hh-score { flex-direction: row-reverse; }
-      /* Player by player, like SuperCoach's matchup screen: [A player][A score][B score][B player] */
+      /* Player by player: [A player][A this game][A score][B score][B this game][B player] */
       .hh-grid { display: flex; flex-direction: column; margin-top: 4px; }
-      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 70px 70px minmax(0, 1fr); align-items: stretch; min-height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 70px 70px 64px minmax(0, 1fr); align-items: stretch; min-height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+      .hh-gcol { display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+      .hh-gsc { display: inline-flex; flex-direction: column; align-items: center; min-width: 44px; padding: 3px 6px 2px; border-radius: 6px;
+        background: rgba(248, 113, 113, 0.1); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.22); font-family: var(--mono); line-height: 1.1; }
+      .hh-gsc b { font-size: 13px; font-weight: 600; color: #FCA5A5; }
+      .hh-gsc small { font-family: var(--sans); font-size: 8px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(252, 165, 165, 0.72); white-space: nowrap; }
+      .hh-gsc.on { background: rgba(52, 211, 153, 0.1); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3); }
+      .hh-gsc.on b { color: var(--pos-bright); }
+      .hh-gsc.on small { color: rgba(110, 231, 183, 0.78); }
+      .hh-subline { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; }
+      .hh-cell.b .hh-subline > :first-child { margin-left: auto; }
+      .hh-dot { color: var(--text-tertiary); opacity: 0.6; }
+      .hh-pill { display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; letter-spacing: 0.02em; line-height: 1.3; flex-shrink: 0; }
+      .hh-pill.on { background: rgba(52, 211, 153, 0.12); color: var(--pos-bright); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3); }
+      .hh-pill.bn { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+      .hh-pill.out { background: rgba(248, 113, 113, 0.14); color: var(--neg-soft); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.32); }
+      .hh-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.28); }
+      .hh-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); }
       .hh-row.hh-colh { min-height: 0; border: none; font-size: 11.5px; font-weight: 600; padding-bottom: 4px; }
       .hh-row.hh-colh .hh-cell.a { color: #A5AEFF; } .hh-row.hh-colh .hh-cell.b { color: var(--warn-bright); }
       .hh-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; }
@@ -525,6 +588,8 @@
         .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-head4 { font-size: 11.5px; } .hh-head4 b { font-size: 14px; }
         .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
         .hh-row { grid-template-columns: minmax(0, 1fr) 50px 50px minmax(0, 1fr); min-height: 46px; }
+        .hh-gcol { display: none; }
+        .hh-pill { font-size: 8.5px; padding: 0 4px; }
         .hh-vsp { font-size: 9px; letter-spacing: -0.02em; } .hh-vsp span { margin: 0 1px; }
         .hh-side { min-width: 0; } .hh-head4 { white-space: normal; } .hh-head4 > .hh-vsp { display: block; font-size: 10px; white-space: normal; } .hh-ns { display: none; }
         .hh-vsp::before { content: ""; }
@@ -550,11 +615,33 @@
         .hh-names input { width: 100%; }
         .hh-acts { grid-column: 1 / -1; margin-left: 0; }
         .hh-gw { display: none; }
-        .hh-st.has-next { display: none; } /* phones: the next game says more than "2 left" in the space */
+        .hh-st.has-next, .hh-dot:has(+ .hh-st.has-next) { display: none; } /* phones: the next game says more than "2 left" in the space */
         .hh-sum { font-size: 12.5px; }
         .hh-band { gap: 4px; padding: 4px 6px; font-size: 10px; }
       }`;
     document.head.appendChild(s);
+  }
+
+  function primarySummary() {
+    const rv = R();
+    if (!rv) return null;
+    const me = rv.mine();
+    if (!me) return null;
+    const l = leagues.find((x) => !isWatch(x) && x.opp && x.open) || leagues.find((x) => !isWatch(x) && x.opp);
+    if (!l) return null;
+    const B = sideStats(l.opp);
+    if (!B) return null;
+    const sim = rv.winChance(me, B);
+    const started = !!(me.started || B.started);
+    const gl = [gamesInfo(me), gamesInfo(B)];
+    const over = started && gl[0].left === 0 && gl[1].left === 0;
+    const pct = Math.min(99, Math.max(1, Math.round(sim.p * 100)));
+    const tone = over ? (me.finish > B.finish ? "win" : me.finish < B.finish ? "lose" : "even") : pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
+    const result = me.finish > B.finish ? "Won" : me.finish < B.finish ? "Lost" : "Draw";
+    return { id: l.id, leagueName: l.name, oppName: l.oppName || "Opponent",
+      mySoFar: me.soFar, myFinish: me.finish, myProj: me.proj,
+      oppSoFar: B.soFar, oppFinish: B.finish, oppProj: B.proj,
+      started, over, pct, tone, result };
   }
 
   function init() {
@@ -564,7 +651,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsH2H = { render, gridHtml, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
+    window.SchoopsH2H = { render, gridHtml, primarySummary, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

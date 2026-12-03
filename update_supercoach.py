@@ -848,9 +848,120 @@ def attach_snapshot_trends(rounds, target_round, keep=8):
                 json.dump(snap, f, indent=2)
 
 
-def attach_projections(live_data, target_round):
+def _official_module():
+    """scripts/nba_injury_report.py (the NBA's official injury report), or None if it can't load."""
+    try:
+        here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts")
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import nba_injury_report
+        return nba_injury_report
+    except Exception as err:
+        print(f"NBA official injury report module unavailable: {err}")
+        return None
+
+
+def fetch_official_report(now=None):
+    """The newest NBA official injury report ({url, published, rows}) or None. Never raises, short timeouts."""
+    nir = _official_module()
+    if nir is None:
+        return None
+    try:
+        rep = nir.fetch_latest_report(now)
+    except Exception as err:   # belt and braces: fetch_latest_report already catches everything
+        print(f"NBA official injury report skipped: {err}")
+        return None
+    if rep:
+        print(f"NBA official injury report {rep['published']} ET: {len(rep['rows'])} rows (G League left out).")
+    return rep
+
+
+OFFICIAL_FIELDS = ("injury_official", "injury_official_game", "injury_official_reason", "injury_source", "missed_streak")
+
+
+def merge_official_injuries(data, report, rnd, now=None, previous=None, games_path=None, nba_path=None):
+    """Lays the NBA's official injury report over ESPN's (3 Dec 2026). Run after injury_note is set from ESPN.
+    A row counts only when its game is the player's NEXT game this round (his team's earliest round fixture not
+    finished: tip-off + 3 h still ahead; with no saved fixtures, any game today or later). Then:
+      injury_official        "Available" | "Probable" | "Questionable" | "Doubtful" | "Out"  (else None)
+      injury_official_game   that game's US Eastern date; injury_official_reason = the report's reason
+      injury_note            the official level for that game ("clear" for Available), replacing what ESPN's note said
+      injury_source          "nba" (official row used) | "espn" (ESPN only) | None (healthy)
+      missed_streak          his team's games missed in a row going in (injured / listed players only)
+    ESPN's injury_status / injury_detail / injury_return stay as they were: a long-term Out keeps his return date,
+    and a player only on the NBA's list isn't given an ESPN status (projection_model reads injury_official).
+    report None (NBA.com down / nothing published): a previous official status is kept while its game is still his
+    next one (previous = {player id: player as last saved}), otherwise ESPN alone. Returns players with an official row."""
+    now = now or datetime.now(timezone.utc)
+    nir = _official_module()
+    players = data.get("players") or []
+    today = _us_day(now.isoformat())
+    next_game, has_fx = {}, set()
+    for g in (data.get("fixtures") or {}).get(str(rnd)) or []:
+        try:
+            ts = _iso_ts(g["t"])
+        except Exception:
+            continue
+        for team in (g.get("home"), g.get("away")):
+            if not team:
+                continue
+            has_fx.add(team)
+            if ts + 3 * 3600 > now.timestamp() and (team not in next_game or ts < next_game[team][0]):
+                next_game[team] = (ts, _us_day(g["t"]))
+    rows = (report or {}).get("rows") or []
+    matched = nir.match_rows(rows, players, NAME_ALIASES) if (nir and rows) else {}
+    try:
+        streaks = nir.missed_streaks(players, games_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "games.json"),
+                                     nba_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "nba_games.json"),
+                                     now, NAME_ALIASES) if nir else {}
+    except Exception as err:
+        print(f"Missed-game streaks skipped: {err}")
+        streaks = {}
+    previous = previous or {}
+    used = 0
+    changes = []
+    for p in players:
+        pid = str(p.get("id"))
+        team = p.get("team")
+        nd = next_game.get(team, (None, None))[1]
+        def is_next(day):
+            if not day:
+                return False
+            return day == nd if team in has_fx else day >= today
+        off = None
+        row = matched.get(pid)
+        if row and is_next(row.get("game_date")):
+            off = (row["status"], row["game_date"], row.get("reason") or None)
+        elif not report:
+            prev = previous.get(pid) or {}
+            if prev.get("injury_official") and is_next(prev.get("injury_official_game")):
+                off = (prev["injury_official"], prev["injury_official_game"], prev.get("injury_official_reason"))
+        espn_note = p.get("injury_note")
+        if off:
+            used += 1
+            p["injury_official"], p["injury_official_game"], p["injury_official_reason"] = off
+            p["injury_note"] = "clear" if off[0] == "Available" else off[0].lower()
+            p["injury_source"] = "nba"
+            if p.get("injury_status") and str(p.get("injury_status")).lower() != off[0].lower():
+                changes.append(f"{p.get('name')} ({team}) ESPN {p.get('injury_status')}"
+                               f"{'/' + espn_note if espn_note else ''} -> NBA {off[0]}")
+        else:
+            p["injury_official"] = p["injury_official_game"] = p["injury_official_reason"] = None
+            p["injury_source"] = "espn" if p.get("injury_status") else None
+        p["missed_streak"] = streaks.get(pid) if (off or p.get("injury_status")) else None
+    data["injuryOfficial"] = ({"url": report.get("url"), "published": report.get("published"), "rows": len(rows),
+                               "matched": len(matched), "used": used} if report else
+                              {"url": None, "published": None, "rows": 0, "matched": 0, "used": used})
+    if report:
+        print(f"NBA official injury report: {len(matched)}/{len(rows)} rows matched to players, {used} for their next "
+              f"game; {len(changes)} differ from ESPN.")
+    return used
+
+
+def attach_projections(live_data, target_round, official=None, previous=None):
     """Adds the SCHOOPS projection (proj_v2, likely range, expected games) to every live player.
-    The model refits itself whenever a new round has finished (see projection_model.py)."""
+    The model refits itself whenever a new round has finished (see projection_model.py). official = the NBA's
+    official injury report (fetch_official_report), laid over ESPN's by merge_official_injuries."""
     try:
         import projection_model as pm
     except Exception as err:
@@ -877,6 +988,17 @@ def attach_projections(live_data, target_round):
     for p in live_data["players"]:
         p["injury_note"] = (injury_note_status(p.get("injury_detail"), p.get("injury_updated"), now, p.get("injury_status"))
                             if p.get("injury_status") else None)
+    try:
+        merge_official_injuries(live_data, official, target_round, now, previous)
+    except Exception as err:   # never let the official report block projections: ESPN alone, as before
+        print(f"NBA official injury merge skipped: {err}")
+        for p in live_data["players"]:
+            for k in OFFICIAL_FIELDS:
+                p[k] = None
+            p["injury_source"] = "espn" if p.get("injury_status") else None
+            p["injury_note"] = (injury_note_status(p.get("injury_detail"), p.get("injury_updated"), now,
+                                                   p.get("injury_status")) if p.get("injury_status") else None)
+    for p in live_data["players"]:
         p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team")), today))
     # rangeLevel: how much of real outcomes the likely range covers (0.8 = middle 80%), so the site sizes spreads right
     try:
@@ -893,7 +1015,8 @@ def attach_projections(live_data, target_round):
 
 LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games": "exp_games", "exp_ppg": "exp_ppg",
                "ppg_lo": "ppg_lo", "ppg_hi": "ppg_hi", "sc_proj": "proj", "injury": "injury_status",
-               "injury_note": "injury_note", "injury_detail": "injury_detail", "injury_return": "injury_return"}
+               "injury_note": "injury_note", "injury_detail": "injury_detail", "injury_return": "injury_return",
+               "official": "injury_official", "missed_streak": "missed_streak"}
 
 
 def round_game_days(live_data, round_num, sydney=False):
@@ -1081,7 +1204,7 @@ def attach_locks(live_data, existing_data, round_num, now=None):
     print(f"Locked pre-game projections: {locked} players whose first game of Round {round_num} has started.")
 
 
-def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
+def refresh_from_espn(data, injury_map, compact_injury_map, now=None, official=None):
     """ESPN-only refresh (no SuperCoach request): new injury report -> injury fields, SCHOOPS projections and
     pre-game locks recomputed from the saved data. lastUpdated moves; scUpdated (when SuperCoach was last read,
     which decides when live scores snap to SuperCoach's official totals) does NOT."""
@@ -1111,7 +1234,7 @@ def refresh_from_espn(data, injury_map, compact_injury_map, now=None):
     except Exception as e:  # never let the score top-up block an injury refresh
         filled = 0
         print(f"ESPN round scores skipped: {e}")
-    attach_projections(data, rnd)
+    attach_projections(data, rnd, official, {str(p.get("id")): p for p in existing.get("players", [])})
     attach_locks(data, existing, rnd, now=now)
     apply_round_progress(data, rnd)
     print(f"ESPN-only refresh for Round {rnd}: {matched} injury reports matched; {filled} players' round scores "
@@ -1334,7 +1457,7 @@ def apply_round_progress(data, rnd, games_path=None, nba_path=None, params=None)
         # Out / suspended miss games until the return date, Day-To-Day = the official-report miss rate on his next game
         days = [_us_day(t) if t else None for t in rem]
         odds = pm.game_chances(p.get("injury_status"), p.get("injury_note"), p.get("injury_return"), a, days, today,
-                               round_end)
+                               round_end, p.get("missed_streak"), p.get("injury_official"))
         odds = [round(min(1.0, max(0.0, c)), 3) for c in odds]
         p["avail"] = round(a, 4)
         p["game_odds"] = [[t, c] for t, c in zip(rem, odds)]
@@ -1379,7 +1502,7 @@ def main_espn_only():
     if not injury_map:
         print("ESPN injury report unavailable; leaving data untouched.")
         return
-    refresh_from_espn(data, injury_map, compact_injury_map)
+    refresh_from_espn(data, injury_map, compact_injury_map, official=fetch_official_report())
     rnd = int(data.get("round") or 0)
     with open(os.path.join(HISTORY_DIR, f"round_{rnd}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
@@ -1520,7 +1643,9 @@ def main():
     live_data["scUpdated"] = live_data.get("lastUpdated")
     attach_trends(live_data, available_rounds, target_round)
     attach_snapshot_trends(available_rounds, target_round)
-    attach_projections(live_data, target_round)
+    same_round = int(existing_data.get("round") or 0) == int(target_round)
+    attach_projections(live_data, target_round, fetch_official_report(),
+                       {str(p.get("id")): p for p in existing_data.get("players", [])} if same_round else None)
     attach_locks(live_data, existing_data, target_round)
     apply_round_progress(live_data, target_round)
     # Keep the live round's snapshot in step with the live file (it now carries our projections too)

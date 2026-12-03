@@ -57,12 +57,29 @@ test("index.html and mobile.js implement likely-games BE fallback, at-floor tag,
   assert.match(mob, /if \(d === null \|\| d === undefined\) return `<span class="\$\{cls\}">\$\{p\.be\}<\/span>`;/);
 });
 
-test("tradelab.js uses official-NBA 3-season injury miss rates and treats Suspension as Out", () => {
+test("tradelab.js uses official-NBA 3-season injury miss rates, missed-streak split, and treats Suspension as Out", () => {
   const tl = read("tradelab.js");
   assert.match(tl, /const isOut = \(p\) => !!p\.injuryStatus && \/\^\(out\|susp\)\/i\.test\(String\(p\.injuryStatus\)\);/);
+  assert.match(tl, /function questionableMiss\(p\)/);
+  assert.match(tl, /if \(ms <= 0\) return 0\.50;/);
+  assert.match(tl, /if \(ms <= 4\) return 0\.37;/);
+  assert.match(tl, /return 0\.26;/);
+  assert.match(tl, /if \(off === "available"\) return st \? \{ miss: 0\.02, tax: 0 \} : null;/);
   assert.match(tl, /doubtful\|not expected to play\|won't play\|will not play\|ruled out\/\.test\(d\) \? \{ miss: 0\.98/);
-  assert.match(tl, /questionable\|game-time\/\.test\(d\) \? \{ miss: 0\.45/);
+  assert.match(tl, /questionable\|game-time\/\.test\(d\) \? \{ miss: questionableMiss\(p\)/);
   assert.match(tl, /probable\|expected to play\/\.test\(d\) \? \{ miss: 0\.05/);
+});
+
+test("live.js and h2h.js expose THIS GAME pills, liveOut detection, official NBA badges, and Live H2H strip", () => {
+  const lv = read("live.js");
+  assert.match(lv, /\.lv-myteam \{ container-type: inline-size; \}/);
+  assert.match(lv, /@container \(max-width: 519px\)/);
+  assert.match(lv, /window\.SchoopsH2H && window\.SchoopsH2H\.primarySummary/);
+  assert.match(lv, /liveOut: s\.liveOut, absentReason: s\.absentReason, gameSc: s\.gameSc/);
+  const hh = read("h2h.js");
+  assert.match(hh, /function gamePillOf\(p, t, side\)/);
+  assert.match(hh, /function primarySummary\(\)/);
+  assert.match(hh, /function injuryPillOf\(cur, lp\)/);
 });
 
 test("rivals.js uses linear mid-round spread shrink (not sqrt) and Suspension Out handling", () => {

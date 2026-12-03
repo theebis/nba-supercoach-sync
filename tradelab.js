@@ -909,13 +909,29 @@
   // price rise (a doubtful cash cow's rise is delayed too): doubtful 8%, questionable 4%, other day-to-day 3%,
   // probable 1%. A doubtful 12-point player sinks; a day-to-day star still ranks, flagged "Keep an eye on".
   // (Owner, 1 Dec: rank by value, don't ban. "Chance it helps" adds the missed-game risk in simChance.)
+  // Questionable miss rate split by missed-game streak (7,462-decision official NBA study, matching projection_model.py)
+  function questionableMiss(p) {
+    const ms = p && p.missedStreak !== null && p.missedStreak !== undefined ? Number(p.missedStreak) : null;
+    if (ms === null || Number.isNaN(ms)) return 0.45;
+    if (ms <= 0) return 0.50;
+    if (ms <= 4) return 0.37;
+    return 0.26;
+  }
   function injuryTag(p) {
     const st = String(p.injuryStatus || "").toLowerCase();
-    if (!st || st.startsWith("out") || st.startsWith("susp")) return null;
+    const off = String(p.injuryOfficial || "").toLowerCase();
+    if (st.startsWith("out") || st.startsWith("susp")) return null;
+    // Official NBA 15-min report takes priority when present for his next game
+    if (off === "available") return st ? { miss: 0.02, tax: 0 } : null;
+    if (off === "probable") return { miss: 0.05, tax: 0.01 };
+    if (off === "questionable") return { miss: questionableMiss(p), tax: 0.04 };
+    if (off === "doubtful") return { miss: 0.98, tax: 0.08 };
+    if (off === "out") return { miss: 1.0, tax: 0.08 };
+    if (!st) return null;
     // Honors scraper's injury_note_status (aligned with projection_model.py: INJURY_MISS + DTD_MISS=0.62)
     if (p.injuryNote === "clear") return null;
     if (p.injuryNote === "probable") return { miss: 0.05, tax: 0.01 };
-    if (p.injuryNote === "questionable") return { miss: 0.45, tax: 0.04 };
+    if (p.injuryNote === "questionable") return { miss: questionableMiss(p), tax: 0.04 };
     if (p.injuryNote === "doubtful" || p.injuryNote === "out") return { miss: 0.98, tax: 0.08 };
     if (p.injuryNote === "left_game") return { miss: 0.62, tax: 0.05 };
     if (p.injuryNote === "past") return { miss: 0.62, tax: 0.04 };
@@ -923,7 +939,7 @@
     // Fallback text match for older snapshots without structured injury_note_status.
     // "Not expected to play" is checked before "expected to play".
     return /doubtful|not expected to play|won't play|will not play|ruled out/.test(d) ? { miss: 0.98, tax: 0.08 }
-      : /questionable|game-time/.test(d) ? { miss: 0.45, tax: 0.04 }
+      : /questionable|game-time/.test(d) ? { miss: questionableMiss(p), tax: 0.04 }
       : /probable|expected to play/.test(d) ? { miss: 0.05, tax: 0.01 } : { miss: 0.62, tax: 0.04 };
   }
   const injuryRisk = (p) => (injuryTag(p) ? injuryTag(p).miss : 0);

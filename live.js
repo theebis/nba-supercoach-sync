@@ -169,58 +169,91 @@
       .lv-pre-cols .lv-prow { grid-template-columns: 22px minmax(0, 1fr) auto; }
 
       .lv-card { border: 1px solid var(--border-subtle); border-radius: 12px; background: #0F0F12; min-width: 0; overflow: hidden; }
-      .lv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); }
+      .lv-myteam { container-type: inline-size; }
+      .lv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--border-subtle); }
       .lv-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-      .lv-card-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+      .lv-card-sub { font-size: 11.5px; color: var(--text-tertiary); margin-top: 1px; }
 
       /* My team summary */
       .lv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-      .lv-sum > div { background: #0F0F12; padding: 8px 14px; min-width: 0; }
-      .lv-sum-l { font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
-      .lv-sum-v { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--text-primary); margin-top: 1px; white-space: nowrap; }
-      .lv-sum-v small { font-size: 11.5px; font-weight: 500; margin-left: 6px; }
-      .lv-prog { height: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+      .lv-sum > div { background: #0F0F12; padding: 9px 14px; min-width: 0; }
+      .lv-sum-l { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+      .lv-sum-v { font-family: var(--mono); font-size: 21px; font-weight: 600; color: var(--text-primary); margin-top: 2px; white-space: nowrap; }
+      .lv-sum-v small { font-size: 12px; font-weight: 500; margin-left: 6px; }
+      .lv-prog { height: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin-top: 6px; overflow: hidden; }
       .lv-prog i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transform-origin: left; }
       @media (prefers-reduced-motion: no-preference) { .lv-prog i { transition: transform 400ms var(--ease-out); } }
+      /* Compact live H2H matchup bar inside My team (shown when an H2H opponent is set) */
+      .lv-h2h { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px; border: none;
+        border-bottom: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.02); color: var(--text-primary); font-family: var(--sans);
+        font-size: 12px; cursor: pointer; text-align: left; transition: background-color 100ms ease; }
+      @media (hover: hover) { .lv-h2h:hover { background: var(--bg-hover); } }
+      .lv-h2h-side { display: inline-flex; align-items: baseline; gap: 5px; font-family: var(--mono); white-space: nowrap; }
+      .lv-h2h-who { font-family: var(--sans); font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.03em; }
+      .lv-h2h-side b { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+      .lv-h2h-side small { font-size: 11px; color: var(--text-tertiary); }
+      .lv-h2h-mid { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+      .lv-h2h-pct { font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); white-space: nowrap; }
+      .lv-h2h-pct.win { color: var(--pos-bright); background: rgba(52, 211, 153, 0.1); }
+      .lv-h2h-pct.lose { color: var(--neg-soft); background: rgba(248, 113, 113, 0.1); }
+      .lv-h2h-pct.even { color: var(--warn-bright); background: rgba(255, 196, 0, 0.1); }
+      .lv-h2h-vs { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lv-h2h-go { font-size: 11px; color: #A5AEFF; font-weight: 500; white-space: nowrap; }
 
       /* Section bands: Starters (count) and Bench (doesn't count) are told apart by the band, not by fading the players */
-      .lv-sec { display: flex; align-items: center; gap: 8px; padding: 5px 14px; margin-top: 0; font-size: 11px; font-weight: 600; color: var(--text-primary);
+      .lv-sec { display: flex; align-items: center; gap: 8px; padding: 6px 14px; margin-top: 0; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
         background: rgba(255, 255, 255, 0.025); border-top: 1px solid var(--border-subtle); box-shadow: inset 3px 0 0 var(--accent); }
       .lv-sec b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
       .lv-sec.bench { margin-top: 4px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      .lv-row { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 64px 70px; gap: 2px 10px; align-items: center; padding: 4px 14px;
+      /* Wide My team card (>= 520px, e.g. 1440p+): pips + pace inline in col 3 (0 extra height, all 15 fit at full font size).
+         Narrower cards (< 520px, e.g. 1280px laptop split or phone): pace drops cleanly below so player names never clip. */
+      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 92px 64px 66px; gap: 0 10px; align-items: center; padding: 7px 14px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
+      @container (max-width: 519px) {
+        .lv-row { grid-template-columns: 36px minmax(0, 1fr) 64px 66px; gap: 4px 10px; }
+        .lv-row .lv-pcol { grid-column: 2 / -1; grid-row: 2; flex-direction: row; align-items: center; gap: 8px; }
+        .lv-row .lv-pcol .lv-pips { order: 2; }
+        .lv-row .lv-pcol .lv-pace { flex: 1; }
+        .lv-row .lv-stats-sep { display: none; }
+        .lv-row .lv-stats { flex-basis: 100%; }
+      }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
       .lv-row.dropped .lv-pts b { opacity: 0.55; }
       /* In a game right now: tinted row + a clear live edge, so it's unmistakable next to rows that aren't playing */
       .lv-row.is-live { background: rgba(248, 113, 113, 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
       .lv-row.is-live .lv-line .live { font-weight: 650; }
+      .lv-row.is-out { box-shadow: inset 3px 0 0 rgba(248, 113, 113, 0.45); }
       .lv-av { display: flex; align-self: center; }
       .lv-main { min-width: 0; }
-      .lv-line { display: flex !important; align-items: center; gap: 8px; }
-      .lv-line-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .lv-line .lv-pips { flex-shrink: 0; margin-left: auto; }
+      .lv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
+      .lv-line-t { white-space: nowrap; }
+      .lv-stats { font-size: 11.5px; color: var(--text-secondary); white-space: normal; line-height: 1.3; }
+      .lv-stats-sep { color: var(--text-tertiary); margin-right: 4px; }
+      /* Pips + pace bar share one compact column on desktop so all 15 players fit on one screen at full font size */
+      .lv-pcol { display: flex; flex-direction: column; gap: 4px; align-self: center; min-width: 0; }
+      .lv-pcol .lv-pips { justify-content: flex-end; }
       /* THIS GAME sits in its own fixed column, so the pills line up row under row */
       .lv-gcol { display: flex; justify-content: center; }
-      .lv-stats { grid-column: 2 / -1; font-size: 11px; color: var(--text-secondary); white-space: normal; line-height: 1.2; }
-      .lv-pace { grid-column: 2 / -1; display: block; padding: 0; }
-      .lv-pace .pace { height: 7px; }
+      .lv-pace { display: block; width: 100%; }
+      .lv-pace .pace { height: 8px; min-width: 0; }
       .lv-pace .pace::before { top: 3px; }
-      .lv-pace .pace-done { top: 2px; height: 3px; }
+      .lv-pace .pace-done { top: 2px; height: 4px; }
       .lv-pace .pace-left { top: 3px; }
-      .lv-pace .pace-tick { height: 7px; }
-      .lv-pace .pace-head { top: 1px; width: 5px; height: 5px; margin-left: -2.5px; }
-      .lv-pace .pace-now { top: 0; width: 7px; height: 7px; margin-left: -3.5px; }
-      .lv-name { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.2; min-width: 0; }
+      .lv-pace .pace-tick { height: 8px; }
+      .lv-pace .pace-head { top: 1px; width: 6px; height: 6px; margin-left: -3px; }
+      .lv-pace .pace-now { top: 0; width: 8px; height: 8px; margin-left: -4px; }
+      .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1.25; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .lv-pill { font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; white-space: nowrap; }
+      .lv-pill { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; letter-spacing: 0.02em; }
       .lv-pill.c { background: var(--accent); color: #fff; }
       .lv-pill.vc { background: var(--accent-soft); color: #A5AEFF; }
       .lv-pill.drop { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); font-weight: 500; }
-      .lv-line { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 1px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lv-pill.out { background: rgba(248, 113, 113, 0.14); color: var(--neg-soft); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.32); }
+      .lv-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.28); }
+      .lv-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); }
       .lv-line .live { color: var(--neg-soft); }
       .lv-pips { display: flex; gap: 3px; }
       .lv-pip { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
@@ -228,8 +261,8 @@
       .lv-pip.dnp { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
       .lv-pip.now { background: var(--neg-soft); }
       .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 0 4px; line-height: 1.15; }
-      .lv-pts b { display: block; font-size: 14.5px; font-weight: 600; }
-      .lv-pts small { display: block; font-size: 10.5px; color: var(--text-secondary); }
+      .lv-pts b { display: block; font-size: 16px; font-weight: 600; }
+      .lv-pts small { display: block; font-size: 11px; color: var(--text-secondary); }
       .lv-pts .vsx { font-size: 10.5px; }
       .lv-pts.cap b { color: var(--warn-bright); }
       /* This game's score (beside the round total) and who's on the floor */
@@ -296,9 +329,14 @@
         .lv-game { width: 136px; }
         .lv-sum-v { font-size: 18px; }
         .lv-sum > div { padding: 10px 10px; }
-        .lv-row { grid-template-columns: 30px minmax(0, 1fr) 46px 60px; column-gap: 8px; padding: 8px 12px; }
+        .lv-row { grid-template-columns: 30px minmax(0, 1fr) 46px 60px; gap: 4px 8px; padding: 8px 12px; }
+        .lv-row .lv-pcol { grid-column: 2 / -1; grid-row: 2; }
         .lv-row .lv-pips { display: none; }
         .lv-row .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
+        .lv-row .lv-stats-sep { display: none; }
+        .lv-row .lv-stats { flex-basis: 100%; }
+        .lv-h2h { padding: 7px 12px; gap: 6px; font-size: 11.5px; }
+        .lv-h2h-vs, .lv-h2h-side small { display: none; }
         .lv-gsc { min-width: 0; width: 46px; padding: 2px 3px 1px; }
         .lv-gsc small { font-size: 7.5px; letter-spacing: 0.02em; white-space: nowrap; }
         .lv-name { font-size: 13px; gap: 4px; }
@@ -607,12 +645,15 @@
     // This game's score, and whether he's on the floor right now (not shown during breaks: nobody is "on" then)
     const liveRow = now && nowLine && !nowLine.row.dnp ? nowLine.row : null;
     const gameSc = liveRow ? liveRow.sc : null;
+    const absentReason = nowLine && nowLine.row.espnDnp && nowLine.row.reason && ABSENT_RE.test(nowLine.row.reason) ? nowLine.row.reason : "";
+    const offOutTonight = /^out$/i.test(String(p.injuryOfficial || "")) && !!p.injuryOfficialGame && !!now;
+    const liveOut = !!absentReason || (!!now && !inGame && (offOutTonight || (/^(out|susp)/i.test(String(p.injuryStatus || "")) && Number(p.expGames ?? 1) === 0)));
     const onCourt = !!(now && nowLine && nowLine.row.onCourt && !atBreak(now));
     return {
       sc: e.sc, official: !!e.official, played: e.played, total: tg.length, done,
       left: leftGames.length, preTips: leftGames.map((g) => g.ms),
-      now, nowLine, next: leftGames[0] || null, liveDnp, hasNowRow: !!nowLine, inGame, elapsed,
-      pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt)
+      now, nowLine, next: leftGames[0] || null, liveDnp, liveOut, absentReason, hasNowRow: !!nowLine, inGame, elapsed,
+      pips, lines: e.lines, gameSc, onCourt, onBench: !!(now && !atBreak(now) && !onCourt && !liveOut)
     };
   }
 
@@ -738,23 +779,42 @@
     const liveNow = ev.starters.filter((p) => st[p.id].now).length;
     const onCourtNow = ev.starters.filter((p) => st[p.id].onCourt).length;
 
+    const statusPill = (p, s) => {
+      if (s.liveOut) return `<span class="lv-pill out" title="${esc(s.absentReason || p.injuryOfficialReason || p.injury || "Out tonight")}">OUT</span>`;
+      if (s.inGame) return ""; // actively playing tonight: don't show stale pre-game tag
+      const off = String(p.injuryOfficial || "").toLowerCase();
+      if (off === "available") return "";
+      const tip = esc([off ? `NBA official: ${p.injuryOfficial}${p.injuryOfficialReason ? ` (${p.injuryOfficialReason})` : ""}` : "", p.injury, p.injuryDetail].filter(Boolean).join(" — ") || p.injuryStatus || p.injuryOfficial || "");
+      if (off === "out") return `<span class="lv-pill out" title="${tip}">OUT</span>`;
+      if (off === "doubtful") return `<span class="lv-pill out" title="${tip}">DOUBT</span>`;
+      if (off === "questionable") return `<span class="lv-pill q" title="${tip}">Q</span>`;
+      if (off === "probable") return `<span class="lv-pill prob" title="${tip}">PROB</span>`;
+      const stStr = String(p.injuryStatus || "").toLowerCase();
+      if (!stStr || p.injuryNote === "clear") return "";
+      if (stStr.startsWith("susp")) return `<span class="lv-pill out" title="${tip}">SUSP</span>`;
+      if (stStr.startsWith("out")) return `<span class="lv-pill out" title="${tip}">OUT</span>`;
+      const det = `${stStr} ${String(p.injuryDetail || "").toLowerCase()}`;
+      if (p.injuryNote === "doubtful" || p.injuryNote === "out" || /doubtful|ruled out|not expected/.test(det)) return `<span class="lv-pill out" title="${tip}">DOUBT</span>`;
+      if (p.injuryNote === "probable" || /probable|expected to play/.test(det)) return `<span class="lv-pill prob" title="${tip}">PROB</span>`;
+      if (p.injuryNote === "questionable" || /questionable|game-time/.test(det)) return `<span class="lv-pill q" title="${tip}">Q</span>`;
+      return `<span class="lv-pill q" title="${tip}">DTD</span>`;
+    };
     const row = (p, isBench) => {
       const s = st[p.id];
       const pill = cap && p.id === cap.id ? `<span class="lv-pill c">C ×2</span>`
         : (ev.viceCaptain && p.id === ev.viceCaptain.id && !capOut ? `<span class="lv-pill vc">VC</span>` : "");
       const dropPill = !isBench && finish.drop === p.id && ev.starters.length === 10 ? `<span class="lv-pill drop">lowest</span>` : "";
+      const injPill = statusPill(p, s);
       let line;
       const courtTag = s.onCourt ? `<span class="lv-oc"><i></i>On court</span> ` : s.onBench ? `<span class="lv-ob">Bench</span> ` : "";
-      // This game's box-score line gets its own full-width line under the name, so it's never cut off (owner, 2 Dec)
       const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
-      // "8:48 - 3rd Qtr" -> "Q3 8:48" in the row (Batch 3A: the long form was cut off beside long names at 1440px)
       const clk = s.now ? shortClock(s.now.detail) : "";
-      if (stats) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span>`;
+      if (s.liveOut) line = `<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · ${esc(s.absentReason || p.injury || "Out tonight")}`;
+      else if (stats) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span>`;
       else if (s.now) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · yet to check in`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
       else if (s.total) line = `Done · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
       else line = "No games this round";
-      if (p.injuryStatus && !s.now && s.left) line = `${esc(String(p.injuryStatus))} · ${line}`;
       // Captain (or the VC standing in) shows his doubled score, as it counts in your total
       const isCapRow = !isBench && cap && p.id === cap.id;
       const prev = live.prevScores[p.id];
@@ -773,16 +833,21 @@
         : "";
       const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
       const started = s.played > 0 || !!s.now;
-      const pace = window.SCHOOPS.paceHtml ? window.SCHOOPS.paceHtml(s.sc * mult, s.finish * mult, fproj, { started, live: !!s.now, onCourt: s.onCourt }) : "";
-      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
-        <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 30)}</span>
-        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span></span></span>
+      const pace = window.SCHOOPS.paceHtml ? window.SCHOOPS.paceHtml(s.sc * mult, s.finish * mult, fproj, { started, live: !!s.now && !s.liveOut, onCourt: s.onCourt }) : "";
+      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
+        <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep">·</span>${esc(stats)}</span>` : ""}</span></span>
+        <span class="lv-pcol"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>${pace ? `<span class="lv-pace" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">${pace}</span>` : ""}</span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
-        ${stats ? `<span class="lv-stats">${esc(stats)}</span>` : ""}
-        ${pace ? `<span class="lv-pace" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">${pace}</span>` : ""}
       </button>`;
     };
+    const h2hSum = window.SchoopsH2H && window.SchoopsH2H.primarySummary ? window.SchoopsH2H.primarySummary() : null;
+    const h2hStrip = h2hSum ? `<button type="button" class="lv-h2h" data-lv-go="h2h" title="Open your live H2H matchup in Versus">
+      <span class="lv-h2h-side"><span class="lv-h2h-who">You</span><b>${h2hSum.started ? h2hSum.mySoFar : h2hSum.myProj}</b>${h2hSum.started ? `<small>→ ${h2hSum.myFinish}</small>` : ""}</span>
+      <span class="lv-h2h-mid"><span class="lv-h2h-pct ${h2hSum.tone}">${h2hSum.over ? h2hSum.result : `${h2hSum.pct}% win`}</span><span class="lv-h2h-vs">vs ${esc(h2hSum.oppName)}</span><span class="lv-h2h-go">H2H →</span></span>
+      <span class="lv-h2h-side">${h2hSum.started ? `<small>${h2hSum.oppFinish} ←</small>` : ""}<b>${h2hSum.started ? h2hSum.oppSoFar : h2hSum.oppProj}</b><span class="lv-h2h-who">Opp</span></span>
+    </button>` : "";
     // Sort by what each player actually adds: the captain counts double
     const eff = (p) => st[p.id].sc * (cap && p.id === cap.id ? 2 : 1);
     // On the floor first, then playing tonight, then by points
@@ -799,7 +864,8 @@
         <div><div class="lv-sum-l">Heading for</div><div class="lv-sum-v">${finish.sum}<small class="${diff >= 0 ? "pos-text" : "neg-text"}">${diff >= 0 ? "+" : "−"}${Math.abs(diff)}</small></div></div>
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
-      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · so far → heading for</span></div>
+      ${h2hStrip}
+      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · pace · total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
@@ -1141,7 +1207,9 @@
         if (!p) return;
         const s = playerStatus(p, perPlayer);
         out[id] = { sc: s.sc, finish: s.finish, played: s.played, total: s.total, left: s.left, now: !!s.now,
-          inGame: !!(s.nowLine && !s.nowLine.row.dnp), onCourt: s.onCourt, clock: s.now ? s.now.detail : null };
+          inGame: !!(s.nowLine && !s.nowLine.row.dnp), onCourt: s.onCourt, onBench: s.onBench,
+          liveOut: s.liveOut, absentReason: s.absentReason, gameSc: s.gameSc, roundFinish: s.roundFinish,
+          clock: s.now ? s.now.detail : null, shortClock: s.now ? shortClock(s.now.detail) : null };
       });
       return out;
     },
@@ -1203,6 +1271,7 @@
       }
       if (e.target.closest("[data-lv-mine]")) { live.feedMine = !live.feedMine; render(); return; }
       if (e.target.closest('[data-lv-go="court"]')) { window.SCHOOPS.setActiveNav("court"); return; }
+      if (e.target.closest('[data-lv-go="h2h"]')) { if (window.SchoopsRivals) window.SchoopsRivals.setView("h2h"); else window.SCHOOPS.setActiveNav("versus"); return; }
       const p = e.target.closest("[data-lv-player]");
       if (p) window.SCHOOPS.openInspector(p.dataset.lvPlayer);
     });

@@ -325,6 +325,12 @@
   }
 
   function tagFor(p) {
+    const off = String(p.injuryOfficial || "").toLowerCase();
+    if (off === "available") return "";
+    if (off === "out") return `<span class="m-tag out">OUT</span>`;
+    if (off === "doubtful") return `<span class="m-tag out">DOUBT</span>`;
+    if (off === "questionable") return `<span class="m-tag dtd">Q</span>`;
+    if (off === "probable") return `<span class="m-tag dtd">PROB</span>`;
     const s = String(p.injuryStatus || "").toLowerCase();
     if (s) {
       if (s.startsWith("out")) return `<span class="m-tag out">OUT</span>`;

@@ -2903,13 +2903,20 @@
         injury: p.injury || p.injury_status || null,
         injuryStatus: p.injury_status || (p.injury ? "Injured" : null),
         injuryDetail: p.injury_detail || null,
-        // What the ESPN note says about his NEXT game (scraper: injury_note_status): "clear", "past", "probable" or null
+        // What the ESPN note or official NBA report says about his NEXT game (scraper: injury_note)
         injuryNote: p.injury_note || null,
         injuryReturn: p.injury_return || null,
+        injuryOfficial: p.injury_official || null,
+        injuryOfficialGame: p.injury_official_game || null,
+        injuryOfficialReason: p.injury_official_reason || null,
+        injurySource: p.injury_source || null,
+        missedStreak: p.missed_streak ?? null,
         formHistory: Array.isArray(p.trend) ? p.trend : [],
         photo
       };
     }
+
+    const isInjuryListed = (p) => !!p.injuryStatus || (!!p.injuryOfficial && p.injuryOfficial !== "Available");
 
     function formatReturnDate(iso) {
       if (!iso) return "";
@@ -2918,12 +2925,21 @@
     }
 
     function injuryTooltip(p) {
-      const parts = [p.injury, p.injuryDetail, p.injuryReturn ? `Est. return ${formatReturnDate(p.injuryReturn)}` : ""];
+      const off = p.injuryOfficial && p.injuryOfficial !== "Available"
+        ? `NBA official (${p.injuryOfficial}${p.injuryOfficialReason ? `: ${p.injuryOfficialReason}` : ""})`
+        : "";
+      const parts = [off, p.injury, p.injuryDetail, p.injuryReturn ? `Est. return ${formatReturnDate(p.injuryReturn)}` : ""];
       return parts.filter(Boolean).join(" — ");
     }
 
-    // OUT / DTD tag from the injury report, shown whether or not the player has been scoring
+    // OUT / DTD / Q / DOUBT tag from official NBA injury report or ESPN, shown whether or not the player has been scoring
     function renderInjuryTag(p) {
+      const off = String(p.injuryOfficial || "").toLowerCase();
+      if (off === "available") return "";
+      if (off === "out") return `<span class="micro-tag out" title="${escapeHtml(injuryTooltip(p))}">OUT</span>`;
+      if (off === "doubtful") return `<span class="micro-tag out" title="${escapeHtml(injuryTooltip(p))}">DOUBT</span>`;
+      if (off === "questionable") return `<span class="micro-tag dtd" title="${escapeHtml(injuryTooltip(p))}">Q</span>`;
+      if (off === "probable") return `<span class="micro-tag dtd" title="${escapeHtml(injuryTooltip(p))}">PROB</span>`;
       if (!p.injuryStatus) return "";
       const s = String(p.injuryStatus).toLowerCase();
       const label = s.startsWith("out") ? "OUT" : (s.includes("day") ? "DTD" : (s.includes("susp") ? "SUSP" : "INJ"));
@@ -3411,7 +3427,7 @@
         if (state.activeView === "fourgames" && p.games < 4) return false;
         if (state.activeView === "pods" && !(p.owned > 0 && p.owned < 5)) return false;
         if (state.activeView === "watchlist" && !p.inWatchlist) return false;
-        if (state.activeView === "injured" && !p.injuryStatus) return false;
+        if (state.activeView === "injured" && !isInjuryListed(p)) return false;
 
         if (applyHideDnps && p.isFringeDnp) return false;
         if (state.filterPos !== "ALL") {
@@ -3739,8 +3755,8 @@
       const team = window.SchoopsLive && window.SchoopsLive.ready() ? window.SchoopsLive.team() : null;
       const live = team && team.started;
       const capLive = live && cap && team.players[cap.id];
-      const out = squad.filter((p) => /^(out|susp)/i.test(String(p.injuryStatus || "")));
-      const dtd = squad.filter((p) => p.injuryStatus && !/^(out|susp)/i.test(String(p.injuryStatus)));
+      const out = squad.filter((p) => /^(out|susp)/i.test(String(p.injuryStatus || "")) || /^out$/i.test(String(p.injuryOfficial || "")));
+      const dtd = squad.filter((p) => isInjuryListed(p) && !/^(out|susp)/i.test(String(p.injuryStatus || "")) && !/^out$/i.test(String(p.injuryOfficial || "")));
       const w = S.tradeWindow ? S.tradeWindow() : null;
       const lock = w && w.lockMs ? `<span class="yr-lock ${w.open ? "open" : ""}">${w.open ? "Trades lock in" : "Next lockout in"} <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>` : "";
       const alerts = [];
@@ -3832,7 +3848,7 @@
       const bleed = allComputed.filter((p) => p.trend === "bleed");
       const fourG = allComputed.filter((p) => p.games >= 4 && !p.isFringeDnp);
       const watch = allComputed.filter((p) => p.inWatchlist);
-      const injured = allComputed.filter((p) => p.injuryStatus);
+      const injured = allComputed.filter(isInjuryListed);
       renderImportBanner(squad.length);
       renderYourRound(squad);
       document.getElementById("sbViewInjCount").textContent = String(injured.length);
@@ -3978,7 +3994,7 @@
             <div class="insp-name">${escapeHtml(p.name)}</div>
             <div class="insp-sub">
               ${formatPriceM(p.price)} · ${p.owned.toFixed(1)}% owned
-              ${p.injury ? ` · <span class="warn-text">${escapeHtml(String(p.injury))}</span>` : ""}
+              ${p.injuryOfficial && p.injuryOfficial !== "Available" ? ` · <span class="warn-text">NBA: ${escapeHtml(String(p.injuryOfficial))}${p.injuryOfficialReason ? ` (${escapeHtml(String(p.injuryOfficialReason))})` : ""}</span>` : p.injury ? ` · <span class="warn-text">${escapeHtml(String(p.injury))}</span>` : ""}
             </div>
             ${(p.injuryDetail || p.injuryReturn) ? `
             <div class="insp-injury-note">
@@ -5160,20 +5176,20 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=44"></script>
-  <script src="tradelab.js?v=55"></script>
+  <script src="tradelab.js?v=56"></script>
   <script src="planner.js?v=8"></script>
   <script src="account.js?v=6"></script>
   <script src="briefing.js?v=6"></script>
   <script src="captains.js?v=9"></script>
-  <script src="live.js?v=36"></script>
+  <script src="live.js?v=37"></script>
   <script src="notify.js?v=4"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=20"></script>
   <script src="share.js?v=4"></script>
   <script src="rivals.js?v=16"></script>
-  <script src="h2h.js?v=21"></script>
+  <script src="h2h.js?v=22"></script>
   <script src="season.js?v=8"></script>
-  <script src="mobile.js?v=11"></script>
+  <script src="mobile.js?v=12"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

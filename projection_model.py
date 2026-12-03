@@ -86,7 +86,28 @@ def availability(params, past):
 # Doubtful 0.0% (0.6% of all players), Out 0.1%. ESPN's "Day-To-Day" with nothing more specific in the note = the
 # questionable level (real 2026-27 tip-off locks: 9 of 24 Day-To-Day players played their next game).
 # Before 3 Dec 2026 a plain Day-To-Day was charged the whole game (1.0) and "doubtful" wasn't read at all.
-INJURY_MISS = {"available": 0.0, "probable": 0.05, "questionable": 0.45, "doubtful": 0.98, "out": 1.0}
+INJURY_MISS = {"available": 0.02, "probable": 0.05, "questionable": 0.45, "doubtful": 0.98, "out": 1.0}
+# Questionable depends on how long he's been out (same study, rotation players, by his team's games missed in a row
+# going in): played the last game 49.8% played (448), missed 1 63.3% (150), 2-4 64.3% (129), 5-9 73.2% (41), 10+ 76.0%
+# (25). A player coming back from a long absence is listed Questionable as a formality more often; one who just got
+# hurt is a coin flip. Used only when the level is explicitly Questionable AND the streak is known (else 0.45).
+# "Available" (official report only: listed, then cleared) played 97.6%.
+QUESTIONABLE_MISS_BY_STREAK = ((0, 0.50), (1, 0.37), (5, 0.26))   # (missed at least, miss chance)
+
+
+def questionable_miss(missed_streak=None):
+    """Miss chance for an explicit Questionable, by team games missed in a row going in (None = unknown -> 0.45)."""
+    if missed_streak is None:
+        return INJURY_MISS["questionable"]
+    try:
+        k = int(missed_streak)
+    except (TypeError, ValueError):
+        return INJURY_MISS["questionable"]
+    miss = INJURY_MISS["questionable"]
+    for at_least, m in QUESTIONABLE_MISS_BY_STREAK:
+        if k >= at_least:
+            miss = m
+    return miss
 # A plain ESPN "Day-To-Day" whose note says nothing about his next game (no note, a note about a game already played,
 # or "left the game") isn't an official Questionable: ESPN keeps players who are out for tonight on Day-To-Day too.
 # Real 2026-27 tip-off locks: 15 of 24 such players missed their next game. (Lab, 3 Dec: the questionable 0.45 here
@@ -121,26 +142,44 @@ def injury_kind(status):
     return "dtd"   # "Day-To-Day", "Injured", anything else on the report
 
 
-def next_game_miss(status, note=None):
+OFFICIAL_LEVELS = ("available", "probable", "questionable", "doubtful", "out")
+
+
+def next_game_miss(status, note=None, missed_streak=None, official=None):
     """Chance he misses his NEXT game, from the status and what the scraper read in ESPN's note (injury_note_status:
-    "clear", "probable", "questionable", "doubtful", "out", "left_game", "past" or None)."""
+    "clear", "probable", "questionable", "doubtful", "out", "left_game", "past" or None). official = the NBA's own
+    injury report level for that game ("Available" / "Probable" / "Questionable" / "Doubtful" / "Out"; the scraper
+    sets it only when the report's game is his next one): it beats ESPN, whose "Day-To-Day" covers everything from
+    available to out tonight. missed_streak = his team's games missed in a row going in (splits Questionable)."""
+    off = str(official or "").strip().lower()
     kind = injury_kind(status)
+    if off == "available" and kind is None:
+        return 0.0   # ESPN already had him healthy: being on the list as Available changes nothing
+    if off in OFFICIAL_LEVELS:
+        return questionable_miss(missed_streak) if off == "questionable" else INJURY_MISS[off]
     if kind is None:
         return 0.0
     if kind == "suspension":
         return 1.0   # a suspension isn't lifted by a note (old injury notes stay attached: Okpara, 3 Dec)
     if kind == "out":
-        return {"clear": OUT_UPGRADED_MISS, "probable": OUT_UPGRADED_MISS, "questionable": INJURY_MISS["questionable"],
+        if note == "questionable":
+            return questionable_miss(missed_streak)
+        return {"clear": OUT_UPGRADED_MISS, "probable": OUT_UPGRADED_MISS,
                 "doubtful": INJURY_MISS["doubtful"]}.get(note, 1.0)
     if note == "clear":
         return 0.0
-    if note in ("probable", "questionable", "doubtful", "out"):
+    if note == "questionable":
+        return questionable_miss(missed_streak)
+    if note in ("probable", "doubtful", "out"):
         return INJURY_MISS[note]
     # nothing about his next game ("past" = about a game already played, "left_game" = hurt during one): the status level
+    if kind == "questionable":
+        return questionable_miss(missed_streak)
     return DTD_MISS if kind == "dtd" else INJURY_MISS[kind]
 
 
-def game_chances(status, note, injury_return, avail, days, today=None, round_end=None):
+def game_chances(status, note, injury_return, avail, days, today=None, round_end=None, missed_streak=None,
+                 official=None):
     """Chance he plays each of his games still to come this round, in order. days = their US Eastern dates
     (YYYY-MM-DD; None where unknown), avail = his usual chance of playing a game, today / round_end = US Eastern dates.
     Out / suspended: 0 before his return date, avail x (1 - RETURN_DAY_MISS) on it, avail after. A return date that
@@ -152,7 +191,9 @@ def game_chances(status, note, injury_return, avail, days, today=None, round_end
         return []
     a = min(1.0, max(0.0, float(avail)))
     kind = injury_kind(status)
-    miss = next_game_miss(status, note)
+    miss = next_game_miss(status, note, missed_streak, official)
+    # Out for the whole stretch only when ESPN says Out / suspended; an official "Out" alone (ESPN Day-To-Day or not
+    # listed) is about tonight's game: his next game is lost, the rest are played at his usual rate
     if kind not in ("out", "suspension") or miss < 1.0:
         return [a * (1.0 - miss)] + [a] * (n - 1)
     if injury_return and all(days):
@@ -182,7 +223,7 @@ def range_ratios(params, proj):
 
 
 def project(params, price, sc_proj, games_sched, past, injury_status=None, injury_return=None, round_end=None, game_days=None,
-            injury_note=None, today=None):
+            injury_note=None, today=None, missed_streak=None, injury_official=None):
     """Returns (projection, expected_games, expected_ppg). `past` = [(points, games_played, games_scheduled), ...] oldest first.
     round_end / game_days / today: US Eastern dates (game_days = his team's games this round)."""
     if games_sched <= 0:
@@ -212,9 +253,10 @@ def project(params, price, sc_proj, games_sched, past, injury_status=None, injur
 
     avail = min(1.0, availability(params, past))
     exp_games = games_sched * avail
-    if injury_status:
+    if injury_status or injury_official:
         days = list(game_days) if game_days else [None] * int(games_sched)
-        exp_games = sum(game_chances(injury_status, injury_note, injury_return, avail, days, today, round_end))
+        exp_games = sum(game_chances(injury_status, injury_note, injury_return, avail, days, today, round_end,
+                                     missed_streak, injury_official))
     return ppg * exp_games, exp_games, ppg
 
 
@@ -461,7 +503,8 @@ def project_player(params, live_player, pid, live_round, hist, round_end=None, g
     f = features(pid, live_round, hist)
     proj, eg, ppg = project(params, live_player["price"], live_player.get("proj", 0), live_player.get("games", 0), f["past"],
                             live_player.get("injury_status"), live_player.get("injury_return"), round_end, game_days,
-                            live_player.get("injury_note"), today)
+                            live_player.get("injury_note"), today, live_player.get("missed_streak"),
+                            live_player.get("injury_official"))
     lo_r, hi_r = range_ratios(params, proj)
     # Over the games he's expected to play (at least one: the range is "if he plays")
     g_lo, g_hi = ppg_range(ppg, f["past"], params.get("ppg_sd", 0.45), max(1, round(eg)), params.get("ppg_z"))

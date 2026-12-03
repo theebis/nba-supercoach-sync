@@ -14,7 +14,8 @@ import update_supercoach as us  # noqa: E402
 
 # ---------- one table, used by both the model and the scraper ----------
 def test_official_report_miss_rates():
-    assert pm.INJURY_MISS == {"available": 0.0, "probable": 0.05, "questionable": 0.45, "doubtful": 0.98, "out": 1.0}
+    # "available" = listed on the NBA's official report, then cleared (97.6% played)
+    assert pm.INJURY_MISS == {"available": 0.02, "probable": 0.05, "questionable": 0.45, "doubtful": 0.98, "out": 1.0}
     assert 0.05 <= pm.RETURN_DAY_MISS <= 0.10 and 0.05 <= pm.OUT_UPGRADED_MISS <= 0.15
 
 
