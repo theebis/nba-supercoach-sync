@@ -858,29 +858,37 @@ def attach_projections(live_data, target_round):
         return
     hist = pm.load_history()
     params = pm.maybe_refit(hist, target_round)
-    # Round end + each team's game dates come from the round's fixture list (Sydney dates). Rounds are usually
-    # Tuesday to Monday, but not always: Round 7 runs Dec 1-14 around the NBA Cup knockouts (Dec 5-12, none of
-    # which count). Fallback without fixtures: the coming Monday.
+    # Round end + each team's game dates come from the round's fixture list. Rounds are usually Tuesday to Monday
+    # (Sydney), but not always: Round 7 runs Dec 1-14 around the NBA Cup knockouts (Dec 5-12, none of which count).
+    # The model compares them with ESPN's return dates, which are US dates, so it gets US Eastern days (a 7 PM tip in
+    # New York is the next morning in Sydney: comparing Sydney days returned players a day early). The site's
+    # roundEnd stays a Sydney date. Fallback without fixtures: the coming Monday (Sydney) = Sunday US.
     game_days = round_game_days(live_data, target_round)
     if game_days:
         round_end = max(d for days in game_days.values() for d in days)
+        round_end_syd = max(d for days in round_game_days(live_data, target_round, sydney=True).values() for d in days)
     else:
         now_syd = datetime.now(timezone.utc) + timedelta(hours=11)
-        round_end = (now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)).strftime("%Y-%m-%d")
+        end_syd = now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)
+        round_end_syd = end_syd.strftime("%Y-%m-%d")
+        round_end = (end_syd - timedelta(days=1)).strftime("%Y-%m-%d")
     now = datetime.now(timezone.utc)
+    today = pm.us_today(now)
     for p in live_data["players"]:
-        p["injury_note"] = injury_note_status(p.get("injury_detail"), p.get("injury_updated"), now) if p.get("injury_status") else None
-        p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team"))))
+        p["injury_note"] = (injury_note_status(p.get("injury_detail"), p.get("injury_updated"), now, p.get("injury_status"))
+                            if p.get("injury_status") else None)
+        p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team")), today))
     # rangeLevel: how much of real outcomes the likely range covers (0.8 = middle 80%), so the site sizes spreads right
     try:
         with open(pm.PARAMS_FILE, encoding="utf-8") as f:
             pinfo = json.load(f)
     except Exception:
         pinfo = {}
-    live_data["projectionModel"] = {"version": 2, "roundEnd": round_end, "rangeLevel": pinfo.get("range_level", 0.5),
+    live_data["projectionModel"] = {"version": 2, "roundEnd": round_end_syd, "roundEndUs": round_end,
+                                    "rangeLevel": pinfo.get("range_level", 0.5),
                                     "rangeCoverage": pinfo.get("range_coverage_cv") or pinfo.get("range_coverage"),
                                     "ppgRangeCoverage": pinfo.get("ppg_range_coverage_cv")}
-    print(f"Added SCHOOPS projections for {len(live_data['players'])} players (round ends {round_end}).")
+    print(f"Added SCHOOPS projections for {len(live_data['players'])} players (round ends {round_end_syd} Sydney).")
 
 
 LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games": "exp_games", "exp_ppg": "exp_ppg",
@@ -888,16 +896,15 @@ LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games":
                "injury_note": "injury_note", "injury_detail": "injury_detail", "injury_return": "injury_return"}
 
 
-def round_game_days(live_data, round_num):
-    """{team: sorted Sydney dates (YYYY-MM-DD) of its games this round}, from the saved fixtures."""
+def round_game_days(live_data, round_num, sydney=False):
+    """{team: sorted game dates (YYYY-MM-DD) of its games this round}, from the saved fixtures. US Eastern dates (the
+    NBA's own game day, what ESPN's return dates mean); sydney=True for the site's Sydney dates."""
     days = {}
     for g in (live_data.get("fixtures") or {}).get(str(round_num), []) or []:
         try:
-            t = datetime.fromisoformat(str(g["t"]).replace("Z", "+00:00"))
-            t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+            d = _sydney_day(g["t"]) if sydney else _us_day(g["t"])
         except Exception:
             continue
-        d = (t.astimezone(timezone.utc) + timedelta(hours=11)).strftime("%Y-%m-%d")
         for team in (g.get("home"), g.get("away")):
             if team:
                 days.setdefault(team, []).append(d)
@@ -905,24 +912,72 @@ def round_game_days(live_data, round_num):
 
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
-NOTE_CLEAR = re.compile(r"(isn'?t|is not|not) (listed|on) (on )?the injury report|will be available|has been cleared|cleared to play|"
-                        r"is expected to play|will play\b|will suit up|is available|off the injury report|will return to action", re.I)
+# Says he's playing. Not "has been cleared" on its own: rehab notes say "cleared for full basketball activities" weeks
+# before a return (Mobley, DiVincenzo, 3 Dec), so a clearance only counts for playing / game action.
+NOTE_CLEAR = re.compile(r"(isn'?t|is not|not) (listed|on) (on )?the injury report|will be available|cleared to play|"
+                        r"cleared to return|cleared for (game action|a return to (play|action))|"
+                        r"is expected to play|will play\b|will suit up|is available|off the injury report|"
+                        r"will return to action", re.I)
+# Rehab / practice wording right after a "clear" phrase means it isn't about playing ("will be available for
+# practice", "is available to practice"), and so does a re-evaluation earlier in the same sentence ("will be
+# re-evaluated next week before he will return to action"). "Took part in shootaround and is expected to play" counts.
+NOTE_NOT_CLEAR_AFTER = re.compile(r"^\W*(\w+\W+){0,3}?(basketball activities|practice|shootaround|workouts?\b|drills|"
+                                  r"contact|on-court|rehab)", re.I)
+NOTE_NOT_CLEAR_BEFORE = re.compile(r"re-?evaluat|before (he|she) (can|will|could)|ramp(ing)? up", re.I)
 NOTE_NEG = re.compile(r"\b(not|won'?t|isn'?t|unlikely to) (be )?(expected to play|available|play\b|suit up)", re.I)
+# Hurt during a game (Josh Green, 2 Dec: "won't return to Tuesday's game ... finished with two points"): fresh news,
+# not a stale note about a past game and never a clearance
+NOTE_LEFT_GAME = re.compile(r"\b(won'?t|will not|did ?n[o']t|didn'?t|would not|wouldn'?t) return to\b|"
+                            r"\b(left|exited|departed) (\w+'s |the |during |early )*(game|contest|loss|win|matchup)\b|"
+                            r"\bexited\b.*\b(injury|ankle|knee|foot|hamstring|back|hip|calf|shoulder|wrist|hand|head)\b|"
+                            r"\bforced to leave\b|\bleft early\b", re.I)
+NOTE_TO_LEVEL = re.compile(r"\b(?:upgraded|downgraded|moved|changed)\b[^.]*?\bto (probable|questionable|doubtful|out)\b", re.I)
+NOTE_OUT = re.compile(r"\bruled out\b|\b(is|remains|will be) out\b|\bwon'?t play\b|\bwill not play\b|"
+                      r"\bnot expected to play\b|\bwill (sit|miss)\b|\bis sidelined\b|\bwill be sidelined\b", re.I)
+NOTE_DOUBTFUL = re.compile(r"\bdoubtful\b|\bunlikely to play\b", re.I)
+NOTE_QUESTIONABLE = re.compile(r"\bquestionable\b|\bgame-?time decision\b|\buncertain\b", re.I)
 
 
-def injury_note_status(detail, updated=None, now=None):
-    """What an ESPN injury note says about his NEXT game: "clear", "past", "probable" or None. "Day-To-Day" stays on
-    the report for days, and the note is often about a game already played ("ruled out for Sunday's game" read on Tuesday): 22 of 24 Day-To-Day notes on
-    1 Dec 2026. "clear" = says he's playing / not on the report; "past" = about a game already played; "probable" =
-    probable for his next game; None = can't tell (treat as current). US games, so dates are compared in US Eastern time."""
+def _note_clear(text):
+    for m in NOTE_CLEAR.finditer(text):
+        before = text[:m.start()].split(".")[-1]   # the same sentence
+        if not NOTE_NOT_CLEAR_AFTER.search(text[m.end():m.end() + 40]) and not NOTE_NOT_CLEAR_BEFORE.search(before):
+            return True
+    return False
+
+
+def injury_note_status(detail, updated=None, now=None, status=None):
+    """What an ESPN injury note says about his NEXT game (projection_model.next_game_miss turns it into a miss chance):
+      "left_game"    hurt during a game ("won't return to Tuesday's game") - never "clear" or "past"
+      "clear"        says he's playing / not on the report
+      "past"         about a game already played ("ruled out for Sunday's game" read on Tuesday: 22 of 24 Day-To-Day
+                     notes on 1 Dec 2026)
+      "out"          ruled out / won't play his next game
+      "doubtful" / "questionable" / "probable"   that level for his next game
+      None           can't tell (the status alone decides)
+    For a player listed Out or suspended, a playing note about a game already gone is "past" (old news; he was
+    re-listed since). US games, so dates are compared in US Eastern time."""
     text = str(detail or "")
     if not text:
         return None
-    if NOTE_CLEAR.search(text) and not NOTE_NEG.search(text):
-        return "clear"
+    if NOTE_LEFT_GAME.search(text):
+        return "left_game"
+    kind = str(status or "").strip().lower()
+    listed_out = kind.startswith("out") or kind.startswith("susp")
     past = _note_game_passed(text, updated, now)
+    if _note_clear(text) and not NOTE_NEG.search(text):
+        return "past" if (listed_out and past) else "clear"
     if past:
         return "past"
+    m = NOTE_TO_LEVEL.search(text)
+    if m:
+        return m.group(1).lower()
+    if NOTE_OUT.search(text):
+        return "out"
+    if NOTE_DOUBTFUL.search(text):
+        return "doubtful"
+    if NOTE_QUESTIONABLE.search(text):
+        return "questionable"
     if re.search(r"\bprobable\b", text, re.I):
         return "probable"
     return None
@@ -930,13 +985,19 @@ def injury_note_status(detail, updated=None, now=None):
 
 def _note_game_passed(text, updated, now):
     """True if the note is about a named game day that has already been played, False if it's about one still to
-    come, None if it names no day (or it's today: can't tell)."""
-    m = re.search(r"\b(" + "|".join(WEEKDAYS) + r")(?:'s)?\b", text, re.I)
+    come, None if it names no day (or it's today: can't tell). "next Monday" is never in the past (Curry, 30 Nov:
+    "could return as soon as next Monday", written on a Monday, was read as that same Monday = already gone)."""
+    m = re.search(r"\b(?:(next|this|last) )?(" + "|".join(WEEKDAYS) + r")(?:'s)?\b", text, re.I)
     if not m:
         return None
+    which = (m.group(1) or "").lower()
+    if which in ("next", "this"):
+        return False
+    if which == "last":
+        return True
     now = now or datetime.now(timezone.utc)
     today_et = (now - timedelta(hours=5)).date()
-    wd = WEEKDAYS.index(m.group(1).lower())
+    wd = WEEKDAYS.index(m.group(2).lower())
     try:
         upd = datetime.fromisoformat(str(updated).replace("Z", "+00:00")) if updated else None
     except Exception:
@@ -1166,6 +1227,14 @@ def _sydney_day(t):
     return (t.astimezone(timezone.utc) + timedelta(hours=11)).strftime("%Y-%m-%d")
 
 
+def _us_day(t):
+    """The NBA's game day (US Eastern, UTC-5) of a tip-off time: what ESPN's return dates mean. Every NBA tip is
+    between noon and midnight Eastern, so a fixed UTC-5 never moves a game to another day (daylight saving or not)."""
+    t = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    return (t.astimezone(timezone.utc) - timedelta(hours=5)).strftime("%Y-%m-%d")
+
+
 def finished_fixtures(data, rnd, games_path=None, nba_path=None):
     """Indexes into fixtures[str(rnd)] of the round's games that have a COMPLETED box score saved (data/games.json:
     ESPN, completed games only; data/nba_games.json: NBA.com, gameStatus 3 only). Same matching rule as
@@ -1235,7 +1304,9 @@ def apply_round_progress(data, rnd, games_path=None, nba_path=None, params=None)
                 team_fx.setdefault(team, []).append((ts, i, g["t"]))
     for v in team_fx.values():
         v.sort()
-    round_end = (data.get("projectionModel") or {}).get("roundEnd")
+    pmodel = data.get("projectionModel") or {}
+    round_end = pmodel.get("roundEndUs") or pmodel.get("roundEnd")
+    today = pm.us_today()
     moved = 0
     for p in data.get("players", []):
         games = int(p.get("games") or 0)
@@ -1259,24 +1330,11 @@ def apply_round_progress(data, rnd, games_path=None, nba_path=None, params=None)
         else:
             a = min(1.0, float(p.get("exp_games") or 0) / games) if games > 0 else 0.0
         a = min(1.0, max(0.0, a))
-        days = [_sydney_day(t) if t else None for t in rem]
-        status = str(p.get("injury_status") or "").lower()
-        ret = p.get("injury_return")
-        note = p.get("injury_note")
-        if status.startswith("out"):
-            if ret and rem and all(days):
-                # "Out" = out for his NEXT game, even if the return date has passed (Cade Cunningham, 1 Dec)
-                odds = [0.0 if i == 0 else (a if d >= ret else 0.0) for i, d in enumerate(days)]
-            elif ret and round_end and ret <= round_end and len(rem) > 1:
-                share = min(a, max(0.0, left * a - 1.5) / (len(rem) - 1))
-                odds = [0.0] + [share] * (len(rem) - 1)
-            else:
-                odds = [0.0] * len(rem)   # Out with no date, or back after the round
-        elif "day" in status:
-            miss = {"clear": 0.0, "past": 0.25, "probable": 0.1}.get(note, 1.0)
-            odds = [max(0.0, a * (1.0 - miss)) if i == 0 else a for i in range(len(rem))]
-        else:
-            odds = [a] * len(rem)
+        # US Eastern game days (ESPN's return dates are US dates); the shared injury maths in projection_model:
+        # Out / suspended miss games until the return date, Day-To-Day = the official-report miss rate on his next game
+        days = [_us_day(t) if t else None for t in rem]
+        odds = pm.game_chances(p.get("injury_status"), p.get("injury_note"), p.get("injury_return"), a, days, today,
+                               round_end)
         odds = [round(min(1.0, max(0.0, c)), 3) for c in odds]
         p["avail"] = round(a, 4)
         p["game_odds"] = [[t, c] for t, c in zip(rem, odds)]

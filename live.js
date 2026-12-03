@@ -169,28 +169,28 @@
       .lv-pre-cols .lv-prow { grid-template-columns: 22px minmax(0, 1fr) auto; }
 
       .lv-card { border: 1px solid var(--border-subtle); border-radius: 12px; background: #0F0F12; min-width: 0; overflow: hidden; }
-      .lv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 10px; border-bottom: 1px solid var(--border-subtle); }
+      .lv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); }
       .lv-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-      .lv-card-sub { font-size: 11.5px; color: var(--text-tertiary); margin-top: 1px; }
+      .lv-card-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
 
       /* My team summary */
       .lv-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-      .lv-sum > div { background: #0F0F12; padding: 12px 14px; min-width: 0; }
-      .lv-sum-l { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
-      .lv-sum-v { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 3px; white-space: nowrap; }
-      .lv-sum-v small { font-size: 12px; font-weight: 500; margin-left: 6px; }
-      .lv-prog { height: 4px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+      .lv-sum > div { background: #0F0F12; padding: 8px 14px; min-width: 0; }
+      .lv-sum-l { font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; }
+      .lv-sum-v { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--text-primary); margin-top: 1px; white-space: nowrap; }
+      .lv-sum-v small { font-size: 11.5px; font-weight: 500; margin-left: 6px; }
+      .lv-prog { height: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin-top: 5px; overflow: hidden; }
       .lv-prog i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transform-origin: left; }
       @media (prefers-reduced-motion: no-preference) { .lv-prog i { transition: transform 400ms var(--ease-out); } }
 
       /* Section bands: Starters (count) and Bench (doesn't count) are told apart by the band, not by fading the players */
-      .lv-sec { display: flex; align-items: center; gap: 8px; padding: 9px 14px; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
+      .lv-sec { display: flex; align-items: center; gap: 8px; padding: 5px 14px; margin-top: 0; font-size: 11px; font-weight: 600; color: var(--text-primary);
         background: rgba(255, 255, 255, 0.025); border-top: 1px solid var(--border-subtle); box-shadow: inset 3px 0 0 var(--accent); }
       .lv-sec b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
-      .lv-sec.bench { margin-top: 10px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
+      .lv-sec.bench { margin-top: 4px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px 70px; gap: 5px 10px; align-items: center; padding: 9px 14px 8px;
+      .lv-row { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 64px 70px; gap: 2px 10px; align-items: center; padding: 4px 14px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
@@ -198,31 +198,38 @@
       /* In a game right now: tinted row + a clear live edge, so it's unmistakable next to rows that aren't playing */
       .lv-row.is-live { background: rgba(248, 113, 113, 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
       .lv-row.is-live .lv-line .live { font-weight: 650; }
-      .lv-av { display: flex; align-self: start; }
+      .lv-av { display: flex; align-self: center; }
       .lv-main { min-width: 0; }
       .lv-line { display: flex !important; align-items: center; gap: 8px; }
       .lv-line-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .lv-line .lv-pips { flex-shrink: 0; margin-left: auto; }
       /* THIS GAME sits in its own fixed column, so the pills line up row under row */
       .lv-gcol { display: flex; justify-content: center; }
-      .lv-stats { grid-column: 2 / -1; font-size: 11.5px; color: var(--text-secondary); white-space: normal; line-height: 1.35; }
-      .lv-pace { grid-column: 2 / -1; display: block; padding: 1px 0 1px; }
-      .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; min-width: 0; }
+      .lv-stats { grid-column: 2 / -1; font-size: 11px; color: var(--text-secondary); white-space: normal; line-height: 1.2; }
+      .lv-pace { grid-column: 2 / -1; display: block; padding: 0; }
+      .lv-pace .pace { height: 7px; }
+      .lv-pace .pace::before { top: 3px; }
+      .lv-pace .pace-done { top: 2px; height: 3px; }
+      .lv-pace .pace-left { top: 3px; }
+      .lv-pace .pace-tick { height: 7px; }
+      .lv-pace .pace-head { top: 1px; width: 5px; height: 5px; margin-left: -2.5px; }
+      .lv-pace .pace-now { top: 0; width: 7px; height: 7px; margin-left: -3.5px; }
+      .lv-name { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.2; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .lv-pill { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+      .lv-pill { font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; white-space: nowrap; }
       .lv-pill.c { background: var(--accent); color: #fff; }
       .lv-pill.vc { background: var(--accent-soft); color: #A5AEFF; }
       .lv-pill.drop { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); font-weight: 500; }
-      .lv-line { display: block; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lv-line { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 1px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .lv-line .live { color: var(--neg-soft); }
       .lv-pips { display: flex; gap: 3px; }
-      .lv-pip { width: 8px; height: 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
+      .lv-pip { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
       .lv-pip.done { background: var(--text-secondary); }
       .lv-pip.dnp { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
       .lv-pip.now { background: var(--neg-soft); }
-      .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 2px 4px; }
-      .lv-pts b { display: block; font-size: 16px; font-weight: 600; }
-      .lv-pts small { display: block; font-size: 11px; color: var(--text-secondary); }
+      .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 0 4px; line-height: 1.15; }
+      .lv-pts b { display: block; font-size: 14.5px; font-weight: 600; }
+      .lv-pts small { display: block; font-size: 10.5px; color: var(--text-secondary); }
       .lv-pts .vsx { font-size: 10.5px; }
       .lv-pts.cap b { color: var(--warn-bright); }
       /* This game's score (beside the round total) and who's on the floor */
@@ -670,7 +677,7 @@
     let subs = [];
     if (perPlayer && solver.applyEmergencies) {
       const zero = (p) => {
-        const out = String(p.injuryStatus || "").toLowerCase().startsWith("out") && Number(p.expGames ?? 1) === 0;
+        const out = /^(out|susp)/i.test(String(p.injuryStatus || "")) && Number(p.expGames ?? 1) === 0;
         const s = playerStatus(p, perPlayer);
         if (s.total > 0) return s.played === 0 && !s.now && (s.left === 0 || out);
         return (Number(p.games) || 0) === 0 || out;
@@ -712,7 +719,7 @@
     [...ev.starters, ...ev.bench].forEach((p) => { st[p.id] = playerStatus(p, perPlayer); });
     // Captain counts double; if he won't play at all this round (finished 0 games, or ruled Out for the round), VC doubles
     let cap = ev.captain;
-    const capOutAll = cap && String(cap.injuryStatus || "").toLowerCase().startsWith("out") && Number(cap.expGames ?? 1) === 0;
+    const capOutAll = cap && /^(out|susp)/i.test(String(cap.injuryStatus || "")) && Number(cap.expGames ?? 1) === 0;
     const capOut = cap && st[cap.id] && st[cap.id].played === 0 && !st[cap.id].now && (st[cap.id].left === 0 || capOutAll);
     if (capOut && ev.viceCaptain) cap = ev.viceCaptain;
     const total = (key) => {
@@ -768,7 +775,7 @@
       const started = s.played > 0 || !!s.now;
       const pace = window.SCHOOPS.paceHtml ? window.SCHOOPS.paceHtml(s.sc * mult, s.finish * mult, fproj, { started, live: !!s.now, onCourt: s.onCourt }) : "";
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
-        <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
+        <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 30)}</span>
         <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span></span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
@@ -1087,7 +1094,7 @@
       });
       let cap = ev.captain;
       const c = cap && players[cap.id];
-      const capOutAll = cap && String(cap.injuryStatus || "").toLowerCase().startsWith("out") && Number(cap.expGames ?? 1) === 0;
+      const capOutAll = cap && /^(out|susp)/i.test(String(cap.injuryStatus || "")) && Number(cap.expGames ?? 1) === 0;
       if (c && c.played === 0 && !c.now && (c.left === 0 || capOutAll) && ev.viceCaptain) cap = ev.viceCaptain;
       const total = (key) => {
         const vals = ev.starters.map((p) => ({ id: p.id, v: players[p.id][key] }));

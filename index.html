@@ -2942,7 +2942,7 @@
       const scProj = base.scProj ?? base.proj ?? 0;
       const isInactive = (base.r_minus_2 === 0 && base.r_minus_1 === 0 && scProj === 0);
       const hasRecentAvg5 = (base.avg5 !== null && !Number.isNaN(base.avg5) && base.avg5 > 0);
-      const isOut = !!base.injuryStatus && String(base.injuryStatus).toLowerCase().startsWith("out");
+      const isOut = !!base.injuryStatus && /^(out|susp)/i.test(String(base.injuryStatus));
       const isLikelyDnp = !isInactive && base.r_minus_1 === 0 && base.r_minus_2 === 0 && !hasRecentAvg5 && (base.prevGames === null || base.prevGames === 0);
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
       const sched = Number(base.games) || 0;
@@ -3054,23 +3054,32 @@
         remExp = expGames;
       }
 
+      const likelyLeft = odds.filter((c) => c >= 0.5).length;
+      const likelyGames = gpBase + likelyLeft;
       const activeLeft = odds.filter((c) => c > 0.01).length;
       const activeGames = gpBase + activeLeft;
-      let be = null;
+      const atFloor = base.price >= P.RAW_FLOOR && base.price <= 3810000;
+      let be = null, beGames = sched;
       if (!isInactive) {
         if (base.officialBe !== null && base.officialBe !== undefined) {
           be = Math.round(base.officialBe);
         } else if (source !== "legacy") {
-          const beGames = activeGames > 0 ? activeGames : (allDone ? 0 : (gpBase + left));
+          // 3-season BE audit: use likely games (chance >= 0.5) so BE & projected price change stay aligned,
+          // falling back to active/scheduled games when <50% so low-chance players keep a visible BE.
+          beGames = likelyGames > 0 ? likelyGames : (activeGames > 0 ? activeGames : (allDone ? 0 : (gpBase + left)));
           be = calcBreakeven(base, magic, beGames);
         } else {
           be = calcBreakeven(base, magic);
         }
       }
-      const dist = (be === null) ? null : (proj - be);
-      const beNeed = (be !== null && (done > 0 || inProgress) && gpBase > 0 && (activeLeft > 0 || inProgress)) ? (be - soFar) : null;
+      // Hide meaningless BE gap when Out all round (activeGames === 0); when using likelyGames, compare on the same game count.
+      const dist = (be === null || (source !== "legacy" && activeGames === 0))
+        ? null
+        : (source !== "legacy" && likelyGames > 0 ? Math.round((ptsBase + likelyLeft * ppg) - be) : Math.round(proj - be));
+      const needRem = likelyLeft > 0 ? likelyLeft : activeLeft;
+      const beNeed = (be !== null && (done > 0 || inProgress) && gpBase > 0 && (needRem > 0 || inProgress)) ? (be - soFar) : null;
       return { soFar, gp, gpBase, ptsBase, done, left, inProgress, inGameRem, odds, remExp, ppg, proj, expGames,
-        newPrice, priceChange: newPrice - base.price, be, dist, beNeed, activeGames, activeLeft, allDone, source };
+        newPrice, priceChange: newPrice - base.price, be, beGames, dist, beNeed, likelyGames, likelyLeft, activeGames, activeLeft, atFloor, allDone, source };
     }
 
     function computeRow(base, liveRaw) {
@@ -3136,23 +3145,26 @@
     // Used by the Market's Points mode and the Trade Advisor. Per-game projection x each round's games x
     // his chance of playing (injury return date: out = 0 until he's back, part of a round if he returns mid-round).
     const DAY_MS = 864e5;
+    // US Eastern (UTC-5) calendar date, matching ESPN injuryReturn dates so Sydney/UTC midnight never flips a game day
+    const usDay = (ms) => new Date(ms - 5 * 3600000).toISOString().slice(0, 10);
     function roundWindow(k) {
-      // From the fixture list when it has that round; else Tuesday to Monday weeks after the live round's end
+      // From the fixture list when it has that round; else Monday to Sunday US weeks after the live round's end
       const span = roundFixtureSpan(Number(state.round) + k);
-      if (span) return { start: Date.parse(`${sydDay(span.start)}T00:00:00+11:00`), end: Date.parse(`${sydDay(span.end)}T23:59:00+11:00`) };
-      const end = state.roundEnd ? Date.parse(`${state.roundEnd}T23:59:00+11:00`) : Date.now() + 3 * DAY_MS;
+      if (span) return { start: Date.parse(`${usDay(span.start)}T00:00:00-05:00`), end: Date.parse(`${usDay(span.end)}T23:59:00-05:00`) };
+      const endIso = state.roundEndUs || state.roundEnd;
+      const end = endIso ? Date.parse(`${endIso}T23:59:00-05:00`) : Date.now() + 3 * DAY_MS;
       return { start: end - 7 * DAY_MS + k * 7 * DAY_MS, end: end + k * 7 * DAY_MS };
     }
     function availIn(p, k) {
       if (p.isInactive || p.isLikelyDnp) return 0;
       const st = String(p.injuryStatus || "").toLowerCase();
-      if (st.startsWith("out")) {
-        const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00+11:00`) : null;
+      if (st.startsWith("out") || st.startsWith("susp")) {
+        const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00-05:00`) : null;
         const w = roundWindow(k);
         if (!ret || Number.isNaN(ret)) return k === 0 ? 0 : 0.5; // out with no date: unknown, assume he misses about half
         // His team's actual games that round, when the fixture list has them: the share played after his return
         // (Round 7 has a week with no games, so time alone would mislead)
-        const days = ((state.fixtures || {})[String(Number(state.round) + k)] || []).filter((g) => g.home === p.team || g.away === p.team).map((g) => sydDay(Date.parse(g.t)));
+        const days = ((state.fixtures || {})[String(Number(state.round) + k)] || []).filter((g) => g.home === p.team || g.away === p.team).map((g) => usDay(Date.parse(g.t)));
         if (days.length) return days.filter((d) => d >= p.injuryReturn).length / days.length;
         if (ret > w.end) return 0;
         if (ret > w.start) return Math.max(0, (w.end - ret) / (w.end - w.start));
@@ -3177,8 +3189,8 @@
       // Price moves keep going while he plays; frozen while he's out. cashAheadExact uses the exact formula for display.
       const cashAhead = (p.priceChangeAdv ?? p.priceChange ?? 0) * (a1 + a2) * 0.6;
       const cashAheadExact = (p.priceChange ?? 0) * (a1 + a2) * 0.6;
-      const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00+11:00`) : null;
-      const roundsOut = String(p.injuryStatus || "").toLowerCase().startsWith("out")
+      const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00-05:00`) : null;
+      const roundsOut = /^(out|susp)/i.test(String(p.injuryStatus || ""))
         ? [0, 1, 2, 3].filter((k) => availIn(p, k) === 0).length : 0;
       const h = { r0: p.proj || 0, r1, r2, ahead: r1 + r2, cashAhead, cashAheadExact, roundsOut, ret, ppg };
       horizonMemo.set(key, h);
@@ -3316,7 +3328,8 @@
       state.rangeLevel = Number(pm.rangeLevel) || 0.5;
       state.rangeCoverage = Number(pm.rangeCoverage) || null;
       state.ppgCoverage = Number(pm.ppgRangeCoverage) || null;
-      state.roundEnd = pm.roundEnd || null; // last day (Sydney) of the live round, for injury-return maths
+      state.roundEnd = pm.roundEnd || null; // last day (Sydney) of the live round
+      state.roundEndUs = pm.roundEndUs || null; // last day (US Eastern) of the live round, for injury-return maths
       if (data.fixtures && typeof data.fixtures === "object") { state.fixtures = data.fixtures; state.fixturesRound = roundNum; }
       const scheduleMap = data.team_schedule || data.teamSchedule || {};
       state.teamScheduleMap = (scheduleMap && typeof scheduleMap === "object") ? scheduleMap : {};
@@ -3726,8 +3739,8 @@
       const team = window.SchoopsLive && window.SchoopsLive.ready() ? window.SchoopsLive.team() : null;
       const live = team && team.started;
       const capLive = live && cap && team.players[cap.id];
-      const out = squad.filter((p) => String(p.injuryStatus || "").toLowerCase().startsWith("out"));
-      const dtd = squad.filter((p) => p.injuryStatus && !String(p.injuryStatus).toLowerCase().startsWith("out"));
+      const out = squad.filter((p) => /^(out|susp)/i.test(String(p.injuryStatus || "")));
+      const dtd = squad.filter((p) => p.injuryStatus && !/^(out|susp)/i.test(String(p.injuryStatus)));
       const w = S.tradeWindow ? S.tradeWindow() : null;
       const lock = w && w.lockMs ? `<span class="yr-lock ${w.open ? "open" : ""}">${w.open ? "Trades lock in" : "Next lockout in"} <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>` : "";
       const alerts = [];
@@ -3918,12 +3931,12 @@
       const isLiveRound = state.round === state.liveRound;
       const lv = isLiveRound && window.SchoopsLive ? window.SchoopsLive.player(p.id) : null;
       const rf = (lv && lv.roundFinish) || p.roundFinish || roundFinish(p, null);
-      const beVal = rf.be === null ? 0 : rf.be;
       const finish = lv ? lv.finish : (rf.proj || 0);
       const allDone = lv ? (lv.left === 0 && !lv.now) : !!rf.allDone;
-      const ptsDiff = finish - beVal;
+      const ptsDiff = rf.dist;
       const liveNewPrice = rf.newPrice;
       const liveCash = rf.priceChange;
+      const atFloorNoDrop = !!(rf.atFloor && liveCash >= 0 && (ptsDiff === null || ptsDiff < 0));
       let liveStatus;
       if (!lv) liveStatus = isLiveRound ? "Live scores appear here once his games tip off. Until then these use his projection." : "";
       // Playing now: where he is + the game clock on one line, this game's box score as a tidy strip under it (owner,
@@ -3946,7 +3959,7 @@
       const started = !!(lv && (lv.played > 0 || lv.now));
       const gamesLeft = lv ? lv.left + (lv.now ? 1 : 0) : 0;
       const toCome = lv ? Math.max(0, Math.round(finish - lv.sc)) : 0;
-      const mayMiss = lv && gamesLeft > 0 && p.injuryStatus && !String(p.injuryStatus).toLowerCase().startsWith("out");
+      const mayMiss = lv && gamesLeft > 0 && p.injuryStatus && !/^(out|susp)/i.test(String(p.injuryStatus));
       const headCls = started ? (finish - tipProj >= 3 ? "pos-text" : finish - tipProj <= -3 ? "neg-text" : "") : "";
       const projRows = frozenNow
         ? `<div class="prop-row"><span class="prop-key">Projected (at tip-off)</span><span class="prop-val">${tipProj}</span></div>
@@ -3992,7 +4005,7 @@
           <div class="prop-list">
             <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? "—" : p.be}</span></div>
             ${projRows}
-            ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">Average this round</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
+            ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">${p.expGames > 0 ? "Average this round" : "If he plays"}</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
             ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
             <div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
             <div class="prop-row"><span class="prop-key">Est. New Price</span><span class="prop-val">${formatPriceM(p.newPrice)}</span></div>
@@ -4014,8 +4027,8 @@
             ${liveStatus ? `<div class="insp-live-status">${liveStatus}</div>` : ""}
             <div class="sim-grid">
               <div class="sim-metric">
-                <span>vs BE ${p.be === null ? "" : p.be}</span>
-                <span class="${ptsDiff > 0 ? "pos-text" : ptsDiff < 0 ? "neg-text" : "muted-text"}">${ptsDiff > 0 ? "+" : ""}${Math.round(ptsDiff)}</span>
+                <span>vs BE ${rf.be === null ? "" : rf.be}</span>
+                <span class="${atFloorNoDrop || ptsDiff === null ? "muted-text" : ptsDiff > 0 ? "pos-text" : ptsDiff < 0 ? "neg-text" : "muted-text"}">${atFloorNoDrop ? "at floor" : ptsDiff === null ? "—" : `${ptsDiff > 0 ? "+" : ""}${Math.round(ptsDiff)}`}</span>
               </div>
               <div class="sim-metric">
                 <span>Est. cash</span>
@@ -4197,23 +4210,31 @@
               if (c.key === "be") {
                 const rf = p.roundFinish;
                 let beTip = "";
-                if (p.be !== null && rf && (rf.done > 0 || rf.inProgress)) {
+                if (p.be !== null && rf) {
                   const rows = [];
-                  if (rf.activeGames > 0 && rf.activeGames < p.games) {
-                    const skipped = p.games - rf.activeGames;
-                    rows.push(`<div class="tip-row"><span>${rf.activeGames}-game breakeven</span><b>${p.be}</b></div><div class="tip-dim">${skipped} game${skipped === 1 ? "" : "s"} skipped this round</div>`);
+                  if (rf.beGames > 0 && rf.beGames < p.games) {
+                    const skipped = p.games - rf.beGames;
+                    rows.push(`<div class="tip-row"><span>${rf.beGames}-game breakeven</span><b>${p.be}</b></div><div class="tip-dim">${skipped} game${skipped === 1 ? "" : "s"} likely missed this round</div>`);
                   }
-                  if (rf.beNeed !== null) {
-                    const remG = rf.activeLeft + (rf.inProgress ? 1 : 0);
+                  if (rf.atFloor) {
+                    rows.push(`<div class="tip-dim">At $3.75M price floor — can't drop further</div>`);
+                  }
+                  if (rf.beNeed !== null && (rf.done > 0 || rf.inProgress)) {
+                    const remG = (rf.likelyLeft > 0 ? rf.likelyLeft : rf.activeLeft) + (rf.inProgress ? 1 : 0);
                     rows.push(rf.beNeed <= 0
                       ? `<div class="tip-pos">Already beat breakeven (+${Math.round(Math.abs(rf.beNeed))} banked)</div>`
                       : `<div class="tip-row"><span>Needs (${remG} left)</span><b>${Math.round(rf.beNeed)}</b></div><div class="tip-dim">${Math.round(rf.soFar)} banked so far</div>`);
                   }
                   if (rows.length) beTip = ` data-tip="${escapeHtml(`<div class="tip-h">Breakeven</div>${rows.join("")}`)}"`;
                 }
+                const floorTag = !!(rf && rf.atFloor && p.priceChange >= 0 && (p.dist === null || p.dist < 0));
                 const beHtml = p.be === null
                   ? `<span class="dim-text">—</span>`
-                  : `<span class="be-num">${p.be}</span><span class="be-diff ${distClass}">${distSign}${p.dist}</span>`;
+                  : floorTag
+                    ? `<span class="be-num">${p.be}</span><span class="be-diff muted-text">at floor</span>`
+                    : p.dist === null
+                      ? `<span class="be-num">${p.be}</span>`
+                      : `<span class="be-num">${p.be}</span><span class="be-diff ${distClass}">${distSign}${p.dist}</span>`;
                 return `<td class="num mono col-be-cell"${beTip}>${beHtml}</td>`;
               }
               if (c.key === "proj") return `<td class="num mono"><span class="proj-tip" data-tip="${escapeHtml(projTipHtml(p))}">${p.proj}</span></td>`;
@@ -4499,7 +4520,7 @@
       const L = p.lock;
       const ours = p.projIsOurs && L.proj !== null && L.proj !== undefined;
       const proj = ours ? Number(L.proj) : Number(L.sc_proj ?? p.scProj ?? p.proj);
-      const out = !!L.injury && String(L.injury).toLowerCase().startsWith("out");
+      const out = !!L.injury && /^(out|susp)/i.test(String(L.injury));
       const games = ours ? Number(L.exp_games ?? p.games) : ((out || p.isLikelyDnp) ? 0 : p.games);
       const magic = state.magicNumber || DEFAULT_MAGIC_NUMBER;
       const newPrice = p.isInactive ? p.price : window.SchoopsPricing.expectedPrice(p, games ? proj : 0, games, p.games, magic);
@@ -5138,21 +5159,21 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=43"></script>
-  <script src="tradelab.js?v=54"></script>
-  <script src="planner.js?v=7"></script>
+  <script src="court.js?v=44"></script>
+  <script src="tradelab.js?v=55"></script>
+  <script src="planner.js?v=8"></script>
   <script src="account.js?v=6"></script>
   <script src="briefing.js?v=6"></script>
-  <script src="captains.js?v=8"></script>
-  <script src="live.js?v=35"></script>
+  <script src="captains.js?v=9"></script>
+  <script src="live.js?v=36"></script>
   <script src="notify.js?v=4"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=20"></script>
   <script src="share.js?v=4"></script>
-  <script src="rivals.js?v=15"></script>
-  <script src="h2h.js?v=20"></script>
+  <script src="rivals.js?v=16"></script>
+  <script src="h2h.js?v=21"></script>
   <script src="season.js?v=8"></script>
-  <script src="mobile.js?v=10"></script>
+  <script src="mobile.js?v=11"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

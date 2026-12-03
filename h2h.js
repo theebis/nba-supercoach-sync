@@ -57,7 +57,7 @@
   }
 
   // ---------- one player's line ----------
-  const isOut = (p) => String(p.injuryStatus || "").toLowerCase().startsWith("out");
+  const isOut = (p) => /^(out|susp)/i.test(String(p.injuryStatus || ""));
   function status(p, t) {
     const lp = t.live && t.live[p.id];
     const f = t.byId[p.id] || p;

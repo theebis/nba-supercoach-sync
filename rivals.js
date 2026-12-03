@@ -119,7 +119,7 @@
     // playing) is replaced by the bench player in his position, as SuperCoach does (owner, 1 Dec: Boozer)
     const zero = (p) => {
       const cur = st.computedById[p.id] || p, lp = live && live[p.id];
-      const out = String(cur.injuryStatus || "").toLowerCase().startsWith("out") && Number(cur.expGames ?? 1) === 0;
+      const out = /^(out|susp)/i.test(String(cur.injuryStatus || "")) && Number(cur.expGames ?? 1) === 0;
       if (lp && lp.total > 0) return lp.played === 0 && !lp.inGame && !lp.now && (lp.left === 0 || out);
       return (Number(cur.games) || 0) === 0 || out;
     };
@@ -148,9 +148,9 @@
       const lp = live && live[p.id];
       if (lp && started) {
         const cur = st.computedById[p.id] || p;
-        const canPlay = (cur.proj || 0) > 0 && !String(cur.injuryStatus || "").toLowerCase().startsWith("out");
+        const canPlay = (cur.proj || 0) > 0 && !/^(out|susp)/i.test(String(cur.injuryStatus || ""));
         const games = lp.played + (canPlay ? lp.left + (lp.now && !lp.inGame ? 1 : 0) : 0);
-        const ch = p.isInactive ? 0 : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price;
+        const ch = p.isInactive ? 0 : (lp.roundFinish ? lp.roundFinish.priceChange : projectPrice(p, games ? lp.finish : 0, games, magic) - p.price);
         cashLive += ch;
         if (lp.total > 0 && lp.left === 0 && !lp.now && !lp.inGame) cashLocked += ch;
       } else cashLive += p.priceChange || 0;
@@ -366,7 +366,11 @@
       const left = lp.left + (lp.inGame ? 0.5 : lp.now ? 1 : 0);
       const mean = Math.max(0, lp.finish - lp.sc);
       const exp = Math.max(1, f.expGames || f.games || lp.total || 1);
-      return { has: lp.sc, mean, sd: mean > 0 ? sigmaOf(f) * Math.sqrt(Math.min(1, left / exp)) : 0, left, out: lp.played === 0 && lp.left === 0 && !lp.now };
+      // 3-season H2H audit (4,400 matchups): shrinking remaining spread linearly with expected games left cuts
+      // mid-round underconfidence from 6.2 to 2.6 pts ECE (pre-round stays untouched at 1.4 pts ECE).
+      const rf = lp.roundFinish;
+      const remExp = rf ? Math.max(0, (rf.remExp || 0) + (rf.ppg > 0 ? (rf.inGameRem || 0) / rf.ppg : (lp.inGame ? 0.5 : 0))) : left;
+      return { has: lp.sc, mean, sd: mean > 0 ? sigmaOf(f) * Math.min(1, remExp / exp) : 0, left, out: lp.played === 0 && lp.left === 0 && !lp.now };
     }
     const g = Number(f.games) || 0;
     return { has: 0, mean: Math.max(0, f.proj || 0), sd: (f.proj || 0) > 0 ? sigmaOf(f) : 0, left: g, out: (f.proj || 0) <= 0 };

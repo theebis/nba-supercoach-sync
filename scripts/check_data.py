@@ -191,9 +191,13 @@ def check_live_projections(path, data, box_done=None):
         if av is not None and not (0 <= float(av) <= 1):
             bad(4, p, f"avail {av}")
         # 5
-        if str(p.get("injury_status") or "").lower().startswith("out") and not p.get("injury_return") \
-                and abs(eg - gp) > 0.05 + 1e-9:
-            bad(5, p, f"Out with no return date but expected games {eg} (played {gp})")
+        # (suspended players too; an Out player whose newest note says he's available / probable / questionable for
+        # his next game is projected that way on purpose: projection_model.next_game_miss)
+        st = str(p.get("injury_status") or "").lower()
+        upgraded = st.startswith("out") and p.get("injury_note") in ("clear", "probable", "questionable")
+        if ((st.startswith("out") or st.startswith("susp")) and not upgraded and not p.get("injury_return")
+                and abs(eg - gp) > 0.05 + 1e-9):
+            bad(5, p, f"{p.get('injury_status')} with no return date but expected games {eg} (played {gp})")
         # 6
         lock = p.get("lock") if isinstance(p.get("lock"), dict) else None
         if lock and lock.get("proj") is not None and lock.get("exp_games") is not None and lock.get("exp_ppg") is not None:
@@ -204,7 +208,7 @@ def check_live_projections(path, data, box_done=None):
                 bad(6, p, f"lock expects {leg} games of {games}")
     names = {1: "expected games outside games played..played+left", 2: "finished team's projection isn't the final score",
              3: "projection isn't points so far + games to come", 4: "range/avail out of bounds",
-             5: "Out (no date) still expected to play", 6: "tip-off lock isn't a pre-round projection"}
+             5: "Out / suspended (no date) still expected to play", 6: "tip-off lock isn't a pre-round projection"}
     for k, items in found.items():
         errors.append(f"{path}: {len(items)} players: {names.get(k, k)}: {'; '.join(items[:5])}")
     return found

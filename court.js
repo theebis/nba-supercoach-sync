@@ -1958,7 +1958,7 @@
     const suggested = new Set();
     const pool = Object.values(state.computedById)
       .filter((p) => !p.inSquad && !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0
-        && !(p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out")))
+        && !(p.injuryStatus && /^(out|susp)/i.test(String(p.injuryStatus))))
       .sort((a, b) => b.proj - a.proj);
     const suggestFor = squadFull ? null : (slotDef) => {
       const pick = pool.find((p) => !suggested.has(p.id) && (slotDef.req === "ANY" || getPositions(p).includes(slotDef.req)));

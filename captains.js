@@ -17,7 +17,7 @@
   };
   const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
   const hideKey = () => (isPhone() ? HIDE_KEY_PHONE : HIDE_KEY_DESKTOP);
-  const isOut = (p) => !!p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out");
+  const isOut = (p) => !!p.injuryStatus && /^(out|susp)/i.test(String(p.injuryStatus));
 
   let collapsed = store.get(hideKey()) === "1";
   let mode = store.get(MODE_KEY) || "team";

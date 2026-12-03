@@ -5,21 +5,22 @@
     "avail_prior": 0.8,
     "avail_strength": 2.0,
     "w_sc": 0.0,
+    "avail_decay": 0.5,
     "range_q": [
       [
         0,
         0.0,
-        2.241
+        2.143
       ],
       [
         40,
-        0.363,
-        1.443
+        0.394,
+        1.472
       ],
       [
         80,
-        0.491,
-        1.219
+        0.53,
+        1.249
       ]
     ],
     "ppg_sd": [
@@ -40,10 +41,18 @@
       ]
     ],
     "ppg_z": {
-      "1": 2.5,
-      "2": 1.8757,
-      "3": 1.1969,
-      "4": 1.2431
+      "lo": {
+        "1": 2.5,
+        "2": 2.5,
+        "3": 1.4368,
+        "4": 1.4957
+      },
+      "hi": {
+        "1": 0.7699,
+        "2": 0.8365,
+        "3": 1.025,
+        "4": 1.1837
+      }
     }
   },
   "fit_rounds": [
@@ -66,7 +75,7 @@
     {
       "round": 3,
       "n": 442,
-      "ours_mae": 14.9,
+      "ours_mae": 14.79,
       "sc_n": 0,
       "ours_mae_sc_rows": null,
       "sc_mae": null
@@ -74,7 +83,7 @@
     {
       "round": 4,
       "n": 444,
-      "ours_mae": 13.96,
+      "ours_mae": 13.86,
       "sc_n": 0,
       "ours_mae_sc_rows": null,
       "sc_mae": null
@@ -82,43 +91,45 @@
     {
       "round": 5,
       "n": 441,
-      "ours_mae": 14.43,
+      "ours_mae": 14.08,
       "sc_n": 441,
-      "ours_mae_sc_rows": 14.43,
+      "ours_mae_sc_rows": 14.08,
       "sc_mae": 16.55
     },
     {
       "round": 6,
       "n": 433,
-      "ours_mae": 13.04,
+      "ours_mae": 12.79,
       "sc_n": 433,
-      "ours_mae_sc_rows": 13.04,
+      "ours_mae_sc_rows": 12.79,
       "sc_mae": 16.11
     }
   ],
-  "in_sample_mae": 14.22,
-  "range_coverage": 0.835,
-  "range_coverage_cv": 0.834,
+  "in_sample_mae": 14.05,
+  "range_coverage": 0.839,
+  "range_coverage_cv": 0.837,
   "range_level": 0.8,
-  "ppg_range_coverage_cv": 0.786,
+  "ppg_range_coverage_cv": 0.76,
   "ppg_range_coverage_cv_by_games": {
     "1": {
       "n": 246,
-      "coverage": 0.695
+      "coverage": 0.593
     },
     "2": {
       "n": 360,
-      "coverage": 0.811
+      "coverage": 0.736
     },
     "3": {
       "n": 831,
-      "coverage": 0.798
+      "coverage": 0.804
     },
     "4": {
       "n": 494,
-      "coverage": 0.791
+      "coverage": 0.785
     }
   },
-  "ppg_range_coverage_cv_expected_games": 0.779,
+  "ppg_range_coverage_cv_expected_games": 0.747,
+  "ppg_range_above_cv": 0.102,
+  "ppg_range_above_cv_expected_games": 0.107,
   "ppg_range_level": 0.8
 }

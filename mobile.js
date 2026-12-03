@@ -328,6 +328,7 @@
     const s = String(p.injuryStatus || "").toLowerCase();
     if (s) {
       if (s.startsWith("out")) return `<span class="m-tag out">OUT</span>`;
+      if (s.includes("susp")) return `<span class="m-tag out">SUSP</span>`;
       if (s.includes("day")) return `<span class="m-tag dtd">DTD</span>`;
       return `<span class="m-tag out">INJ</span>`;
     }
@@ -341,7 +342,12 @@
     switch (sort) {
       case "be": {
         if (p.be === null || p.be === undefined) return `<span class="${cls}">—</span>`;
+        const rf = p.roundFinish;
         const d = p.dist;
+        if (rf && rf.atFloor && p.priceChange >= 0 && (d === null || d < 0)) {
+          return `<span class="${cls}">${p.be}<small class="muted-text">at floor</small></span>`;
+        }
+        if (d === null || d === undefined) return `<span class="${cls}">${p.be}</span>`;
         return `<span class="${cls}">${p.be}<small class="${d >= 0 ? "pos-text" : "neg-text"}">${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}</small></span>`;
       }
       case "proj": return `<span class="${cls}">${p.proj}<small class="dim-text">${p.games}G</small></span>`;

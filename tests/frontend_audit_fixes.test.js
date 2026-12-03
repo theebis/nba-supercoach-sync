@@ -1,0 +1,73 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import "../pricing.js";
+
+const P = globalThis.SchoopsPricing;
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+
+test("usDay converts NBA tip-off UTC timestamps to US Eastern calendar dates (fixes Sydney +11h flip)", () => {
+  // Dec 16 01:00 UTC = Dec 15 20:00 EST (US game day is Dec 15), while in Sydney (+11h) it is Dec 16 12:00!
+  const usDay = (ms) => new Date(ms - 5 * 3600000).toISOString().slice(0, 10);
+  const tipMs = Date.parse("2026-12-16T01:00:00Z");
+  assert.equal(usDay(tipMs), "2026-12-15");
+  // Return date Dec 16 should NOT count a Dec 15 EST game as available
+  assert.equal(usDay(tipMs) >= "2026-12-16", false);
+  // Dec 17 00:30 UTC = Dec 16 19:30 EST -> DOES count on or after Dec 16
+  assert.equal(usDay(Date.parse("2026-12-17T00:30:00Z")), "2026-12-16");
+  assert.equal(usDay(Date.parse("2026-12-17T00:30:00Z")) >= "2026-12-16", true);
+
+  const html = read("index.html");
+  assert.match(html, /const usDay = \(ms\) => new Date\(ms - 5 \* 3600000\)\.toISOString\(\)\.slice\(0, 10\);/);
+  assert.match(html, /map\(\(g\) => usDay\(Date\.parse\(g\.t\)\)\)/);
+});
+
+test("BE likely-games rule with fallback aligns dist with expectedPriceMid and keeps <50% players visible", () => {
+  // Player with 3 scheduled games, odds [0.9, 0.9, 0.9], ppg 25, price $16M -> likelyGames=3
+  const p = { price: 16000000, games: 3, seasonGames: 15, formHistory: [[5, 70, 3, 15800000], [6, 75, 3, 16000000]] };
+  const odds = [0.9, 0.9, 0.9];
+  const ppg = 25;
+  const likelyLeft = odds.filter((c) => c >= 0.5).length;
+  const be = P.calcBreakeven(p, P.DEFAULT_MAGIC_NUMBER, likelyLeft);
+  const distAligned = Math.round(likelyLeft * ppg - be);
+  const newPrice = P.expectedPriceMid(p, { pts: 0, gp: 0, odds, ppg });
+  assert.equal(Math.sign(distAligned), Math.sign(newPrice - p.price));
+
+  // Low-chance player (all odds 0.35 < 0.5): likelyGames = 0, falls back to activeGames = 3 so BE is NOT hidden
+  const lowOdds = [0.35, 0.35, 0.35];
+  const likely0 = lowOdds.filter((c) => c >= 0.5).length;
+  const active3 = lowOdds.filter((c) => c > 0.01).length;
+  const beGames = likely0 > 0 ? likely0 : active3;
+  assert.equal(likely0, 0);
+  assert.equal(beGames, 3);
+  assert.ok(P.calcBreakeven(p, P.DEFAULT_MAGIC_NUMBER, beGames) !== null);
+});
+
+test("index.html and mobile.js implement likely-games BE fallback, at-floor tag, Out-all-round gap suppression, and Suspension handling", () => {
+  const html = read("index.html");
+  assert.match(html, /const likelyLeft = odds\.filter\(\(c\) => c >= 0\.5\)\.length;/);
+  assert.match(html, /const atFloor = base\.price >= P\.RAW_FLOOR && base\.price <= 3810000;/);
+  assert.match(html, /st\.startsWith\("out"\) \|\| st\.startsWith\("susp"\)/);
+  assert.match(html, /at floor/);
+
+  const mob = read("mobile.js");
+  assert.match(mob, /rf\.atFloor && p\.priceChange >= 0/);
+  assert.match(mob, /if \(d === null \|\| d === undefined\) return `<span class="\$\{cls\}">\$\{p\.be\}<\/span>`;/);
+});
+
+test("tradelab.js uses official-NBA 3-season injury miss rates and treats Suspension as Out", () => {
+  const tl = read("tradelab.js");
+  assert.match(tl, /const isOut = \(p\) => !!p\.injuryStatus && \/\^\(out\|susp\)\/i\.test\(String\(p\.injuryStatus\)\);/);
+  assert.match(tl, /doubtful\|not expected to play\|won't play\|will not play\|ruled out\/\.test\(d\) \? \{ miss: 0\.98/);
+  assert.match(tl, /questionable\|game-time\/\.test\(d\) \? \{ miss: 0\.45/);
+  assert.match(tl, /probable\|expected to play\/\.test\(d\) \? \{ miss: 0\.05/);
+});
+
+test("rivals.js uses linear mid-round spread shrink (not sqrt) and Suspension Out handling", () => {
+  const rv = read("rivals.js");
+  assert.match(rv, /sigmaOf\(f\) \* Math\.min\(1, remExp \/ exp\)/);
+  assert.doesNotMatch(rv, /sigmaOf\(f\) \* Math\.sqrt\(Math\.min\(1, left \/ exp\)\)/);
+  assert.match(rv, /\/\^\(out\|susp\)\/i\.test\(String\(cur\.injuryStatus \|\| ""\)\)/);
+});

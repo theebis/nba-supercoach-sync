@@ -558,7 +558,7 @@
       return ok;
     };
   }
-  const isOut = (p) => !!p.injuryStatus && String(p.injuryStatus).toLowerCase().startsWith("out");
+  const isOut = (p) => !!p.injuryStatus && /^(out|susp)/i.test(String(p.injuryStatus));
 
   function evaluateSquadMetrics(players, lockedBenchIds) {
     const byId = {};
@@ -911,17 +911,20 @@
   // (Owner, 1 Dec: rank by value, don't ban. "Chance it helps" adds the missed-game risk in simChance.)
   function injuryTag(p) {
     const st = String(p.injuryStatus || "").toLowerCase();
-    if (!st || st.startsWith("out")) return null;
-    // The note is about a game already played, or says he's playing: no real news about his next game (scraper's
-    // injury_note_status; 1 Dec: 13 of 24 Day-To-Day notes were about weekend games already gone)
+    if (!st || st.startsWith("out") || st.startsWith("susp")) return null;
+    // Honors scraper's injury_note_status (aligned with projection_model.py: INJURY_MISS + DTD_MISS=0.62)
     if (p.injuryNote === "clear") return null;
-    if (p.injuryNote === "past") return { miss: 0.1, tax: 0.01 };
+    if (p.injuryNote === "probable") return { miss: 0.05, tax: 0.01 };
+    if (p.injuryNote === "questionable") return { miss: 0.45, tax: 0.04 };
+    if (p.injuryNote === "doubtful" || p.injuryNote === "out") return { miss: 0.98, tax: 0.08 };
+    if (p.injuryNote === "left_game") return { miss: 0.62, tax: 0.05 };
+    if (p.injuryNote === "past") return { miss: 0.62, tax: 0.04 };
     const d = `${st} ${String(p.injuryDetail || "").toLowerCase()}`;
-    // miss = chance he misses his next game; tax = share of this round's value charged. "Not expected to play" is
-    // checked before "expected to play" (Gemini's reorder would have read it as probable)
-    return /doubtful|not expected to play|won't play|will not play|ruled out/.test(d) ? { miss: 0.75, tax: 0.08 }
-      : /questionable|game-time/.test(d) ? { miss: 0.4, tax: 0.04 }
-      : p.injuryNote === "probable" || /probable|expected to play/.test(d) ? { miss: 0.1, tax: 0.01 } : { miss: 0.25, tax: 0.03 };
+    // Fallback text match for older snapshots without structured injury_note_status.
+    // "Not expected to play" is checked before "expected to play".
+    return /doubtful|not expected to play|won't play|will not play|ruled out/.test(d) ? { miss: 0.98, tax: 0.08 }
+      : /questionable|game-time/.test(d) ? { miss: 0.45, tax: 0.04 }
+      : /probable|expected to play/.test(d) ? { miss: 0.05, tax: 0.01 } : { miss: 0.62, tax: 0.04 };
   }
   const injuryRisk = (p) => (injuryTag(p) ? injuryTag(p).miss : 0);
   function riskCost(p, state) {

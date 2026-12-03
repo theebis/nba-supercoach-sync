@@ -35,7 +35,7 @@
   // "Franz Wagner" -> "F. Wagner" (cards are narrow; the full name is in the hover)
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
   const posOf = (p) => String(p.pos || "").split("/").map((x) => x.trim()).filter(Boolean);
-  const isOut = (p) => String(p.injuryStatus || "").toLowerCase().startsWith("out");
+  const isOut = (p) => /^(out|susp)/i.test(String(p.injuryStatus || ""));
 
   // ---------- the rounds the plan covers ----------
   function windowRounds(state) {

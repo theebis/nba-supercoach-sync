@@ -193,11 +193,12 @@ def test_injury_note_about_a_game_already_played_is_past():
     assert us.injury_note_status("Edey (ankle) has been ruled out for Sunday's game against the Lakers.", None, now) == "past"
     assert us.injury_note_status("Edey (ankle) has been ruled out for Sunday's game.", "2026-11-29T18:00Z", now) == "past"
     assert us.injury_note_status("Ball (ankle) is out for Sunday's game against the Kings.", "2026-11-30T13:23Z", now) == "past"
-    assert us.injury_note_status("Ball (ankle) is out for Wednesday's game.", "2026-11-30T13:23Z", now) is None
-    assert us.injury_note_status("Martin (ankle) is doubtful to play in Monday's game against the Celtics.", "2026-11-30T15:00Z", now) is None
+    # about a game still to come: since 3 Dec the level is read ("out" / "doubtful"), not left as None
+    assert us.injury_note_status("Ball (ankle) is out for Wednesday's game.", "2026-11-30T13:23Z", now) == "out"
+    assert us.injury_note_status("Martin (ankle) is doubtful to play in Monday's game against the Celtics.", "2026-11-30T15:00Z", now) == "doubtful"
     assert us.injury_note_status("Gafford (shoulder) has been upgraded to probable for Monday's game.", None, now) == "probable"
     assert us.injury_note_status("Reese will be available for New Orleans' game on Monday.", None, now) == "clear"
-    assert us.injury_note_status("Smith is not expected to play Wednesday.", "2026-11-30T15:00Z", now) is None
+    assert us.injury_note_status("Smith is not expected to play Wednesday.", "2026-11-30T15:00Z", now) == "out"
 
 
 # ---------- 3 Dec 2026: mid-round projections (apply_round_progress) ----------
@@ -313,9 +314,17 @@ def test_out_with_a_return_date_skips_his_next_game_then_counts_games_after_it(t
 
 def test_day_to_day_only_touches_his_next_game(tmp_path):
     base = dict(games_played=1, actual_points=30, exp_ppg=30.0, avail=0.9, injury_status="Day-To-Day")
+    # official-report miss rates (projection_model.INJURY_MISS): probable 5%, questionable 45%, doubtful 98%, ruled
+    # out 100%; a plain Day-To-Day = DTD_MISS
     p = _progress(tmp_path, [_player(**base, injury_note="probable")])["players"][0]
-    assert [c for _, c in p["game_odds"]] == [0.81, 0.9]
+    assert [c for _, c in p["game_odds"]] == [0.855, 0.9]
+    p = _progress(tmp_path, [_player(**base, injury_note="questionable")])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.495, 0.9]
     p = _progress(tmp_path, [_player(**base, injury_note=None)])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [round(0.9 * (1 - __import__("projection_model").DTD_MISS), 3), 0.9]
+    p = _progress(tmp_path, [_player(**base, injury_note="doubtful")])["players"][0]
+    assert [c for _, c in p["game_odds"]] == [0.018, 0.9]
+    p = _progress(tmp_path, [_player(**base, injury_note="out")])["players"][0]
     assert [c for _, c in p["game_odds"]] == [0.0, 0.9]
 
 
