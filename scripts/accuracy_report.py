@@ -43,6 +43,13 @@ try:
     import projection_model as pm
 except Exception:  # report still works without the model
     pm = None
+try:
+    from scripts import health_checks as hc
+except Exception:
+    try:
+        import health_checks as hc
+    except Exception:
+        hc = None
 
 
 def round_stats(snap, rnd=None, hist=None, params=None):
@@ -268,15 +275,19 @@ def main(out_path):
     rounds = sorted(int(f[6:-5]) for f in os.listdir(HISTORY) if f.startswith("round_") and f.endswith(".json"))
     # The live round is still being played, so only score finished rounds
     with open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8") as f:
-        live_round = int(json.load(f).get("round") or 0)
+        live_data = json.load(f)
+    live_round = int(live_data.get("round") or 0)
     hist = pm.load_history() if pm else None
     params = pm.load_params() if pm else None
     rows = []
     cards = []
+    finished_snaps = {}
     preview = "--preview-live" in sys.argv
     for r in [x for x in rounds if x < live_round or (preview and x == live_round)]:
         with open(os.path.join(HISTORY, f"round_{r}.json"), encoding="utf-8") as f:
             snap = json.load(f)
+        if r < live_round:
+            finished_snaps[r] = snap
         s = round_stats(snap, r, hist, params) if r < live_round else None
         if s:
             rows.append((r, s))
@@ -305,7 +316,14 @@ def main(out_path):
         "- **Breakeven right**: when a player beat (or missed) his breakeven by 10+ points, how often his price moved the way it said.",
         "",
     ]
-    # Newest round's scorecard first: what we got right, what we got wrong, what to try next
+    # Weekly health dashboard first: 6 quick checks (scale drift, BE clashes, ranges, NBA injury PDF, H2H, exact-pricing watch)
+    if hc is not None:
+        try:
+            lines += hc.render_health_markdown(hc.run_all(root=ROOT, snaps=finished_snaps, live_data=live_data))
+        except Exception as e:
+            print(f"Health check skipped ({type(e).__name__})")
+            lines += ["## Weekly health check", "", "_Skipped this week (error)._", ""]
+    # Newest round's scorecard next: what we got right, what we got wrong, what to try next
     for card in reversed(cards):
         lines += card
     # Plan B: how well the site would run on its own numbers if SuperCoach stopped

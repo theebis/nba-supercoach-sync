@@ -151,7 +151,7 @@ jobs:
             npm ci --silent && npx playwright install --with-deps chromium > /dev/null
             for N in $NEED; do SCHOOPS_ADVISOR_OUT="$ADV" node scripts/advisor_backtest.mjs "$N" > /dev/null || echo "Trade Advisor replay for Round $N failed"; done
           fi
-          SCHOOPS_ADVISOR_DIR="$ADV" python scripts/accuracy_report.py "$RUNNER_TEMP/private/README.md"
+          SCHOOPS_ADVISOR_DIR="$ADV" SCHOOPS_LAB_DIR="$RUNNER_TEMP/private/lab" python scripts/accuracy_report.py "$RUNNER_TEMP/private/README.md"
           # Owner, 2 Dec: scores (ours vs SuperCoach, per player) and prices (our model vs official), round by round
           python scripts/tracking_report.py "$RUNNER_TEMP/private/tracking.md" || echo "Tracking page failed"
           cd "$RUNNER_TEMP/private"
