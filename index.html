@@ -3224,9 +3224,10 @@
           be = Math.round(base.officialBe);
         } else if (source !== "legacy") {
           // 3-season BE audit: use likely games (chance >= 0.5) so BE & projected price change stay aligned,
-          // falling back to active/scheduled games when <50% so low-chance players keep a visible BE.
-          beGames = likelyGames > 0 ? likelyGames : (activeGames > 0 ? activeGames : (allDone ? 0 : (gpBase + left)));
-          be = calcBreakeven(base, magic, beGames);
+          // falling back to active games (1-49% chance) so low-chance players keep a visible BE;
+          // 0 played + 0% chance left means price cannot move ($0 change), so BE is null with a clear hold reason.
+          beGames = likelyGames > 0 ? likelyGames : activeGames;
+          be = beGames > 0 ? calcBreakeven(base, magic, beGames) : null;
         } else {
           be = calcBreakeven(base, magic);
         }
@@ -4213,7 +4214,7 @@
         <div class="insp-section">
           <div class="insp-section-title">Properties</div>
           <div class="prop-list">
-            <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? "—" : p.be}</span></div>
+            <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? `— <span class="dim-text" style="font-weight:400;margin-left:6px;font-size:11.5px;">${escapeHtml(beHoldReason(p, rf))}</span>` : p.be}</span></div>
             ${projRows}
             ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">${p.expGames > 0 ? "Average this round" : "If he plays"}</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
             ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
@@ -4231,7 +4232,7 @@
             <div class="insp-tiles">
               <div class="insp-tile"><span class="insp-live-l">Projected</span><span class="insp-tile-v dim">${tipProj}</span><span class="insp-tile-s">${frozenNow ? "at tip-off" : "before his games"}</span></div>
               <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "—"}</span><span class="insp-tile-s">${lv ? `${lv.done}/${lv.total} done` : "not started"}</span></div>
-              <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${headCls}">${Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs proj` : "if he plays"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${allDone && !started ? "dim" : headCls}">${allDone && !started ? "DNP" : Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs proj` : (allDone ? "didn't play" : "if he plays")}</span></div>
             </div>
             ${lv && !allDone ? `<div class="insp-sum">${lv.sc} so far + ${toCome} from ${gamesLeft} game${gamesLeft === 1 ? "" : "s"} left${mayMiss ? ` <span class="insp-miss">may miss a game</span>` : ""}</div>` : ""}
             ${liveStatus ? `<div class="insp-live-status">${liveStatus}</div>` : ""}
@@ -4289,6 +4290,16 @@
           : `<div class="wk-row ${cls}">${inner}</div>`;
       }).join("");
       return `<div class="wk"><div class="wk-h">This week · ${games.length} game${games.length === 1 ? "" : "s"}</div>${rows}</div>`;
+    }
+
+    function beHoldReason(p, rf) {
+      if (!p || p.be !== null) return "";
+      const P = window.SchoopsPricing;
+      const gCheck = rf && rf.beGames > 0 ? rf.beGames : (Number(p.games) || 0);
+      if (P && P.priceFrozen && P.priceFrozen(p, gCheck)) return "Needs 3rd game · price frozen";
+      if (rf && rf.allDone && rf.gp === 0) return "Didn't play · price holds";
+      if (rf && rf.activeGames === 0) return "Out all round · price holds";
+      return "Price holds";
     }
 
     function openInspector(playerId) {
@@ -4443,7 +4454,10 @@
               if (c.key === "be") {
                 const rf = p.roundFinish;
                 let beTip = "";
-                if (p.be !== null && rf) {
+                if (p.be === null) {
+                  const why = beHoldReason(p, rf);
+                  if (why) beTip = ` data-tip="${escapeHtml(`<div class="tip-h">Breakeven</div><div class="tip-dim">${why}</div>`)}"`;
+                } else if (rf) {
                   const rows = [];
                   if (rf.beGames > 0 && rf.beGames < p.games) {
                     const skipped = p.games - rf.beGames;
@@ -5419,7 +5433,7 @@
   <script src="account.js?v=7"></script>
   <script src="briefing.js?v=8"></script>
   <script src="captains.js?v=11"></script>
-  <script src="live.js?v=40"></script>
+  <script src="live.js?v=41"></script>
   <script src="notify.js?v=6"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=21"></script>

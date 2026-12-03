@@ -179,3 +179,14 @@ test("Private-repo readiness and URL hash persistence on tab switch", () => {
   assert.match(read(".github/workflows/live-check.yml"), /paths-ignore:[\s\S]*supercoach_data\.json/);
   assert.doesNotMatch(read(".github/workflows/ui-preview.yml"), /branches-ignore:/);
 });
+
+test("DNP finished-game tagging and BE hold reasons for 0-game / <3-game players", () => {
+  const html = read("index.html");
+  const lv = read("live.js");
+  assert.match(lv, /dnp: !!\(l && l\.row\.dnp\) \|\| \(g\.state === "post" && !l\)/);
+  assert.match(html, /function beHoldReason\(p, rf\)/);
+  assert.match(html, /beGames = likelyGames > 0 \? likelyGames : activeGames;/);
+  assert.match(html, /be = beGames > 0 \? calcBreakeven\(base, magic, beGames\) : null;/);
+  assert.match(html, /allDone && !started \? "DNP" : Math\.round\(finish\)/);
+  assert.match(html, /allDone \? "didn't play" : "if he plays"/);
+});

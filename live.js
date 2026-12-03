@@ -1158,7 +1158,7 @@
         const l = e.lines.find((x) => x.game.key === g.key);
         const home = g.home === p.team;
         return { key: g.key, eventId: g.eventId || g.key, ms: g.ms, state: g.state, detail: g.detail, sc: l && !l.row.dnp ? l.row.sc : 0,
-          dnp: !!(l && l.row.dnp), played: !!(l && !l.row.dnp), reason: l ? l.row.reason : "", vs: home ? g.away : g.home, home,
+          dnp: !!(l && l.row.dnp) || (g.state === "post" && !l), played: !!(l && !l.row.dnp), reason: l ? l.row.reason : "", vs: home ? g.away : g.home, home,
           us: home ? g.homeScore : g.awayScore, them: home ? g.awayScore : g.homeScore, min: l && !l.row.dnp ? l.row.min : 0 };
       });
     },
