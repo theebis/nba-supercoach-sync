@@ -36,13 +36,13 @@
     const s = document.createElement("style");
     s.id = "cmpStyles";
     s.textContent = `
-      .cmp-backdrop { position: fixed; inset: 0; z-index: 175; background: rgba(5, 5, 7, 0.72); backdrop-filter: blur(4px);
+      .cmp-backdrop { position: fixed; inset: 0; z-index: 175; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1))); backdrop-filter: blur(4px);
         display: flex; align-items: flex-start; justify-content: center; padding: min(8vh, 72px) 16px 24px;
         animation: cmpFade 160ms ease both; }
       .cmp-backdrop.out { animation: cmpFade 120ms ease reverse both; }
       @keyframes cmpFade { from { opacity: 0; } }
       .cmp-dialog { width: 100%; max-width: 780px; max-height: calc(100vh - min(8vh, 72px) - 24px); display: flex; flex-direction: column;
-        background: #111115; border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-popover);
+        background: var(--th-card, #111115); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-popover);
         overflow: hidden; animation: cmpIn 200ms var(--ease-out) both; }
       .cmp-backdrop.out .cmp-dialog { animation: cmpIn 120ms ease reverse both; }
       @keyframes cmpIn { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
@@ -59,10 +59,10 @@
 
       /* Paired header */
       .cmp-head { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 12px;
-        padding: 16px 18px 14px; background: #0D0D10; border-bottom: 1px solid var(--border-subtle); }
+        padding: 16px 18px 14px; background: var(--th-well, #0D0D10); border-bottom: 1px solid var(--border-subtle); }
       .cmp-side { display: flex; align-items: center; gap: 12px; min-width: 0; }
       .cmp-side.b { flex-direction: row-reverse; text-align: right; }
-      .cmp-side .sc-avatar { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+      .cmp-side .sc-avatar { box-shadow: inset 0 0 0 1px rgba(var(--th-ink, 255, 255, 255), 0.1); }
       .cmp-who { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
       .cmp-side.b .cmp-who { align-items: flex-end; }
       .cmp-name { font-size: 15px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; line-height: 1.25;
@@ -75,7 +75,7 @@
         color: var(--text-secondary); font: 500 11.5px var(--sans); cursor: pointer; white-space: nowrap;
         transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 160ms var(--ease-press); }
       .cmp-act:active { transform: scale(0.97); }
-      .cmp-act.on { color: var(--pos-bright); border-color: rgba(52, 211, 153, 0.22); }
+      .cmp-act.on { color: var(--pos-bright); border-color: rgba(var(--th-mint-rgb, 52, 211, 153), 0.22); }
       @media (hover: hover) { .cmp-act:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-default); } }
       .cmp-tally { font-size: 11px; color: var(--text-tertiary); }
       .cmp-tally b { color: var(--pos-bright); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -93,7 +93,7 @@
       .cmp-sec { display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.02em; }
       .cmp-sec::before, .cmp-sec::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
       .cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr); align-items: center; min-height: 38px; gap: 8px;
-        border-bottom: 1px solid rgba(255,255,255,0.035); }
+        border-bottom: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.035); }
       .cmp-row:last-child { border-bottom: none; }
       .cmp-l { text-align: center; font-size: 12px; color: var(--text-secondary); line-height: 1.3; }
       .cmp-l small { display: block; font-size: 10.5px; color: var(--text-tertiary); }
@@ -101,15 +101,15 @@
       .cmp-v.b { align-items: flex-start; }
       .cmp-n { font-family: var(--mono); font-size: 13.5px; font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums;
         padding: 2px 8px; border-radius: 6px; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease; }
-      .cmp-n.win { color: var(--pos-bright); background: rgba(34, 197, 139, 0.085); }
+      .cmp-n.win { color: var(--pos-bright); background: rgba(var(--th-mint-rgb, 34, 197, 139), 0.085); }
       .cmp-n.pos { color: var(--pos-bright); }
       .cmp-n.neg { color: var(--neg-soft); }
       .cmp-n.dim { color: var(--text-tertiary); }
       .cmp-n.win.neg { color: var(--pos-bright); }
       .cmp-n .u { font-family: var(--sans); font-size: 11px; color: var(--text-tertiary); font-weight: 400; margin-left: 3px; }
       .cmp-sub { font-family: var(--mono); font-size: 10.5px; color: var(--text-tertiary); padding: 0 8px; white-space: nowrap; }
-      .cmp-sub.pos { color: rgba(52, 211, 153, 0.75); }
-      .cmp-sub.neg { color: rgba(248, 113, 113, 0.75); }
+      .cmp-sub.pos { color: rgba(var(--th-mint-rgb, 52, 211, 153), 0.75); }
+      .cmp-sub.neg { color: rgba(var(--th-red-rgb, 248, 113, 113), 0.75); }
       .cmp-dialog:focus { outline: none; }
       .cmp-v .sched-strip { padding: 2px 8px; }
       .cmp-form { display: flex; align-items: flex-end; gap: 8px; padding: 2px 8px; }
@@ -127,7 +127,7 @@
         background: var(--bg-input); color: var(--text-primary); font: 14px var(--sans); outline: none; box-sizing: border-box;
         transition: border-color 120ms ease, box-shadow 120ms ease; }
       .cmp-search input::placeholder { color: var(--text-tertiary); }
-      .cmp-search input:focus { border-color: rgba(110, 123, 242, 0.55); box-shadow: 0 0 0 3px var(--accent-soft); }
+      .cmp-search input:focus { border-color: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.55); box-shadow: 0 0 0 3px var(--accent-soft); }
       .cmp-h { font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.02em; margin-bottom: 6px; }
       .cmp-h span { font-weight: 400; }
       .cmp-list { display: flex; flex-direction: column; gap: 1px; }
@@ -135,7 +135,7 @@
       .cmp-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 6px 10px; border-radius: 8px;
         border: 1px solid transparent; background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit;
         transition: background-color 100ms ease, border-color 100ms ease; }
-      .cmp-sugg .cmp-opt { border-color: var(--border-subtle); background: rgba(255,255,255,0.015); }
+      .cmp-sugg .cmp-opt { border-color: var(--border-subtle); background: rgba(var(--th-ink, 255, 255, 255), 0.015); }
       .cmp-opt.act, .cmp-opt:focus-visible { background: var(--bg-active); outline: none; }
       @media (hover: hover) { .cmp-opt:hover { background: var(--bg-hover); border-color: var(--border-default); } }
       .cmp-opt-who { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
@@ -224,14 +224,14 @@
       const x = i * (BW + GAP);
       const v = gp > 0 ? pts / gp : null;
       const hit = (tip) => `<rect x="${x - GAP / 2}" y="0" width="${BW + GAP}" height="${H}" fill="transparent" data-tip="${esc(tip)}" />`;
-      if (v === null) return `<rect x="${x}" y="${H - 2}" width="${BW}" height="2" rx="1" fill="rgba(255,255,255,0.14)" />${hit(`<div class="tip-h">Round ${rnd}</div><div class="tip-dim">Didn't play</div>`)}`;
+      if (v === null) return `<rect x="${x}" y="${H - 2}" width="${BW}" height="2" rx="1" style="fill: rgba(var(--th-ink, 255, 255, 255), 0.14)" />${hit(`<div class="tip-h">Round ${rnd}</div><div class="tip-dim">Didn't play</div>`)}`;
       const h = Math.max(2, (Math.max(v, 0) / maxV) * H);
       const beat = v >= hold;
       const tip = `<div class="tip-h">Round ${rnd}</div><div class="tip-row"><span>Score</span><b>${pts}</b></div><div class="tip-row"><span>Per game</span><b>${v.toFixed(1)}</b></div><div class="tip-row"><span>Games</span><b>${gp}</b></div><div class="${beat ? "tip-pos" : "tip-neg"}">${beat ? "Above" : "Below"} the ${hold.toFixed(1)}/game his price needs</div>`;
       return `<rect x="${x}" y="${H - h}" width="${BW}" height="${h}" rx="1.5" fill="${beat ? "var(--pos-bright)" : "var(--neg-soft)"}" opacity="0.85" />${hit(tip)}`;
     }).join("");
     const lineY = H - (hold / maxV) * H;
-    return `<svg width="${bw}" height="${H}" viewBox="0 0 ${bw} ${H}" aria-label="Points per game, last ${t.length} rounds">${bars}<line x1="-2" x2="${bw + 2}" y1="${lineY.toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="rgba(255,255,255,0.5)" stroke-width="1" stroke-dasharray="2 2" pointer-events="none" /></svg>`;
+    return `<svg width="${bw}" height="${H}" viewBox="0 0 ${bw} ${H}" aria-label="Points per game, last ${t.length} rounds">${bars}<line x1="-2" x2="${bw + 2}" y1="${lineY.toFixed(1)}" y2="${lineY.toFixed(1)}" style="stroke: rgba(var(--th-ink, 255, 255, 255), 0.5)" stroke-width="1" stroke-dasharray="2 2" pointer-events="none" /></svg>`;
   }
   function recentPpg(p) {
     const t = (p.formHistory || []).slice(-3);

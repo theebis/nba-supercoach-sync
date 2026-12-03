@@ -380,13 +380,13 @@
   function css() {
     const s = document.createElement("style");
     s.textContent = `
-      .sb-account { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.02); color: var(--text-secondary); font: 500 12px var(--sans); cursor: pointer; text-align: left; min-width: 0; }
+      .sb-account { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-subtle); background: rgba(var(--th-ink, 255, 255, 255), 0.02); color: var(--text-secondary); font: 500 12px var(--sans); cursor: pointer; text-align: left; min-width: 0; }
       @media (hover: hover) { .sb-account:hover { color: var(--text-primary); border-color: var(--border-default); } }
       .acc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); flex-shrink: 0; }
       .acc-dot.ok { background: var(--pos); } .acc-dot.warn { background: var(--warn-bright); }
       .acc-txt { white-space: nowrap; }
       .acc-mail { margin-left: auto; color: var(--text-tertiary); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-      .acc-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+      .acc-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, calc(0.6 * var(--th-shadow, 1))); }
       .acc-card { position: relative; width: min(420px, 100%); padding: 22px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: var(--shadow-popover); }
       .acc-card h3 { margin: 0 0 8px; font-size: 16px; }
       .acc-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
@@ -398,7 +398,7 @@
       @media (max-width: 760px) { .acc-card input { font-size: 16px; } #accCode { font-size: 20px; } } /* iPhone zooms into inputs under 16px */
       .acc-card .lc-import-btn, .acc-card .ghost-btn { height: 38px; }
       .acc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-      .acc-push { margin: 4px 0 14px; padding: 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
+      .acc-push { margin: 4px 0 14px; padding: 12px; border-radius: 10px; background: rgba(var(--th-ink, 255, 255, 255), 0.03); border: 1px solid var(--border-subtle); }
       .acc-push h4 { margin: 0 0 6px; font-size: 13px; }
       .acc-push p { margin: 0 0 10px !important; font-size: 12.5px !important; }
       .acc-push .acc-acts { margin-bottom: 0; }
@@ -407,7 +407,7 @@
       .acc-del h4 { margin: 0 0 4px; font-size: 13px; }
       .acc-del p { font-size: 12px !important; color: var(--text-tertiary) !important; margin-bottom: 10px !important; }
       .acc-del .acc-acts { margin-bottom: 0; }
-      .acc-card .acc-danger { color: var(--neg-soft); border-color: rgba(248, 113, 113, 0.35); }
+      .acc-card .acc-danger { color: var(--neg-soft); border-color: rgba(var(--th-red-rgb, 248, 113, 113), 0.35); }
       @media (hover: hover) { .acc-card .acc-danger:hover { background: var(--neg-bg); color: var(--neg-soft); } }
       .acc-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: none; border-radius: 7px; background: transparent; color: var(--text-tertiary); font-size: 18px; cursor: pointer; }
       @media (hover: hover) { .acc-x:hover { background: var(--bg-hover); color: var(--text-primary); } }`;

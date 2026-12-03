@@ -27,7 +27,7 @@
   function injectStyles() {
     const style = document.createElement("style");
     style.textContent = `
-      .cp { flex-shrink: 0; border-bottom: 1px solid var(--border-subtle); padding: 10px 18px 12px; background: rgba(255, 255, 255, 0.008); }
+      .cp { flex-shrink: 0; border-bottom: 1px solid var(--border-subtle); padding: 10px 18px 12px; background: rgba(var(--th-ink, 255, 255, 255), 0.008); }
       .cp.hide { display: none; }
       .cp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; min-height: 26px; }
       .cp-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
@@ -46,7 +46,7 @@
       .cp-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
       @media (hover: hover) {
         .cp-btn:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-hover); }
-        .cp-btn.primary:hover:not(:disabled) { background: #7F8BF5; color: #fff; }
+        .cp-btn.primary:hover:not(:disabled) { background: var(--th-accent-ink, #7F8BF5); color: #fff; }
         .cp-seg button:hover:not(.on) { color: var(--text-secondary); }
       }
       .cp-btn:focus-visible, .cp-seg button:focus-visible, .cp-card:focus-visible, .cp-line:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -58,15 +58,15 @@
         transition: border-color 120ms ease, background-color 120ms ease, transform 160ms var(--ease-press); }
       .cp-card:active { transform: scale(0.985); }
       @media (hover: hover) { .cp-card:hover { border-color: var(--border-strong); } }
-      .cp-card.c { border-color: rgba(110, 123, 242, 0.42); background: linear-gradient(180deg in oklab, rgba(110, 123, 242, 0.10), rgba(110, 123, 242, 0.02)), var(--bg-elevated); }
+      .cp-card.c { border-color: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.42); background: linear-gradient(180deg in oklab, rgba(var(--th-indigo-rgb, 110, 123, 242), 0.10), rgba(var(--th-indigo-rgb, 110, 123, 242), 0.02)), var(--bg-elevated); }
       .cp-role { width: 26px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
         font-size: 11px; font-weight: 700; letter-spacing: 0.02em; background: var(--bg-active); color: var(--text-secondary); white-space: nowrap; }
       .cp-card.c .cp-role { background: var(--accent); color: #fff; }
-      .cp-card.vc .cp-role { background: var(--accent-soft); color: #A5AEFF; }
+      .cp-card.vc .cp-role { background: var(--accent-soft); color: var(--th-accent-ink, #A5AEFF); }
       .cp-mid { min-width: 0; }
       .cp-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0; }
       .cp-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cp-lock { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; padding: 1px 6px 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); font-size: 10px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+      .cp-lock { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; padding: 1px 6px 1px 5px; border-radius: 4px; background: rgba(var(--th-ink, 255, 255, 255), 0.06); color: var(--text-tertiary); font-size: 10px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
       .cp-lock svg { width: 9px; height: 9px; }
       @media (max-width: 760px) { .cp-lock { padding: 2px 4px; } .cp-lock span { display: none; } }
       .cp-card.is-locked .cp-num b { color: var(--text-secondary); }
@@ -75,10 +75,10 @@
       .cp-num { text-align: right; font-family: var(--mono); white-space: nowrap; }
       .cp-num b { display: block; font-size: 15px; font-weight: 600; color: var(--text-primary); }
       .cp-num small { display: block; font-size: 10.5px; color: var(--text-tertiary); margin-top: 1px; }
-      .cp-bar { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+      .cp-bar { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.06); overflow: hidden; }
       .cp-bar i { display: block; height: 100%; border-radius: 2px; background: var(--text-tertiary); transform-origin: left; }
       .cp-card.c .cp-bar i { background: var(--accent); }
-      .cp-card.vc .cp-bar i { background: #8F99F5; }
+      .cp-card.vc .cp-bar i { background: var(--th-accent-ink, #8F99F5); }
       .cp-empty { font-size: 12px; color: var(--text-tertiary); padding: 6px 0; }
 
       /* Collapsed: one line with the picks, tap to open */

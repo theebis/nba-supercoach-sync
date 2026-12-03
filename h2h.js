@@ -499,7 +499,7 @@
     s.textContent = `
       .hh-wrap { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px 24px; }
       /* Wide screens: the board stays a readable width, centred (approved 3 Dec, ~1460px) */
-      .hh-league { width: 100%; max-width: 1460px; margin-inline: auto; box-sizing: border-box; background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 16px 16px; min-width: 0; }
+      .hh-league { width: 100%; max-width: 1460px; margin-inline: auto; box-sizing: border-box; background: var(--th-well, #0D0D10); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 16px 16px; min-width: 0; }
       .hh-league.closed { padding-bottom: 6px; }
       .hh-head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
       .hh-fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0; border: none; background: none; color: var(--text-primary); font-family: var(--sans); text-align: left; cursor: pointer; }
@@ -510,7 +510,7 @@
       .hh-vs { font-size: 13px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .hh-sum { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .hh-sum-v { color: var(--text-tertiary); }
-      .hh-sum-p { margin-left: 6px; font-size: 12px; padding: 2px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.05); }
+      .hh-sum-p { margin-left: 6px; font-size: 12px; padding: 2px 7px; border-radius: 99px; background: rgba(var(--th-ink, 255, 255, 255), 0.05); }
       .hh-sum-p.win, .hh-mid.win { color: var(--pos-bright); } .hh-sum-p.lose, .hh-mid.lose { color: var(--neg-soft); } .hh-sum-p.even, .hh-mid.even { color: var(--warn-bright); }
       .hh-names { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 12px; font-size: 12px; color: var(--text-tertiary); }
       .hh-names label { display: inline-flex; align-items: center; gap: 6px; }
@@ -521,26 +521,26 @@
       .hh-del:hover { color: var(--neg-soft); }
       .hh-empty { padding: 14px; border-radius: 10px; border: 1px dashed var(--border-default); font-size: 13px; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
       .hh-empty b { color: var(--text-primary); }
-      .hh-old { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(255, 196, 0, 0.3); color: var(--warn-bright); font-size: 12.5px; font-weight: 500; line-height: 1.5; }
+      .hh-old { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(var(--th-gold-rgb, 255, 196, 0), 0.3); color: var(--warn-bright); font-size: 12.5px; font-weight: 500; line-height: 1.5; }
 
       /* One column set for the scoreboard, the bands and every row, mirrored around the centre:
          [A player][A THIS GAME][A score][spine][B score][B THIS GAME][B player]. Side gutters hold the C / VC buttons. */
-      .hh-league, .hh-grid { --hh-cols: minmax(0, 1fr) 64px 76px 44px 76px 64px minmax(0, 1fr); --hh-hair: rgba(255, 255, 255, 0.068); }
+      .hh-league, .hh-grid { --hh-cols: minmax(0, 1fr) 64px 76px 44px 76px 64px minmax(0, 1fr); --hh-hair: rgba(var(--th-ink, 255, 255, 255), 0.068); }
       .hh-board, .hh-grid { padding: 0 34px; }
       .hh-board { padding-top: 2px; }
       .hh-chance { display: flex; justify-content: center; margin: 0 0 4px; }
       .hh-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 136px; padding: 8px 24px 9px; border-radius: 10px; box-sizing: border-box;
-        background: rgba(255, 255, 255, 0.025); border: 1px solid var(--hh-hair); cursor: help; }
+        background: rgba(var(--th-ink, 255, 255, 255), 0.025); border: 1px solid var(--hh-hair); cursor: help; }
       .hh-pct { font: 700 28px/1 var(--mono); font-variant-numeric: tabular-nums; }
       .hh-pl { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
-      .hh-bar { width: 100px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px; }
+      .hh-bar { width: 100px; height: 3px; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.08); overflow: hidden; margin-top: 2px; }
       .hh-bar i { display: block; height: 100%; background: currentColor; border-radius: 2px; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
       .hh-sbr { display: grid; grid-template-columns: var(--hh-cols); align-items: end; padding: 2px 0 12px; border-bottom: 1px solid var(--hh-hair); }
       .hh-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
       .hh-who.a { grid-column: 1; grid-row: 1; }
       .hh-who.b { grid-column: 7; grid-row: 1; align-items: flex-end; text-align: right; }
       .hh-whon { font-size: 13px; font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .hh-who.a .hh-whon { color: #A5AEFF; }
+      .hh-who.a .hh-whon { color: var(--th-accent-ink, #A5AEFF); }
       .hh-games { font-size: 12.5px; color: var(--text-secondary); cursor: help; }
       .hh-games b { font: 600 13.5px var(--mono); color: var(--text-primary); }
       .hh-of { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
@@ -557,7 +557,7 @@
       /* Player by player */
       .hh-grid { display: flex; flex-direction: column; margin-top: 4px; }
       .hh-colh { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; font-weight: 650; padding: 0 0 2px; }
-      .hh-colh .a { color: #A5AEFF; } .hh-colh .b { color: var(--warn-bright); text-align: right; }
+      .hh-colh .a { color: var(--th-accent-ink, #A5AEFF); } .hh-colh .b { color: var(--warn-bright); text-align: right; }
       .hh-band { display: grid; grid-template-columns: var(--hh-cols); align-items: center; margin-top: 16px; padding: 0 0 7px; border-bottom: 1px solid var(--hh-hair); font-size: 11.5px; color: var(--text-tertiary); }
       .hh-bl { font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .hh-bl i { font-style: normal; font-weight: 500; color: var(--text-tertiary); margin-left: 5px; letter-spacing: 0; }
@@ -565,11 +565,11 @@
       .hh-bc { white-space: nowrap; grid-row: 1; }
       .hh-bc.a { grid-column: 2 / 4; text-align: right; padding-right: 4px; } .hh-bc.b { grid-column: 5 / 7; padding-left: 4px; }
       .hh-bc b { color: var(--pos-bright); font-weight: 600; }
-      .hh-row { position: relative; display: grid; grid-template-columns: var(--hh-cols); align-items: stretch; min-height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
-      @media (hover: hover) { .hh-row:hover { background: rgba(255, 255, 255, 0.018); } }
+      .hh-row { position: relative; display: grid; grid-template-columns: var(--hh-cols); align-items: stretch; min-height: 52px; border-bottom: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.045); }
+      @media (hover: hover) { .hh-row:hover { background: rgba(var(--th-ink, 255, 255, 255), 0.018); } }
       .hh-cell { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 0; }
       .hh-cell.b { justify-content: flex-end; text-align: right; }
-      .hh-cell.is-cap .hh-av { box-shadow: 0 0 0 1.5px rgba(229, 160, 50, 0.55); }
+      .hh-cell.is-cap .hh-av { box-shadow: 0 0 0 1.5px rgba(var(--th-gold-rgb, 229, 160, 50), 0.55); }
       .hh-av { flex-shrink: 0; display: inline-flex; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; }
       .hh-av .sc-avatar { box-shadow: inset 0 0 0 1px var(--hh-hair); }
       .hh-av:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -588,27 +588,27 @@
       .hh-emg { color: var(--warn-bright); font-weight: 600; }
       .hh-st.done { color: var(--text-secondary); }
       .hh-pill { display: inline-flex; align-items: center; height: 17px; box-sizing: border-box; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; letter-spacing: 0.04em; line-height: 1; flex-shrink: 0; }
-      .hh-pill.out { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.36); }
-      .hh-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); border: 1px solid rgba(255, 196, 0, 0.28); }
-      .hh-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.09); }
+      .hh-pill.out { background: rgba(var(--th-red-rgb, 248, 113, 113), 0.16); color: var(--th-neg-ink, #FCA5A5); border: 1px solid rgba(var(--th-red-rgb, 248, 113, 113), 0.36); }
+      .hh-pill.q { background: rgba(var(--th-gold-rgb, 255, 196, 0), 0.12); color: var(--warn-bright); border: 1px solid rgba(var(--th-gold-rgb, 255, 196, 0), 0.28); }
+      .hh-pill.prob { background: rgba(var(--th-ink, 255, 255, 255), 0.06); color: var(--text-secondary); border: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.09); }
       .hh-c, .hh-vc { flex-shrink: 0; font-style: normal; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 15px; }
-      .hh-c { background: var(--warn); color: #161004; } .hh-vc { background: var(--accent); color: #fff; }
+      .hh-c { background: var(--warn); color: var(--th-on-signal, #161004); } .hh-vc { background: var(--accent); color: #fff; }
       .hh-gcol { display: flex; align-items: center; justify-content: center; }
-      .hh-sc { display: flex; flex-direction: column; justify-content: center; font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.15; background: rgba(255, 255, 255, 0.018); }
+      .hh-sc { display: flex; flex-direction: column; justify-content: center; font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.15; background: rgba(var(--th-ink, 255, 255, 255), 0.018); }
       .hh-sc.a { align-items: flex-end; padding-right: 12px; } .hh-sc.b { align-items: flex-start; padding-left: 12px; }
       .hh-sc b { font-size: 18px; font-weight: 700; color: var(--text-primary); }
       .hh-sc small { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
       .hh-sc.pre b { font-size: 15px; color: var(--text-secondary); font-weight: 600; }
       .hh-sc.pre small { font-size: 10.5px; color: var(--text-tertiary); }
-      .hh-sc.empty { background: rgba(255, 255, 255, 0.018); }
-      .hh-spine { background: linear-gradient(rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.018)), linear-gradient(var(--hh-hair), var(--hh-hair)) center / 1px 100% no-repeat; }
+      .hh-sc.empty { background: rgba(var(--th-ink, 255, 255, 255), 0.018); }
+      .hh-spine { background: linear-gradient(rgba(var(--th-ink, 255, 255, 255), 0.018), rgba(var(--th-ink, 255, 255, 255), 0.018)), linear-gradient(var(--hh-hair), var(--hh-hair)) center / 1px 100% no-repeat; }
       .hh-cell.empty { background: transparent; }
       /* C / VC: desktop = in the side gutter, shown on row hover / keyboard focus, or all at once with "Set C/VC" */
       .hh-cv { display: inline-flex; flex-direction: column; justify-content: center; gap: 3px; flex-shrink: 0; }
-      .hh-cv button { width: 26px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 800 9.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
-      .hh-cv button.on.c { background: var(--warn); border-color: var(--warn); color: #161004; }
+      .hh-cv button { width: 26px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(var(--th-ink, 255, 255, 255), 0.03); color: var(--text-secondary); font: 800 9.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
+      .hh-cv button.on.c { background: var(--warn); border-color: var(--warn); color: var(--th-on-signal, #161004); }
       .hh-cv button.on.v { background: var(--accent); border-color: var(--accent); color: #fff; }
-      @media (hover: hover) { .hh-cv button:not(.on):hover { border-color: rgba(255, 255, 255, 0.3); color: var(--text-primary); } }
+      @media (hover: hover) { .hh-cv button:not(.on):hover { border-color: rgba(var(--th-ink, 255, 255, 255), 0.3); color: var(--text-primary); } }
       .hh-cv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       @media (min-width: 761px) {
         .hh-cv { position: absolute; top: 0; bottom: 0; opacity: 0; transition: opacity 140ms ease; }
@@ -619,11 +619,11 @@
       @media (min-width: 761px) and (hover: none) { .hh-cv { opacity: 1; } }
       /* League tools: Set C/VC, Pin to Live, settings cog. The league/team edit panel hides behind the cog. */
       .hh-names { display: none; }
-      .hh-league.edit-on .hh-names { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
+      .hh-league.edit-on .hh-names { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(var(--th-ink, 255, 255, 255), 0.025); border: 1px solid var(--border-subtle); }
       .hh-tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -2px 0 4px; }
       .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; display: inline-flex; align-items: center; }
       .hh-tools .hh-cog { width: 28px; padding: 0; justify-content: center; color: var(--text-tertiary); }
-      .hh-tools .hh-cog.on, .hh-tools .hh-pin.on, .hh-tools .hh-cvset.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
+      .hh-tools .hh-cog.on, .hh-tools .hh-pin.on, .hh-tools .hh-cvset.on { color: var(--th-on-tint, #fff); border-color: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.55); background: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.22); }
       .hh-tools .hh-pin { gap: 5px; color: var(--text-secondary); }
       .hh-tools .hh-cvset { color: var(--text-secondary); }
       .hh-nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: inherit; }

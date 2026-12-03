@@ -16,7 +16,7 @@
     const s = document.createElement("style");
     s.id = "shareStyles";
     s.textContent = `
-      .sh-backdrop { position: fixed; inset: 0; z-index: 170; background: rgba(5, 5, 7, 0.72); backdrop-filter: blur(4px);
+      .sh-backdrop { position: fixed; inset: 0; z-index: 170; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1))); backdrop-filter: blur(4px);
         display: flex; align-items: flex-start; justify-content: center; padding: min(10vh, 80px) 16px 24px; }
       .sh-dialog { width: 100%; max-width: 420px; background: var(--bg-elevated); border-radius: 14px; box-shadow: var(--shadow-popover);
         overflow: hidden; animation: shIn 200ms var(--ease-out) both; }

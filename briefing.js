@@ -15,7 +15,7 @@
     const style = document.createElement("style");
     style.textContent = `
       .briefing {
-        width: var(--briefing-w, 380px); flex-shrink: 0; border-left: 1px solid var(--border-subtle); background: #0F0F12;
+        width: var(--briefing-w, 380px); flex-shrink: 0; border-left: 1px solid var(--border-subtle); background: var(--th-panel, #0F0F12);
         display: none; flex-direction: column; overflow: hidden;
       }
       .briefing.show { display: flex; }
@@ -44,8 +44,8 @@
       .bf-hide { height: 24px; padding: 0 8px; border-radius: 5px; border: 1px solid transparent; background: transparent;
         color: var(--text-tertiary); font-size: 11.5px; cursor: pointer; transition: color 120ms ease, background-color 120ms ease; }
       @media (hover: hover) { .bf-hide:hover { color: var(--text-primary); background: var(--bg-hover); } }
-      .bf-start { margin: 2px 0 6px; padding: 14px; border-radius: 10px; border: 1px solid rgba(110, 123, 242, 0.3);
-        background: linear-gradient(180deg, rgba(110, 123, 242, 0.1), rgba(110, 123, 242, 0.03)); }
+      .bf-start { margin: 2px 0 6px; padding: 14px; border-radius: 10px; border: 1px solid rgba(var(--th-indigo-rgb, 110, 123, 242), 0.3);
+        background: linear-gradient(180deg, rgba(var(--th-indigo-rgb, 110, 123, 242), 0.1), rgba(var(--th-indigo-rgb, 110, 123, 242), 0.03)); }
       .bf-start-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
       .bf-start-text { font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 4px 0 12px; text-wrap: pretty; }
       .bf-start-actions { display: flex; gap: 8px; flex-wrap: wrap; }

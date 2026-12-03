@@ -135,8 +135,8 @@ test("Batch A: unified chips, pace bar removed from Live & My Squad, official NB
 test("Batch B: Player Compare (compare.js) and Monday Round Recap (recap.js) are wired cleanly", () => {
   const html = read("index.html");
   assert.match(html, /data-insp-compare=/);
-  assert.match(html, /compare\.js\?v=1/);
-  assert.match(html, /recap\.js\?v=1/);
+  assert.match(html, /compare\.js\?v=\d+/);
+  assert.match(html, /recap\.js\?v=\d+/);
   const cmp = read("compare.js");
   assert.match(cmp, /window\.SchoopsCompare = \{/);
   assert.match(cmp, /data-insp-compare/);
@@ -145,4 +145,23 @@ test("Batch B: Player Compare (compare.js) and Monday Round Recap (recap.js) are
   const rc = read("recap.js");
   assert.match(rc, /window\.SchoopsRecap = \{/);
   assert.match(rc, /drawShareCard/);
+});
+
+test("Light Mode: dark by default, set before first paint, saved with prefs, dark values kept as token fallbacks", () => {
+  const html = read("index.html");
+  const head = html.slice(0, html.indexOf("<style>"));
+  // boot script runs before the stylesheet and only ever adds the light attribute
+  assert.match(head, /schoops_terminal_v3[\s\S]*dataset\.theme = "light"/);
+  assert.match(html, /theme: "dark", \/\/ "dark" \| "light" \| "system"/);
+  assert.match(html, /theme: state\.theme,/);
+  assert.match(html, /id="themeSeg"[\s\S]*data-theme-pick="dark"[\s\S]*data-theme-pick="light"[\s\S]*data-theme-pick="system"/);
+  assert.match(html, /:root\[data-theme="light"\] \{/);
+  // the dark :root block itself is untouched
+  assert.match(html, /--bg-shell: #0A0A0B;[\s\S]*--text-primary: #F2F2F5;/);
+  // module colours are tokens that fall back to their dark value; none is defined outside the light block
+  for (const f of ["court.js", "live.js", "h2h.js", "tradelab.js", "mobile.js"]) {
+    const src = read(f);
+    assert.match(src, /var\(--th-[a-z0-9-]+, /, `${f} uses theme tokens`);
+    assert.doesNotMatch(src, /^\s*--th-[a-z0-9-]+:/m, `${f} must not define --th-* (dark relies on the fallbacks)`);
+  }
 });

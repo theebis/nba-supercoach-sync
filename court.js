@@ -69,8 +69,8 @@
       }
 
       @keyframes lcMovedRing {
-        0% { box-shadow: 0 0 0 2px var(--pos-bright), 0 8px 24px rgba(34, 197, 139, 0.22); }
-        100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 3px 10px rgba(0, 0, 0, 0.28); }
+        0% { box-shadow: 0 0 0 2px var(--pos-bright), 0 8px 24px rgba(var(--th-mint-rgb, 34, 197, 139), 0.22); }
+        100% { box-shadow: 0 0 0 1px rgba(var(--th-ink, 255, 255, 255), 0.07), 0 3px 10px rgba(0, 0, 0, calc(0.28 * var(--th-shadow, 1))); }
       }
 
       /* Smart High-Visibility Optimise CTA */
@@ -93,27 +93,27 @@
 
       .opt-cta-btn.needs-opt {
         background: var(--pos);
-        border: 1px solid #4ADEA8;
-        color: #051A11;
+        border: 1px solid var(--th-pos-ink, #4ADEA8);
+        color: var(--th-on-signal, #051A11);
       }
       .opt-cta-btn.needs-opt:hover { filter: brightness(1.08); }
 
       .opt-cta-btn.apply-locks {
         background: var(--warn);
-        border: 1px solid #FBBF24;
-        color: #161004;
+        border: 1px solid var(--warn-bright);
+        color: var(--th-on-signal, #161004);
       }
       .opt-cta-btn.apply-locks:hover { filter: brightness(1.07); }
 
       .opt-cta-btn.is-optimal {
         background: var(--pos-bg);
-        border: 1px solid rgba(34, 197, 139, 0.36);
+        border: 1px solid rgba(var(--th-mint-rgb, 34, 197, 139), 0.36);
         color: var(--pos-bright);
         font-weight: 600;
       }
       .opt-cta-btn.is-optimal:hover {
-        background: rgba(34, 197, 139, 0.2);
-        border-color: rgba(52, 211, 153, 0.55);
+        background: rgba(var(--th-mint-rgb, 34, 197, 139), 0.2);
+        border-color: rgba(var(--th-mint-rgb, 52, 211, 153), 0.55);
       }
 
       .lc-wrap {
@@ -132,7 +132,7 @@
         flex-wrap: wrap;
         padding: 6px 18px;
         border-bottom: 1px solid var(--border-subtle);
-        background: rgba(255, 255, 255, 0.012);
+        background: rgba(var(--th-ink, 255, 255, 255), 0.012);
         font-size: 12px;
       }
 
@@ -175,8 +175,8 @@
       .lc-banner.neg { background: var(--neg-bg); color: var(--neg-soft); }
 
       .lc-undo-btn {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(var(--th-ink, 255, 255, 255), 0.12);
+        border: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.22);
         color: var(--text-primary);
         font-family: var(--sans);
         font-size: 11px;
@@ -188,7 +188,7 @@
       .lc-undo-btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 8px; font-size: 12px;
         transition: background-color 120ms ease, transform 160ms var(--ease-press, ease-out); }
       .lc-undo-btn:active { transform: scale(0.96); }
-      @media (hover: hover) { .lc-undo-btn:hover { background: rgba(255, 255, 255, 0.2); } }
+      @media (hover: hover) { .lc-undo-btn:hover { background: rgba(var(--th-ink, 255, 255, 255), 0.2); } }
       .lc-undo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
       /* Spacious Stretched 2-Column Layout */
@@ -211,7 +211,7 @@
       }
 
       .lc-board-card {
-        background: #0D0D10;
+        background: var(--th-well, #0D0D10);
         border: 1px solid var(--border-subtle);
         border-radius: 10px;
         padding: 16px 20px 22px;
@@ -243,7 +243,7 @@
       /* Labels sit on a solid chip so the court lines don't strike through them */
       .lc-board-card .lc-section-title,
       .lc-board-card .lc-section-hint {
-        background: #0D0D10;
+        background: var(--th-well, #0D0D10);
         padding: 1px 6px;
         border-radius: 4px;
       }
@@ -318,7 +318,7 @@
       }
 
       .lc-bench-panel {
-        background: #0D0D10;
+        background: var(--th-well, #0D0D10);
         border: 1px solid var(--border-subtle);
         border-radius: 10px;
         padding: 16px;
@@ -332,7 +332,7 @@
 
       /* Scaled-Up Comfortable Linear Player Tile */
       .lc-tile {
-        background: #141418;
+        background: var(--th-card, #141418);
         border: 1px solid var(--border-subtle);
         border-radius: 8px;
         padding: 10px 13px 9px 14px;
@@ -345,7 +345,7 @@
         min-height: 86px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, calc(0.28 * var(--th-shadow, 1)));
         transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), transform 110ms var(--ease-press), opacity 130ms var(--ease-out);
       }
 
@@ -363,20 +363,20 @@
         bottom: 7px;
         width: 3px;
         border-radius: 2px;
-        background: var(--team-accent, rgba(255, 255, 255, 0.14));
+        background: var(--team-accent, rgba(var(--th-ink, 255, 255, 255), 0.14));
       }
 
       .lc-tile:active { transform: scale(0.985); }
 
       @media (hover: hover) and (pointer: fine) {
         .lc-tile:hover {
-          background: #1A1A20;
+          background: var(--th-raise, #1A1A20);
           border-color: var(--border-strong);
         }
       }
 
       .lc-tile.is-empty {
-        background: rgba(255, 255, 255, 0.016);
+        background: rgba(var(--th-ink, 255, 255, 255), 0.016);
         border-style: dashed;
         border-color: var(--border-default);
         align-items: center;
@@ -390,15 +390,15 @@
       .lc-tile.is-empty:hover {
         border-color: var(--pos);
         color: var(--pos-bright);
-        background: rgba(34, 197, 139, 0.06);
+        background: rgba(var(--th-mint-rgb, 34, 197, 139), 0.06);
       }
 
-      .lc-tile.is-cap { border-color: rgba(229, 160, 50, 0.55); }
-      .lc-tile.is-vc { border-color: rgba(110, 123, 242, 0.5); }
+      .lc-tile.is-cap { border-color: rgba(var(--th-gold-rgb, 229, 160, 50), 0.55); }
+      .lc-tile.is-vc { border-color: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.5); }
       .lc-tile.is-drop { opacity: 0.64; }
-      .lc-tile.is-locked { border-color: rgba(229, 160, 50, 0.42); }
-      .lc-tile.selected { border-color: var(--text-primary); background: #202026; }
-      .lc-tile.valid-target { border-color: var(--pos-bright); border-style: dashed; background: rgba(34, 197, 139, 0.08); }
+      .lc-tile.is-locked { border-color: rgba(var(--th-gold-rgb, 229, 160, 50), 0.42); }
+      .lc-tile.selected { border-color: var(--text-primary); background: var(--th-raise, #202026); }
+      .lc-tile.valid-target { border-color: var(--pos-bright); border-style: dashed; background: rgba(var(--th-mint-rgb, 34, 197, 139), 0.08); }
       .lc-tile.just-moved { animation: lcMovedRing 300ms var(--ease-out) both; }
 
       .lc-top {
@@ -482,7 +482,7 @@
         justify-content: space-between;
         gap: 6px;
         padding-top: 6px;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.05);
         min-height: 24px;
       }
 
@@ -499,9 +499,9 @@
         padding: 1px 5px;
         border-radius: 3px;
       }
-      .lc-pill.c { background: var(--warn); color: #0A0A0B; }
-      .lc-pill.vc { background: var(--accent-soft); color: #A5AEFF; }
-      .lc-pill.drop { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); }
+      .lc-pill.c { background: var(--warn); color: var(--th-on-signal, #0A0A0B); }
+      .lc-pill.vc { background: var(--accent-soft); color: var(--th-accent-ink, #A5AEFF); }
+      .lc-pill.drop { background: rgba(var(--th-ink, 255, 255, 255), 0.06); color: var(--text-tertiary); }
 
       .lc-acts {
         display: inline-flex;
@@ -520,7 +520,7 @@
         min-width: 22px;
         padding: 0 5px;
         border-radius: 4px;
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(var(--th-ink, 255, 255, 255), 0.03);
         border: 1px solid var(--border-subtle);
         color: var(--text-secondary);
         font-family: var(--mono);
@@ -534,10 +534,10 @@
       }
 
       .lc-act-btn:hover { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-strong); }
-      .lc-act-btn.on-c { background: var(--warn); color: #0A0A0B; border-color: var(--warn); }
+      .lc-act-btn.on-c { background: var(--warn); color: var(--th-on-signal, #0A0A0B); border-color: var(--warn); }
       .lc-act-btn.on-vc { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
-      .lc-act-btn.on-lock { background: var(--warn-bg); color: var(--warn-bright); border-color: rgba(229, 160, 50, 0.45); }
-      .lc-act-btn.rem-btn:hover { background: var(--neg-bg); color: var(--neg-soft); border-color: rgba(239, 68, 68, 0.42); }
+      .lc-act-btn.on-lock { background: var(--warn-bg); color: var(--warn-bright); border-color: rgba(var(--th-gold-rgb, 229, 160, 50), 0.45); }
+      .lc-act-btn.rem-btn:hover { background: var(--neg-bg); color: var(--neg-soft); border-color: rgba(var(--th-red-rgb, 239, 68, 68), 0.42); }
 
       .lc-fin {
         font-family: var(--mono);
@@ -575,7 +575,7 @@
       .lc-picker-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(5, 5, 7, 0.72);
+        background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         display: flex;
@@ -692,15 +692,15 @@
         color: var(--text-tertiary); font-size: 12px; font-weight: 600; cursor: pointer; transition: color 120ms ease, background-color 120ms ease; }
       .lc-mode button i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
       .lc-mode button.on { background: var(--bg-active); color: var(--text-primary); }
-      .lc-mode button.on.live { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; }
+      .lc-mode button.on.live { background: rgba(var(--th-red-rgb, 248, 113, 113), 0.16); color: var(--th-neg-ink, #FCA5A5); }
       .lc-mode button.on.live i { background: var(--neg); opacity: 1; }
       @media (hover: hover) { .lc-mode button:not(.on):hover { color: var(--text-secondary); } }
       .lc-mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .lc-hero-big.live { color: #fff; text-shadow: 0 0 24px rgba(248, 113, 113, 0.35); }
-      .lc-wrap.is-live .lc-hero { background: linear-gradient(180deg in oklab, rgba(248, 113, 113, 0.09), rgba(248, 113, 113, 0)); border-bottom-color: rgba(248, 113, 113, 0.22); }
+      .lc-hero-big.live { color: var(--th-strong-text, #fff); text-shadow: 0 0 24px rgba(var(--th-red-rgb, 248, 113, 113), 0.35); }
+      .lc-wrap.is-live .lc-hero { background: linear-gradient(180deg in oklab, rgba(var(--th-red-rgb, 248, 113, 113), 0.09), rgba(var(--th-red-rgb, 248, 113, 113), 0)); border-bottom-color: rgba(var(--th-red-rgb, 248, 113, 113), 0.22); }
       .lc-hv-of { font-size: 13px; color: var(--text-tertiary); font-weight: 500; }
-      .lc-hprog { display: block; width: 110px; height: 4px; margin-top: 0; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-      .lc-hprog i { display: block; height: 100%; background: #FCA5A5; transform-origin: left; }
+      .lc-hprog { display: block; width: 110px; height: 4px; margin-top: 0; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.08); overflow: hidden; }
+      .lc-hprog i { display: block; height: 100%; background: var(--th-neg-ink, #FCA5A5); transform-origin: left; }
       .lc-pulse { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--neg); vertical-align: 2px; }
       @media (prefers-reduced-motion: no-preference) { .lc-pulse { animation: lcPulse 1.6s ease-in-out infinite; } }
       @keyframes lcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -711,10 +711,10 @@
       .lc-live-to { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; color: var(--text-primary); white-space: nowrap; }
       .lc-score-col .vsx { font-size: 9.5px; }
       .lc-fin-live { display: inline-flex; align-items: center; white-space: nowrap; }
-      .lc-livepips i { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+      .lc-livepips i { width: 7px; height: 7px; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.12); }
       .lc-livepips i.done { background: var(--text-secondary); }
       /* the game on now follows his status (same as Live): green on the floor, light grey on the bench, red only when out */
-      .lc-livepips i.now { background: #C9CCD3; }
+      .lc-livepips i.now { background: var(--th-text-hi2, #C9CCD3); }
       .lc-livepips i.now.oc { background: var(--pos-bright); }
       .lc-livepips i.now.out { background: var(--neg-soft); }
       .lc-livepips i.dnp { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
@@ -727,13 +727,13 @@
       .lc-fin-live .sc-outp { margin-right: 6px; }
       .lc-fin-live .sc-ock { font-size: 11px; }
       /* Card edge: green glow on the floor, calm neutral when in tonight's game on the bench, red only when he's out tonight */
-      .lc-tile.is-oncourt { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.6), 0 0 18px rgba(52, 211, 153, 0.2); }
-      .lc-tile.is-livebench { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); }
-      .lc-tile.is-liveout { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55), 0 0 18px rgba(248, 113, 113, 0.18); }
+      .lc-tile.is-oncourt { box-shadow: 0 0 0 1px rgba(var(--th-mint-rgb, 52, 211, 153), 0.6), 0 0 18px rgba(var(--th-mint-rgb, 52, 211, 153), 0.2); }
+      .lc-tile.is-livebench { box-shadow: 0 0 0 1px rgba(var(--th-ink, 255, 255, 255), 0.16); }
+      .lc-tile.is-liveout { box-shadow: 0 0 0 1px rgba(var(--th-red-rgb, 248, 113, 113), 0.55), 0 0 18px rgba(var(--th-red-rgb, 248, 113, 113), 0.18); }
       .lc-hstat-now .lc-pulse { background: var(--pos-bright); }
       .lc-import-btn { height: 32px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; border: none;
         background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 4px 12px rgba(110, 123, 242, 0.3);
+        box-shadow: 0 1px 0 rgba(var(--th-ink, 255, 255, 255), 0.18) inset, 0 4px 12px rgba(var(--th-indigo-rgb, 110, 123, 242), 0.3);
         transition: background-color 120ms ease, transform 160ms var(--ease-press); }
       .lc-import-btn:active { transform: scale(0.97); }
       @media (hover: hover) { .lc-import-btn:hover { background: #7C88F5; } }
@@ -746,7 +746,7 @@
         gap: 14px 28px;
         padding: 16px 18px;
         border-bottom: 1px solid var(--border-subtle);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+        background: linear-gradient(180deg, rgba(var(--th-ink, 255, 255, 255), 0.025), rgba(var(--th-ink, 255, 255, 255), 0));
       }
       .lc-hero-score { display: flex; flex-direction: column; gap: 2px; }
       .lc-hero-label { font-size: 11.5px; color: var(--text-tertiary); }
@@ -777,18 +777,18 @@
       .hd-row > span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
       .lc-hero-squad { gap: 4px; }
       .lc-pips { display: flex; gap: 3px; }
-      .lc-pip { width: 11px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
+      .lc-pip { width: 11px; height: 5px; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.1); }
       .lc-pip.on { background: var(--text-primary); }
       .lc-hero-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .lc-hist { position: relative; display: inline-flex; gap: 6px; }
-      .lc-hist-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-default); background: rgba(255, 255, 255, 0.03);
+      .lc-hist-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-default); background: rgba(var(--th-ink, 255, 255, 255), 0.03);
         color: var(--text-secondary); font: 600 12.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
-      @media (hover: hover) { .lc-hist-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); } }
+      @media (hover: hover) { .lc-hist-btn:hover { color: var(--text-primary); background: rgba(var(--th-ink, 255, 255, 255), 0.06); } }
       .lc-hist-btn:active { transform: scale(0.97); }
       .lc-hist-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
       .lc-hist-btn svg { width: 14px; height: 14px; }
       .lc-hist-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(360px, 86vw); max-height: 340px; overflow: auto; padding: 6px; border-radius: 12px;
-        background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); transform-origin: top right; animation: lcHistIn 140ms cubic-bezier(0.2, 0, 0, 1); }
+        background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: 0 12px 32px rgba(0, 0, 0, calc(0.45 * var(--th-shadow, 1))); transform-origin: top right; animation: lcHistIn 140ms cubic-bezier(0.2, 0, 0, 1); }
       @keyframes lcHistIn { from { opacity: 0; transform: scale(0.97) translateY(-2px); } }
       .lc-hist-opt { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border: none; border-radius: 8px; background: transparent; color: var(--text-primary);
         font: 500 12.5px var(--sans); text-align: left; cursor: pointer; text-wrap: pretty; }
@@ -800,8 +800,8 @@
 
       /* "Not counted" sits on the card's top edge as a tab, so it never changes the card's height */
       .lc-drop-strip { position: absolute; top: -9px; left: 12px; z-index: 2; height: 17px; padding: 0 8px; display: inline-flex; align-items: center;
-        border-radius: 5px; border: 1px dashed rgba(229, 160, 50, 0.5); background: #1b1710; color: var(--warn-bright); font-size: 10.5px; font-weight: 600; cursor: help; white-space: nowrap; }
-      .lc-tile.is-drop { opacity: 0.85; border-style: dashed; border-color: rgba(229, 160, 50, 0.35); overflow: visible; }
+        border-radius: 5px; border: 1px dashed rgba(var(--th-gold-rgb, 229, 160, 50), 0.5); background: var(--th-tint-gold, #1b1710); color: var(--warn-bright); font-size: 10.5px; font-weight: 600; cursor: help; white-space: nowrap; }
+      .lc-tile.is-drop { opacity: 0.85; border-style: dashed; border-color: rgba(var(--th-gold-rgb, 229, 160, 50), 0.35); overflow: visible; }
       .lc-tile.is-drop::before { border-radius: 8px 0 0 8px; }
       .lc-opt-big {
         height: 40px;
@@ -820,34 +820,34 @@
       .lc-opt-big svg { width: 15px; height: 15px; }
       .lc-opt-big.needs {
         background: var(--pos);
-        border: 1px solid #4ADEA8;
-        color: #04140D;
-        box-shadow: 0 0 0 4px rgba(34, 197, 139, 0.16), 0 10px 28px rgba(34, 197, 139, 0.22);
+        border: 1px solid var(--th-pos-ink, #4ADEA8);
+        color: var(--th-on-signal, #04140D);
+        box-shadow: 0 0 0 4px rgba(var(--th-mint-rgb, 34, 197, 139), 0.16), 0 10px 28px rgba(var(--th-mint-rgb, 34, 197, 139), 0.22);
       }
-      .lc-opt-big.locks { background: var(--warn); border: 1px solid #FBBF24; color: #161004; }
+      .lc-opt-big.locks { background: var(--warn); border: 1px solid var(--warn-bright); color: var(--th-on-signal, #161004); }
       .lc-opt-big .gain {
         font-family: var(--mono);
         font-size: 12.5px;
         padding: 2px 7px;
         border-radius: 99px;
-        background: rgba(0, 0, 0, 0.16);
+        background: rgba(0, 0, 0, calc(0.16 * var(--th-shadow, 1)));
       }
       .lc-opt-big.ok {
         background: var(--pos-bg);
-        border: 1px solid rgba(34, 197, 139, 0.36);
+        border: 1px solid rgba(var(--th-mint-rgb, 34, 197, 139), 0.36);
         color: var(--pos-bright);
         font-weight: 600;
         cursor: default;
       }
       /* Everyone has played: nothing can move until the next round */
-      .lc-opt-big.ok.locked { background: rgba(255, 255, 255, 0.04); border-color: var(--border-default); color: var(--text-secondary); cursor: help; }
+      .lc-opt-big.ok.locked { background: rgba(var(--th-ink, 255, 255, 255), 0.04); border-color: var(--border-default); color: var(--text-secondary); cursor: help; }
       .lc-opt-big.locked svg { width: 13px; height: 13px; }
       /* "frozen" next to "Round N projected": the projection stopped moving at each player's tip-off */
       .lc-frozen-tag { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; padding: 0 5px; height: 15px; border-radius: 4px;
-        background: rgba(110, 123, 242, 0.14); color: #A5AEFF; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; vertical-align: 1px; }
+        background: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.14); color: var(--th-accent-ink, #A5AEFF); font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; vertical-align: 1px; }
       .lc-frozen-tag svg { width: 8px; height: 8px; }
       /* Locked by SuperCoach (first game started): a quiet tag in the card footer */
-      .lc-glock { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.06);
+      .lc-glock { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: rgba(var(--th-ink, 255, 255, 255), 0.06);
         color: var(--text-secondary); font-family: var(--sans); font-size: 10px; font-weight: 600; cursor: help; }
       @media (hover: hover) {
         .lc-opt-big.needs:hover, .lc-opt-big.locks:hover { filter: brightness(1.07); }
@@ -870,12 +870,12 @@
       .lc-sugg b { color: var(--text-secondary); font-weight: 500; }
       .lc-sugg-add {
         height: 24px; padding: 0 9px; border-radius: 5px; cursor: pointer;
-        background: var(--pos-bg); border: 1px solid rgba(34, 197, 139, 0.36); color: var(--pos-bright);
+        background: var(--pos-bg); border: 1px solid rgba(var(--th-mint-rgb, 34, 197, 139), 0.36); color: var(--pos-bright);
         font-size: 11.5px; font-weight: 600;
         transition: transform 160ms var(--ease-out), background-color 120ms ease;
       }
       .lc-sugg-add:active { transform: scale(0.96); }
-      @media (hover: hover) { .lc-sugg-add:hover { background: rgba(34, 197, 139, 0.24); } }
+      @media (hover: hover) { .lc-sugg-add:hover { background: rgba(var(--th-mint-rgb, 34, 197, 139), 0.24); } }
 
       .lc-picker-flash { font-size: 12px; color: var(--pos-bright); padding: 0 15px 10px; }
       .lc-picker-count { font-family: var(--mono); font-size: 11.5px; color: var(--text-tertiary); margin-left: 8px; font-weight: 500; }
@@ -903,8 +903,8 @@
 
       /* ---- 2 Dec (owner, Option C): slim one-line KPI strip, fluid court, quiet card controls, dimmer bench ---- */
       .lc-msum { display: none; }
-      .lc-tile.is-liveout { background: #17151a; }
-      .lc-tile.is-oncourt { background: #131a17; }
+      .lc-tile.is-liveout { background: var(--th-tint-violet, #17151a); }
+      .lc-tile.is-oncourt { background: var(--th-tint-green, #131a17); }
       @media (min-width: 761px) {
         .lc-hero { gap: 8px 20px; padding: 12px 18px; }
         .lc-hstats { display: flex; flex: 1 1 0; min-width: 0; align-items: stretch; }
@@ -955,7 +955,7 @@
       @media (max-width: 1140px) { .lc-grid { grid-template-columns: 1fr; } }
       /* Bench reads as the bench: dashed, a step dimmer than the court */
       .lc-bench-panel { background: transparent; border-style: dashed; border-color: var(--border-default); }
-      .lc-bench-panel .lc-tile:not(.is-empty) { background: #111114; box-shadow: none; }
+      .lc-bench-panel .lc-tile:not(.is-empty) { background: var(--th-card, #111114); box-shadow: none; }
       .lc-bench-panel > .lc-section-head .lc-section-title { color: var(--text-tertiary); }
       /* C / VC / pin / info / remove: shown on hover or keyboard focus (always on touch screens); a set C, VC or pin stays visible */
       @media (hover: hover) and (pointer: fine) {
@@ -977,7 +977,7 @@
         .lc-fin-live .sc-outp { height: 14px; font-size: 8.5px; padding: 0 3px; margin-right: 4px; }
         .lc-fin-live .sc-ock { font-size: 9.5px; }
         .lc-msum { order: 3; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 10px 0 12px; border-radius: 10px;
-          border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 500 13px var(--sans);
+          border: 1px solid var(--border-subtle); background: rgba(var(--th-ink, 255, 255, 255), 0.03); color: var(--text-secondary); font: 500 13px var(--sans);
           text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease; }
         .lc-msum:active { background: var(--bg-hover); }
         .lc-msum:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
