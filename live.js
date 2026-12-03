@@ -211,80 +211,85 @@
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
       .lv-sec.bench { margin-top: 4px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
-      /* Wide My team card (>= 520px, e.g. 1440p+): pips + pace inline in col 3 (0 extra height, all 15 fit at full font size).
-         Narrower cards (< 520px, e.g. 1280px laptop split or phone): pace drops cleanly below so player names never clip. */
-      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 92px 64px 66px; gap: 0 10px; align-items: center; padding: 7px 14px;
+      /* [photo][name + status][game pips][THIS GAME][total]. Owner, 3 Dec: no pace bar; the pips column is exactly 4 pips
+         wide (4 x 7 + 3 x 3 = 37px) and hugs THIS GAME. Narrow cards (< 520px) keep the same columns, a little tighter. */
+      .lv-row { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 38px 64px 66px; gap: 0 10px; align-items: center; padding: 7px 14px;
         border: none; border-top: 1px solid rgba(255, 255, 255, 0.035); background: transparent; color: var(--text-primary); text-align: left; cursor: pointer;
         transition: background-color 100ms ease; }
       @container (max-width: 519px) {
-        .lv-row { grid-template-columns: 36px minmax(0, 1fr) 64px 66px; gap: 4px 10px; }
-        .lv-row .lv-pcol { grid-column: 2 / -1; grid-row: 2; flex-direction: row; align-items: center; gap: 8px; }
-        .lv-row .lv-pcol .lv-pips { order: 2; }
-        .lv-row .lv-pcol .lv-pace { flex: 1; }
+        .lv-row { grid-template-columns: 36px minmax(0, 1fr) 38px 60px 62px; gap: 4px 8px; }
         .lv-row .lv-stats-sep { display: none; }
         .lv-row .lv-stats { flex-basis: 100%; }
       }
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
       .lv-row.dropped .lv-pts b { opacity: 0.55; }
-      /* In a game right now: tinted row + a clear live edge, so it's unmistakable next to rows that aren't playing */
-      .lv-row.is-live { background: rgba(248, 113, 113, 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
-      .lv-row.is-live .lv-line .live { font-weight: 650; }
+      /* In tonight's game: on the floor = green edge (below); on the bench = calm neutral edge. Red is only for OUT. */
+      .lv-row.is-live { background: rgba(255, 255, 255, 0.018); box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.16); }
       .lv-row.is-out { box-shadow: inset 3px 0 0 rgba(248, 113, 113, 0.45); }
       .lv-av { display: flex; align-self: center; }
       .lv-main { min-width: 0; }
-      .lv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
-      .lv-line-t { white-space: nowrap; }
+      .lv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
+      .lv-line-t { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
       .lv-stats { font-size: 11.5px; color: var(--text-secondary); white-space: normal; line-height: 1.3; }
       .lv-stats-sep { color: var(--text-tertiary); margin-right: 4px; }
-      /* Pips + pace bar share one compact column on desktop so all 15 players fit on one screen at full font size */
-      .lv-pcol { display: flex; flex-direction: column; gap: 4px; align-self: center; min-width: 0; }
+      /* Game pips: one square per game this round, right-aligned against THIS GAME */
+      .lv-pcol { display: flex; flex-direction: row; justify-content: flex-end; align-self: center; min-width: 0; }
       .lv-pcol .lv-pips { justify-content: flex-end; }
       /* THIS GAME sits in its own fixed column, so the pills line up row under row */
       .lv-gcol { display: flex; justify-content: center; }
-      .lv-pace { display: block; width: 100%; }
-      .lv-pace .pace { height: 8px; min-width: 0; }
-      .lv-pace .pace::before { top: 3px; }
-      .lv-pace .pace-done { top: 2px; height: 4px; }
-      .lv-pace .pace-left { top: 3px; }
-      .lv-pace .pace-tick { height: 8px; }
-      .lv-pace .pace-head { top: 1px; width: 6px; height: 6px; margin-left: -3px; }
-      .lv-pace .pace-now { top: 0; width: 8px; height: 8px; margin-left: -4px; }
       .lv-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1.25; min-width: 0; }
       .lv-name > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .lv-pill { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; letter-spacing: 0.02em; }
       .lv-pill.c { background: var(--accent); color: #fff; }
       .lv-pill.vc { background: var(--accent-soft); color: #A5AEFF; }
       .lv-pill.drop { background: rgba(255, 255, 255, 0.06); color: var(--text-tertiary); font-weight: 500; }
-      .lv-pill.out { background: rgba(248, 113, 113, 0.14); color: var(--neg-soft); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.32); }
+      .lv-pill.out { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; box-shadow: none; border: 1px solid rgba(248, 113, 113, 0.36); padding: 0 5px; line-height: 15px; letter-spacing: 0.04em; }
       .lv-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.28); }
       .lv-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); }
-      .lv-line .live { color: var(--neg-soft); }
+      .lv-line .live { color: var(--text-secondary); font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
       .lv-pips { display: flex; gap: 3px; }
       .lv-pip { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
       .lv-pip.done { background: var(--text-secondary); }
       .lv-pip.dnp { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
-      .lv-pip.now { background: var(--neg-soft); }
-      .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 0 4px; line-height: 1.15; }
+      /* the game on now follows his status: green on the floor, light grey on the bench / waiting, red only when he's out */
+      .lv-pip.now { background: #C9CCD3; }
+      .lv-pip.now.oc { background: var(--pos-bright); }
+      .lv-pip.now.out { background: var(--neg-soft); }
+      .lv-pts { text-align: right; font-family: var(--mono); white-space: nowrap; border-radius: 6px; padding: 0 4px; line-height: 1.2; }
       .lv-pts b { display: block; font-size: 16px; font-weight: 600; }
-      .lv-pts small { display: block; font-size: 11px; color: var(--text-secondary); }
+      .lv-pts small { display: block; font-size: 12.5px; font-weight: 600; margin-top: 1px; letter-spacing: -0.01em; color: var(--text-secondary); }
       .lv-pts .vsx { font-size: 10.5px; }
       .lv-pts.cap b { color: var(--warn-bright); }
-      /* This game's score (beside the round total) and who's on the floor */
-      .lv-gsc { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 3px 6px 2px; border-radius: 6px;
-        background: rgba(248, 113, 113, 0.1); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.22); font-family: var(--mono); line-height: 1.1; }
-      .lv-gsc b { font-size: 13px; font-weight: 600; color: #FCA5A5; }
-      .lv-gsc small { font-family: var(--sans); font-size: 8.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(252, 165, 165, 0.7); }
-      .lv-gsc.on { background: rgba(52, 211, 153, 0.1); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3); }
-      .lv-gsc.on b { color: var(--pos-bright); }
-      .lv-gsc.on small { color: rgba(110, 231, 183, 0.75); }
-      .lv-oc { display: inline-flex; align-items: center; gap: 4px; color: var(--pos-bright); font-weight: 600; }
-      .lv-oc i, .lv-oc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pos-bright); display: inline-block; flex-shrink: 0; }
-      .lv-ob { color: var(--text-tertiary); font-weight: 600; }
+      /* Status chips + THIS GAME tiles: one look for Live, My Squad and H2H (owner-approved 3 Dec). Global classes,
+         defined here once because live.js is what supplies the live data they show.
+         ● On court | Q4 6:12  (soft green, pulsing dot, white clock)   ○ Bench | Q4 1:39  (calm grey, hollow dot)
+         OUT (stronger red pill) + a quiet grey clock.  THIS GAME tile: green on the floor, neutral grey on the bench. */
+      .sc-chip { display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 7px; border-radius: 5px; font: 600 11.5px/1 var(--sans); white-space: nowrap; box-sizing: border-box; flex-shrink: 0; vertical-align: middle; }
+      .sc-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+      .sc-chip .ck { font: 500 11.5px/1 var(--mono); font-variant-numeric: tabular-nums; padding-left: 6px; margin-left: 1px; border-left: 1px solid rgba(255, 255, 255, 0.1); height: 11px; display: inline-flex; align-items: center; }
+      .sc-chip.on { color: var(--pos-bright); background: rgba(34, 197, 139, 0.09); border: 1px solid rgba(52, 211, 153, 0.22); }
+      .sc-chip.on .dot { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14); }
+      .sc-chip.on .ck { color: #F2F2F5; border-left-color: rgba(52, 211, 153, 0.22); }
+      .sc-chip.bn { color: #9499A3; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); }
+      .sc-chip.bn .dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+      .sc-chip.bn .ck { color: #E4E6EC; }
+      .sc-outp { display: inline-flex; align-items: center; height: 17px; padding: 0 5px; border-radius: 4px; box-sizing: border-box; flex-shrink: 0; background: rgba(248, 113, 113, 0.16); border: 1px solid rgba(248, 113, 113, 0.36); color: #FCA5A5; font: 700 10px/1 var(--sans); letter-spacing: 0.04em; }
+      .sc-ock { font: 500 11.5px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+      .sc-tile { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 50px; padding: 4px 6px 3px; border-radius: 6px; box-sizing: border-box; line-height: 1; }
+      .sc-tile b { font: 600 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
+      .sc-tile small { font: 600 8.5px/1 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+      .sc-tile.on { background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.18); }
+      .sc-tile.on b { color: var(--pos-bright); } .sc-tile.on small { color: rgba(110, 231, 183, 0.62); }
+      .sc-tile.bn { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); }
+      .sc-tile.bn b { color: #E4E6EC; } .sc-tile.bn small { color: #626670; }
+      @media (prefers-reduced-motion: no-preference) { .sc-chip.on .dot { animation: scChipPulse 1.6s ease-in-out infinite; } }
+      @keyframes scChipPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14); } 50% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.04); } }
+      .lv-oc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pos-bright); display: inline-block; flex-shrink: 0; }
       .lv-row.is-oncourt { background: rgba(52, 211, 153, 0.05); box-shadow: inset 3px 0 0 var(--pos-bright); }
       .lv-nowcount { display: inline-flex; align-items: center; gap: 6px; color: var(--pos-bright); white-space: nowrap; }
       .lv-bt td.pl .lv-oc-dot { margin-left: 6px; vertical-align: 1px; }
       .lv-bt tr.oc td.pl { box-shadow: inset 2px 0 0 var(--pos-bright); }
-      @media (prefers-reduced-motion: no-preference) { .lv-oc i, .lv-oc-dot.pulse { animation: lvPulse 1.6s ease-in-out infinite; } }
+      @media (prefers-reduced-motion: no-preference) { .lv-oc-dot.pulse { animation: lvPulse 1.6s ease-in-out infinite; } }
 
       /* Game view: two compact team columns */
       .lv-gv-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
@@ -334,16 +339,18 @@
         .lv-sum-v { font-size: 18px; }
         .lv-sum > div { padding: 10px 10px; }
         .lv-row { grid-template-columns: 30px minmax(0, 1fr) 46px 60px; gap: 4px 8px; padding: 8px 12px; }
-        .lv-row .lv-pcol { grid-column: 2 / -1; grid-row: 2; }
-        .lv-row .lv-pips { display: none; }
+        .lv-row .lv-pcol { display: none; }
         .lv-row .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
         .lv-row .lv-stats-sep { display: none; }
         .lv-row .lv-stats { flex-basis: 100%; }
         .lv-h2h-main { padding: 7px 12px; gap: 6px; font-size: 11.5px; }
         .lv-h2h-sw { min-height: 36px; }
         .lv-h2h-vs, .lv-h2h-side small { display: none; }
-        .lv-gsc { min-width: 0; width: 46px; padding: 2px 3px 1px; }
-        .lv-gsc small { font-size: 7.5px; letter-spacing: 0.02em; white-space: nowrap; }
+        .lv-gcol .sc-tile { min-width: 0; width: 46px; padding: 3px 3px 2px; }
+        .lv-gcol .sc-tile b { font-size: 13px; }
+        .lv-gcol .sc-tile small { font-size: 7.5px; letter-spacing: 0.02em; }
+        .lv-line .sc-chip { height: 19px; padding: 0 6px; gap: 5px; font-size: 11px; }
+        .lv-line .sc-chip .ck { font-size: 11px; padding-left: 5px; }
         .lv-name { font-size: 13px; gap: 4px; }
         .lv-pill { padding: 1px 4px; font-size: 9.5px; }
         .lv-prow { padding: 5px 10px; font-size: 12px; }
@@ -669,17 +676,30 @@
     return { ...raw, finish, roundFinish: rf };
   }
 
+  // Under a minute ESPN shows tenths ("6.4 - 1st Qtr"): show it as a clock, "Q1 0:06"
+  const clockOf = (c) => (/^\d+(?:\.\d+)?$/.test(c) ? `0:${String(Math.floor(Number(c))).padStart(2, "0")}` : c);
   const shortClock = (d) => {
     const t = String(d || "");
     let m = /^([\d:.]+)\s*-\s*(\d)(?:st|nd|rd|th)\b/i.exec(t);
-    if (m) return `Q${m[2]} ${m[1]}`;
+    if (m) return `Q${m[2]} ${clockOf(m[1])}`;
     m = /^([\d:.]+)\s*-\s*(\d*)\s*OT\b/i.exec(t);
-    if (m) return `OT${m[2] || ""} ${m[1]}`;
+    if (m) return `OT${m[2] || ""} ${clockOf(m[1])}`;
     m = /^end of (\d)(?:st|nd|rd|th)/i.exec(t);
     if (m) return `End Q${m[1]}`;
     return t;
   };
   const atBreak = (g) => /halftime|end of|end \d|delay/i.test(String((g && g.detail) || ""));
+  // The shared status chip (Live, My Squad, H2H): s = { onCourt, onBench } and the ESPN status text for the clock.
+  // Neither on court nor on the bench (a break, or out) = just the quiet clock.
+  function statusChip(s, detail) {
+    const e = window.SCHOOPS.escapeHtml;
+    const clk = shortClock(detail);
+    if (s.onCourt) return `<span class="sc-chip on" title="${e(`On the floor right now · ${detail}`)}"><i class="dot"></i><span class="lb">On court</span><span class="ck">${e(clk)}</span></span>`;
+    if (s.onBench) return `<span class="sc-chip bn" title="${e(`In tonight's game, on the bench right now · ${detail}`)}"><i class="dot"></i><span class="lb">Bench</span><span class="ck">${e(clk)}</span></span>`;
+    return clk ? `<span class="sc-ock" title="${e(detail)}">${e(clk)}</span>` : "";
+  }
+  // A game pip: the one on now is green on the floor, light grey on the bench / waiting, red only when he's out tonight
+  const pipCls = (c, s) => (c === "now" ? `now ${s.onCourt ? "oc" : s.liveOut ? "out" : ""}` : c);
 
   function clockMins(c) {
     const m = /^(\d+):(\d+)/.exec(String(c || ""));
@@ -811,12 +831,13 @@
       const dropPill = !isBench && finish.drop === p.id && ev.starters.length === 10 ? `<span class="lv-pill drop">lowest</span>` : "";
       const injPill = statusPill(p, s);
       let line;
-      const courtTag = s.onCourt ? `<span class="lv-oc"><i></i>On court</span> ` : s.onBench ? `<span class="lv-ob">Bench</span> ` : "";
       const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
       const clk = s.now ? shortClock(s.now.detail) : "";
+      // One chip with the clock inside (on court / bench); at a break nobody is "on", so just the quiet clock
+      const chip = s.now ? statusChip(s, s.now.detail) : "";
       if (s.liveOut) line = `<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · ${esc(s.absentReason || p.injury || "Out tonight")}`;
-      else if (stats) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span>`;
-      else if (s.now) line = `${courtTag}<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · yet to check in`;
+      else if (stats) line = chip;
+      else if (s.now) line = `${chip}<span>· yet to check in</span>`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
       else if (s.total) line = `Done · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
       else line = "No games this round";
@@ -834,15 +855,14 @@
       ], s.official ? "Finished games use SuperCoach's official scores." : "Live scores can be a point or two off until SuperCoach publishes them.");
       // This game's score sits beside the round total, in the live colour, labelled so the two can't be mixed up
       const gamePill = s.gameSc !== null && s.gameSc !== undefined
-        ? `<span class="lv-gsc ${s.onCourt ? "on" : ""}" title="${esc(`Scored in this game${isCapRow ? " (×2 as captain)" : ""}. The big number is his round total so far.`)}"><b>${s.gameSc * mult}</b><small>this game</small></span>`
+        ? `<span class="sc-tile ${s.onCourt ? "on" : "bn"}" title="${esc(`Scored in this game${isCapRow ? " (×2 as captain)" : ""}. The big number is his round total so far.`)}"><b>${s.gameSc * mult}</b><small>this game</small></span>`
         : "";
       const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
       const started = s.played > 0 || !!s.now;
-      const pace = window.SCHOOPS.paceHtml ? window.SCHOOPS.paceHtml(s.sc * mult, s.finish * mult, fproj, { started, live: !!s.now && !s.liveOut, onCourt: s.onCourt }) : "";
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
         <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep">·</span>${esc(stats)}</span>` : ""}</span></span>
-        <span class="lv-pcol"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${c}"></i>`).join("")}</span>${pace ? `<span class="lv-pace" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">${pace}</span>` : ""}</span>
+        <span class="lv-pcol"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
       </button>`;
@@ -870,7 +890,7 @@
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
       ${h2hStrip}
-      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · pace · total</span></div>
+      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · games · total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
@@ -1143,6 +1163,11 @@
       });
     },
     round: () => live.round,
+    // Shared status pieces (My Squad cards and H2H use the same look as Live): "Q4 6:12" / "Q1 0:06" from ESPN's status
+    // text, the On court / Bench chip with the clock inside, and the game-pip class
+    shortClock,
+    statusChip,
+    pipCls,
     // Any game of this round being played right now (phone tab bar shows a red dot on Live)
     anyLive: () => live.games.some((g) => g.state === "in"),
     // Your team live, same rules as the Live page: best 9 of 10 starters + captain x2 (VC if the captain plays 0).
@@ -1160,7 +1185,8 @@
         const s = playerStatus(p, perPlayer);
         players[p.id] = { sc: s.sc, finish: s.finish, official: s.official, played: s.played, total: s.total, left: s.left,
           now: s.now ? s.now.detail : null, nowLine: s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : null, pips: s.pips,
-          onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc,
+          onCourt: s.onCourt, onBench: s.onBench, gameSc: s.gameSc, liveOut: s.liveOut, absentReason: s.absentReason,
+          shortClock: s.now ? shortClock(s.now.detail) : null,
           priceChange: s.roundFinish ? s.roundFinish.priceChange : null };
       });
       let cap = ev.captain;

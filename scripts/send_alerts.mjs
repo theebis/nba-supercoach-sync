@@ -34,6 +34,51 @@ async function rest(path, opts = {}) {
   return res.status === 204 ? null : res.json().catch(() => null);
 }
 
+export function posOf(p) {
+  return String((p && p.pos) || "").split("/").map((x) => x.trim()).filter(Boolean);
+}
+
+export function canFillSlot(player, slotKey) {
+  if (!player || !slotKey) return false;
+  const need = String(slotKey).replace(/^B_/, "").replace(/\d+$/, "");
+  if (need === "FLX") return true;
+  return posOf(player).includes(need);
+}
+
+// Official 15-minute NBA injury report overrides ESPN for the player's next game:
+// - Official "Out" / "Doubtful" triggers a late-out alert even if ESPN hasn't caught up yet.
+// - Official "Available" / "Probable" / "Questionable" clears a stale ESPN "Out".
+// - Falls back to ESPN only when the player isn't on the official NBA report.
+export function lateOutStatus(p) {
+  if (!p) return null;
+  const off = String(p.injury_official || "").trim().toLowerCase();
+  if (off) {
+    if (off === "out") return "out";
+    if (off === "doubtful") return "doubtful";
+    return null;
+  }
+  const st = String(p.injury_status || "").toLowerCase();
+  const note = String(p.injury_note || "").toLowerCase();
+  // Stale blurb / cleared note only applies to Day-To-Day players (Out players often carry "past" or "cleared for
+  // basketball activities" rehab notes while still ruled Out for weeks).
+  if (!st.startsWith("out") && (note === "clear" || note === "past")) return null;
+  // Skip players still expected to play essentially their whole schedule (e.g. returning immediately)
+  const sched = Number(p.games) || 0;
+  if (sched > 0 && p.exp_games !== null && p.exp_games !== undefined && Number(p.exp_games) > sched - 0.5) return null;
+  const det = String(p.injury_detail || p.injury || "");
+  if (st.startsWith("out") || /^susp/i.test(st)) return "out";
+  if (/doubtful/i.test(det)) return "doubtful";
+  return null;
+}
+
+// Best legal unlocked bench swap: bench player must fit starterSlot AND starter must fit benchSlot
+export function bestBenchSwap(starterSlot, starter, benchEntries, isUnlocked, statusFn = lateOutStatus) {
+  const cands = (benchEntries || [])
+    .filter(([bSlot, b]) => b && isUnlocked(b) && !statusFn(b) && canFillSlot(b, starterSlot) && canFillSlot(starter, bSlot))
+    .sort(([, a], [, b]) => (Number(b.proj_v2 ?? b.proj) || 0) - (Number(a.proj_v2 ?? a.proj) || 0));
+  return cands.length ? { slot: cands[0][0], player: cands[0][1] } : null;
+}
+
 export async function main() {
   if (!KEY) { console.log("Phone alerts: SUPABASE_SERVICE_KEY not set, skipped."); return; }
   const keys = vapidFrom(KEY);
@@ -64,21 +109,6 @@ export async function main() {
     });
   });
   const when = (t) => new Date(t).toLocaleString("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "numeric", minute: "2-digit" });
-  const posOf = (p) => String(p.pos || "").split("/");
-  const statusOf = (p) => {
-    const st = String(p.injury_status || "").toLowerCase();
-    const note = String(p.injury_note || "").toLowerCase();
-    // Stale blurb / cleared note only applies to Day-To-Day players (Out players often carry "past" or "cleared for
-    // basketball activities" rehab notes while still ruled Out for weeks).
-    if (!st.startsWith("out") && (note === "clear" || note === "past")) return null;
-    // Skip players still expected to play essentially their whole schedule (e.g. returning immediately)
-    const sched = Number(p.games) || 0;
-    if (sched > 0 && p.exp_games !== null && p.exp_games !== undefined && Number(p.exp_games) > sched - 0.5) return null;
-    const det = String(p.injury_detail || p.injury || "");
-    if (st.startsWith("out") || /^susp/i.test(st)) return "out";
-    if (/doubtful/i.test(det)) return "doubtful";
-    return null;
-  };
 
   const webpush = (await import("web-push")).default;
   webpush.setVapidDetails("mailto:alerts@schoops.invalid", keys.publicKey, keys.privateKey);
@@ -91,23 +121,22 @@ export async function main() {
     const slots = court && court.slots;
     if (!slots) continue;
     const starters = Object.entries(slots).filter(([k, id]) => id && !k.startsWith("B_"));
-    const bench = Object.entries(slots).filter(([k, id]) => id && k.startsWith("B_")).map(([, id]) => byId[String(id)]).filter(Boolean);
+    const benchEntries = Object.entries(slots).filter(([k, id]) => id && k.startsWith("B_")).map(([k, id]) => [k, byId[String(id)]]).filter(([, p]) => Boolean(p));
     for (const [slot, id] of starters) {
       const p = byId[String(id)];
       if (!p) continue;
       const tip = firstTip[p.team];
       if (!tip || tip <= now) continue; // already locked for this round (or no game)
-      const st = statusOf(p);
+      const st = lateOutStatus(p);
       if (!st) continue;
       const key = `late:${round}:${p.id}:${st}`;
       if (done.has(`${row.user_id}|${key}`)) continue;
-      // Best bench player who hasn't played yet and can take his spot (FLX: anyone)
-      const need = slot.replace(/\d+$/, "");
-      const cands = bench.filter((b) => firstTip[b.team] > now && !statusOf(b) && (need === "FLX" || posOf(b).includes(need)))
-        .sort((a, b) => (Number(b.proj_v2 ?? b.proj) || 0) - (Number(a.proj_v2 ?? a.proj) || 0));
-      const sw = cands[0];
+      // Best legal bench player who hasn't played yet and can swap directly with this starter
+      const best = bestBenchSwap(slot, p, benchEntries, (b) => firstTip[b.team] > now);
+      const sw = best ? best.player : null;
       const isCap = String(court.captainId) === String(p.id);
-      const body = `${st === "out" ? "Ruled out" : "Listed doubtful"}${nextTip[p.team] ? ` for ${p.team}'s game ${when(nextTip[p.team])}` : ""}. `
+      const offNote = p.injury_official_reason ? ` (NBA official: ${p.injury_official_reason})` : "";
+      const body = `${st === "out" ? "Ruled out" : "Listed doubtful"}${offNote}${nextTip[p.team] ? ` for ${p.team}'s game ${when(nextTip[p.team])}` : ""}. `
         + (sw ? `Swap in ${sw.name} (${Math.round(Number(sw.proj_v2 ?? sw.proj) || 0)} projected) from your bench before ${p.name.split(" ").slice(-1)[0]} plays.` : "No bench player who hasn't played can take his spot.")
         + (isCap ? " He's your captain: pick a new one, or your vice-captain doubles." : "");
       const payload = JSON.stringify({ title: `${st === "out" ? "Late out" : "Doubtful"}: ${p.name}`, body, url: `${SITE}#court`, tag: key });

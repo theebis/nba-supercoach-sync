@@ -104,7 +104,8 @@
     const lp = t.live && t.live[p.id];
     const f = t.byId[p.id] || p;
     const cur = S().getState().computedById[p.id] || f;
-    const clk = lp ? (lp.shortClock || lp.clock || "") : "";
+    const L = window.SchoopsLive;
+    const clk = lp ? (lp.shortClock || (lp.clock && L && L.shortClock ? L.shortClock(lp.clock) : lp.clock) || "") : "";
     const inj = injuryPillOf(cur, lp);
     if (lp && lp.liveOut) return { cls: "out", pill: { cls: "out", txt: "OUT", tip: lp.absentReason || cur.injury || "Out tonight" }, txt: lp.absentReason || "", clock: clk };
     // game clock in red beside it, as on the Live page
@@ -113,7 +114,7 @@
       : { cls: "inbench", pill: { cls: "bn", txt: "Bench" }, txt: "", clock: clk };
     if (lp && lp.now && clk) return { cls: "inbench", pill: { cls: "bn", txt: "Bench" }, txt: "yet to check in", clock: clk };
     if (lp && lp.left === 0 && lp.played > 0 && !lp.now) return { cls: "done", txt: "Done" };
-    if (isOut(cur) && (f.proj || 0) <= 0) return { cls: "out", pill: inj || { cls: "out", txt: "OUT" }, txt: "" };
+    if (isOut(cur) && (f.proj || 0) <= 0) return { cls: "out", pill: inj || { cls: "out", txt: "OUT" }, txt: "", next: nextGame(f.team) };
     const nx = nextGame(f.team);
     if (lp && lp.total) return { cls: "", pill: inj, txt: `${lp.left} left`, next: lp.left > 0 ? nx : "" };
     const g = Number(f.games) || 0;
@@ -131,16 +132,17 @@
     const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: d.getMinutes() ? "2-digit" : undefined }).replace(/\s?([AP])M/i, (m, x) => x.toLowerCase() + "m");
     return `${day} ${time} ${g.home === team ? "v" : "@"} ${g.home === team ? g.away : g.home}`;
   }
-  // One player's cell. side "a" = left column (photo first), "b" = right column (mirrored, photo last). Score goes in the
-  // middle columns: live score big, the projection (or where he's heading) readable right under it (owner, 1 Dec:
-  // "keep it like the Live section: projected noticeable, live score stands out more").
+  // One player's cell. side "a" = left column (photo first), "b" = right column (mirrored, photo last). Approved 3 Dec:
+  // the board is mirrored around the centre, so names sit on the outside edges and scores / THIS GAME tiles meet in the
+  // middle. Status line: team · ● On court | Q4 6:12 / ○ Bench | Q4 1:39 / OUT + quiet clock / next game · games left.
   function cell(p, t, side, ctx) {
     if (!p) return `<span class="hh-cell ${side} empty"></span>`;
     const f = t.byId[p.id] || p;
     const st = status(p, t);
     const cap = t.captain && t.captain.id === p.id, vc = t.vice && t.vice.id === p.id;
     const badge = cap ? `<i class="hh-c">C</i>` : vc ? `<i class="hh-vc">VC</i>` : "";
-    // C / VC buttons beside the photo on teams you set yourself (opponents, friends): only players who haven't played
+    // C / VC buttons on teams you set yourself (opponents, friends). Desktop: in the gutter beside the row, shown on row
+    // hover / keyboard focus (or all at once with "Set C/VC"); phones: beside the photo with "Set C/VC" on.
     const locked = S().roundLock && S().roundLock.isLocked ? S().roundLock.isLocked(f) : false;
     const capLocked = t.captain && S().roundLock && S().roundLock.isLocked(t.byId[t.captain.id] || t.captain);
     const vcLocked = t.vice && S().roundLock && S().roundLock.isLocked(t.byId[t.vice.id] || t.vice);
@@ -150,29 +152,43 @@
         <button type="button" class="${cap ? "on c" : ""}" data-${ctx.attr || "hh"}-setc="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${cap}" aria-label="Make ${esc(p.name)} captain" title="${fixTip}">C</button>
         <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain" title="${fixTip}">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
-    const stPill = st.pill ? `<span class="hh-pill ${st.pill.cls}"${st.pill.tip ? ` title="${esc(st.pill.tip)}"` : ""}>${esc(st.pill.txt)}</span>` : "";
-    const metaBits = [
-      `<span class="hh-team">${esc(p.team)}</span>`,
-      st.clock ? `<span class="hh-clock">${esc(st.clock)}</span>` : "",
-      st.txt ? `<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}">${esc(st.txt)}</span>` : "",
-      st.next ? `<span class="hh-next">${esc(st.next)}</span>` : "",
-      ctx.drop ? `<span>lowest</span>` : ""
-    ].filter(Boolean).join(`<span class="hh-dot">·</span>`);
-    const subHtml = side === "a"
-      ? `${stPill}${metaBits}${subNote(p, t)}`
-      : `${metaBits}${subNote(p, t)}${stPill}`;
+    const items = subItems(p, t, st, ctx);
+    const sub = (side === "b" ? items.reverse() : items).join(`<span class="hh-dot">·</span>`);
     const name = `<span class="hh-pn"><span class="hh-nm"><button type="button" class="hh-nmb" data-hh-player="${esc(p.id)}" title="Open ${esc(p.name)}'s profile"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span></button>${badge}</span>
-        <small class="hh-subline">${subHtml}</small></span>`;
+        <small class="hh-subline">${sub}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
-    return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+    return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""} ${st.cls === "out" ? "is-out" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+  }
+  // The status line's pieces, left to right for side "a" (side "b" shows them mirrored)
+  function subItems(p, t, st, ctx) {
+    const L = window.SchoopsLive;
+    const lp = t.live && t.live[p.id];
+    const items = [`<span class="hh-team">${esc(p.team)}</span>`];
+    const pill = st.pill ? `<span class="hh-pill ${st.pill.cls}"${st.pill.tip ? ` title="${esc(st.pill.tip)}"` : ""}>${esc(st.pill.txt)}</span>` : "";
+    if (st.cls === "on" || st.cls === "inbench") {
+      items.push(L && L.statusChip ? L.statusChip(lp, lp.clock || st.clock || "") : `<span class="sc-ock">${esc(st.clock || "")}</span>`);
+      if (st.txt) items.push(`<span class="hh-st">${esc(st.txt)}</span>`);
+    } else if (st.cls === "out" && st.clock) {
+      // out of tonight's game: the red pill, then the game clock kept quiet
+      items.push(pill, `<span class="sc-ock" title="${esc((lp && lp.clock) || "")}">${esc(st.clock)}</span>`);
+    } else {
+      if (pill) items.push(pill);
+      if (st.next) items.push(`<span class="hh-next">${esc(st.next)}</span>`);
+      if (st.txt) items.push(`<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}">${esc(st.txt)}</span>`);
+    }
+    if (ctx.drop) items.push(`<span>lowest</span>`);
+    const emg = subNote(p, t);
+    if (emg) items.push(emg);
+    return items;
   }
   // Emergencies (rivals.js teamStats -> court.js applyEmergencies): who came in for a starter who won't play
   function subNote(p, t) {
     const sub = (t.subs || []).find((x) => x.in.id === p.id || x.out.id === p.id);
     if (!sub) return "";
     const last = (n) => esc(String(n).split(" ").slice(-1)[0]);
-    return sub.in.id === p.id ? ` · <span class="hh-emg">emergency for ${last(sub.out.name)}</span>` : ` · <span class="hh-emg">no games, ${last(sub.in.name)} in</span>`;
+    return sub.in.id === p.id ? `<span class="hh-emg">emergency for ${last(sub.out.name)}</span>` : `<span class="hh-emg">no games, ${last(sub.in.name)} in</span>`;
   }
+  // THIS GAME tile, beside the round total: quiet green while he's on the floor, neutral grey on the bench
   function gamePillOf(p, t, side) {
     if (!p || !t.started || !t.live) return `<span class="hh-gcol ${side}"></span>`;
     const lp = t.live[p.id];
@@ -180,21 +196,19 @@
     const isCap = !!(t.captain && t.captain.id === p.id);
     const mult = isCap ? 2 : 1;
     const tip = `Scored in this game${isCap ? " (×2 as captain)" : ""}. The middle score is the round total so far.`;
-    return `<span class="hh-gcol ${side}"><span class="hh-gsc ${lp.onCourt ? "on" : ""}" title="${esc(tip)}"><b>${lp.gameSc * mult}</b><small>this game</small></span></span>`;
+    return `<span class="hh-gcol ${side}"><span class="sc-tile ${lp.onCourt ? "on" : "bn"}" title="${esc(tip)}"><b>${lp.gameSc * mult}</b><small>this game</small></span></span>`;
   }
-  function scoreOf(p, t) {
-    if (!p) return `<span class="hh-sc empty"></span>`;
+  function scoreOf(p, t, side) {
+    if (!p) return `<span class="hh-sc ${side} empty"></span>`;
     const f = t.byId[p.id] || p;
     const lp = t.started && t.live && t.live[p.id];
     const mult = t.captain && t.captain.id === p.id ? 2 : 1;
-    const hot = lp && lp.inGame ? "live" : "";
-    const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0, d = fin - fp;
+    const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0;
     const begun = lp && (lp.played > 0 || lp.now || lp.inGame);
-    const vs = lp && (fp || fin) ? S().vsHtml(fp, fin, begun) : "";
     const vc = lp ? S().vsCls(fp, fin, begun) : "";
     return lp
-      ? `<span class="hh-sc ${hot}"><b>${lp.sc * mult}</b><small class="${vc}" title="${esc(S().vsTitle(fp, fin, begun))}">→ ${lp.finish * mult}</small>${vs}</span>`
-      : `<span class="hh-sc pre"><b>${Math.round((f.proj || 0) * mult)}</b><small>proj</small></span>`;
+      ? `<span class="hh-sc ${side} ${lp.inGame ? "live" : ""}"><b>${lp.sc * mult}</b><small class="${vc}" title="${esc(S().vsTitle(fp, fin, begun))}">→ ${fin}</small></span>`
+      : `<span class="hh-sc ${side} pre"><b>${fp}</b><small>proj</small></span>`;
   }
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
 
@@ -244,6 +258,7 @@
     return { val, drop, scoring: st.filter((p) => p.id !== drop).sort(byVal),
       non: t.players.filter((p) => !t.starterIds.has(p.id)).sort(byVal).concat(drop ? [t.byId[drop] || st.find((p) => p.id === drop)] : []) };
   }
+  // Section band, mirrored: labels on the outside edges, "N live · k/m done" meeting in the middle, a hairline under it
   function band(label, n, a, b, A, B) {
     const cnt = (t, list) => {
       if (!t.started || !t.live) return "";
@@ -251,14 +266,15 @@
       const done = list.filter((p) => t.live[p.id] && t.live[p.id].left === 0 && t.live[p.id].played > 0 && !t.live[p.id].now).length;
       return `${on ? `<b>${on} live</b> · ` : ""}${done}/${list.length} done`;
     };
-    return `<div class="hh-band" role="presentation"><span class="hh-bc a">${cnt(A, a)}</span><span class="hh-bl">${esc(label)} <i>${n}</i></span><span class="hh-bc b">${cnt(B, b)}</span></div>`;
+    return `<div class="hh-band" role="presentation"><span class="hh-bl a">${esc(label)}<i>${n}</i></span><span class="hh-bc a">${cnt(A, a)}</span><span class="hh-bc b">${cnt(B, b)}</span><span class="hh-bl b">${esc(label)}<i>${n}</i></span></div>`;
   }
+  // [A player][A this game][A score] | [B score][B this game][B player]
   function rows(listA, listB, A, B, ctxA, ctxB) {
     const n = Math.max(listA.length, listB.length);
     let h = "";
     for (let k = 0; k < n; k++) {
       const pa = listA[k], pb = listB[k];
-      h += `<div class="hh-row">${cell(pa, A, "a", { ...ctxA, drop: pa && pa.id === ctxA.dropId, starter: pa && A.starterIds.has(pa.id) })}${gamePillOf(pa, A, "a")}${scoreOf(pa, A)}${scoreOf(pb, B)}${gamePillOf(pb, B, "b")}${cell(pb, B, "b", { ...ctxB, drop: pb && pb.id === ctxB.dropId, starter: pb && B.starterIds.has(pb.id) })}</div>`;
+      h += `<div class="hh-row">${cell(pa, A, "a", { ...ctxA, drop: pa && pa.id === ctxA.dropId, starter: pa && A.starterIds.has(pa.id) })}${gamePillOf(pa, A, "a")}${scoreOf(pa, A, "a")}<span class="hh-spine" aria-hidden="true"></span>${scoreOf(pb, B, "b")}${gamePillOf(pb, B, "b")}${cell(pb, B, "b", { ...ctxB, drop: pb && pb.id === ctxB.dropId, starter: pb && B.starterIds.has(pb.id) })}</div>`;
     }
     return h;
   }
@@ -285,7 +301,8 @@
   }
 
   // Both teams player by player: Unique / Common / Not counting (also used by Tracked, rivals.js)
-  // opts: { lid, editA, editB, attr ("hh" | "rv": which click handler owns the C/VC buttons) }
+  // opts: { lid, editA, editB, attr ("hh" | "rv": which click handler owns the C/VC buttons), colHead (false: H2H's own
+  // scoreboard already names both sides) }
   function gridHtml(A, B, aName, bName, opts) {
     const o = opts || {};
     const sa = split(A), sb = split(B);
@@ -294,8 +311,8 @@
     const uA = sa.scoring.filter((p) => !inB.has(p.id)), uB = sb.scoring.filter((p) => !inA.has(p.id));
     const commonB = common.map((p) => B.byId[p.id] || p);
     const ctxA = { lid: o.lid, key: "a", editable: !!o.editA, dropId: sa.drop, attr: o.attr }, ctxB = { lid: o.lid, key: "b", editable: !!o.editB, dropId: sb.drop, attr: o.attr };
-    return `<div class="hh-grid" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
-        <div class="hh-row hh-colh"><span class="hh-cell a">${esc(aName)}</span><span class="hh-gcol a"></span><span></span><span></span><span class="hh-gcol b"></span><span class="hh-cell b">${esc(bName)}</span></div>
+    return `<div class="hh-grid ${o.editA ? "ed-a" : ""} ${o.editB ? "ed-b" : ""}" aria-label="${esc(aName)} and ${esc(bName)}, player by player">
+        ${o.colHead === false ? "" : `<div class="hh-colh"><span class="a">${esc(aName)}</span><span class="b">${esc(bName)}</span></div>`}
         ${band("Unique", Math.max(uA.length, uB.length), uA, uB, A, B)}${rows(uA, uB, A, B, ctxA, ctxB)}
         ${common.length ? band("Common", common.length, common, commonB, A, B) + rows(common, commonB, A, B, ctxA, ctxB) : ""}
         ${band("Not counting", Math.max(sa.non.length, sb.non.length), sa.non, sb.non, A, B)}${rows(sa.non, sb.non, A, B, ctxA, ctxB)}
@@ -333,7 +350,6 @@
       <label>${watch ? "Team B" : "Opponent"} <input data-hh-oname="${esc(l.id)}" value="${esc(bName)}" maxlength="24" /></label>
       <span class="hh-acts">
         ${watch ? sideBtns("a", l.a, aName) : ""}${sideBtns("b", l.opp, bName)}
-        <button type="button" class="ghost-btn hh-cvtoggle" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button>
         ${leagues.length > 1 ? `<button type="button" class="ghost-btn hh-del" data-hh-del="${esc(l.id)}">Remove</button>` : ""}
       </span></div>`;
     if (!A || !B) {
@@ -347,33 +363,30 @@
     const over = started && gl[0].left === 0 && gl[1].left === 0;
     const tone = over ? (A.finish > B.finish ? "win" : A.finish < B.finish ? "lose" : "even") : pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
     const oldA = watch && l.a && l.a.round && l.a.round !== round, oldB = l.opp && l.opp.round && l.opp.round !== round;
-    const who = watch ? `${aName} wins` : "you win";
-    const tip = `<div class="tip-h">Chance ${esc(who)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
-    const sideTop = (label, t, cls) => `<div class="hh-side ${cls}">
-        <span class="hh-who">${esc(label)}</span>
-        ${started ? `<span class="hh-score"><b>${t.soFar}</b><span class="hh-head4">heading for ${headFor(t)}</span></span>` : `<span class="hh-score"><b>${t.proj}</b><span class="hh-head4">projected</span></span>`}
-        ${gamesHtml(t, label)}
-      </div>`;
+    const whoWins = watch ? `${aName} wins` : "you win";
+    const tip = `<div class="tip-h">Chance ${esc(whoWins)}: ${pct}%</div><div class="tip-dim">Both teams simulated 2,000 times: every player's likely range (${started ? "his score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's lineup as it is, best 9 of 10 + captain x2. A player both teams have scores the same for both, so only the differences decide it.</div>`;
+    // Scoreboard (approved 3 Dec): names + games left on the outside edges, totals back to back around a centre dash
+    const who = (label, t, side) => `<div class="hh-who ${side}"><span class="hh-whon">${esc(label)}</span>${gamesHtml(t, label)}</div>`;
+    const tot = (t, side) => `<div class="hh-tot ${side}"><b>${started ? t.soFar : t.proj}</b><small>${started ? `heading for ${headFor(t)}` : "projected"}</small></div>`;
     const warn = [oldA && `${esc(aName)} is from Round ${l.a.round}.`, oldB && `${esc(bName)} is from Round ${l.opp.round}.`].filter(Boolean);
     const cogSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
     const pinSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
     const isPinned = !watch && pinnedId === l.id;
     const pinBtn = !watch ? `<button type="button" class="ghost-btn hh-pin ${isPinned ? "on" : ""}" data-hh-pin="${esc(l.id)}" aria-pressed="${isPinned}" title="${isPinned ? "Pinned to Live My team (click to unpin)" : "Pin this matchup to Live My team"}">${pinSvg}<span>${isPinned ? "Pinned on Live" : "Pin to Live"}</span></button>` : "";
-    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}">${l.cvEdit ? "Done" : "Change C/VC"}</button>${pinBtn}<button type="button" class="ghost-btn hh-cog ${l.edit ? "on" : ""}" data-hh-editmode="${esc(l.id)}" aria-expanded="${!!l.edit}" aria-label="Matchup settings" title="Edit league, team names & screenshots">${cogSvg}</button></div>`;
+    const tools = `<div class="hh-tools"><button type="button" class="ghost-btn hh-cvset ${l.cvEdit ? "on" : ""}" data-hh-cvmode="${esc(l.id)}" aria-pressed="${!!l.cvEdit}" title="${l.cvEdit ? "Hide the C / VC buttons again" : `Show the C / VC buttons on every ${watch ? "row" : `${esc(bName)} row`}`}">${l.cvEdit ? "Done" : "Set C/VC"}</button>${pinBtn}<button type="button" class="ghost-btn hh-cog ${l.edit ? "on" : ""}" data-hh-editmode="${esc(l.id)}" aria-expanded="${!!l.edit}" aria-label="Matchup settings" title="Edit league, team names & screenshots">${cogSvg}</button></div>`;
     return `<section class="hh-league ${l.cvEdit ? "cv-on" : ""} ${l.edit ? "edit-on" : ""}">${head}${tools}${names}
       ${warn.length ? `<div class="hh-old" role="status">${warn.join(" ")} Import this round's team${warn.length > 1 ? "s" : ""} to see Round ${round}.</div>` : ""}
       ${B.assumed || (watch && A.assumed) ? `<div class="hh-old" role="status">A lineup is assumed (the screenshot didn't show the bench). Use Edit lineup to set it.</div>` : ""}
       <div class="hh-board">
-        ${sideTop(aName, A, "me")}
-        <div class="hh-mid ${tone}" data-tip="${esc(tip)}">
+        <div class="hh-chance"><div class="hh-mid ${tone}" data-tip="${esc(tip)}">
           <span class="hh-pct">${over ? (tone === "win" ? (watch ? `${esc(aName)} won` : "Won") : tone === "lose" ? (watch ? `${esc(bName)} won` : "Lost") : "Draw") : `${pct}%`}</span>
-          <span class="hh-pl">${over ? "final" : `chance ${esc(who)}`}</span>
+          <span class="hh-pl">${over ? "final" : `chance ${esc(whoWins)}`}</span>
           <span class="hh-bar" aria-hidden="true"><i style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></span>
-        </div>
-        ${sideTop(bName, B, "them")}
+        </div></div>
+        <div class="hh-sbr">${who(aName, A, "a")}${tot(A, "a")}<span class="hh-dash" aria-hidden="true">—</span>${tot(B, "b")}${who(bName, B, "b")}</div>
       </div>
-      ${gridHtml(A, B, aName, bName, { lid: l.id, editA: watch, editB: true })}
-      <p class="hh-foot">${watch ? "" : "Your lineup and captain come from My team. "}${esc(watch ? "Captains" : `${bName}'s captain`)} can still change for players who haven't played: use the C / VC buttons${l.cvEdit ? "" : " (phones: Change C/VC)"}. Not counting = the bench plus each team's lowest starter (best 9 of 10).</p>
+      ${gridHtml(A, B, aName, bName, { lid: l.id, editA: watch, editB: true, colHead: false })}
+      <p class="hh-foot">${watch ? "" : "Your lineup and captain come from My team. "}${esc(watch ? "Captains" : `${bName}'s captain`)} can still change for players who haven't played: use the C / VC buttons beside their rows${l.cvEdit ? "" : " (or Set C/VC to show them all)"}. Not counting = the bench plus each team's lowest starter (best 9 of 10).</p>
     </section>`;
   }
 
@@ -485,7 +498,8 @@
     const s = document.createElement("style");
     s.textContent = `
       .hh-wrap { display: flex; flex-direction: column; gap: 12px; padding: 14px 18px 24px; }
-      .hh-league { background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 16px 16px; min-width: 0; }
+      /* Wide screens: the board stays a readable width, centred (approved 3 Dec, ~1460px) */
+      .hh-league { width: 100%; max-width: 1460px; margin-inline: auto; box-sizing: border-box; background: #0D0D10; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 6px 16px 16px; min-width: 0; }
       .hh-league.closed { padding-bottom: 6px; }
       .hh-head { display: flex; align-items: center; gap: 10px; min-height: 44px; }
       .hh-fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0; border: none; background: none; color: var(--text-primary); font-family: var(--sans); text-align: left; cursor: pointer; }
@@ -497,7 +511,7 @@
       .hh-sum { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
       .hh-sum-v { color: var(--text-tertiary); }
       .hh-sum-p { margin-left: 6px; font-size: 12px; padding: 2px 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.05); }
-      .hh-sum-p.win, .hh-mid.win { color: var(--pos); } .hh-sum-p.lose, .hh-mid.lose { color: var(--neg-soft); } .hh-sum-p.even, .hh-mid.even { color: var(--warn-bright); }
+      .hh-sum-p.win, .hh-mid.win { color: var(--pos-bright); } .hh-sum-p.lose, .hh-mid.lose { color: var(--neg-soft); } .hh-sum-p.even, .hh-mid.even { color: var(--warn-bright); }
       .hh-names { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 12px; font-size: 12px; color: var(--text-tertiary); }
       .hh-names label { display: inline-flex; align-items: center; gap: 6px; }
       .hh-names input { width: 140px; height: 28px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); font: 12.5px var(--sans); }
@@ -508,144 +522,180 @@
       .hh-empty { padding: 14px; border-radius: 10px; border: 1px dashed var(--border-default); font-size: 13px; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
       .hh-empty b { color: var(--text-primary); }
       .hh-old { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid rgba(255, 196, 0, 0.3); color: var(--warn-bright); font-size: 12.5px; font-weight: 500; line-height: 1.5; }
-      .hh-board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 12px 4px; }
-      .hh-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-      .hh-side.them { align-items: flex-end; text-align: right; }
-      .hh-who { font-size: 13px; font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .hh-side.me .hh-who { color: #A5AEFF; }
-      .hh-score { display: flex; align-items: baseline; gap: 6px; font-family: var(--mono); }
-      .hh-side.them .hh-score { flex-direction: row-reverse; }
-      .hh-score b { font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-      .hh-score small { font-size: 12px; color: var(--text-tertiary); }
+
+      /* One column set for the scoreboard, the bands and every row, mirrored around the centre:
+         [A player][A THIS GAME][A score][spine][B score][B THIS GAME][B player]. Side gutters hold the C / VC buttons. */
+      .hh-league, .hh-grid { --hh-cols: minmax(0, 1fr) 64px 76px 44px 76px 64px minmax(0, 1fr); --hh-hair: rgba(255, 255, 255, 0.068); }
+      .hh-board, .hh-grid { padding: 0 34px; }
+      .hh-board { padding-top: 2px; }
+      .hh-chance { display: flex; justify-content: center; margin: 0 0 4px; }
+      .hh-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 136px; padding: 8px 24px 9px; border-radius: 10px; box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.025); border: 1px solid var(--hh-hair); cursor: help; }
+      .hh-pct { font: 700 28px/1 var(--mono); font-variant-numeric: tabular-nums; }
+      .hh-pl { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+      .hh-bar { width: 100px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 2px; }
+      .hh-bar i { display: block; height: 100%; background: currentColor; border-radius: 2px; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
+      .hh-sbr { display: grid; grid-template-columns: var(--hh-cols); align-items: end; padding: 2px 0 12px; border-bottom: 1px solid var(--hh-hair); }
+      .hh-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .hh-who.a { grid-column: 1; grid-row: 1; }
+      .hh-who.b { grid-column: 7; grid-row: 1; align-items: flex-end; text-align: right; }
+      .hh-whon { font-size: 13px; font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hh-who.a .hh-whon { color: #A5AEFF; }
       .hh-games { font-size: 12.5px; color: var(--text-secondary); cursor: help; }
-      .hh-games b { font-family: var(--mono); font-size: 14px; color: var(--text-primary); }
+      .hh-games b { font: 600 13.5px var(--mono); color: var(--text-primary); }
+      .hh-of { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
       .hh-lost { color: var(--neg-soft); }
-      .hh-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 116px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); cursor: help; }
-      .hh-pct { font-family: var(--mono); font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-      .hh-pl { font-size: 10.5px; color: var(--text-tertiary); }
-      .hh-bar { width: 90px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 4px; }
-      .hh-bar i { display: block; height: 100%; background: currentColor; transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
-      .hh-score { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
-      .hh-head4 { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
-      .hh-head4 b { font-size: 18px; font-weight: 650; color: var(--text-primary); }
-      .hh-side.them .hh-score { flex-direction: row-reverse; }
-      /* Player by player: [A player][A this game][A score][B score][B this game][B player] */
+      .hh-tot { display: flex; flex-direction: column; gap: 3px; grid-row: 1; min-width: 0; }
+      .hh-tot.a { grid-column: 2 / 4; align-items: flex-end; text-align: right; padding-right: 4px; }
+      .hh-tot.b { grid-column: 5 / 7; align-items: flex-start; padding-left: 4px; }
+      .hh-tot > b { font: 700 32px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+      .hh-tot small { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; }
+      .hh-tot small b { font: 650 14px var(--mono); color: var(--text-primary); }
+      .hh-tot small b.pos-text { color: var(--pos); } .hh-tot small b.neg-text { color: var(--neg-soft); }
+      .hh-dash { grid-column: 4; grid-row: 1; align-self: start; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--text-tertiary); font: 300 24px/1 var(--sans); }
+
+      /* Player by player */
       .hh-grid { display: flex; flex-direction: column; margin-top: 4px; }
-      .hh-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 70px 70px 64px minmax(0, 1fr); align-items: stretch; min-height: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
-      .hh-gcol { display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-      .hh-gsc { display: inline-flex; flex-direction: column; align-items: center; min-width: 44px; padding: 3px 6px 2px; border-radius: 6px;
-        background: rgba(248, 113, 113, 0.1); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.22); font-family: var(--mono); line-height: 1.1; }
-      .hh-gsc b { font-size: 13px; font-weight: 600; color: #FCA5A5; }
-      .hh-gsc small { font-family: var(--sans); font-size: 8px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: rgba(252, 165, 165, 0.72); white-space: nowrap; }
-      .hh-gsc.on { background: rgba(52, 211, 153, 0.1); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3); }
-      .hh-gsc.on b { color: var(--pos-bright); }
-      .hh-gsc.on small { color: rgba(110, 231, 183, 0.78); }
-      .hh-subline { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; }
-      .hh-cell.b .hh-subline > :first-child { margin-left: auto; }
-      .hh-dot { color: var(--text-tertiary); opacity: 0.6; }
-      .hh-pill { display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; letter-spacing: 0.02em; line-height: 1.3; flex-shrink: 0; }
-      .hh-pill.on { background: rgba(52, 211, 153, 0.12); color: var(--pos-bright); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3); }
-      .hh-pill.bn { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
-      .hh-pill.out { background: rgba(248, 113, 113, 0.14); color: var(--neg-soft); box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.32); }
-      .hh-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.28); }
-      .hh-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); }
-      .hh-row.hh-colh { min-height: 0; border: none; font-size: 11.5px; font-weight: 600; padding-bottom: 4px; }
-      .hh-row.hh-colh .hh-cell.a { color: #A5AEFF; } .hh-row.hh-colh .hh-cell.b { color: var(--warn-bright); }
-      .hh-cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; }
+      .hh-colh { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; font-weight: 650; padding: 0 0 2px; }
+      .hh-colh .a { color: #A5AEFF; } .hh-colh .b { color: var(--warn-bright); text-align: right; }
+      .hh-band { display: grid; grid-template-columns: var(--hh-cols); align-items: center; margin-top: 16px; padding: 0 0 7px; border-bottom: 1px solid var(--hh-hair); font-size: 11.5px; color: var(--text-tertiary); }
+      .hh-bl { font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hh-bl i { font-style: normal; font-weight: 500; color: var(--text-tertiary); margin-left: 5px; letter-spacing: 0; }
+      .hh-bl.a { grid-column: 1; grid-row: 1; } .hh-bl.b { grid-column: 7; grid-row: 1; text-align: right; }
+      .hh-bc { white-space: nowrap; grid-row: 1; }
+      .hh-bc.a { grid-column: 2 / 4; text-align: right; padding-right: 4px; } .hh-bc.b { grid-column: 5 / 7; padding-left: 4px; }
+      .hh-bc b { color: var(--pos-bright); font-weight: 600; }
+      .hh-row { position: relative; display: grid; grid-template-columns: var(--hh-cols); align-items: stretch; min-height: 52px; border-bottom: 1px solid rgba(255, 255, 255, 0.045); }
+      @media (hover: hover) { .hh-row:hover { background: rgba(255, 255, 255, 0.018); } }
+      .hh-cell { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 0; }
       .hh-cell.b { justify-content: flex-end; text-align: right; }
-      .hh-cell.is-cap { background: rgba(255, 176, 32, 0.06); }
-      .hh-av { flex-shrink: 0; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; }
+      .hh-cell.is-cap .hh-av { box-shadow: 0 0 0 1.5px rgba(229, 160, 50, 0.55); }
+      .hh-av { flex-shrink: 0; display: inline-flex; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; }
+      .hh-av .sc-avatar { box-shadow: inset 0 0 0 1px var(--hh-hair); }
       .hh-av:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .hh-pn { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-      .hh-nm { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 550; white-space: nowrap; min-width: 0; }
-      .hh-cell.b .hh-nm { justify-content: flex-end; }
+      .hh-pn { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+      .hh-cell.b .hh-pn { align-items: flex-end; }
+      .hh-nm { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 560; white-space: nowrap; min-width: 0; max-width: 100%; }
+      .hh-cell.is-out .hh-nmb { color: var(--text-secondary); }
       .hh-full, .hh-short { overflow: hidden; text-overflow: ellipsis; }
       .hh-short { display: none; }
-      .hh-pn small { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hh-subline { display: flex; align-items: center; gap: 6px; min-height: 20px; max-width: 100%; font-size: 12px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; }
+      /* mirrored side: a long line gives way on its inner edge, so the team and status at the outer edge stay readable */
+      .hh-cell.b .hh-subline { justify-content: flex-end; }
+      .hh-subline > * { flex-shrink: 0; }
+      .hh-dot { color: var(--text-tertiary); opacity: 0.6; }
+      .hh-next { color: var(--text-secondary); }
       .hh-emg { color: var(--warn-bright); font-weight: 600; }
-      .hh-clock { color: var(--neg-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
-      .hh-st.on { color: var(--pos); font-weight: 600; } .hh-st.inbench { color: var(--warn-bright); } .hh-st.done { color: var(--text-secondary); } .hh-st.out { color: var(--neg-soft); font-weight: 600; }
+      .hh-st.done { color: var(--text-secondary); }
+      .hh-pill { display: inline-flex; align-items: center; height: 17px; box-sizing: border-box; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; letter-spacing: 0.04em; line-height: 1; flex-shrink: 0; }
+      .hh-pill.out { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.36); }
+      .hh-pill.q { background: rgba(255, 196, 0, 0.12); color: var(--warn-bright); border: 1px solid rgba(255, 196, 0, 0.28); }
+      .hh-pill.prob { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.09); }
       .hh-c, .hh-vc { flex-shrink: 0; font-style: normal; font-size: 9.5px; font-weight: 800; padding: 0 4px; border-radius: 4px; line-height: 15px; }
       .hh-c { background: var(--warn); color: #161004; } .hh-vc { background: var(--accent); color: #fff; }
-      .hh-sc { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.15; background: rgba(255, 255, 255, 0.02); }
-      .hh-sc + .hh-sc { border-left: 1px solid rgba(255, 255, 255, 0.06); }
-      .hh-sc b { font-size: 17px; font-weight: 700; color: var(--text-primary); }
-      .hh-sc small { font-size: 12px; color: var(--text-secondary); }
-      .hh-sc.live b { color: var(--warn-bright); }
-      .hh-vsp { font-style: normal; font-size: 10px; color: var(--text-tertiary); white-space: nowrap; }
-      .hh-vsp.up { color: var(--pos); } .hh-vsp.down { color: var(--neg-soft); }
-      .hh-vsp span { margin: 0 3px; }
+      .hh-gcol { display: flex; align-items: center; justify-content: center; }
+      .hh-sc { display: flex; flex-direction: column; justify-content: center; font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.15; background: rgba(255, 255, 255, 0.018); }
+      .hh-sc.a { align-items: flex-end; padding-right: 12px; } .hh-sc.b { align-items: flex-start; padding-left: 12px; }
+      .hh-sc b { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+      .hh-sc small { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
       .hh-sc.pre b { font-size: 15px; color: var(--text-secondary); font-weight: 600; }
       .hh-sc.pre small { font-size: 10.5px; color: var(--text-tertiary); }
-      .hh-sc.empty, .hh-cell.empty { background: transparent; }
-      .hh-band { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 10px; padding: 5px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.045); font-size: 11px; color: var(--text-tertiary); }
-      .hh-bl { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
-      .hh-bl i { font-style: normal; font-weight: 500; color: var(--text-tertiary); margin-left: 4px; letter-spacing: 0; }
-      .hh-bc.b { text-align: right; } .hh-bc b { color: var(--warn-bright); font-weight: 600; }
-      /* C / VC beside the photo (owner, 1 Dec: replaces the dropdowns) */
-      .hh-cv { display: inline-flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
-      .hh-cv.ghost { width: 26px; }
+      .hh-sc.empty { background: rgba(255, 255, 255, 0.018); }
+      .hh-spine { background: linear-gradient(rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.018)), linear-gradient(var(--hh-hair), var(--hh-hair)) center / 1px 100% no-repeat; }
+      .hh-cell.empty { background: transparent; }
+      /* C / VC: desktop = in the side gutter, shown on row hover / keyboard focus, or all at once with "Set C/VC" */
+      .hh-cv { display: inline-flex; flex-direction: column; justify-content: center; gap: 3px; flex-shrink: 0; }
       .hh-cv button { width: 26px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 800 9.5px var(--sans); cursor: pointer; transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; }
       .hh-cv button.on.c { background: var(--warn); border-color: var(--warn); color: #161004; }
       .hh-cv button.on.v { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .hh-cv button:disabled { opacity: 0.3; cursor: default; }
-      @media (hover: hover) { .hh-cv button:not(:disabled):not(.on):hover { border-color: var(--border-strong); color: var(--text-primary); } }
+      @media (hover: hover) { .hh-cv button:not(.on):hover { border-color: rgba(255, 255, 255, 0.3); color: var(--text-primary); } }
       .hh-cv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .hh-cvtoggle { display: none; }
-      /* Owner, 3 Dec: league/team edit panel tucked behind a compact settings cog button */
+      @media (min-width: 761px) {
+        .hh-cv { position: absolute; top: 0; bottom: 0; opacity: 0; transition: opacity 140ms ease; }
+        .hh-cell.b .hh-cv { right: -32px; } .hh-cell.a .hh-cv { left: -32px; }
+        .hh-cv.ghost { display: none; }
+        .hh-row:hover .hh-cv, .hh-cv:focus-within, .hh-league.cv-on .hh-cv { opacity: 1; }
+      }
+      @media (min-width: 761px) and (hover: none) { .hh-cv { opacity: 1; } }
+      /* League tools: Set C/VC, Pin to Live, settings cog. The league/team edit panel hides behind the cog. */
       .hh-names { display: none; }
       .hh-league.edit-on .hh-names { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle); }
       .hh-tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -2px 0 4px; }
-      .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; }
+      .hh-tools button { height: 26px; padding: 0 10px; font-size: 11.5px; display: inline-flex; align-items: center; }
       .hh-tools .hh-cog { width: 28px; padding: 0; justify-content: center; color: var(--text-tertiary); }
-      .hh-tools .hh-cog.on, .hh-tools .hh-pin.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
-      .hh-tools .hh-pin { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); }
-      .hh-tools [data-hh-cvmode] { display: none; }
+      .hh-tools .hh-cog.on, .hh-tools .hh-pin.on, .hh-tools .hh-cvset.on { color: #fff; border-color: rgba(110, 123, 242, 0.55); background: rgba(110, 123, 242, 0.22); }
+      .hh-tools .hh-pin { gap: 5px; color: var(--text-secondary); }
+      .hh-tools .hh-cvset { color: var(--text-secondary); }
       .hh-nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: inherit; }
       @media (hover: hover) { .hh-nmb:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--text-tertiary); } }
       .hh-nmb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-      .hh-next { color: var(--text-secondary); }
-      .hh-of { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
       .hh-foot { margin: 10px 4px 0; font-size: 11.5px; color: var(--text-tertiary); line-height: 1.5; text-wrap: pretty; }
       .hh-sbtn { display: inline-flex; align-items: center; gap: 6px; }
       .hh-sbl { font-size: 11.5px; color: var(--text-tertiary); }
       .hh-pick { height: 30px; max-width: 160px; border-radius: 7px; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-default); font: 12px var(--sans); }
+      /* Mid-width screens: a little tighter in the middle */
+      @media (min-width: 761px) and (max-width: 1100px) {
+        .hh-league, .hh-grid { --hh-cols: minmax(0, 1fr) 58px 66px 28px 66px 58px minmax(0, 1fr); }
+        .hh-board, .hh-grid { padding: 0 30px; }
+        .hh-cell { gap: 8px; }
+        .hh-nm { font-size: 13px; }
+        .hh-subline { font-size: 11px; gap: 5px; }
+        .hh-subline .sc-chip { height: 19px; padding: 0 5px; gap: 5px; font-size: 11px; }
+        .hh-subline .sc-chip .ck { font-size: 11px; padding-left: 5px; }
+        .hh-gcol .sc-tile { min-width: 46px; padding: 4px 4px 3px; }
+      }
       @media (max-width: 760px) {
         .hh-wrap { padding: 10px; gap: 10px; }
         .hh-league { padding: 4px 10px 12px; }
-        .hh-board { gap: 8px; padding: 8px 0; } .hh-score b { font-size: 22px; } .hh-head4 { font-size: 11.5px; } .hh-head4 b { font-size: 14px; }
-        .hh-mid { min-width: 84px; padding: 6px; } .hh-pct { font-size: 20px; } .hh-bar { width: 64px; }
-        .hh-row { grid-template-columns: minmax(0, 1fr) 50px 50px minmax(0, 1fr); min-height: 46px; }
+        .hh-board, .hh-grid { padding: 0; }
+        /* scoreboard: names + games left on the outside, totals around the dash underneath */
+        .hh-sbr { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); row-gap: 6px; padding-bottom: 10px; }
+        .hh-who.a { grid-column: 1; grid-row: 1; } .hh-who.b { grid-column: 3; grid-row: 1; }
+        .hh-tot.a { grid-column: 1; grid-row: 2; } .hh-tot.b { grid-column: 3; grid-row: 2; }
+        .hh-dash { grid-column: 2; grid-row: 2; height: 24px; font-size: 18px; }
+        .hh-tot > b { font-size: 24px; } .hh-tot small { font-size: 11.5px; } .hh-tot small b { font-size: 13px; }
+        .hh-games { font-size: 11.5px; } .hh-games b { font-size: 12.5px; }
+        .hh-mid { min-width: 110px; padding: 6px 16px 7px; } .hh-pct { font-size: 22px; } .hh-bar { width: 72px; }
+        /* rows: the THIS GAME tiles step aside, scores keep the middle */
+        .hh-row { grid-template-columns: minmax(0, 1fr) 50px 1px 50px minmax(0, 1fr); min-height: 46px; }
         .hh-gcol { display: none; }
-        .hh-pill { font-size: 8.5px; padding: 0 4px; }
-        .hh-vsp { font-size: 9px; letter-spacing: -0.02em; } .hh-vsp span { margin: 0 1px; }
-        .hh-side { min-width: 0; } .hh-head4 { white-space: normal; } .hh-head4 > .hh-vsp { display: block; font-size: 10px; white-space: normal; } .hh-ns { display: none; }
-        .hh-vsp::before { content: ""; }
-        .hh-cell { gap: 6px; padding: 4px 4px; }
+        .hh-sc.a { padding-right: 7px; } .hh-sc.b { padding-left: 7px; }
+        .hh-sc b { font-size: 15px; } .hh-sc small { font-size: 10.5px; } .hh-sc.pre b { font-size: 13px; }
+        .hh-spine { background: var(--hh-hair); }
+        /* bands: counts at the edges, the label once in the middle */
+        .hh-band { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; margin-top: 12px; font-size: 10px; }
+        .hh-bc.a { grid-column: 1; text-align: left; padding: 0; } .hh-bl.a { grid-column: 2; } .hh-bc.b { grid-column: 3; text-align: right; padding: 0; }
+        .hh-bl.b { display: none; }
+        .hh-bl { font-size: 10px; }
+        .hh-cell { gap: 6px; padding: 4px 0; }
         .hh-av img, .hh-av > * { width: 24px !important; height: 24px !important; }
         .hh-full { display: none; } .hh-short { display: inline; }
-        .hh-nm { font-size: 12px; }
-        .hh-pn small { font-size: 10px; }
-        .hh-sc b { font-size: 15px; } .hh-sc small { font-size: 10.5px; } .hh-sc.pre b { font-size: 13px; }
+        .hh-nm { font-size: 12px; gap: 4px; }
+        .hh-pn { gap: 2px; }
+        .hh-subline { font-size: 10px; gap: 4px; min-height: 16px; }
+        .hh-pill { height: 14px; font-size: 8.5px; padding: 0 3px; }
+        .hh-subline .sc-chip { height: 16px; padding: 0 4px; gap: 4px; font-size: 9.5px; }
+        .hh-subline .sc-chip .lb { display: none; }
+        .hh-subline .sc-chip .ck { font-size: 9.5px; padding-left: 0; margin-left: 0; border-left: none; }
+        .hh-subline .sc-chip .dot { width: 5px; height: 5px; }
+        .hh-subline .sc-ock { font-size: 9.5px; }
+        /* C / VC beside the photo, only with "Set C/VC" on */
         .hh-cv { display: none; }
         .hh-league.cv-on .hh-cv { display: inline-flex; }
-        .hh-league.cv-on .hh-pn small, .hh-league.cv-on .hh-nm .hh-c, .hh-league.cv-on .hh-nm .hh-vc { display: none; }
+        .hh-league.cv-on .hh-subline, .hh-league.cv-on .hh-nm .hh-c, .hh-league.cv-on .hh-nm .hh-vc { display: none; }
         .hh-cv.ghost { width: 28px; }
+        .hh-cv button { width: 28px; height: 22px; }
         .hh-names { display: none !important; }
         .hh-league.edit-on .hh-names { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .hh-tools { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 0 0 6px; }
+        .hh-tools { justify-content: flex-end; margin: 0 0 6px; }
         .hh-tools button { height: 32px; font-size: 12px; }
         .hh-tools .hh-cog { width: 36px; height: 32px; }
-        .hh-tools [data-hh-cvmode] { display: inline-flex; }
-        .hh-cvtoggle { display: none; }
-        .hh-cv button { width: 28px; height: 22px; }
         .hh-names label { flex-direction: column; align-items: stretch; gap: 3px; font-size: 11px; }
         .hh-names input { width: 100%; }
         .hh-acts { grid-column: 1 / -1; margin-left: 0; }
         .hh-gw { display: none; }
-        .hh-st.has-next, .hh-dot:has(+ .hh-st.has-next) { display: none; } /* phones: the next game says more than "2 left" in the space */
+        .hh-st.has-next, .hh-dot:has(+ .hh-st.has-next), .hh-cell.b .hh-st.has-next + .hh-dot { display: none; } /* phones: the next game says more than "2 left" in the space */
         .hh-sum { font-size: 12.5px; }
-        .hh-band { gap: 4px; padding: 4px 6px; font-size: 10px; }
       }`;
     document.head.appendChild(s);
   }

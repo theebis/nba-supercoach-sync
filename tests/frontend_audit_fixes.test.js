@@ -115,3 +115,19 @@ test("rivals.js uses linear mid-round spread shrink (not sqrt) and Suspension Ou
   assert.doesNotMatch(rv, /sigmaOf\(f\) \* Math\.sqrt\(Math\.min\(1, left \/ exp\)\)/);
   assert.match(rv, /\/\^\(out\|susp\)\/i\.test\(String\(cur\.injuryStatus \|\| ""\)\)/);
 });
+
+test("Batch A: unified chips, pace bar removed from Live & My Squad, official NBA late-out alerts + one-tap swap", () => {
+  const lv = read("live.js");
+  assert.match(lv, /shortClock/);
+  assert.match(lv, /statusChip/);
+  assert.match(lv, /pipCls/);
+  assert.doesNotMatch(lv, /class="lv-pace"/);
+  const ct = read("court.js");
+  assert.match(ct, /window\.SchoopsCourt = \{/);
+  assert.match(ct, /swapSlots\(slotA, slotB, label\)/);
+  assert.doesNotMatch(ct, /class="lc-pace"/);
+  const nt = read("notify.js");
+  assert.match(nt, /function effectiveInj\(p\)/);
+  assert.match(nt, /function activeLateOuts\(state\)/);
+  assert.match(nt, /data-nt-swap=/);
+});

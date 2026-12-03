@@ -701,30 +701,35 @@
       .lc-hv-of { font-size: 13px; color: var(--text-tertiary); font-weight: 500; }
       .lc-hprog { display: block; width: 110px; height: 4px; margin-top: 0; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
       .lc-hprog i { display: block; height: 100%; background: #FCA5A5; transform-origin: left; }
-      .lc-pulse, .lc-now i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--neg); vertical-align: 2px; }
-      .lc-now i { width: 6px; height: 6px; margin-right: 5px; vertical-align: 1px; }
-      @media (prefers-reduced-motion: no-preference) { .lc-pulse, .lc-now i { animation: lcPulse 1.6s ease-in-out infinite; } }
+      .lc-pulse { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--neg); vertical-align: 2px; }
+      @media (prefers-reduced-motion: no-preference) { .lc-pulse { animation: lcPulse 1.6s ease-in-out infinite; } }
       @keyframes lcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .lc-pts.live { }
       .lc-pts.live.cap { color: var(--warn-bright); }
       .lc-livepips { display: inline-flex; gap: 3px; margin-right: 7px; vertical-align: 0; }
-      .lc-live-to { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+      /* "→ heading for" under the live score (owner, 3 Dec: readable at a glance): white on track, green ahead, red behind */
+      .lc-live-to { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; color: var(--text-primary); white-space: nowrap; }
       .lc-score-col .vsx { font-size: 9.5px; }
       .lc-fin-live { display: inline-flex; align-items: center; white-space: nowrap; }
       .lc-livepips i { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
       .lc-livepips i.done { background: var(--text-secondary); }
-      .lc-livepips i.now { background: var(--neg-soft); }
+      /* the game on now follows his status (same as Live): green on the floor, light grey on the bench, red only when out */
+      .lc-livepips i.now { background: #C9CCD3; }
+      .lc-livepips i.now.oc { background: var(--pos-bright); }
+      .lc-livepips i.now.out { background: var(--neg-soft); }
       .lc-livepips i.dnp { background: transparent; box-shadow: inset 0 0 0 1px var(--text-tertiary); }
       .lc-fin-live { color: var(--text-tertiary); }
       .lc-fin-live b { color: var(--text-primary); font-weight: 600; }
-      .lc-now { color: #FCA5A5; font-weight: 600; }
-      .lc-tile.is-now { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55), 0 0 18px rgba(248, 113, 113, 0.18); }
-      /* On the floor right now: green, so it reads differently from "his game is on" (red) */
+      /* Status line: pips, then the shared chip from live.js (● On court | clock / ○ Bench | clock), or OUT + a quiet clock */
+      .lc-fin-live .lc-livepips { margin-right: 8px; }
+      .lc-fin-live .sc-chip { height: 19px; font-size: 11px; padding: 0 6px; }
+      .lc-fin-live .sc-chip .ck { font-size: 11px; }
+      .lc-fin-live .sc-outp { margin-right: 6px; }
+      .lc-fin-live .sc-ock { font-size: 11px; }
+      /* Card edge: green glow on the floor, calm neutral when in tonight's game on the bench, red only when he's out tonight */
       .lc-tile.is-oncourt { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.6), 0 0 18px rgba(52, 211, 153, 0.2); }
-      .lc-now.oc { color: var(--pos-bright); }
-      .lc-now.oc i { background: var(--pos-bright); }
-      .lc-now.bench { color: var(--text-tertiary); }
-      .lc-now.bench i { display: none; }
+      .lc-tile.is-livebench { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); }
+      .lc-tile.is-liveout { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55), 0 0 18px rgba(248, 113, 113, 0.18); }
       .lc-hstat-now .lc-pulse { background: var(--pos-bright); }
       .lc-import-btn { height: 32px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; border: none;
         background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
@@ -898,8 +903,7 @@
 
       /* ---- 2 Dec (owner, Option C): slim one-line KPI strip, fluid court, quiet card controls, dimmer bench ---- */
       .lc-msum { display: none; }
-      .lc-pace { margin: -2px 0 -1px; }
-      .lc-tile.is-now, .lc-tile.is-oncourt { background: #17151a; }
+      .lc-tile.is-liveout { background: #17151a; }
       .lc-tile.is-oncourt { background: #131a17; }
       @media (min-width: 761px) {
         .lc-hero { gap: 8px 20px; padding: 12px 18px; }
@@ -945,7 +949,6 @@
         .lc-pts { font-size: 21px; }
         .lc-g { font-size: 11.5px; }
         .lc-fin { font-size: 12px; }
-        .lc-live-to { font-size: 12px; }
         .lc-section-title { font-size: 13.5px; }
         .lc-section-hint { font-size: 12.5px; }
       }
@@ -965,6 +968,14 @@
 
       /* Phones (Option B): one tappable summary line; the five numbers open under it */
       @media (max-width: 760px) {
+        /* two cards share a row: the status chip keeps its dot (green = on court, hollow grey = bench) and the clock */
+        .lc-fin-live .lc-livepips { margin-right: 5px; }
+        .lc-fin-live .sc-chip { height: 16px; padding: 0 4px; gap: 4px; font-size: 9.5px; }
+        .lc-fin-live .sc-chip .lb { display: none; }
+        .lc-fin-live .sc-chip .ck { font-size: 9.5px; padding-left: 0; margin-left: 0; border-left: none; }
+        .lc-fin-live .sc-chip .dot { width: 5px; height: 5px; }
+        .lc-fin-live .sc-outp { height: 14px; font-size: 8.5px; padding: 0 3px; margin-right: 4px; }
+        .lc-fin-live .sc-ock { font-size: 9.5px; }
         .lc-msum { order: 3; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 10px 0 12px; border-radius: 10px;
           border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font: 500 13px var(--sans);
           text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease; }
@@ -1725,6 +1736,23 @@
     return { mode, team, available: !!team };
   }
 
+  // Live card footer: game pips + the shared status chip from live.js (same look as Live and H2H).
+  // In his game now: ● On court | clock, ○ Bench | clock, or OUT + a quiet clock. Otherwise "2 to play" / "done".
+  function liveFoot(lv) {
+    const { escapeHtml } = window.SCHOOPS;
+    const L = window.SchoopsLive || {};
+    const pip = (c) => (L.pipCls ? L.pipCls(c, lv) : c);
+    const pips = `<span class="lc-livepips" aria-label="${lv.total - lv.left} of ${lv.total} games">${lv.pips.map((c) => `<i class="${pip(c)}"></i>`).join("")}</span>`;
+    let status;
+    if (lv.now && lv.liveOut) {
+      const clk = lv.shortClock || lv.now;
+      status = `<span class="sc-outp" title="${escapeHtml(lv.absentReason || "Out tonight")}">OUT</span><span class="sc-ock" title="${escapeHtml(lv.now)}">${escapeHtml(clk)}</span>`;
+    } else if (lv.now) {
+      status = L.statusChip ? L.statusChip(lv, lv.now) : `<span>${escapeHtml(lv.now)}</span>`;
+    } else status = `<span>${lv.left ? `${lv.left} to play` : "done"}</span>`;
+    return `<div class="lc-fin lc-fin-live">${pips}${status}</div>`;
+  }
+
   function renderTile(slotDef, player, ctx) {
     const { escapeHtml, formatMoney, getTeamColor, renderAvatar } = window.SCHOOPS;
     const isSel = ui.selectedSource && ui.selectedSource.type === "slot" && ui.selectedSource.key === slotDef.key;
@@ -1762,7 +1790,8 @@
     if (isTarget) cls.push("valid-target");
     if (ui.movedIds.has(player.id)) cls.push("just-moved");
     if (lv && lv.onCourt) cls.push("is-oncourt");
-    else if (lv && lv.now && !lv.onBench) cls.push("is-now");
+    else if (lv && lv.now && lv.liveOut) cls.push("is-liveout");
+    else if (lv && lv.now) cls.push("is-livebench");
 
     const gCls = player.games >= 4 ? "g4" : (player.games === 0 ? "g0" : (player.games <= 2 ? "g2" : ""));
     const displayPts = isCap ? Math.round(player.proj * 2) : Math.round(player.proj);
@@ -1797,14 +1826,6 @@
             <span class="lc-g ${gCls}" title="${player.games} game${player.games === 1 ? "" : "s"} this round">${player.games}G</span>`}
           </div>
         </div>
-        ${lv && window.SCHOOPS.paceHtml ? (() => {
-          const RL = window.SCHOOPS.roundLock;
-          const m = isCap ? 2 : 1;
-          const fp = Math.round(((RL ? RL.frozen(player) : player).proj || 0) * m);
-          return `<div class="lc-pace">${window.SCHOOPS.paceHtml(lv.sc * m, lv.finish * m, fp, { started: lv.played > 0 || !!lv.now, live: !!lv.now, onCourt: !!lv.onCourt })}</div>`;
-        })() : ctx.liveAvail && window.SCHOOPS.paceHtml
-          // Projected view while live scores exist: keep the pace row's space so switching doesn't make cards jump
-          ? `<div class="lc-pace" style="visibility:hidden" aria-hidden="true">${window.SCHOOPS.paceHtml(0, 0, 0, { started: false })}</div>` : ""}
         <div class="lc-foot">
           <div class="lc-badges">
             ${badges.join("")}
@@ -1818,7 +1839,7 @@
               <button type="button" class="lc-act-btn rem-btn" data-remove-squad="${escapeHtml(player.id)}" data-remove-slot="${slotDef.key}" title="Remove from Squad">${ICON_REMOVE}</button>
             </div>
           </div>
-          ${lv ? `<div class="lc-fin lc-fin-live"><span class="lc-livepips" aria-label="${lv.total - lv.left} of ${lv.total} games">${lv.pips.map((c) => `<i class="${c}"></i>`).join("")}</span>${lv.now ? (lv.onCourt ? `<span class="lc-now oc"><i></i>On court</span>` : `<span class="lc-now ${lv.onBench ? "bench" : ""}"><i></i>${lv.onBench ? "Bench · " : ""}${escapeHtml(lv.now)}</span>`) : (lv.left ? `${lv.left} to play` : "done")}</div>`
+          ${lv ? liveFoot(lv)
           : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}<span class="lc-fin-be">BE ${player.be === null ? "—" : player.be}</span><span class="lc-fin-chg"> · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></span></div>`}
         </div>
       </div>
@@ -2469,6 +2490,24 @@
         if (ui.selectedSource) { ui.selectedSource = null; renderCourt(); }
       }
     });
+    window.SchoopsCourt = {
+      canFillSlot,
+      swapSlots(slotA, slotB, label) {
+        const state = window.SCHOOPS.getState();
+        const slots = state.court && state.court.slots;
+        if (!slots || !slotA || !slotB || slotA === slotB) return false;
+        const byId = state.computedById || {};
+        if (!isValidSwap({ type: "slot", key: slotA }, slotB, slots, byId)) return false;
+        pushRestore(label || "Before late-out swap");
+        const idA = slots[slotA], idB = slots[slotB];
+        if (idB) slots[slotA] = idB; else delete slots[slotA];
+        if (idA) slots[slotB] = idA; else delete slots[slotB];
+        flashMoved([idA, idB].filter(Boolean));
+        window.SCHOOPS.savePrefs();
+        window.SCHOOPS.render();
+        return true;
+      }
+    };
     window.SCHOOPS.onRender(renderCourt);
     // New live scores: refresh My Squad (it may be showing live numbers, or the switch may now be available)
     document.addEventListener("schoops:live", () => { const n = window.SCHOOPS.getState().activeNav; if (n === "court" || n === "versus") renderCourt(); });

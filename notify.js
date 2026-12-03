@@ -22,8 +22,83 @@
   let liveRuns = 0;          // first live check of a visit: catch up quietly (panel only, no pop-ups)
   let firstEver = !store.snap; // brand-new visitor: start with a clean slate
 
-  const isOut = (s) => !!s && String(s).toLowerCase().startsWith("out");
-  const injLabel = (s) => (!s ? "" : isOut(s) ? "OUT" : String(s).toLowerCase().includes("day") ? "day-to-day" : String(s));
+  const isOut = (s) => !!s && /^(out|susp|doubt)/i.test(String(s));
+  const injLabel = (s) => {
+    if (!s) return "";
+    const low = String(s).toLowerCase();
+    if (low.startsWith("out")) return "OUT";
+    if (low.startsWith("susp")) return "SUSP";
+    if (low.startsWith("doubt")) return "DOUBTFUL";
+    if (low.startsWith("question")) return "Questionable";
+    if (low.startsWith("prob")) return "Probable";
+    return low.includes("day") ? "day-to-day" : String(s);
+  };
+  // Official 15-min NBA injury report overrides ESPN for the player's next game
+  function effectiveInj(p) {
+    if (!p) return "";
+    const off = String(p.injuryOfficial || "").trim();
+    if (off) return /^available$/i.test(off) ? "" : off;
+    return p.injuryStatus || "";
+  }
+  function effectiveDet(p) {
+    if (!p) return "";
+    const off = String(p.injuryOfficial || "").trim();
+    if (off && !/^available$/i.test(off)) {
+      return p.injuryOfficialReason ? `NBA official: ${p.injuryOfficialReason}` : (p.injuryDetail || p.injury || "NBA official injury report");
+    }
+    return p.injuryDetail || p.injury || "";
+  }
+  function lateOutSeverity(p) {
+    if (!p) return null;
+    const off = String(p.injuryOfficial || "").trim().toLowerCase();
+    if (off) return off === "out" ? "out" : off === "doubtful" ? "doubtful" : null;
+    const st = String(p.injuryStatus || "").toLowerCase();
+    const note = String(p.injuryNote || "").toLowerCase();
+    if (!st.startsWith("out") && (note === "clear" || note === "past")) return null;
+    const sched = Number(p.games) || 0;
+    if (sched > 0 && p.expGames !== null && p.expGames !== undefined && Number(p.expGames) > sched - 0.5) return null;
+    if (st.startsWith("out") || /^susp/i.test(st)) return "out";
+    if (/doubtful/i.test(String(p.injuryDetail || p.injury || ""))) return "doubtful";
+    return null;
+  }
+  function activeLateOuts(state) {
+    const S = window.SCHOOPS;
+    if (!S || !state || state.isHistorical || state.round !== state.liveRound) return [];
+    const RL = S.roundLock;
+    const slots = state.court && state.court.slots;
+    const byId = state.computedById || {};
+    if (!slots) return [];
+    const canFill = (player, slotKey) => {
+      if (window.SchoopsCourt && window.SchoopsCourt.canFillSlot) return window.SchoopsCourt.canFillSlot(player, slotKey);
+      const need = String(slotKey || "").replace(/^B_/, "").replace(/\d+$/, "");
+      return need === "FLX" || String((player && player.pos) || "").split("/").includes(need);
+    };
+    const benchEntries = Object.entries(slots)
+      .filter(([k, id]) => id && k.startsWith("B_") && byId[id])
+      .map(([k, id]) => [k, byId[id]]);
+    const out = [];
+    Object.entries(slots).forEach(([slot, id]) => {
+      if (!id || slot.startsWith("B_")) return;
+      const p = byId[id];
+      if (!p) return;
+      if (RL && RL.isLocked && RL.isLocked(p)) return; // already locked for this round
+      if (!(Number(p.games) > 0)) return;
+      const sev = lateOutSeverity(p);
+      if (!sev) return;
+      const swap = benchEntries
+        .filter(([bSlot, b]) => (!RL || !RL.isLocked || !RL.isLocked(b)) && !lateOutSeverity(b) && canFill(b, slot) && canFill(p, bSlot))
+        .sort(([, a], [, b]) => (Number(b.proj) || 0) - (Number(a.proj) || 0))[0];
+      out.push({
+        slot,
+        player: p,
+        severity: sev,
+        isCap: state.court && String(state.court.captainId) === String(p.id),
+        detail: effectiveDet(p),
+        swap: swap ? { slot: swap[0], player: swap[1] } : null
+      });
+    });
+    return out;
+  }
 
   function injectStyles() {
     const st = document.createElement("style");
@@ -61,6 +136,17 @@
       @media (hover: hover) { .nt-item:hover { background: var(--bg-hover); } }
       .nt-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
       .nt-item.unread { background: rgba(110, 123, 242, 0.06); }
+      .nt-late { margin: 6px 12px 4px; padding: 10px 11px; border-radius: 9px; background: rgba(248, 113, 113, 0.09); border: 1px solid rgba(248, 113, 113, 0.28); display: flex; flex-direction: column; gap: 7px; }
+      .nt-late-top { display: flex; align-items: flex-start; gap: 9px; }
+      .nt-late-txt { font-size: 12px; line-height: 1.4; color: var(--text-primary); }
+      .nt-late-txt b { font-weight: 650; }
+      .nt-late-tag { display: inline-block; padding: 0 5px; border-radius: 4px; background: rgba(248, 113, 113, 0.2); color: var(--neg-soft); font-size: 10px; font-weight: 700; letter-spacing: 0.02em; margin-left: 4px; vertical-align: 1px; }
+      .nt-late-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+      .nt-late-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .nt-swap-btn { height: 27px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(34, 197, 139, 0.16); color: var(--pos-bright); font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background-color 120ms ease, transform 140ms ease; }
+      @media (hover: hover) { .nt-swap-btn:hover { background: rgba(34, 197, 139, 0.26); } }
+      .nt-swap-btn:active { transform: scale(0.97); }
+      .nt-late-note { font-size: 10.5px; color: var(--text-tertiary); }
       .nt-ico { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; position: relative; }
       .nt-ico .sc-avatar { width: 30px !important; height: 30px !important; }
       .nt-ico i { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #16161A; }
@@ -108,7 +194,7 @@
   function tracked(state) {
     const out = {};
     Object.values(state.computedById || {}).forEach((p) => {
-      if (p.inSquad || p.inWatchlist) out[p.id] = { name: p.name, inj: p.injuryStatus || "", det: p.injuryDetail || p.injury || "", proj: p.proj || 0, squad: !!p.inSquad };
+      if (p.inSquad || p.inWatchlist) out[p.id] = { name: p.name, inj: effectiveInj(p), det: effectiveDet(p), proj: p.proj || 0, squad: !!p.inSquad };
     });
     return out;
   }
@@ -243,8 +329,26 @@
     </button>`;
   }
 
+  function lateOutHtml(lo) {
+    const S = window.SCHOOPS;
+    const tag = lo.severity === "out" ? "OUT" : "DOUBT";
+    const sub = [lo.detail, lo.isCap ? "He's your captain — pick a new C or VC doubles." : ""].filter(Boolean).join(" · ");
+    const swapBtn = lo.swap
+      ? `<button type="button" class="nt-swap-btn" data-nt-swap="${esc(lo.slot)}|${esc(lo.swap.slot)}">Swap in ${esc(lo.swap.player.name)} (${Math.round(lo.swap.player.proj || 0)} proj)</button>`
+      : `<span class="nt-late-note">No eligible unlocked bench player available.</span>`;
+    return `<div class="nt-late">
+      <div class="nt-late-top">
+        <span class="nt-ico nt-k-injury">${S.renderAvatar(lo.player, 30)}<i></i></span>
+        <div class="nt-late-txt"><b>${esc(lo.player.name)}</b><span class="nt-late-tag">${tag}</span> before tip-off${sub ? `<div class="nt-late-sub">${esc(sub)}</div>` : ""}</div>
+      </div>
+      <div class="nt-late-acts">${swapBtn}<button type="button" class="nt-link" data-nt-open-court>My Squad →</button></div>
+    </div>`;
+  }
+
   function paint() {
-    const unread = store.items.filter((i) => !i.read).length;
+    const st = window.SCHOOPS ? window.SCHOOPS.getState() : null;
+    const lateOuts = st ? activeLateOuts(st) : [];
+    const unread = store.items.filter((i) => !i.read).length + lateOuts.length;
     document.querySelectorAll(".nt-count").forEach((el) => { el.hidden = !unread; el.textContent = unread > 9 ? "9+" : String(unread); });
     document.querySelectorAll(".nt-bell").forEach((b) => {
       b.classList.toggle("has-new", unread > 0);
@@ -254,7 +358,7 @@
     if (!panel || !open) return;
     const fresh = store.items.filter((i) => i.t > store.lastOpen);
     const older = store.items.filter((i) => i.t <= store.lastOpen);
-    const hasSquad = Object.values(window.SCHOOPS.getState().computedById || {}).some((p) => p.inSquad);
+    const hasSquad = Object.values((st && st.computedById) || {}).some((p) => p.inSquad);
     panel.innerHTML = `
       <div class="nt-head">
         <span class="nt-title">Notifications</span>
@@ -264,7 +368,8 @@
         </span>
       </div>
       <div class="nt-body">
-        ${!store.items.length ? `<div class="nt-empty">${hasSquad
+        ${lateOuts.length ? `<div class="nt-sec">Late out before tip-off</div>${lateOuts.map(lateOutHtml).join("")}` : ""}
+        ${!store.items.length && !lateOuts.length ? `<div class="nt-empty">${hasSquad
           ? "Nothing yet. You'll see injury news for your players, big games while they're on, and what changed since your last visit."
           : "Add your squad in My Squad and this is where injury news, big games and round updates for your players will show up."}</div>` : ""}
         ${fresh.length ? `<div class="nt-sec">New since you last looked</div>${fresh.map(itemHtml).join("")}` : ""}
@@ -294,8 +399,14 @@
       paint();
       placePanel(trigger);
       panel.classList.add("open");
-      // Opening marks everything read; "new since you last looked" stays until next time
-      setTimeout(() => { store.items.forEach((i) => { i.read = true; }); persist(); const u = document.querySelectorAll(".nt-count"); u.forEach((el) => { el.hidden = true; }); }, 600);
+      // Opening marks normal notifications read; unresolved late-outs keep the badge lit until swapped
+      setTimeout(() => {
+        store.items.forEach((i) => { i.read = true; });
+        persist();
+        const st = window.SCHOOPS ? window.SCHOOPS.getState() : null;
+        const left = st ? activeLateOuts(st).length : 0;
+        document.querySelectorAll(".nt-count").forEach((el) => { el.hidden = !left; el.textContent = left > 9 ? "9+" : String(left); });
+      }, 600);
     } else {
       panel.classList.remove("open");
       store.lastOpen = Date.now();
@@ -349,6 +460,20 @@
       if (e.target.closest("[data-nt-close]")) { toggle(document.querySelector(".nt-bell")); return; }
       if (e.target.closest("[data-nt-clear]")) { store.items = []; persist(); paint(); return; }
       if (e.target.closest("[data-nt-live]")) { store.live = !store.live; persist(); paint(); return; }
+      if (e.target.closest("[data-nt-open-court]")) { toggle(document.querySelector(".nt-bell")); window.SCHOOPS.setActiveNav("court"); return; }
+      const sw = e.target.closest("[data-nt-swap]");
+      if (sw) {
+        const [slotA, slotB] = String(sw.dataset.ntSwap || "").split("|");
+        const st = window.SCHOOPS.getState();
+        const inId = st.court && st.court.slots && st.court.slots[slotB];
+        const inP = inId && st.computedById && st.computedById[inId];
+        if (window.SchoopsCourt && window.SchoopsCourt.swapSlots && window.SchoopsCourt.swapSlots(slotA, slotB, "Before late-out swap")) {
+          add({ kind: "cleared", pid: inId || undefined, lead: inP ? `Swapped in ${inP.name}` : "Lineup swapped", tail: " in SCHOOPS.", sub: "Remember to make the same swap in SuperCoach before tip-off." }, true);
+          persist();
+          paint();
+        }
+        return;
+      }
       const item = e.target.closest("[data-nt-id]");
       if (item) openItem(item.dataset.ntId);
     });
@@ -361,6 +486,7 @@
       const st = window.SCHOOPS.getState();
       if (!st.computedById || !Object.keys(st.computedById).length || st.round !== st.liveRound || st.isHistorical) return;
       if (!diffed) { diffed = true; diffSinceLastVisit(st); return; }
+      paint();
       // Keep "what you last saw" current (e.g. players added to your squad this visit)
       clearTimeout(snapTimer);
       snapTimer = setTimeout(() => { store.snap = tracked(window.SCHOOPS.getState()); persist(); }, 1000);
