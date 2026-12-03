@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-03T02:04:57.691504+00:00",
+  "lastUpdated": "2026-12-03T04:23:38.430260+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2655,7 +2655,7 @@
           5760000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 4,
@@ -2694,10 +2694,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Foot Fracture",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -3099,7 +3099,7 @@
           8640000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 7,
       "proj_lo": 0,
       "proj_hi": 15,
@@ -3138,11 +3138,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Great Toe Sprain",
-      "injury_source": "nba",
-      "missed_streak": 7
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "13",
@@ -3249,10 +3249,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Calf Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 6
     },
     {
@@ -3432,7 +3432,7 @@
           4230000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -3471,10 +3471,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Great Toe Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 11
     },
     {
@@ -3654,7 +3654,7 @@
           3750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -3693,10 +3693,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right ACL Repair / Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -5652,7 +5652,7 @@
           8480000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -5691,10 +5691,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 5
     },
     {
@@ -5802,10 +5802,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -9093,7 +9093,7 @@
           12650000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -9132,10 +9132,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 10
     },
     {
@@ -9759,7 +9759,7 @@
           8090000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 6,
@@ -9798,10 +9798,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 10
     },
     {
@@ -13973,7 +13973,7 @@
           4250000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -14008,10 +14008,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Heel Bursitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -14294,7 +14294,7 @@
           4100000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -14329,10 +14329,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 16
     },
     {
@@ -15078,10 +15078,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Groin Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 6
     },
     {
@@ -15150,7 +15150,7 @@
           7650000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -15185,10 +15185,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Foot Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -15399,10 +15399,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 1
     },
     {
@@ -15720,10 +15720,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Tibialis Posterior Tendinopathy",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -16010,7 +16010,7 @@
           12310000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 39,
       "proj_lo": 0,
       "proj_hi": 83,
@@ -16049,11 +16049,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Illness",
-      "injury_source": "nba",
-      "missed_streak": 1
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "130",
@@ -17009,7 +17009,7 @@
           5150000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -17048,10 +17048,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Thumb Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 1
     },
     {
@@ -17786,7 +17786,7 @@
           19960000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 15,
       "proj_lo": 0,
       "proj_hi": 32,
@@ -17825,10 +17825,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Tendinopathy",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 4
     },
     {
@@ -18341,7 +18341,7 @@
           8610000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 24,
       "proj_lo": 0,
       "proj_hi": 51,
@@ -18380,11 +18380,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Calf Contusion",
-      "injury_source": "nba",
-      "missed_streak": 1
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "151",
@@ -18896,7 +18896,7 @@
           3800000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -18935,10 +18935,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Oblique Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 10
     },
     {
@@ -19118,7 +19118,7 @@
           6610000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -19157,10 +19157,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Arthroscopy",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 8
     },
     {
@@ -19229,7 +19229,7 @@
           11820000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 37,
       "proj_lo": 0,
       "proj_hi": 79,
@@ -19268,11 +19268,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Wrist Sprain",
-      "injury_source": "nba",
-      "missed_streak": 1
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "159",
@@ -23751,7 +23751,7 @@
           5880000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 3,
@@ -23790,10 +23790,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right ACL Repair / Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -23901,10 +23901,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -24039,11 +24039,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.11,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Foot",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Jackson (foot) is questionable to return to Wednesday's game against Atlanta.",
+      "injury_return": "2026-12-02",
+      "injury_updated": "2026-12-03T03:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
       "trend": [
@@ -24084,11 +24084,11 @@
           8470000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 30,
+      "injury_note": "questionable",
+      "proj_v2": 25,
       "proj_lo": 9,
-      "proj_hi": 53,
-      "exp_games": 2.7,
+      "proj_hi": 42,
+      "exp_games": 2.2,
       "exp_ppg": 12.5,
       "ppg_lo": 3,
       "ppg_hi": 19,
@@ -24109,7 +24109,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.83
+          0.415
         ],
         [
           "2026-12-14T09:00:00+11:00",
@@ -24126,8 +24126,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_source": "espn",
+      "missed_streak": 0
     },
     {
       "id": "204",
@@ -24234,10 +24234,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -24789,10 +24789,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Meniscus Tear",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 20
     },
     {
@@ -26193,14 +26193,14 @@
           9740000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 44,
+      "injury_note": "out",
+      "proj_v2": 36,
       "proj_lo": 19,
-      "proj_hi": 73,
-      "exp_games": 2.4,
+      "proj_hi": 55,
+      "exp_games": 1.9,
       "exp_ppg": 17.9,
-      "ppg_lo": 5,
-      "ppg_hi": 28,
+      "ppg_lo": 3,
+      "ppg_hi": 32,
       "lock": {
         "proj": 48,
         "lo": 21,
@@ -26218,7 +26218,7 @@
       "game_odds": [
         [
           "2026-12-03T14:30:00+11:00",
-          0.467
+          0.0
         ],
         [
           "2026-12-14T11:00:00+11:00",
@@ -26232,7 +26232,7 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Questionable",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-02",
       "injury_official_reason": "Injury/Illness - Right Hamstring Tightness / Soreness",
       "injury_source": "nba",
@@ -28183,7 +28183,7 @@
           9440000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 18,
       "proj_lo": 6,
       "proj_hi": 33,
@@ -28218,11 +28218,11 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Finger Splint",
-      "injury_source": "nba",
-      "missed_streak": 0
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "241",
@@ -29640,11 +29640,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.09,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Ribs",
+      "injury_status": "Out",
+      "injury_detail": "Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one rebounds, two steals and one block over 11 minutes.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-03T02:59Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
       "status": "watchlist",
       "trend": [
@@ -29685,14 +29685,14 @@
           8090000
         ]
       ],
-      "injury_note": "clear",
-      "proj_v2": 31,
+      "injury_note": "left_game",
+      "proj_v2": 19,
       "proj_lo": 19,
-      "proj_hi": 45,
-      "exp_games": 2.0,
+      "proj_hi": 19,
+      "exp_games": 1.0,
       "exp_ppg": 12.8,
-      "ppg_lo": 3,
-      "ppg_hi": 20,
+      "ppg_lo": 2,
+      "ppg_hi": 22,
       "lock": {
         "proj": 37,
         "lo": 0,
@@ -29710,7 +29710,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.951
+          0.0
         ]
       ],
       "progress": {
@@ -29720,10 +29720,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Finger Splint",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -30006,7 +30006,7 @@
           10610000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -30045,10 +30045,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Medial Ankle Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 6
     },
     {
@@ -30446,7 +30446,7 @@
           9750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 10,
@@ -30485,10 +30485,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Calf Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 6
     },
     {
@@ -30779,11 +30779,11 @@
           7270000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 2,
+      "injury_note": null,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 0.3,
+      "proj_hi": 10,
+      "exp_games": 0.6,
       "exp_ppg": 7.3,
       "ppg_lo": 1,
       "ppg_hi": 14,
@@ -30804,7 +30804,7 @@
       "game_odds": [
         [
           "2026-12-03T11:00:00+11:00",
-          0.0
+          0.324
         ],
         [
           "2026-12-13T09:00:00+11:00",
@@ -30818,11 +30818,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left 5th Metatarsal Fracture",
-      "injury_source": "nba",
-      "missed_streak": 9
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "265",
@@ -31445,7 +31445,7 @@
           8880000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 3,
@@ -31484,10 +31484,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Lumbar Disc Herniation",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 17
     },
     {
@@ -31889,7 +31889,7 @@
           3750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -31928,10 +31928,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -34997,7 +34997,7 @@
           7190000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 7,
       "proj_lo": 0,
       "proj_hi": 15,
@@ -35036,10 +35036,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Coach's Decision",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -35108,7 +35108,7 @@
           11080000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 25,
       "proj_lo": 0,
       "proj_hi": 54,
@@ -35147,11 +35147,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Ankle Impingement",
-      "injury_source": "nba",
-      "missed_streak": 2
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "304",
@@ -36440,7 +36440,7 @@
           11140000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -36479,10 +36479,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right MCL Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 1
     },
     {
@@ -37505,11 +37505,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.37,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Gobert (foot) is listed as questionable for Wednesday's game against the Clippers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
-      "injury_return": "2026-12-02",
-      "injury_updated": "2026-12-02T21:04Z",
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Gobert (foot) has been ruled out for Wednesday's game against the Clippers, Law Murray of The Athletic reports.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-03T02:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
       "status": "watchlist",
       "trend": [
@@ -37550,14 +37550,14 @@
           13270000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 37,
+      "injury_note": "out",
+      "proj_v2": 28,
       "proj_lo": 12,
-      "proj_hi": 65,
-      "exp_games": 2.4,
+      "proj_hi": 47,
+      "exp_games": 2.0,
       "exp_ppg": 17.2,
-      "ppg_lo": 8,
-      "ppg_hi": 22,
+      "ppg_lo": 6,
+      "ppg_hi": 24,
       "lock": {
         "proj": 49,
         "lo": 21,
@@ -37575,7 +37575,7 @@
       "game_odds": [
         [
           "2026-12-03T14:30:00+11:00",
-          0.475
+          0.0
         ],
         [
           "2026-12-13T13:00:00+11:00",
@@ -37589,7 +37589,7 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Questionable",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-02",
       "injury_official_reason": "Injury/Illness - Right Foot Inflammation / Soreness",
       "injury_source": "nba",
@@ -39365,10 +39365,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Tendinitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 1
     },
     {
@@ -39698,10 +39698,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Plantar Fasciitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -39992,7 +39992,7 @@
           9350000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 20,
       "proj_lo": 0,
       "proj_hi": 44,
@@ -40031,11 +40031,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Knee Soreness",
-      "injury_source": "nba",
-      "missed_streak": 1
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "348",
@@ -40103,7 +40103,7 @@
           14920000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 29,
       "proj_lo": 0,
       "proj_hi": 63,
@@ -40142,11 +40142,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Bilateral Patellar Tendinopathy",
-      "injury_source": "nba",
-      "missed_streak": 1
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "349",
@@ -40214,7 +40214,7 @@
           14060000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 10,
@@ -40253,10 +40253,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 10
     },
     {
@@ -41363,10 +41363,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Plantar Fasciitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 1
     },
     {
@@ -41696,10 +41696,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Concussion",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -41768,7 +41768,7 @@
           11480000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 24,
       "proj_lo": 0,
       "proj_hi": 51,
@@ -41807,11 +41807,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Calf Tightness",
-      "injury_source": "nba",
-      "missed_streak": 2
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "364",
@@ -42473,10 +42473,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Achilles Soreness",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -43100,7 +43100,7 @@
           16520000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -43139,10 +43139,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee/ Injury Recovery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 18
     },
     {
@@ -43388,11 +43388,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.51,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Undisclosed",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Mitchell (undisclosed) did not return to Wednesday's 119-111 loss to the Nets. He finished with 13 points (5-11 FG, 1-4 3Pt, 2-2 FT), two rebounds and four assists over 31 minutes.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-03T04:05Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png",
       "status": "watchlist",
       "trend": [
@@ -43433,13 +43433,13 @@
           11910000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 53,
+      "injury_note": "left_game",
+      "proj_v2": 43,
       "proj_lo": 22,
-      "proj_hi": 88,
-      "exp_games": 2.8,
+      "proj_hi": 68,
+      "exp_games": 2.2,
       "exp_ppg": 17.4,
-      "ppg_lo": 12,
+      "ppg_lo": 7,
       "ppg_hi": 23,
       "lock": {
         "proj": 41,
@@ -43458,7 +43458,7 @@
       "game_odds": [
         [
           "2026-12-03T12:00:00+11:00",
-          0.891
+          0.339
         ],
         [
           "2026-12-14T07:30:00+11:00",
@@ -43475,8 +43475,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_source": "espn",
+      "missed_streak": 0
     },
     {
       "id": "379",
@@ -43655,7 +43655,7 @@
           3750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -43694,10 +43694,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -43988,7 +43988,7 @@
           8630000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -44027,10 +44027,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Shoulder Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 18
     },
     {
@@ -44099,7 +44099,7 @@
           13200000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -44138,10 +44138,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Ankle Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 18
     },
     {
@@ -44210,7 +44210,7 @@
           6540000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 4,
@@ -44249,10 +44249,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Low Back Spasms",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 5
     },
     {
@@ -44432,7 +44432,7 @@
           16250000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 11,
@@ -44474,10 +44474,10 @@
         "at": "2026-12-02T23:42:25.484373+00:00",
         "tip": "2026-12-03T01:00:00+00:00"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right High Ankle Sprain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 17
     },
     {
@@ -45458,7 +45458,7 @@
           4250000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -45500,10 +45500,10 @@
         "at": "2026-12-02T23:42:25.484373+00:00",
         "tip": "2026-12-03T01:00:00+00:00"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -45686,7 +45686,7 @@
           3750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -45728,10 +45728,10 @@
         "at": "2026-12-02T23:42:25.484373+00:00",
         "tip": "2026-12-03T01:00:00+00:00"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Ankle injury recovery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -45800,7 +45800,7 @@
           4530000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 3,
@@ -45842,10 +45842,10 @@
         "at": "2026-12-02T23:42:25.484373+00:00",
         "tip": "2026-12-03T01:00:00+00:00"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Partially torn hamstring",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 19
     },
     {
@@ -46409,10 +46409,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Low Back Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -46631,10 +46631,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -47036,7 +47036,7 @@
           17370000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 42,
       "proj_lo": 27,
       "proj_hi": 59,
@@ -47075,10 +47075,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Foot Plantar Fascia Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -47258,7 +47258,7 @@
           4250000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -47297,10 +47297,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -47408,10 +47408,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Low Back/Sciatica Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -48407,10 +48407,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -54695,7 +54695,7 @@
           14230000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 57,
       "proj_lo": 35,
       "proj_hi": 81,
@@ -54734,10 +54734,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Hip Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -54806,7 +54806,7 @@
           9740000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 56,
       "proj_lo": 28,
       "proj_hi": 87,
@@ -54845,11 +54845,11 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "-",
-      "injury_source": "nba",
-      "missed_streak": 0
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "481",
@@ -55250,7 +55250,7 @@
           10970000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 6,
@@ -55289,10 +55289,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Calf Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -55805,7 +55805,7 @@
           4300000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -55844,10 +55844,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Knee Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -56360,7 +56360,7 @@
           19300000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 65,
       "proj_lo": 40,
       "proj_hi": 93,
@@ -56399,10 +56399,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Elbow Contusion",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -56471,7 +56471,7 @@
           13640000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 8,
       "proj_lo": 0,
       "proj_hi": 18,
@@ -56510,10 +56510,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 6
     },
     {
@@ -57205,9 +57205,9 @@
       "owned": 1.07,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Jackson-Davis (illness) isn't listed on the injury report for Sunday's game against New York, Zulfi Sheikh of Sportsnet.ca reports.",
+      "injury_detail": "Jackson-Davis (ankle) won't return to Wednesday's game against the Spurs, Josh Lewenberg of TSN.ca reports.",
       "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-03T01:54Z",
+      "injury_updated": "2026-12-03T02:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431684.png",
       "status": "watchlist",
       "trend": [
@@ -57248,7 +57248,7 @@
           5280000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "left_game",
       "proj_v2": 13,
       "proj_lo": 7,
       "proj_hi": 20,
@@ -57470,7 +57470,7 @@
           19720000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 11,
@@ -57509,10 +57509,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 18
     },
     {
@@ -57731,10 +57731,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Left Shin / Tibia Contusion",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -57953,10 +57953,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Plantar fasciitis - injury management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -62354,7 +62354,7 @@
           18440000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 4,
       "proj_lo": 0,
       "proj_hi": 9,
@@ -62393,10 +62393,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-02",
-      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 18
     },
     {
@@ -73006,10 +73006,10 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_08_45PM.pdf",
-    "published": "2026-12-02T20:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_11_15PM.pdf",
+    "published": "2026-12-02T23:15",
     "rows": 105,
     "matched": 105,
-    "used": 105
+    "used": 35
   }
 }
