@@ -399,6 +399,7 @@
       <div class="se-sub">Squad <small class="se-dim">price · ${x.final ? "change" : "this round"} · points</small></div>
       <div class="se-plist">${players}</div>
       <div class="se-actions">
+        ${x.final ? `<button type="button" class="primary-btn" data-se-recap="${r}">Round ${r} recap · Share</button>` : ""}
         <button type="button" class="ghost-btn" data-se-edit="${r}">Edit players</button>
         <button type="button" class="ghost-btn" data-se-import="${r}">New screenshot</button>
         <button type="button" class="ghost-btn se-del" data-se-delete="${r}">Delete round</button>

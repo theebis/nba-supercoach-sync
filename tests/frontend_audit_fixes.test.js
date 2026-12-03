@@ -131,3 +131,18 @@ test("Batch A: unified chips, pace bar removed from Live & My Squad, official NB
   assert.match(nt, /function activeLateOuts\(state\)/);
   assert.match(nt, /data-nt-swap=/);
 });
+
+test("Batch B: Player Compare (compare.js) and Monday Round Recap (recap.js) are wired cleanly", () => {
+  const html = read("index.html");
+  assert.match(html, /data-insp-compare=/);
+  assert.match(html, /compare\.js\?v=1/);
+  assert.match(html, /recap\.js\?v=1/);
+  const cmp = read("compare.js");
+  assert.match(cmp, /window\.SchoopsCompare = \{/);
+  assert.match(cmp, /data-insp-compare/);
+  const se = read("season.js");
+  assert.match(se, /data-se-recap=/);
+  const rc = read("recap.js");
+  assert.match(rc, /window\.SchoopsRecap = \{/);
+  assert.match(rc, /drawShareCard/);
+});
