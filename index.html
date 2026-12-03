@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="sclab">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://tally.so https://static.cloudflareinsights.com blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://a.espncdn.com https://cdn.nba.com; connect-src 'self' https://site.api.espn.com https://cdn.nba.com https://zbhvwaunbnwggqsfxxtk.supabase.co https://raw.githubusercontent.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://tally.so https://cloudflareinsights.com https://static.cloudflareinsights.com data: blob:; frame-src https://tally.so; object-src 'none'; base-uri 'self';" />
-  <title>SCHOOPS — NBA SuperCoach</title>
+  <title>SC Lab NBA</title>
   <!-- Installable app (home-screen icon, opens offline): manifest + sw.js -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#0A0A0B" />
+  <meta name="theme-color" content="#060708" />
   <!-- Theme before first paint (Settings -> Appearance, saved in schoops_terminal_v3), so Light users never see a dark flash -->
   <script>
     (function () {
@@ -17,17 +17,17 @@
       if (t !== "light") return;
       document.documentElement.dataset.theme = "light";
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", "#EFEFF3");
+      if (m) m.setAttribute("content", "#E7E5DF");
     })();
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="SCHOOPS" />
+  <meta name="apple-mobile-web-app-title" content="SC Lab" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2322C58B'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%230A0A0B'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111216'/%3E%3Cg fill='none' stroke='%23F2F3F5' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='translate(14 12) scale(.72)'%3E%3Cpath d='M37 14H63'/%3E%3Cpath d='M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67'/%3E%3Cpath d='M58 14V27C58 30 59.5 32.5 62 34.5L65 37'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet">
   <!-- Cloudflare Web Analytics (no cookies; stats only in the owner's Cloudflare account).
        Loaded only on the real site, and never in a browser where Settings -> "Don't count my visits" is on. -->
   <script>
@@ -43,35 +43,94 @@
   </script>
   <style>
     :root {
-      /* Linear 2026 Warm-Neutral Dark Palette */
-      --bg-shell: #0A0A0B;
-      --bg-canvas: #101012;
-      --bg-elevated: #16161A;
-      --bg-hover: rgba(255, 255, 255, 0.045);
-      --bg-active: rgba(255, 255, 255, 0.082);
-      --bg-input: #0D0D10;
+      /* SC Lab Night: obsidian ground, elevated charcoal islands (fine grain painted by grain.js), recessed fields */
+      --ground: #060708;
+      --surface: #111216;
+      --raise: #181A20;
+      --field: #0B0C0F;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --ink: #F2F3F5;
+      --ink-2: #A8ADB8;
+      --ink-3: #787D89;
+      --hov: rgba(255, 255, 255, 0.032);
+      --sel: rgba(91, 134, 240, 0.09);
+      --brand: #2F5BEA;
+      --brand-ink: #5B86F0;
+      --hi: #95E4EC;
+      --up: #5FC39A;
+      --down: #E8735A;
+      --amber: #D9B26A;
+      --island-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 10px 28px rgba(0, 0, 0, 0.44);
+      --grain: none;
+      --panel-grain: none;
+      /* the captain plate stays Night in both themes */
+      --pl-ink: #EEEDF0;
+      --pl-ink-2: #A6AEC2;
+      --pl-rule: rgba(238, 237, 240, 0.13);
+      --serif: "Hedvig Letters Serif", Georgia, serif;
+      --ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
+      --num: "Hedvig Letters Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
 
-      --border-subtle: rgba(255, 255, 255, 0.068);
-      --border-default: rgba(255, 255, 255, 0.105);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 20px 48px rgba(0, 0, 0, 0.76);
+      /* the app's own tokens, mapped onto SC Lab */
+      --bg-shell: var(--ground);
+      --bg-canvas: var(--surface);
+      --bg-elevated: var(--raise);
+      --bg-hover: var(--hov);
+      --bg-active: rgba(255, 255, 255, 0.06);
+      --bg-input: var(--field);
 
-      --text-primary: #F2F2F5;
-      --text-secondary: #9499A3;
-      --text-tertiary: #626670;
+      --border-subtle: var(--line);
+      --border-default: var(--line);
+      --border-strong: var(--line-2);
+      --shadow-popover: 0 0 0 1px var(--line-2), 0 24px 64px rgba(0, 0, 0, 0.65);
 
-      /* Signal Colors — Spent Strictly on Data & Primary Action */
-      --accent: #6E7BF2;
-      --accent-soft: rgba(110, 123, 242, 0.15);
-      --pos: #22C58B;
-      --pos-bright: #34D399;
-      --pos-bg: rgba(34, 197, 139, 0.14);
-      --neg: #EF4444;
-      --neg-soft: #F87171;
-      --neg-bg: rgba(239, 68, 68, 0.14);
-      --warn: #E5A032;
-      --warn-bright: #FBBF24;
-      --warn-bg: rgba(229, 160, 50, 0.15);
+      --text-primary: var(--ink);
+      --text-secondary: var(--ink-2);
+      --text-tertiary: var(--ink-3);
+
+      --accent: var(--brand-ink);
+      --accent-soft: var(--sel);
+      --pos: var(--up);
+      --pos-bright: var(--up);
+      --pos-bg: rgba(95, 195, 154, 0.08);
+      --neg: var(--down);
+      --neg-soft: var(--down);
+      --neg-bg: rgba(232, 115, 90, 0.08);
+      --warn: var(--amber);
+      --warn-bright: var(--amber);
+      --warn-bg: rgba(217, 178, 106, 0.08);
+
+      /* module tokens: every module colour is written var(--th-x, <old dark value>); SC Lab sets them all */
+      --th-ink: 255, 255, 255;
+      --th-shadow: 1;
+      --th-scrim: 4, 5, 8;
+      --th-scrim-k: 0.7;
+      --th-bar-rgb: 17, 18, 22;
+      --th-raise-rgb: 24, 26, 32;
+      --th-well: #0B0C0F;
+      --th-panel: #111216;
+      --th-card: #0B0C0F;
+      --th-raise: #111216;
+      --th-hover: #15161B;
+      --th-hover2: #181A20;
+      --th-tint-gold: #15140F;
+      --th-tint-violet: #11141C;
+      --th-tint-green: #0F1513;
+      --th-text-hi: #F2F3F5;
+      --th-text-hi2: #A8ADB8;
+      --th-text-mid: #A8ADB8;
+      --th-accent-ink: #5B86F0;
+      --th-gold-ink: #D9B26A;
+      --th-neg-ink: #E8735A;
+      --th-pos-ink: #5FC39A;
+      --th-on-signal: #FFFFFF;
+      --th-on-tint: #F2F3F5;
+      --th-strong-text: #F2F3F5;
+      --th-mint-rgb: 95, 195, 154;
+      --th-red-rgb: 232, 115, 90;
+      --th-gold-rgb: 217, 178, 106;
+      --th-indigo-rgb: 91, 134, 240;
 
       /* Motion Curves */
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -79,10 +138,9 @@
       --dur-fast: 130ms;
       --dur-mid: 180ms;
 
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: var(--ui);
+      --mono: var(--num);   /* no monospace anywhere: numbers use Hedvig Letters Sans with tabular figures */
 
-      /* Comfortable Default Proportions (Stepped up ~15% for effortless desktop legibility) */
       --sidebar-w: 248px;
       --inspector-w: 356px;
       --header-h: 48px;
@@ -91,73 +149,66 @@
       --name-fs: 14px;
       --sub-fs: 12px;
       --avatar-sz: 34px;
+      font-synthesis: none;
     }
 
     /* =====================================================================
-       LIGHT MODE (Settings -> Appearance). Dark is the default and defines none of the --th-* tokens:
-       every hardcoded colour in the modules is written var(--th-x, <dark value>), so dark resolves to
-       exactly what it was. Light defines the tokens here.
+       SC LAB WARM PAPER (Settings -> Appearance -> Light). Same tokens, daylight values.
        ===================================================================== */
     :root[data-theme="light"] {
-      --bg-shell: #EFEFF3;
-      --bg-canvas: #F7F8FA;
-      --bg-elevated: #FFFFFF;
-      --bg-hover: rgba(15, 18, 28, 0.04);
-      --bg-active: rgba(15, 18, 28, 0.07);
-      --bg-input: #FFFFFF;
+      --ground: #E7E5DF;
+      --surface: #F6F5F1;
+      --raise: #ECEAE3;
+      --field: #EFEEEA;
+      --line: #D6D4CD;
+      --line-2: #BCBAB2;
+      --ink: #141519;
+      --ink-2: #55565E;
+      --ink-3: #6E6F76;
+      --hov: rgba(20, 21, 25, 0.03);
+      --sel: rgba(47, 91, 234, 0.06);
+      --brand-ink: #2F5BEA;
+      --hi: #2F5BEA;
+      --up: #1E7A56;
+      --down: #B94A35;
+      --amber: #8F6A1F;
+      --island-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 20px rgba(20, 21, 25, 0.06);
 
-      --border-subtle: rgba(15, 18, 28, 0.08);
-      --border-default: rgba(15, 18, 28, 0.12);
-      --border-strong: rgba(15, 18, 28, 0.2);
-      --shadow-popover: 0 0 0 1px rgba(15, 18, 28, 0.08), 0 2px 6px rgba(15, 18, 28, 0.05), 0 16px 36px rgba(15, 18, 28, 0.12);
+      --bg-active: rgba(20, 21, 25, 0.06);
+      --shadow-popover: 0 0 0 1px var(--line-2), 0 24px 60px rgba(20, 21, 25, 0.16);
+      --pos-bg: rgba(30, 122, 86, 0.08);
+      --neg-bg: rgba(185, 74, 53, 0.08);
+      --warn-bg: rgba(143, 106, 31, 0.08);
 
-      --text-primary: #111318;
-      --text-secondary: #525866;
-      --text-tertiary: #7E8594;
-
-      --accent: #4F5BD5;
-      --accent-soft: rgba(79, 91, 213, 0.1);
-      --pos: #0F8F63;
-      --pos-bright: #0E8A5F;
-      --pos-bg: rgba(15, 143, 99, 0.1);
-      --neg: #DC2626;
-      --neg-soft: #DC2626;
-      --neg-bg: rgba(220, 38, 38, 0.08);
-      --warn: #B45309;
-      --warn-bright: #B45309;
-      --warn-bg: rgba(180, 83, 9, 0.1);
-
-      /* module tokens (dark falls back to each module's own value) */
-      --th-ink: 15, 18, 28;            /* white overlays/hairlines become ink overlays */
-      --th-shadow: 0.2;                /* shadows soften to a fifth */
-      --th-scrim: 22, 25, 35;
-      --th-scrim-k: 0.45;
-      --th-bar-rgb: 250, 250, 252;     /* frosted phone bars (tab bar, sort bar) */
-      --th-raise-rgb: 255, 255, 255;
-      --th-well: #F1F2F5;              /* recessed boards, inputs' wells */
-      --th-panel: #F4F5F8;             /* side panels beside the canvas */
-      --th-card: #FFFFFF;
-      --th-raise: #FFFFFF;             /* popovers, tooltips */
-      --th-hover: #F1F2F5;
-      --th-hover2: #ECEEF3;
-      --th-tint-gold: #FBF5E8;
-      --th-tint-violet: #F4F4FC;
-      --th-tint-green: #EEF8F3;
-      --th-text-hi: #1F2430;
-      --th-text-hi2: #9AA0AC;
-      --th-text-mid: #6A7080;
-      --th-accent-ink: #4652C9;
-      --th-gold-ink: #95590A;
-      --th-neg-ink: #C81E1E;
-      --th-pos-ink: #0B7A54;
+      --th-ink: 20, 21, 25;
+      --th-shadow: 0.2;
+      --th-scrim: 20, 21, 25;
+      --th-scrim-k: 0.28;
+      --th-bar-rgb: 246, 245, 241;
+      --th-raise-rgb: 246, 245, 241;
+      --th-well: #EFEEEA;
+      --th-panel: #F6F5F1;
+      --th-card: #EFEEEA;
+      --th-raise: #F6F5F1;
+      --th-hover: #ECEAE3;
+      --th-hover2: #E7E5DF;
+      --th-tint-gold: #F3EEE1;
+      --th-tint-violet: #ECEFF7;
+      --th-tint-green: #E9F1EC;
+      --th-text-hi: #141519;
+      --th-text-hi2: #6E6F76;
+      --th-text-mid: #55565E;
+      --th-accent-ink: #2F5BEA;
+      --th-gold-ink: #8F6A1F;
+      --th-neg-ink: #B94A35;
+      --th-pos-ink: #1E7A56;
       --th-on-signal: #FFFFFF;
-      --th-on-tint: #3B46B8;           /* text on a pale indigo tint (was white on dark) */
-      --th-strong-text: #111318;
-      /* signal tints keep their alpha but take the deeper daylight hue */
-      --th-mint-rgb: 15, 143, 99;
-      --th-red-rgb: 220, 38, 38;
-      --th-gold-rgb: 202, 122, 4;
-      --th-indigo-rgb: 79, 91, 213;
+      --th-on-tint: #2F5BEA;
+      --th-strong-text: #141519;
+      --th-mint-rgb: 30, 122, 86;
+      --th-red-rgb: 185, 74, 53;
+      --th-gold-rgb: 143, 106, 31;
+      --th-indigo-rgb: 47, 91, 234;
     }
     :root[data-theme="light"],
     :root[data-theme="light"] body { color-scheme: light; }
@@ -820,7 +871,7 @@
     }
 
     .guide-list li::before {
-      content: "•";
+      content: "";
       color: var(--text-tertiary);
       flex-shrink: 0;
     }
@@ -1364,7 +1415,6 @@
     .market-table tbody tr:hover { background: var(--bg-hover); }
     .market-table tbody tr.row-selected {
       background: var(--bg-active);
-      box-shadow: inset 2.5px 0 0 var(--accent);
     }
 
     .market-table tbody tr.row-out { opacity: 0.82; }
@@ -1854,7 +1904,7 @@
     button.wk-row { cursor: pointer; transition: background-color 100ms ease; }
     @media (hover: hover) { button.wk-row:hover { background: var(--bg-hover); } button.wk-row:hover .wk-go { color: var(--text-primary); transform: translateX(2px); } }
     button.wk-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    .wk-row.now { background: rgba(var(--th-red-rgb, 248, 113, 113), 0.05); box-shadow: inset 3px 0 0 var(--neg-soft); }
+    .wk-row.now { background: rgba(var(--th-red-rgb, 248, 113, 113), 0.05); }
     .wk-row.done .wk-day, .wk-row.done .wk-vs { color: var(--text-secondary); }
     .wk-day { color: var(--text-secondary); white-space: nowrap; }
     .wk-vs { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1889,8 +1939,8 @@
       position: fixed;
       inset: 0;
       background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+
+
       display: flex;
       align-items: flex-start;
       justify-content: center;
@@ -2147,9 +2197,12 @@
     .pace-now.oc { background: var(--pos-bright); }
     .pace-now.bench { background: var(--neg-soft); }
     .pace:not(.is-live) { opacity: 0.58; }
-    @media (prefers-reduced-motion: no-preference) { .pace-now { animation: pacePulse 1.6s ease-in-out infinite; } }
+    @media (prefers-reduced-motion: no-preference) { .pace-now { animation: none; /* SC Lab: no looping motion */ } }
     @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 </style>
+  <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
+  <link rel="stylesheet" href="sclab.css?v=3" />
+  <script src="grain.js?v=1"></script>
 </head>
 <body>
   <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -2158,13 +2211,29 @@
   <div class="round-menu" id="roundMenu"></div>
 
   <div class="app-shell">
+    <!-- SC Lab masthead: one floating island (desktop nav lives here; phones keep the bottom tab bar from mobile.js) -->
+    <header class="lab-mast" id="labMast">
+      <div class="lab-mast-in">
+        <button type="button" class="lab-icon-btn lab-menu" id="labMenuBtn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+        <a class="lab-lockup" href="#" data-lab-nav="market" aria-label="SC Lab NBA, Market"><svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></svg><span class="wm">SC Lab</span><span class="ed">NBA</span></a>
+        <nav class="lab-nav" aria-label="Main">
+        <button type="button" class="lab-tab active" data-lab-nav="market"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg><span>Market</span><span class="cnt" id="labCntMarket"></span></button>
+        <button type="button" class="lab-tab" data-lab-nav="court"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>My squad</span><span class="cnt" id="labCntSquad"></span></button>
+        <button type="button" class="lab-tab" data-lab-nav="versus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 8-7 8"/><path d="M20 4l-7 8 7 8"/></svg><span>Versus</span><span class="cnt" id="labCntVersus"></span></button>
+        <button type="button" class="lab-tab" data-lab-nav="tradelab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>Trade advisor</span><span class="cnt" id="labCntTrade"></span></button>
+        <button type="button" class="lab-tab" data-lab-nav="live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg><span>Live</span><span class="lab-live-dot" id="labLiveDot" hidden></span><span class="cnt" id="labCntLive"></span></button>
+        </nav>
+        <div class="lab-mast-r">
+          <button type="button" class="lab-lock" id="labLock" title="Switch round or look at a past round"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg><span id="labLockLabel">Round</span><b id="labLockTime"></b></button>
+          <button type="button" class="lab-icon-btn" id="labSettingsBtn" title="Settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button>
+        </div>
+      </div>
+    </header>
+
     <!-- RECESSED LEFT SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sb-top">
-        <div class="brand">
-          <span class="brand-mark">S</span>
-          <span>SCHOOPS</span><span class="beta-pill" title="SCHOOPS is in beta: tell us what breaks">Beta</span>
-        </div>
+        <div class="brand lab-brand"><svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></svg><span class="wm">SC Lab</span><span class="ed">NBA</span></div>
       </div>
 
       <!-- Primary Workspace Navigation -->
@@ -2267,7 +2336,7 @@
       </div>
 
       <!-- About SCHOOPS: what the site is for -->
-      <section class="sb-about" id="sbAbout" aria-label="About SCHOOPS">
+      <section class="sb-about" id="sbAbout" aria-label="About SC Lab">
         <div class="sb-about-head">
           <span class="sb-about-title">Free NBA SuperCoach tools</span>
           <button type="button" class="sb-about-x" id="sbAboutHide" aria-label="Shrink this note" aria-expanded="true">
@@ -2290,7 +2359,7 @@
         <button type="button" class="round-btn" id="roundTrigger" title="Switch active round or view historical snapshot">
           <span class="round-btn-left">
             <span class="live-pip" id="roundPip"></span>
-            <span class="round-btn-text" id="roundTriggerText">Rd 6 · Nov 24–30</span>
+            <span class="round-btn-text" id="roundTriggerText">Rd 6 Nov 24–30</span>
           </span>
           <span style="color:var(--text-tertiary); font-size:10px;">▾</span>
         </button>
@@ -2306,8 +2375,8 @@
           </button>
         </div>
         <p class="sb-legal">Independent fan-made tool. Not affiliated with, or endorsed by, SuperCoach or News Corp.</p>
-        <nav class="sb-links" aria-label="About SCHOOPS">
-          <button type="button" data-info-open="guide">Guide</button><span aria-hidden="true">·</span><button type="button" data-info-open="about">About</button><span aria-hidden="true">·</span><button type="button" data-info-open="privacy">Privacy</button><span aria-hidden="true">·</span><button type="button" data-info-open="terms">Terms</button><span aria-hidden="true">·</span><button type="button" data-info-open="contact">Contact</button>
+        <nav class="sb-links" aria-label="About SC Lab">
+          <button type="button" data-info-open="guide">Guide</button><span aria-hidden="true"> </span><button type="button" data-info-open="about">About</button><span aria-hidden="true"> </span><button type="button" data-info-open="privacy">Privacy</button><span aria-hidden="true"> </span><button type="button" data-info-open="terms">Terms</button><span aria-hidden="true"> </span><button type="button" data-info-open="contact">Contact</button>
         </nav>
       </div>
     </aside>
@@ -2453,7 +2522,7 @@
               </button>
               <button type="button" class="ctx-tile" data-ctx="cow" data-tip="&lt;div class=&quot;tip-h&quot;&gt;Top cash cow&lt;/div&gt;&lt;div class=&quot;tip-dim&quot;&gt;The player projected to rise most in price this round. Click for details.&lt;/div&gt;">
                 <span class="ctx-l">Top cash cow</span>
-                <span class="ctx-v"><strong id="ctxTopCow">—</strong><span id="ctxTopCowMeta" class="ctx-sub pos-text"></span></span>
+                <span class="ctx-v"><strong id="ctxTopCow">–</strong><span id="ctxTopCowMeta" class="ctx-sub pos-text"></span></span>
               </button>
             </div>
             <div class="ctx-right">
@@ -2462,6 +2531,12 @@
             </div>
           </div>
 
+          <!-- SC Lab Market island: views strip, position and lens switches, then the table -->
+          <div class="lab-island lab-mkt" id="labMktIsland">
+          <div class="lab-views-bar">
+            <div class="lab-views" id="labViews"><button type="button" class="lab-view" data-lab-view="squad">My players<span class="cnt" data-lab-cnt="squad"></span></button><button type="button" class="lab-view" data-lab-view="topscorers">Top scorers<span class="cnt" data-lab-cnt="topscorers"></span></button><button type="button" class="lab-view" data-lab-view="cows">Cash cows<span class="cnt" data-lab-cnt="cows"></span></button><button type="button" class="lab-view" data-lab-view="bleeding">Bleeding<span class="cnt" data-lab-cnt="bleeding"></span></button><button type="button" class="lab-view" data-lab-view="fourgames">4-game round<span class="cnt" data-lab-cnt="fourgames"></span></button><button type="button" class="lab-view" data-lab-view="injured">Injured<span class="cnt" data-lab-cnt="injured"></span></button><button type="button" class="lab-view" data-lab-view="watchlist">Watchlist<span class="cnt" data-lab-cnt="watchlist"></span></button></div>
+            <div class="lab-views-r" id="labViewsR"><div class="lab-seg lab-pos" id="labPos" role="group" aria-label="Position"><button type="button" data-lab-pos="ALL" class="on">All</button><button type="button" data-lab-pos="PG">PG</button><button type="button" data-lab-pos="SG">SG</button><button type="button" data-lab-pos="SF">SF</button><button type="button" data-lab-pos="PF">PF</button><button type="button" data-lab-pos="C">C</button></div></div>
+          </div>
           <div class="view-body" id="marketScrollBody">
             <table class="market-table" id="marketTable">
               <colgroup id="tableColGroup"></colgroup>
@@ -2475,9 +2550,10 @@
               </tbody>
             </table>
             <div class="list-footer">
-              <span id="showingCount">Showing 0 players · ↑/↓ navigate · Enter inspect · Drag column edges to resize</span>
+              <span id="showingCount">Showing 0 players ↑/↓ navigate Enter inspect Drag column edges to resize</span>
               <button type="button" class="ghost-btn" id="showAllBtn" style="display:none;">Show All</button>
             </div>
+          </div>
           </div>
         </div>
 
@@ -2499,7 +2575,7 @@
   <div class="overlay-backdrop" id="infoOverlay">
     <div class="settings-dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
       <div class="dlg-head">
-        <h2 id="infoTitle">About SCHOOPS</h2>
+        <h2 id="infoTitle">About SC Lab</h2>
         <button type="button" class="insp-close" id="closeInfoBtn" aria-label="Close">✕</button>
       </div>
       <div class="info-tabs" role="tablist" aria-label="About, privacy and terms">
@@ -2513,43 +2589,42 @@
 
   <!-- SETTINGS MODAL -->
   <div class="overlay-backdrop" id="settingsOverlay">
-    <div class="settings-dialog" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="settings-dialog lab-settings" role="dialog" aria-modal="true" aria-label="Settings">
       <div class="dlg-head">
-        <h2>Workspace Settings</h2>
+        <h2>Settings</h2>
         <button type="button" class="insp-close" id="closeSettingsBtn" aria-label="Close">✕</button>
       </div>
       <div class="dlg-body">
         <div class="field-group">
           <div class="field-label">Appearance</div>
           <div class="seg-2 seg-3" id="themeSeg">
-            <button type="button" class="chip-btn" data-theme-pick="dark">Dark</button>
-            <button type="button" class="chip-btn" data-theme-pick="light">Light</button>
+            <button type="button" class="chip-btn" data-theme-pick="dark">Night</button>
+            <button type="button" class="chip-btn" data-theme-pick="light">Paper</button>
             <button type="button" class="chip-btn" data-theme-pick="system">Match device</button>
           </div>
-          <div class="field-hint">Light is easier to read outdoors and in bright rooms. "Match device" follows your phone or computer's own setting.</div>
+          <div class="field-hint">Paper is easier to read outdoors and in bright rooms. Match device follows your phone or computer.</div>
         </div>
 
         <div class="divider"></div>
 
         <div class="field-group">
-          <div class="field-label">Data Feed</div>
+          <div class="field-label">Data</div>
           <div class="inline-row">
             <button type="button" class="ghost-btn" id="syncBtn">
               <span class="sync-dot" id="syncDot"></span>
-              <span id="syncText">Sync Now</span>
+              <span id="syncText">Sync now</span>
             </button>
             <span class="field-hint" id="syncMetaHint">Not synced yet</span>
           </div>
+          <div class="lab-acct-slot" id="labAcctSlot"></div>
         </div>
 
-        <div class="divider"></div>
-
         <div class="field-group">
-          <div class="field-label">Squad Transfer Code</div>
-          <div class="field-hint">Your squad, court lineup, and trade plans save locally in this browser. Copy your code to transfer across devices.</div>
+          <div class="field-label">Squad code</div>
+          <div class="field-hint">Your squad, lineup and trade plans are saved in this browser. Copy the code to move them to another device.</div>
           <div class="inline-row" style="margin-top:2px;">
-            <button type="button" class="primary-btn" id="copySquadCodeBtn">Copy Squad Code</button>
-            <span class="mono pos-text" id="squadCodeStatus" style="font-size:11.5px;"></span>
+            <button type="button" class="primary-btn" id="copySquadCodeBtn">Copy squad code</button>
+            <span class="pos-text" id="squadCodeStatus" style="font-size:12px;"></span>
           </div>
           <div class="inline-row" style="margin-top:4px;">
             <input type="text" class="text-input" id="importSquadCodeInput" placeholder="Paste SCH1-... code" style="flex:1;" />
@@ -2557,15 +2632,12 @@
           </div>
         </div>
 
-        <div class="divider"></div>
-
         <div class="field-group">
           <div class="field-label">Projections</div>
           <div class="seg-2" id="projSourceSeg">
-            <button type="button" class="chip-btn" data-proj-source="schoops">SCHOOPS model</button>
+            <button type="button" class="chip-btn" data-proj-source="schoops">SC Lab</button>
             <button type="button" class="chip-btn" data-proj-source="sc">SuperCoach</button>
           </div>
-          <div class="field-hint">SCHOOPS projects points per game from recent form, price and SuperCoach's projection, then multiplies by the games each player is actually expected to play (injuries, rest). Tested on past rounds (fitted without the round being tested), it misses by about 4 points a player less than SuperCoach's own projections. Used for projected price changes, the optimiser and the Trade Advisor.</div>
         </div>
 
         <div class="field-group">
@@ -2574,21 +2646,21 @@
             <button type="button" class="chip-btn" data-count="on">Count my visits</button>
             <button type="button" class="chip-btn" data-count="off">Don't count me</button>
           </div>
-          <div class="field-hint">SCHOOPS counts visits anonymously (no cookies, nothing personal) to see which pages get used. Choose "Don't count me" in each browser you use if you run the site.</div>
-        </div>
-
-        <div class="field-group">
-          <div class="field-label">How prices are worked out</div>
-          <div class="field-hint">SCHOOPS uses SuperCoach's own price formula: each player's points over his last 6 or more games (whole rounds, skipping rounds he missed) against his price, then every price is scaled so the total value of the players who moved stays the same. It matched every real price change in Rounds 2–6 exactly. Before a round is played the scale is estimated, so projected prices are usually within $10K. No games, no change; prices don't move until a player's 3rd game of the season. Breakevens are round totals over this round's games.</div>
+          <div class="field-hint">Anonymous page counts only: no cookies, nothing personal.</div>
         </div>
 
         <div class="divider"></div>
 
         <div class="field-group">
-          <div class="field-label">Danger Zone</div>
+          <div class="field-label">Reset</div>
           <div>
-            <button type="button" class="ghost-btn danger-btn" id="clearSquadBtn">Reset Squad, Court &amp; Trade Plans</button>
+            <button type="button" class="ghost-btn danger-btn" id="clearSquadBtn">Reset squad, lineup and trade plans</button>
           </div>
+        </div>
+
+        <div class="lab-legal" id="labLegal">
+          <p>Independent fan-made tool. Not affiliated with, or endorsed by, SuperCoach, News Corp or the NBA.</p>
+          <nav class="lab-legal-links" aria-label="About SC Lab"><button type="button" data-info-open="guide">Guide</button><button type="button" data-info-open="about">About</button><button type="button" data-info-open="privacy">Privacy</button><button type="button" data-info-open="terms">Terms</button><button type="button" data-info-open="contact">Contact</button></nav>
         </div>
       </div>
     </div>
@@ -2672,7 +2744,7 @@
       },
       court: {
         title: "How My Squad works",
-        tip: "Click two cards to swap them · Import team or Add players (top right) to build your squad",
+        tip: "Click two cards to swap them Import team or Add players (top right) to build your squad",
         bullets: [
           "Scoring follows NBA SuperCoach rules: your <strong>best 9 of 10 starters</strong> count, your <strong>Captain scores double</strong>, and the bench scores nothing.",
           "Build your squad with <strong>Import team</strong> (a screenshot of your SuperCoach team, or a list of names) or <strong>Add players</strong>, top right. Click <strong>×</strong> on a card to remove a player.",
@@ -2690,7 +2762,7 @@
       },
       tradelab: {
         title: "How the Trade Advisor works",
-        tip: "Pick trades on the left · your plan on the right adds them up",
+        tip: "Pick trades on the left your plan on the right adds them up",
         bullets: [
           "Choose a goal (<strong>Most points</strong>, <strong>Balanced</strong> or <strong>Most cash</strong>) and how many trades (1 to 4). The list shows the best trades for your squad this round.",
           "<strong>+ Add</strong> puts a trade into your plan; click it again (<strong>✓</strong>) to take it out. Mix trades from different suggestions. On phones, <strong>Review</strong> in the bottom bar jumps to your plan.",
@@ -2864,7 +2936,7 @@
 
     // Appearance: Dark (default) / Light / Match device. The <head> script already set it before first paint;
     // this keeps it in step when it is changed in Settings, synced from another device, or the device flips.
-    const THEME_COLORS = { dark: "#0A0A0B", light: "#EFEFF3" };
+    const THEME_COLORS = { dark: "#060708", light: "#E7E5DF" };
     function resolvedTheme() {
       if (state.theme === "system") return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       return state.theme === "light" ? "light" : "dark";
@@ -2879,6 +2951,7 @@
       }
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", THEME_COLORS[t]);
+      if (window.SCLabGrain) window.SCLabGrain.applyGrain(t === "light");
       document.querySelectorAll("#themeSeg [data-theme-pick]").forEach((b) => {
         const on = b.dataset.themePick === state.theme;
         b.classList.toggle("active", on);
@@ -3072,7 +3145,7 @@
         ? `NBA official (${p.injuryOfficial}${p.injuryOfficialReason ? `: ${p.injuryOfficialReason}` : ""})`
         : "";
       const parts = [off, p.injury, p.injuryDetail, p.injuryReturn ? `Est. return ${formatReturnDate(p.injuryReturn)}` : ""];
-      return parts.filter(Boolean).join(" — ");
+      return parts.filter(Boolean).join(", ");
     }
 
     // OUT / DTD / Q / DOUBT tag from official NBA injury report or ESPN, shown whether or not the player has been scoring
@@ -3411,7 +3484,7 @@
     function cupNote(p, r) {
       if (Date.now() > NBA_CUP.endsMs) return "";
       if (!NBA_CUP.rounds.some((x) => x >= r && x <= r + 2)) return "";
-      return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>Round 7 runs two weeks (Dec 1–14) around the NBA Cup knockouts (Dec 5–12). Knockout games don't count for SuperCoach — the game counts shown are exact.</div>`;
+      return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>Round 7 runs two weeks (Dec 1–14) around the NBA Cup knockouts (Dec 5–12). Knockout games don't count for SuperCoach, the game counts shown are exact.</div>`;
     }
 
     function renderSchedStrip(p, roundNum) {
@@ -3430,7 +3503,7 @@
       const tip = `<div class="tip-h">${escapeHtml(p.team)} games per round</div>${tipRows}${cupNote(p, r)}`;
       return `<div class="sched-strip" data-tip="${escapeHtml(tip)}">${cells.map((c) => {
         if (c.val === null || c.val === undefined || Number.isNaN(c.val)) {
-          return `<span class="sched-box tbd">—</span>`;
+          return `<span class="sched-box tbd">–</span>`;
         }
         const cls = c.val >= 4 ? "g4" : (c.val === 2 ? "g2" : (c.val === 0 ? "g0" : ""));
         return `<span class="sched-box ${cls}">${c.val}</span>`;
@@ -3562,7 +3635,7 @@
       setSyncStatus(
         "",
         state.isHistorical ? `Snapshot Rd ${state.round}` : ts.short,
-        `${sourceLabel} · ${state.players.length} players · ${ts.full}`
+        `${sourceLabel} ${state.players.length} players ${ts.full}`
       );
 
       renderRoundDropdown();
@@ -3574,7 +3647,7 @@
         ? [...state.availableRounds].sort((a, b) => b - a)
         : [state.liveRound];
 
-      document.getElementById("roundTriggerText").textContent = `Rd ${state.round} · ${getRoundDateRangeCompact(state.round)}`;
+      document.getElementById("roundTriggerText").textContent = `Rd ${state.round} ${getRoundDateRangeCompact(state.round)}`;
       document.getElementById("roundPip").className = "live-pip" + (state.isHistorical ? " snap" : "");
 
       document.getElementById("roundMenu").innerHTML = rounds.map((r) => {
@@ -3582,7 +3655,7 @@
         const isActive = Number(r) === Number(state.round);
         return `
           <button type="button" class="round-opt ${isActive ? "active" : ""}" data-round="${r}">
-            <span>Rd ${r} · ${getRoundDateRangeCompact(r)}</span>
+            <span>Rd ${r} ${getRoundDateRangeCompact(r)}</span>
             <span class="round-tag ${isLive ? "live" : "snap"}">${isLive ? "LIVE" : "SNAPSHOT"}</span>
           </button>
         `;
@@ -3661,16 +3734,16 @@
       if (state.displayCols.form) cols.push({ key: "form", sort: "r_minus_1", label: `W${Math.max(1, r - 2)}/W${Math.max(1, r - 1)} scores`, title: "Round totals for the last two rounds", align: "num" });
       if (state.marketMode === "points") {
         // Points mode: who scores the most over the next 3 rounds, and who scores the most per dollar
-        cols.push({ key: "games", sort: "games3", label: `R${r}·R${r + 1}·R${r + 2} games`, title: "Games each team plays this round and the next two. Sorts by the 3-round total.", align: "center" });
+        cols.push({ key: "games", sort: "games3", label: "Next 3", title: "Games each team plays this round and the next two. Sorts by the 3-round total.", align: "center" });
         cols.push({ key: "proj", sort: "proj", label: `R${r} Proj`, align: "num",
-          title: state.projSource === "sc" ? "SuperCoach's projection for this round" : "SCHOOPS projection for this round: points per game x the games he's expected to play." });
+          title: state.projSource === "sc" ? "SuperCoach's projection for this round" : "SC Lab projection for this round: points per game x the games he's expected to play." });
         cols.push({ key: "ppgExp", sort: "ppgExp", label: "Pts/Game", title: "Projected points per game when he plays", align: "num" });
         cols.push({ key: "pts3", sort: "pts3", label: `R${r}–R${r + 2} Pts`, title: "Points expected over this round and the next two: points per game x games x his chance of playing (injury return dates included). Hover a number for the split.", align: "num" });
         cols.push({ key: "ptsPerM", sort: "ptsPerM", label: "Pts / $1M", title: "3-round points for every $1M of his price. Higher = more points for your money.", align: "num" });
         if (state.displayCols.avg3) cols.push({ key: "avg3", sort: "avg3", label: "3-Wk", align: "num" });
         if (state.displayCols.avg5) cols.push({ key: "avg5", sort: "avg5", label: "5-Wk", align: "num" });
         if (!isPhone() && marketExtras(cols).form) {
-          cols.push({ key: "trendcol", label: "Form (pts/game) · price trend", title: "Bars: points per game in the last 5 rounds (green beat the dashed line, red fell short). Dashed line: points per game needed to hold his price. Line: price since Round 1, ending at this round's projected price.", align: "flex-th", flex: true });
+          cols.push({ key: "trendcol", label: "Trend and price", title: "Bars: points per game in the last 5 rounds (green beat the dashed line, red fell short). Dashed line: points per game needed to hold his price. Line: price since Round 1, ending at this round's projected price.", align: "flex-th", flex: true });
         }
         if (isPhone()) {
           const order = ["name", "proj", "pts3", "ppgExp", "ptsPerM", "price", "games", "form", "owned", "avg3", "avg5"];
@@ -3678,17 +3751,17 @@
         }
         return cols;
       }
-      cols.push({ key: "games", sort: "games", label: `R${r}·R${r + 1}·R${r + 2} games`, title: "Games each team plays this round and the next two", align: "center" });
+      cols.push({ key: "games", sort: "games", label: "Next 3", title: "Games each team plays this round and the next two", align: "center" });
       cols.push({ key: "be", sort: "be", label: "BE", align: "num", isBe: true });
       cols.push({ key: "proj", sort: "proj", label: `R${r} Proj`, align: "num",
-        title: state.projSource === "sc" ? "SuperCoach's projection for this round" : "SCHOOPS projection: points per game x the games he's expected to play. Hover a number for his usual range per game." });
+        title: state.projSource === "sc" ? "SuperCoach's projection for this round" : "SC Lab projection: points per game x the games he's expected to play. Hover a number for his usual range per game." });
       if (state.displayCols.avg3) cols.push({ key: "avg3", sort: "avg3", label: "3-Wk", align: "num" });
       if (state.displayCols.avg5) cols.push({ key: "avg5", sort: "avg5", label: "5-Wk", align: "num" });
       cols.push({ key: "priceChange", sort: "priceChange", label: "Proj Chg", align: "num" });
       if (state.displayCols.newPrice) cols.push({ key: "newPrice", sort: "newPrice", label: "New Price", align: "num" });
       // Form & price trend: fills spare width on wide screens (see marketExtras)
       if (!isPhone() && marketExtras(cols).form) {
-        cols.push({ key: "trendcol", label: "Form (pts/game) · price trend", title: "Bars: points per game in the last 5 rounds (green beat the dashed line, red fell short). Dashed line: points per game needed to hold his price. Line: price since Round 1, ending at this round's projected price.", align: "flex-th", flex: true });
+        cols.push({ key: "trendcol", label: "Trend and price", title: "Bars: points per game in the last 5 rounds (green beat the dashed line, red fell short). Dashed line: points per game needed to hold his price. Line: price since Round 1, ending at this round's projected price.", align: "flex-th", flex: true });
       }
       // Phone: the decision numbers (BE, projected change) come first so they're visible without scrolling
       if (isPhone()) {
@@ -3712,9 +3785,10 @@
       if (isPhone()) return { briefing: false, form: false, briefingW: BRIEFING_W, scale: 1 };
       const cols = baseCols || getActiveColumns().filter((c) => !c.flex);
       const tableW = cols.filter((c) => !c.flex).reduce((s, c) => s + getColWidth(c.key), 0);
-      const sidebar = document.getElementById("sidebar");
-      const avail = window.innerWidth - (sidebar ? sidebar.offsetWidth : DEFAULT_SIDEBAR_W) - 24;
-      const wantBriefing = !state.briefingHidden;
+      // SC Lab: the Market island is at most 1520px wide inside 40px gutters (22px padding each side);
+      // the round briefing lives beside the bench in My Squad, so the table takes the whole island
+      const avail = Math.min(window.innerWidth - 80, 1520) - 46;
+      const wantBriefing = false;
       const wantForm = state.displayCols.trendcol !== false;
       let res;
       if (wantBriefing && wantForm && avail >= tableW + BRIEFING_W + FORM_COL_W) res = { briefing: true, form: true };
@@ -3806,7 +3880,7 @@
 
     // No earlier rounds (Round 1, or a brand-new player): just this round's price move
     function renderFirstRoundCell(p) {
-      if (p.isInactive || !p.newPrice) return `<span class="dim-text">—</span>`;
+      if (p.isInactive || !p.newPrice) return `<span class="dim-text">–</span>`;
       const delta = p.newPrice - p.price;
       const col = delta > 0 ? "var(--pos-bright)" : delta < 0 ? "var(--neg-soft)" : "var(--text-tertiary)";
       const H = 24, SW = 64;
@@ -3832,11 +3906,11 @@
     function projTipHtml(p) {
       const head = `<div class="tip-h">Round ${state.round} projection</div>`;
       if (!p.projIsOurs || p.projLo === null) {
-        return `${head}<div class="tip-row"><span>SuperCoach</span><b>${p.proj}</b></div><div class="tip-dim">Switch to SCHOOPS projections in Settings for ranges.</div>`;
+        return `${head}<div class="tip-row"><span>SuperCoach</span><b>${p.proj}</b></div><div class="tip-dim">Switch to SC Lab projections in Settings for ranges.</div>`;
       }
       const rf = p.roundFinish;
       const mid = !!(rf && (rf.done > 0 || rf.inProgress));
-      const rows = [`<div class="tip-row"><span>${mid ? (rf.allDone ? "Final" : "Heading for") : "SCHOOPS"}</span><b>${p.proj}</b></div>`];
+      const rows = [`<div class="tip-row"><span>${mid ? (rf.allDone ? "Final" : "Heading for") : "SC Lab"}</span><b>${p.proj}</b></div>`];
       if (mid) {
         const remPts = Math.max(0, Math.round(p.proj - rf.soFar));
         const remCount = rf.left + (rf.inProgress ? 1 : 0);
@@ -3876,10 +3950,10 @@
       const g = [p.games, p.gamesNext, p.gamesAfter];
       const rows = [h.r0, h.r1, h.r2].map((v, i) => {
         const gm = g[i] === null || g[i] === undefined ? (i ? "games not out yet" : "") : `${g[i]} game${g[i] === 1 ? "" : "s"}`;
-        return `<div class="tip-row"><span>Round ${r + i}${gm ? ` <span class="tip-dim">· ${gm}</span>` : ""}</span><b class="${v < 1 ? "tip-neg" : ""}">${Math.round(v)}</b></div>`;
+        return `<div class="tip-row"><span>Round ${r + i}${gm ? ` <span class="tip-dim"> ${gm}</span>` : ""}</span><b class="${v < 1 ? "tip-neg" : ""}">${Math.round(v)}</b></div>`;
       }).join("");
       const inj = p.injuryStatus
-        ? `<div class="tip-neg">${escapeHtml(p.injury || p.injuryStatus)}${p.injuryReturn ? ` · back about ${escapeHtml(formatReturnDate(p.injuryReturn))}` : ""}</div>` : "";
+        ? `<div class="tip-neg">${escapeHtml(p.injury || p.injuryStatus)}${p.injuryReturn ? ` back about ${escapeHtml(formatReturnDate(p.injuryReturn))}` : ""}</div>` : "";
       return `<div class="tip-h">Points, Rounds ${r}–${r + 2}</div>${rows}${inj}
         <div class="tip-dim" style="margin-top:4px">About ${h.ppg ? Math.round(h.ppg) : "?"} a game × games × his chance of playing. Later rounds use his usual share of games, or his injury return date.</div>`;
     }
@@ -3960,9 +4034,9 @@
           ${lock}
         </div>
         <div class="yr-nums">
-          <div><span class="yr-l">${live ? "So far" : "Projected"}</span><span class="yr-big">${live ? team.soFar : (proj ?? "—")}</span></div>
-          <div><span class="yr-l">${live ? "Heading for" : "Captain"}</span><span class="yr-v">${live ? `${team.finish} <small class="${proj !== null && team.finish >= proj ? "pos-text" : "neg-text"}">${proj !== null ? `${team.finish >= proj ? "+" : "−"}${Math.abs(team.finish - proj)}` : ""}</small>` : (cap ? escapeHtml(cap.name.split(" ").slice(-1)[0]) : "—")}</span></div>
-          <div><span class="yr-l">${live ? "Captain" : "Cash gen"}</span><span class="yr-v">${live ? (cap ? `${escapeHtml(cap.name.split(" ").slice(-1)[0])} <small class="warn-text">${capLive ? capLive.sc * 2 : 0}</small>` : "—") : `<span class="${squad.reduce((a, p) => a + p.priceChange, 0) >= 0 ? "pos-text" : "neg-text"}">${formatMoney(squad.reduce((a, p) => a + p.priceChange, 0))}</span>`}</span></div>
+          <div><span class="yr-l">${live ? "So far" : "Projected"}</span><span class="yr-big">${live ? team.soFar : (proj ?? "–")}</span></div>
+          <div><span class="yr-l">${live ? "Heading for" : "Captain"}</span><span class="yr-v">${live ? `${team.finish} <small class="${proj !== null && team.finish >= proj ? "pos-text" : "neg-text"}">${proj !== null ? `${team.finish >= proj ? "+" : "−"}${Math.abs(team.finish - proj)}` : ""}</small>` : (cap ? escapeHtml(cap.name.split(" ").slice(-1)[0]) : "–")}</span></div>
+          <div><span class="yr-l">${live ? "Captain" : "Cash gen"}</span><span class="yr-v">${live ? (cap ? `${escapeHtml(cap.name.split(" ").slice(-1)[0])} <small class="warn-text">${capLive ? capLive.sc * 2 : 0}</small>` : "–") : `<span class="${squad.reduce((a, p) => a + p.priceChange, 0) >= 0 ? "pos-text" : "neg-text"}">${formatMoney(squad.reduce((a, p) => a + p.priceChange, 0))}</span>`}</span></div>
         </div>
         ${alerts.length ? `<div class="yr-alerts">${alerts.join("")}</div>` : ""}
         <div class="yr-go">
@@ -4176,7 +4250,7 @@
 
       inner.innerHTML = `
         <div class="insp-head">
-          <span class="insp-head-title">${escapeHtml(p.team)} · ${escapeHtml(p.pos)}</span>
+          <span class="insp-head-title">${escapeHtml(p.team)} ${escapeHtml(p.pos)}</span>
           <button type="button" class="insp-close" id="closeInspectorBtn" aria-label="Close Inspector">✕</button>
         </div>
 
@@ -4185,8 +4259,8 @@
           <div style="min-width:0;">
             <div class="insp-name">${escapeHtml(p.name)}</div>
             <div class="insp-sub">
-              ${formatPriceM(p.price)} · ${p.owned.toFixed(1)}% owned
-              ${p.injuryOfficial && p.injuryOfficial !== "Available" ? ` · <span class="warn-text">NBA: ${escapeHtml(String(p.injuryOfficial))}${p.injuryOfficialReason ? ` (${escapeHtml(String(p.injuryOfficialReason))})` : ""}</span>` : p.injury ? ` · <span class="warn-text">${escapeHtml(String(p.injury))}</span>` : ""}
+              ${formatPriceM(p.price)} ${p.owned.toFixed(1)}% owned
+              ${p.injuryOfficial && p.injuryOfficial !== "Available" ? ` <span class="warn-text">NBA: ${escapeHtml(String(p.injuryOfficial))}${p.injuryOfficialReason ? ` (${escapeHtml(String(p.injuryOfficialReason))})` : ""}</span>` : p.injury ? ` <span class="warn-text">${escapeHtml(String(p.injury))}</span>` : ""}
             </div>
             ${(p.injuryDetail || p.injuryReturn) ? `
             <div class="insp-injury-note">
@@ -4214,15 +4288,15 @@
         <div class="insp-section">
           <div class="insp-section-title">Properties</div>
           <div class="prop-list">
-            <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? `— <span class="dim-text" style="font-weight:400;margin-left:6px;font-size:11.5px;">${escapeHtml(beHoldReason(p, rf))}</span>` : p.be}</span></div>
+            <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? `– <span class="dim-text" style="font-weight:400;margin-left:6px;font-size:11.5px;">${escapeHtml(beHoldReason(p, rf))}</span>` : p.be}</span></div>
             ${projRows}
             ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">${p.expGames > 0 ? "Average this round" : "If he plays"}</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
-            ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` · ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
+            ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
             <div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
             <div class="prop-row"><span class="prop-key">Est. New Price</span><span class="prop-val">${formatPriceM(p.newPrice)}</span></div>
             <div class="prop-row"><span class="prop-key">Schedule (R${r}–R${r + 2})</span>${renderSchedStrip(p, r)}</div>
             <div class="prop-row"><span class="prop-key">Recent (W${Math.max(1, r - 2)} / W${Math.max(1, r - 1)})</span><span class="prop-val">${p.r_minus_2} / ${p.r_minus_1}</span></div>
-            <div class="prop-row"><span class="prop-key">3-Wk / 5-Wk Avg</span><span class="prop-val">${p.avg3.toFixed(1)} / ${p.avg5 !== null ? p.avg5.toFixed(1) : "—"}</span></div>
+            <div class="prop-row"><span class="prop-key">3-Wk / 5-Wk Avg</span><span class="prop-val">${p.avg3.toFixed(1)} / ${p.avg5 !== null ? p.avg5.toFixed(1) : "–"}</span></div>
           </div>
         </div>
 
@@ -4231,7 +4305,7 @@
           <div class="sim-box">
             <div class="insp-tiles">
               <div class="insp-tile"><span class="insp-live-l">Projected</span><span class="insp-tile-v dim">${tipProj}</span><span class="insp-tile-s">${frozenNow ? "at tip-off" : "before his games"}</span></div>
-              <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "—"}</span><span class="insp-tile-s">${lv ? `${lv.done}/${lv.total} done` : "not started"}</span></div>
+              <div class="insp-tile"><span class="insp-live-l">Scored so far</span><span class="insp-tile-v">${lv ? lv.sc : "–"}</span><span class="insp-tile-s">${lv ? `${lv.done}/${lv.total} done` : "not started"}</span></div>
               <div class="insp-tile"><span class="insp-live-l">${allDone ? "Final" : "Heading for"}</span><span class="insp-tile-v ${allDone && !started ? "dim" : headCls}">${allDone && !started ? "DNP" : Math.round(finish)}</span><span class="insp-tile-s">${started ? `${finish - tipProj >= 0 ? "+" : "−"}${Math.abs(Math.round(finish - tipProj))} vs proj` : (allDone ? "didn't play" : "if he plays")}</span></div>
             </div>
             ${lv && !allDone ? `<div class="insp-sum">${lv.sc} so far + ${toCome} from ${gamesLeft} game${gamesLeft === 1 ? "" : "s"} left${mayMiss ? ` <span class="insp-miss">may miss a game</span>` : ""}</div>` : ""}
@@ -4239,7 +4313,7 @@
             <div class="sim-grid">
               <div class="sim-metric">
                 <span>vs BE ${rf.be === null ? "" : rf.be}</span>
-                <span class="${atFloorNoDrop || ptsDiff === null ? "muted-text" : ptsDiff > 0 ? "pos-text" : ptsDiff < 0 ? "neg-text" : "muted-text"}">${atFloorNoDrop ? "at floor" : ptsDiff === null ? "—" : `${ptsDiff > 0 ? "+" : ""}${Math.round(ptsDiff)}`}</span>
+                <span class="${atFloorNoDrop || ptsDiff === null ? "muted-text" : ptsDiff > 0 ? "pos-text" : ptsDiff < 0 ? "neg-text" : "muted-text"}">${atFloorNoDrop ? "at floor" : ptsDiff === null ? "–" : `${ptsDiff > 0 ? "+" : ""}${Math.round(ptsDiff)}`}</span>
               </div>
               <div class="sim-metric">
                 <span>Est. cash</span>
@@ -4289,16 +4363,16 @@
           ? `<button type="button" class="wk-row ${cls}" data-open-game="${escapeHtml(g.key)}" aria-label="Open ${g.home ? "vs" : "at"} ${escapeHtml(g.vs)} on the Live page">${inner}<svg class="wk-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>`
           : `<div class="wk-row ${cls}">${inner}</div>`;
       }).join("");
-      return `<div class="wk"><div class="wk-h">This week · ${games.length} game${games.length === 1 ? "" : "s"}</div>${rows}</div>`;
+      return `<div class="wk"><div class="wk-h">This week ${games.length} game${games.length === 1 ? "" : "s"}</div>${rows}</div>`;
     }
 
     function beHoldReason(p, rf) {
       if (!p || p.be !== null) return "";
       const P = window.SchoopsPricing;
       const gCheck = rf && rf.beGames > 0 ? rf.beGames : (Number(p.games) || 0);
-      if (P && P.priceFrozen && P.priceFrozen(p, gCheck)) return "Needs 3rd game · price frozen";
-      if (rf && rf.allDone && rf.gp === 0) return "Didn't play · price holds";
-      if (rf && rf.activeGames === 0) return "Out all round · price holds";
+      if (P && P.priceFrozen && P.priceFrozen(p, gCheck)) return "Needs 3rd game price frozen";
+      if (rf && rf.allDone && rf.gp === 0) return "Didn't play price holds";
+      if (rf && rf.activeGames === 0) return "Out all round price holds";
       return "Price holds";
     }
 
@@ -4387,7 +4461,7 @@
         document.getElementById("tableHead").innerHTML = `<tr>${cols.map((c, idx) => {
           const active = c.sort && c.key === state.sortCol;
           const arrow = active ? `<span class="sort-arrow">${state.sortDir === "asc" ? "▲" : "▼"}</span>` : "";
-          const resizer = `<span class="col-resizer" data-resize-col="${c.key}" title="Drag to resize · Double-click to reset"></span>`;
+          const resizer = `<span class="col-resizer" data-resize-col="${c.key}" title="Drag to resize Double-click to reset"></span>`;
           return `<th class="${c.align} ${active ? "sort-active" : ""} ${idx === 0 ? "col-sticky" : ""}" ${c.title ? `title="${c.title}"` : ""} ${c.sort ? `data-sort="${c.sort}" data-col="${c.key}"` : ""}>${c.label}${arrow}${resizer}</th>`;
         }).join("")}<th class="col-fill" aria-hidden="true"></th></tr>`;
 
@@ -4413,7 +4487,7 @@
 
             const injTag = renderInjuryTag(p);
             const cueTag = !injTag && !p.isRelevantOut && !p.isFringeDnp && !p.isLikelyDnp && !p.isZeroGames
-              ? (p.cashPeak ? `<span class="micro-tag peak" title="Cash cow near peak — next round est. ${formatMoney(p.nextRise || 0)} (good sell window)">PEAK</span>`
+              ? (p.cashPeak ? `<span class="micro-tag peak" title="Cash cow near peak, next round est. ${formatMoney(p.nextRise || 0)} (good sell window)">PEAK</span>`
                 : p.schedJump4 ? `<span class="micro-tag surge" title="Jumps from ${p.games}G this round to ${p.gamesNext}G next round">→${p.gamesNext}G</span>` : "")
               : "";
             const tagHtml = injTag
@@ -4440,7 +4514,6 @@
                         </div>
                         <div class="p-sub">
                           <span>${escapeHtml(p.team)}</span>
-                          <span>·</span>
                           <span>${escapeHtml(p.pos)}</span>
                         </div>
                       </div>
@@ -4464,7 +4537,7 @@
                     rows.push(`<div class="tip-row"><span>${rf.beGames}-game breakeven</span><b>${p.be}</b></div><div class="tip-dim">${skipped} game${skipped === 1 ? "" : "s"} likely missed this round</div>`);
                   }
                   if (rf.atFloor) {
-                    rows.push(`<div class="tip-dim">At $3.75M price floor — can't drop further</div>`);
+                    rows.push(`<div class="tip-dim">At $3.75M price floor, can't drop further</div>`);
                   }
                   if (rf.beNeed !== null && (rf.done > 0 || rf.inProgress)) {
                     const remG = (rf.likelyLeft > 0 ? rf.likelyLeft : rf.activeLeft) + (rf.inProgress ? 1 : 0);
@@ -4476,7 +4549,7 @@
                 }
                 const floorTag = !!(rf && rf.atFloor && p.priceChange >= 0 && (p.dist === null || p.dist < 0));
                 const beHtml = p.be === null
-                  ? `<span class="dim-text">—</span>`
+                  ? `<span class="dim-text">–</span>`
                   : floorTag
                     ? `<span class="be-num">${p.be}</span><span class="be-diff muted-text">at floor</span>`
                     : p.dist === null
@@ -4486,12 +4559,12 @@
               }
               if (c.key === "proj") return `<td class="num mono"><span class="proj-tip" data-tip="${escapeHtml(projTipHtml(p))}">${p.proj}</span></td>`;
               if (c.key === "avg3") return `<td class="num mono muted-text">${p.avg3.toFixed(1)}</td>`;
-              if (c.key === "avg5") return `<td class="num mono muted-text">${p.avg5 !== null ? p.avg5.toFixed(1) : "—"}</td>`;
+              if (c.key === "avg5") return `<td class="num mono muted-text">${p.avg5 !== null ? p.avg5.toFixed(1) : "–"}</td>`;
               if (c.key === "priceChange") return `<td class="num mono ${chgClass}" style="font-weight:600;">${formatMoney(p.priceChange)}</td>`;
               if (c.key === "newPrice") return `<td class="num mono muted-text">${formatPriceM(p.newPrice)}</td>`;
-              if (c.key === "ppgExp") return `<td class="num mono muted-text">${p.ppgExp ? p.ppgExp.toFixed(1) : "—"}</td>`;
+              if (c.key === "ppgExp") return `<td class="num mono muted-text">${p.ppgExp ? p.ppgExp.toFixed(1) : "–"}</td>`;
               if (c.key === "pts3") return `<td class="num mono" style="font-weight:600;"><span class="proj-tip" data-tip="${escapeHtml(pts3TipHtml(p))}">${p.pts3}</span></td>`;
-              if (c.key === "ptsPerM") return `<td class="num mono ${p.ptsPerM >= 15 ? "pos-text" : "muted-text"}">${p.ptsPerM === null ? "—" : p.ptsPerM.toFixed(1)}</td>`;
+              if (c.key === "ptsPerM") return `<td class="num mono ${p.ptsPerM >= 15 ? "pos-text" : "muted-text"}">${p.ptsPerM === null ? "–" : p.ptsPerM.toFixed(1)}</td>`;
               if (c.key === "trendcol") return `<td class="flex-td">${renderFormCell(p)}</td>`;
               return `<td></td>`;
             }).join("");
@@ -4501,7 +4574,7 @@
         }
 
         document.getElementById("showingCount").textContent =
-          `Showing ${visible.length} of ${filtered.length} · ↑/↓ navigate · Enter inspect · Drag column edges to resize`;
+          `Showing ${visible.length} of ${filtered.length} ↑/↓ navigate Enter inspect Drag column edges to resize`;
 
         const showAllBtn = document.getElementById("showAllBtn");
         if (filtered.length > 100 && !state.showAll) {
@@ -4724,7 +4797,7 @@
       const setMini = (on) => {
         box.classList.toggle("mini", on);
         const t = box.querySelector(".sb-about-title");
-        if (t) t.textContent = on ? "What SCHOOPS does" : "Free NBA SuperCoach tools";
+        if (t) t.textContent = on ? "What SC Lab does" : "Free NBA SuperCoach tools";
         const x = document.getElementById("sbAboutHide");
         if (x) { x.setAttribute("aria-label", on ? "Show this note" : "Shrink this note"); x.setAttribute("aria-expanded", String(!on)); }
         try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (err) {}
@@ -5202,9 +5275,9 @@
     // About / Privacy / Terms (quiet links under the sidebar; owner, 2 Dec). Plain, original copy that describes
     // what SCHOOPS really does. "Guide" opens the page's "How it works" box, "Contact" the feedback form.
     const INFO = {
-      about: { title: "About SCHOOPS", html: `
+      about: { title: "About SC Lab", html: `
         <h3>What it is</h3>
-        <p>SCHOOPS is a free, independent toolkit for NBA SuperCoach coaches, made by a fan. It is unofficial: not made, endorsed or checked by SuperCoach, News Corp or the NBA.</p>
+        <p>SC Lab is a free, independent toolkit for NBA SuperCoach coaches, made by a fan. It is unofficial: not made, endorsed or checked by SuperCoach, News Corp or the NBA.</p>
         <h3>What it does</h3>
         <ul>
           <li><b>Market</b>: every player's breakeven, projected score and projected price change.</li>
@@ -5236,11 +5309,11 @@
         </ul>` },
       terms: { title: "Terms", html: `
         <h3>Free and as is</h3>
-        <p>SCHOOPS is free to use and provided as is. We try hard to keep it right, but we don't promise it is accurate, complete or always available.</p>
+        <p>SC Lab is free to use and provided as is. We try hard to keep it right, but we don't promise it is accurate, complete or always available.</p>
         <h3>Your decisions are yours</h3>
         <p>Projections and advice are estimates. You are responsible for your own team, trades and captain choices.</p>
         <h3>Unofficial</h3>
-        <p>SCHOOPS is not affiliated with SuperCoach, News Corp or the NBA. Team and player names belong to their owners and are used only to describe real games.</p>
+        <p>SC Lab is not affiliated with SuperCoach, News Corp or the NBA. Team and player names belong to their owners and are used only to describe real games.</p>
         <h3>Fair use</h3>
         <p>Please don't overload the site or copy it in bulk. We may change or stop features at any time.</p>
         <p class="info-dim">Questions? Use Contact (the feedback form) at the bottom of the menu.</p>` }
@@ -5427,23 +5500,24 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=47"></script>
-  <script src="tradelab.js?v=59"></script>
-  <script src="planner.js?v=9"></script>
-  <script src="account.js?v=7"></script>
-  <script src="briefing.js?v=8"></script>
-  <script src="captains.js?v=11"></script>
-  <script src="live.js?v=41"></script>
-  <script src="notify.js?v=6"></script>
+  <script src="court.js?v=48"></script>
+  <script src="tradelab.js?v=60"></script>
+  <script src="planner.js?v=10"></script>
+  <script src="account.js?v=8"></script>
+  <script src="briefing.js?v=9"></script>
+  <script src="captains.js?v=13"></script>
+  <script src="live.js?v=42"></script>
+  <script src="notify.js?v=7"></script>
   <script src="importmatch.js?v=16"></script>
-  <script src="importer.js?v=21"></script>
-  <script src="share.js?v=5"></script>
-  <script src="rivals.js?v=18"></script>
-  <script src="h2h.js?v=25"></script>
-  <script src="season.js?v=10"></script>
-  <script src="compare.js?v=2"></script>
-  <script src="recap.js?v=2"></script>
-  <script src="mobile.js?v=14"></script>
+  <script src="importer.js?v=22"></script>
+  <script src="share.js?v=6"></script>
+  <script src="rivals.js?v=19"></script>
+  <script src="h2h.js?v=26"></script>
+  <script src="season.js?v=11"></script>
+  <script src="compare.js?v=3"></script>
+  <script src="recap.js?v=3"></script>
+  <script src="mobile.js?v=15"></script>
+  <script src="sclab.js?v=1"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

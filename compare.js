@@ -36,7 +36,7 @@
     const s = document.createElement("style");
     s.id = "cmpStyles";
     s.textContent = `
-      .cmp-backdrop { position: fixed; inset: 0; z-index: 175; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1))); backdrop-filter: blur(4px);
+      .cmp-backdrop { position: fixed; inset: 0; z-index: 175; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
         display: flex; align-items: flex-start; justify-content: center; padding: min(8vh, 72px) 16px 24px;
         animation: cmpFade 160ms ease both; }
       .cmp-backdrop.out { animation: cmpFade 120ms ease reverse both; }
@@ -189,7 +189,7 @@
   function tagHtml(p) {
     const off = String(p.injuryOfficial || "").toLowerCase();
     const why = [p.injuryOfficial && p.injuryOfficial !== "Available" ? `NBA official: ${p.injuryOfficial}${p.injuryOfficialReason ? ` (${p.injuryOfficialReason})` : ""}` : "",
-      p.injury, p.injuryReturn ? `est. return ${p.injuryReturn}` : ""].filter(Boolean).join(" · ");
+      p.injury, p.injuryReturn ? `est. return ${p.injuryReturn}` : ""].filter(Boolean).join(" ");
     const t = (cls, label, title) => `<span class="micro-tag ${cls}" title="${esc(title || why)}">${label}</span>`;
     if (off && off !== "available") {
       if (off === "out") return t("out", "OUT");
@@ -204,7 +204,7 @@
     }
     if (p.isLikelyDnp || p.isFringeDnp) return t("dnp", "DNP", "No games in the last two rounds, so projected to hold price");
     if (p.isZeroGames) return t("g0", "0G", "No games this round");
-    if (p.cashPeak) return t("peak", "PEAK", `Cash cow near peak — next round est. ${money(p.nextRise || 0)} (good sell window)`);
+    if (p.cashPeak) return t("peak", "PEAK", `Cash cow near peak, next round est. ${money(p.nextRise || 0)} (good sell window)`);
     if (p.schedJump4) return t("surge", `→${p.gamesNext}G`, `Jumps from ${p.games}G this round to ${p.gamesNext}G next round`);
     return "";
   }
@@ -252,7 +252,7 @@
     };
     const beOf = (p) => {
       const rf = p.roundFinish;
-      if (p.be === null || p.be === undefined) return { t: "—", cls: "dim", v: null };
+      if (p.be === null || p.be === undefined) return { t: "–", cls: "dim", v: null };
       if (rf && rf.atFloor && (p.priceChange || 0) >= 0 && (p.dist === null || p.dist < 0)) return { t: `${p.be}`, sub: "at floor", v: null };
       // Same gap the Market shows beside the breakeven (projection minus breakeven over the games he's likely to play)
       const d = p.dist === null || p.dist === undefined ? null : Math.round(p.dist);
@@ -260,7 +260,7 @@
         subTitle: "Projected score minus breakeven, over the games he's likely to play (same as the Market)", v: Number(p.be) };
     };
     const range = (p) => (p.projIsOurs && num(p.ppgLo) !== null && num(p.ppgHi) !== null
-      ? { t: `${p.ppgLo}–${p.ppgHi}`, u: "a game", v: (Number(p.ppgLo) + Number(p.ppgHi)) / 2 } : { t: "—", cls: "dim", v: null });
+      ? { t: `${p.ppgLo}–${p.ppgHi}`, u: "a game", v: (Number(p.ppgLo) + Number(p.ppgHi)) / 2 } : { t: "–", cls: "dim", v: null });
     const g3 = (p) => [p.games, p.gamesNext, p.gamesAfter].map(num);
     const g3sum = (p) => { const g = g3(p); return g.some((x) => x === null) ? null : g.reduce((s, x) => s + x, 0); };
     const fA = recentPpg(a), fB = recentPpg(b);
@@ -278,12 +278,12 @@
       { k: "games", l: "Games", sub: "expected of scheduled", a: { ...gA, v: num(a.expGames) }, b: { ...gB, v: num(b.expGames) }, dir: 1, gap: 0.3 },
       { k: "range", l: "Likely per-game", a: rA, b: rB, dir: 1, gap: 2 },
       { sec: `Rounds ${r}–${r + 2}` },
-      { k: "sched", l: "Games per round", sub: `R${r} · R${r + 1} · R${r + 2}`, html: true, a: { h: S().renderSchedStrip(a, r), v: g3sum(a) }, b: { h: S().renderSchedStrip(b, r), v: g3sum(b) }, dir: 1, gap: 1 },
-      { k: "pts3", l: "3-round points", a: { t: `${a.pts3 ?? "—"}`, v: num(a.pts3) }, b: { t: `${b.pts3 ?? "—"}`, v: num(b.pts3) }, dir: 1, gap: 5 },
-      { k: "ppm", l: "Value", sub: "pts per $1M", a: { t: a.ptsPerM === null ? "—" : Number(a.ptsPerM).toFixed(1), v: num(a.ptsPerM) }, b: { t: b.ptsPerM === null ? "—" : Number(b.ptsPerM).toFixed(1), v: num(b.ptsPerM) }, dir: 1, gap: 0.5 },
+      { k: "sched", l: "Games per round", sub: `R${r} R${r + 1} R${r + 2}`, html: true, a: { h: S().renderSchedStrip(a, r), v: g3sum(a) }, b: { h: S().renderSchedStrip(b, r), v: g3sum(b) }, dir: 1, gap: 1 },
+      { k: "pts3", l: "3-round points", a: { t: `${a.pts3 ?? "–"}`, v: num(a.pts3) }, b: { t: `${b.pts3 ?? "–"}`, v: num(b.pts3) }, dir: 1, gap: 5 },
+      { k: "ppm", l: "Value", sub: "pts per $1M", a: { t: a.ptsPerM === null ? "–" : Number(a.ptsPerM).toFixed(1), v: num(a.ptsPerM) }, b: { t: b.ptsPerM === null ? "–" : Number(b.ptsPerM).toFixed(1), v: num(b.ptsPerM) }, dir: 1, gap: 0.5 },
       { sec: "Form" },
-      { k: "form", l: "Recent form", sub: `R${Math.max(1, r - 2)} / R${Math.max(1, r - 1)} · per game, last 5`, html: true,
-        a: { h: formSvg(a, maxV), s: `${a.r_minus_2 ?? "—"} / ${a.r_minus_1 ?? "—"}`, v: fA }, b: { h: formSvg(b, maxV), s: `${b.r_minus_2 ?? "—"} / ${b.r_minus_1 ?? "—"}`, v: fB }, dir: 1, gap: 2, form: true },
+      { k: "form", l: "Recent form", sub: `R${Math.max(1, r - 2)} / R${Math.max(1, r - 1)} per game, last 5`, html: true,
+        a: { h: formSvg(a, maxV), s: `${a.r_minus_2 ?? "–"} / ${a.r_minus_1 ?? "–"}`, v: fA }, b: { h: formSvg(b, maxV), s: `${b.r_minus_2 ?? "–"} / ${b.r_minus_1 ?? "–"}`, v: fB }, dir: 1, gap: 2, form: true },
       { k: "owned", l: "Owned", a: { t: `${(Number(a.owned) || 0).toFixed(1)}%` }, b: { t: `${(Number(b.owned) || 0).toFixed(1)}%` } }
     ];
   }
@@ -302,7 +302,7 @@
       ${S().renderAvatar(p, 44)}
       <div class="cmp-who">
         <div class="cmp-name" title="${esc(p.name)}">${esc(p.name)}</div>
-        <div class="cmp-meta"><span>${esc(p.team)} · ${esc(p.pos)}</span>${tag}</div>
+        <div class="cmp-meta"><span>${esc(p.team)} ${esc(p.pos)}</span>${tag}</div>
         ${total ? `<div class="cmp-tally">${wins ? `Ahead on <b>${wins}</b> of ${total}` : `Ahead on 0 of ${total}`}</div>` : ""}
         <div class="cmp-acts">
           <button type="button" class="cmp-act" data-cmp-change="${side}">Change</button>
@@ -343,7 +343,7 @@
 
   function optHtml(p, idx, anchor) {
     const d = anchor ? p.price - anchor.price : null;
-    const meta = `${esc(p.team)} · ${esc(p.pos)}${d === null ? "" : ` · ${d >= 0 ? "+" : "−"}$${(Math.abs(d) / 1e6).toFixed(2)}M`}`;
+    const meta = `${esc(p.team)} ${esc(p.pos)}${d === null ? "" : ` ${d >= 0 ? "+" : "−"}$${(Math.abs(d) / 1e6).toFixed(2)}M`}`;
     return `<button type="button" class="cmp-opt ${idx === activeIdx ? "act" : ""}" data-cmp-pick="${esc(p.id)}" data-idx="${idx}">
       ${S().renderAvatar(p, 32)}
       <span class="cmp-opt-who"><span class="cmp-opt-name"><span style="overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</span>${tagHtml(p)}</span><span class="cmp-opt-meta">${meta}</span></span>
@@ -409,7 +409,7 @@
       body = res.length ? `<div class="cmp-list" role="listbox">${res.map((p, i) => optHtml(p, i, anchor)).join("")}</div>`
         : `<div class="cmp-empty">No player matches “${esc(query.trim())}”.</div>`;
     } else if (sugg.length) {
-      const label = anchor ? `Like ${esc(anchor.name.split(" ").slice(-1)[0])} <span>· same position, within ±$${(sg.win / 1e6).toFixed(1)}M</span>` : `Most owned`;
+      const label = anchor ? `Like ${esc(anchor.name.split(" ").slice(-1)[0])} <span> same position, within ±$${(sg.win / 1e6).toFixed(1)}M</span>` : `Most owned`;
       body = `<div><div class="cmp-h">${label}</div><div class="cmp-sugg">${sugg.map((p, i) => optHtml(p, i, anchor)).join("")}</div></div>`;
     } else {
       body = `<div class="cmp-empty">No active player at ${esc(anchor ? anchor.pos : "")} within ±$10M. Search above for anyone.</div>`;

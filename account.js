@@ -228,10 +228,10 @@
     const msg = {
       on: "On for this device: you'll get a notification if one of your starters is ruled out (or listed doubtful) before his game, with who to swap in.",
       off: "Get a phone notification when one of your starters is ruled out before his game, with the bench player to swap in.",
-      blocked: "Notifications are blocked for SCHOOPS in this browser's settings. Allow them there, then try again.",
-      "ios-home": "On iPhone, notifications need SCHOOPS on your Home Screen: in Safari tap Share, then Add to Home Screen, open SCHOOPS from the new icon, sign in, and turn them on here.",
+      blocked: "Notifications are blocked for SC Lab in this browser's settings. Allow them there, then try again.",
+      "ios-home": "On iPhone, notifications need SC Lab on your Home Screen: in Safari tap Share, then Add to Home Screen, open SC Lab from the new icon, sign in, and turn them on here.",
       unsupported: "This browser can't receive notifications. Try Chrome or Safari (iPhone: from the Home Screen icon).",
-      "no-sw": "Open SCHOOPS from its live address (or the Home Screen icon) to turn notifications on.",
+      "no-sw": "Open SC Lab from its live address (or the Home Screen icon) to turn notifications on.",
       "not-ready": "Notifications are almost ready: they switch on once the last setting is in place. Try again later.",
       error: `Couldn't turn them on: ${pushState.msg || "try again"}.`,
       unknown: "Checking this device…"
@@ -280,7 +280,7 @@
     m.innerHTML = `<div class="acc-card" role="dialog" aria-modal="true" aria-labelledby="accTitle">
       <button type="button" class="acc-x" data-acc-close aria-label="Close">×</button>
       ${choice ? `<h3 id="accTitle">Which data do you want to keep?</h3>
-        <p>This device and your account both have a SCHOOPS team saved, and they're different.</p>
+        <p>This device and your account both have a SC Lab team saved, and they're different.</p>
         <div class="acc-acts"><button type="button" class="lc-import-btn" data-acc-keep="account">Use my account's data</button>
         <button type="button" class="ghost-btn" data-acc-keep="device">Keep this device's data</button></div>
         <p class="acc-note">The other copy is replaced. Your account copy was saved ${esc(new Date(choice.updated_at).toLocaleString())}.</p>`
@@ -300,7 +300,7 @@
         <p class="acc-note">${msg ? esc(msg) : "The link in the email works too, but only if it opens in this same browser."}</p>
         <div class="acc-acts"><button type="button" class="ghost-btn" data-acc-resend>Send a new code</button><button type="button" class="ghost-btn" data-acc-other>Use another email</button></div>`
       : `<h3 id="accTitle">Sign in to sync (optional)</h3>
-        <p>Everything in SCHOOPS works without an account. Sign in only if you want your squad, H2H matchups, tracked coaches and season on every device.</p>
+        <p>Everything in SC Lab works without an account. Sign in only if you want your squad, H2H matchups, tracked coaches and season on every device.</p>
         <form data-acc-form><label class="acc-l" for="accEmail">Email</label>
         <input id="accEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
         <button type="submit" class="lc-import-btn">Email me a sign-in code</button></form>
@@ -332,7 +332,7 @@
     if (t.closest("[data-acc-resend]")) { try { await sendCode(pendingEmail); openPanel("New code sent. Use the newest email."); } catch (err) { openPanel(err.message); } return; }
     if (t.closest("[data-acc-other]")) { pendingEmail = ""; openPanel(); return; }
     if (t.closest("[data-acc-delete]")) {
-      if (!confirm("Delete your synced SCHOOPS data from our database and sign out?\n\nThis removes your account's saved squad, matchups, tracked coaches, season and phone alerts. It can't be undone. The copy in this browser is kept.")) return;
+      if (!confirm("Delete your synced SC Lab data from our database and sign out?\n\nThis removes your account's saved squad, matchups, tracked coaches, season and phone alerts. It can't be undone. The copy in this browser is kept.")) return;
       const b = t.closest("[data-acc-delete]"); b.disabled = true; b.textContent = "Deleting…";
       try { await deleteSynced(); status = ""; closePanel(); renderButton(); alert("Done: your synced data was deleted and you're signed out."); }
       catch (err) { openPanel(`Couldn't delete just now: ${String((err && err.message) || err)}. Nothing was signed out; try again.`); }

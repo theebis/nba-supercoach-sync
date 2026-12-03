@@ -250,16 +250,16 @@
       const tv = ps.reduce((t, p) => t + (p.price || 0), 0);
       const pts = rivalPoints(h, s);
       const b = h.bank;
-      const bank = b && b.amount !== undefined ? M(b.amount) : b && b.gap ? `<small class="se-dim">needs R${b.gap}</small>` : `<small class="se-dim">—</small>`;
+      const bank = b && b.amount !== undefined ? M(b.amount) : b && b.gap ? `<small class="se-dim">needs R${b.gap}</small>` : `<small class="se-dim">–</small>`;
       const t = Array.isArray(h.trades) ? h.trades : null;
-      const tlist = t && t.length ? `<span class="se-rtrades">${t.map((x) => `${esc(x.out ? nm(x.out) : "—")} → ${esc(x.in ? nm(x.in) : "—")}`).join("<br>")}</span>` : "";
+      const tlist = t && t.length ? `<span class="se-rtrades">${t.map((x) => `${esc(x.out ? nm(x.out) : "–")} → ${esc(x.in ? nm(x.in) : "–")}`).join("<br>")}</span>` : "";
       const isLive = h.round === se.now;
       return `<div class="se-tr se-rrow" role="row">
         <span>R${h.round}${isLive ? ` <em class="se-now">now</em>` : ""}</span>
-        <span class="mono">${pts !== null ? `${pts.toLocaleString()}${isLive ? "<small> so far</small>" : ""}` : `<small class="se-dim" title="Needs their bench (import a screenshot that shows it)">—</small>`}</span>
+        <span class="mono">${pts !== null ? `${pts.toLocaleString()}${isLive ? "<small> so far</small>" : ""}` : `<small class="se-dim" title="Needs their bench (import a screenshot that shows it)">–</small>`}</span>
         <span class="mono">${M(tv)}</span>
         <span class="mono">${bank}</span>
-        <span class="mono">${t ? t.length : `<small class="se-dim" title="Needs their squad from the round before">—</small>`}${tlist}</span>
+        <span class="mono">${t ? t.length : `<small class="se-dim" title="Needs their squad from the round before">–</small>`}${tlist}</span>
       </div>`;
     }).join("");
     const first = se.rows.length ? se.rows[0].round : se.now;
@@ -326,17 +326,17 @@
         return `<button type="button" class="se-tr ${openRound === x.r ? "on" : ""}" data-se-open="${x.r}">
           <span>R${x.r}${isLive ? ` <em class="se-now">${x.final ? "" : "now"}</em>` : ""}</span>
           <span class="mono">${x.pts !== null ? `${x.pts.toLocaleString()}${x.ptsSrc !== "official" ? `<small>${x.ptsSrc === "so far" ? " so far" : " est"}</small>` : ""}` : `<small class="se-dim">add</small>`}</span>
-          <span class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? `${signedM(x.cash)}${x.cashLive ? `<small> ${x.cashLive === "heading" ? "heading" : "proj"}</small>` : ""}` : `<small class="se-dim">${isLive ? "in play" : "—"}</small>`}</span>
+          <span class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? `${signedM(x.cash)}${x.cashLive ? `<small> ${x.cashLive === "heading" ? "heading" : "proj"}</small>` : ""}` : `<small class="se-dim">${isLive ? "in play" : "–"}</small>`}</span>
           <span class="mono">${M(x.end !== null ? x.end : x.start)}${x.end === null ? `<small> start</small>` : ""}</span>
-          <span class="mono ${B.conflict[x.r] !== undefined ? "neg-text" : ""}">${b !== undefined ? `${M(b)}${B.src[x.r] === "calc" ? "<small> calc</small>" : ""}` : `<small class="se-dim">—</small>`}</span>
-          <span class="mono">${t ? `${t.out.length}${t.out.length ? ` <small class="${cls(t.cash)}">${signedM(t.cash)}</small>` : ""}` : `<small class="se-dim">—</small>`}</span>
+          <span class="mono ${B.conflict[x.r] !== undefined ? "neg-text" : ""}">${b !== undefined ? `${M(b)}${B.src[x.r] === "calc" ? "<small> calc</small>" : ""}` : `<small class="se-dim">–</small>`}</span>
+          <span class="mono">${t ? `${t.out.length}${t.out.length ? ` <small class="${cls(t.cash)}">${signedM(t.cash)}</small>` : ""}` : `<small class="se-dim">–</small>`}</span>
         </button>`;
       }).join("")}
     </div>`;
 
     const summary = `<div class="se-sum">
-      <div><span class="se-l">Bank now</span><b class="mono">${latestBank ? M(B.bank[latestBank.r]) : "—"}</b><small>${latestBank ? `after Round ${latestBank.r} trades` : "add a bank you remember"}</small></div>
-      <div><span class="se-l">Team Value</span><b class="mono">${latestTv ? M(latestTv.end !== null ? latestTv.end : latestTv.start) : "—"}</b><small>${latestTv ? `Round ${latestTv.r}${latestTv.end === null ? ", start" : ""}` : ""}</small></div>
+      <div><span class="se-l">Bank now</span><b class="mono">${latestBank ? M(B.bank[latestBank.r]) : "–"}</b><small>${latestBank ? `after Round ${latestBank.r} trades` : "add a bank you remember"}</small></div>
+      <div><span class="se-l">Team Value</span><b class="mono">${latestTv ? M(latestTv.end !== null ? latestTv.end : latestTv.start) : "–"}</b><small>${latestTv ? `Round ${latestTv.r}${latestTv.end === null ? ", start" : ""}` : ""}</small></div>
       <div><span class="se-l">Rounds saved</span><b class="mono">${have.length}</b><small>of ${maxR}</small></div>
       <div class="se-budget"><span class="se-l">Starting budget</span><span class="se-fixed">$${(data.budget / 1e6).toFixed(3)}M</span><small>SuperCoach's starting budget, used with your Round 1 squad</small></div>
     </div>`;
@@ -373,9 +373,9 @@
       const chg = x.final ? (p.price_after ?? p.price) - p.price : null;
       const role = x.e.c === id ? `<b class="se-role c">C</b>` : x.e.v === id ? `<b class="se-role v">VC</b>` : "";
       const isNew = t && t.inn.some((q) => String(q.id) === id);
-      return `<div class="se-p"><span class="se-pn">${esc(p.name)}${role}${isNew ? `<em class="se-new">in</em>` : ""}<small>${esc(p.team)} · ${esc(p.pos || "")}</small></span>
+      return `<div class="se-p"><span class="se-pn">${esc(p.name)}${role}${isNew ? `<em class="se-new">in</em>` : ""}<small>${esc(p.team)} ${esc(p.pos || "")}</small></span>
         <span class="mono">${M(p.price)}${chg !== null ? ` <small class="${cls(chg)}">${chg ? signedM(chg).replace("M", "M") : "±0"}</small>` : ""}</span>
-        <span class="mono">${p.actual_points ?? "—"}<small> ${p.games_played ?? 0}G</small></span></div>`;
+        <span class="mono">${p.actual_points ?? "–"}<small> ${p.games_played ?? 0}G</small></span></div>`;
     }).join("");
     const tradesHtml = t && t.out.length ? `<div class="se-sub">Trades into Round ${r}</div>
       <div class="se-trade">
@@ -389,17 +389,17 @@
       <div class="se-h"><h3>Round ${r}</h3><span class="se-dim">${x.e.src === "auto" ? "saved automatically" : "filled in by you"}</span><button type="button" class="se-x" data-se-close aria-label="Close">×</button></div>
       <div class="se-sum sm">
         <div><span class="se-l">Team Value</span><b class="mono">${M(x.end !== null ? x.end : x.start)}</b><small>${x.end !== null ? `start ${M(x.start)}` : "start of round"}</small></div>
-        <div><span class="se-l">Cash gen</span><b class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? signedM(x.cash) : "—"}</b><small>price changes</small></div>
-        <div><span class="se-l">Points</span><span class="se-in"><input inputmode="numeric" value="${typeof x.e.pts === "number" ? x.e.pts : ""}" placeholder="${x.pts !== null ? x.pts : "SuperCoach's"}" data-se-pts="${r}" aria-label="Your official Round ${r} points" /></span><small>${typeof x.e.pts === "number" ? "official" : x.pts !== null ? "estimate · type the official" : "type SuperCoach's"}</small></div>
-        <div><span class="se-l">Bank after trades</span><span class="se-in">$<input inputmode="decimal" value="${typeof x.e.bank === "number" ? (x.e.bank / 1e6).toFixed(2) : ""}" placeholder="${bank !== undefined ? (bank / 1e6).toFixed(2) : "?"}" data-se-bank="${r}" aria-label="Your bank after Round ${r} trades, in millions" />M</span><small>${typeof x.e.bank === "number" ? "you entered it" : bank !== undefined ? "calculated · type to correct" : "type it if you know it"}</small></div>
+        <div><span class="se-l">Cash gen</span><b class="mono ${x.cash !== null ? cls(x.cash) : ""}">${x.cash !== null ? signedM(x.cash) : "–"}</b><small>price changes</small></div>
+        <div><span class="se-l">Points</span><span class="se-in"><input inputmode="numeric" value="${typeof x.e.pts === "number" ? x.e.pts : ""}" placeholder="${x.pts !== null ? x.pts : "SuperCoach's"}" data-se-pts="${r}" aria-label="Your official Round ${r} points" /></span><small>${typeof x.e.pts === "number" ? "official" : x.pts !== null ? "estimate type the official" : "type SuperCoach's"}</small></div>
+        <div><span class="se-l">Bank after trades</span><span class="se-in">$<input inputmode="decimal" value="${typeof x.e.bank === "number" ? (x.e.bank / 1e6).toFixed(2) : ""}" placeholder="${bank !== undefined ? (bank / 1e6).toFixed(2) : "?"}" data-se-bank="${r}" aria-label="Your bank after Round ${r} trades, in millions" />M</span><small>${typeof x.e.bank === "number" ? "you entered it" : bank !== undefined ? "calculated type to correct" : "type it if you know it"}</small></div>
       </div>
       ${isNow && bank !== undefined ? `<button type="button" class="ghost-btn se-use" data-se-usebank="${bank}">Use ${M(bank)} as your bank in the Trade Advisor</button>` : ""}
       ${x.missing ? `<div class="se-warn">${x.missing} player${x.missing > 1 ? "s" : ""} from this round aren't in SuperCoach's Round ${r} list.</div>` : ""}
       ${tradesHtml}
-      <div class="se-sub">Squad <small class="se-dim">price · ${x.final ? "change" : "this round"} · points</small></div>
+      <div class="se-sub">Squad <small class="se-dim">price ${x.final ? "change" : "this round"} points</small></div>
       <div class="se-plist">${players}</div>
       <div class="se-actions">
-        ${x.final ? `<button type="button" class="primary-btn" data-se-recap="${r}">Round ${r} recap · Share</button>` : ""}
+        ${x.final ? `<button type="button" class="primary-btn" data-se-recap="${r}">Round ${r} recap Share</button>` : ""}
         <button type="button" class="ghost-btn" data-se-edit="${r}">Edit players</button>
         <button type="button" class="ghost-btn" data-se-import="${r}">New screenshot</button>
         <button type="button" class="ghost-btn se-del" data-se-delete="${r}">Delete round</button>
@@ -515,7 +515,7 @@
     if (t.matches("[data-se-restore]")) {
       const f = t.files && t.files[0];
       if (!f) return;
-      f.text().then((txt) => { try { merge(JSON.parse(txt), "From your backup"); } catch (err) { window.alert("That file isn't a SCHOOPS season backup."); } });
+      f.text().then((txt) => { try { merge(JSON.parse(txt), "From your backup"); } catch (err) { window.alert("That file isn't a SC Lab season backup."); } });
       t.value = "";
       return;
     }

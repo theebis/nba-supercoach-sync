@@ -382,14 +382,14 @@
             <button type="button" class="pl-drop" data-pl-drop="${escapeHtml(`${t.o}>${t.i}`)}" aria-label="Plan without ${escapeHtml(o.name)} to ${escapeHtml(i.name)}" title="Plan without this trade">×</button>
           </div>
           <div class="pl-why">${why(t, w)}<span class="pl-gain ${t.gain > 0 ? "pos-text" : ""}">${goal === "cash" ? `+${money(Math.max(0, t.gain) * CASH_PER_POINT * (honesty.cashShrink || 1)).slice(1)}` : `${pts(t.gain * (honesty.shrink || 1))} ${goal === "points" ? "pts" : "value"}`}</span></div>
-          <div class="pl-px">sell ${money(t.sell)} · buy ${money(t.buy)}</div>
+          <div class="pl-px">sell ${money(t.sell)} buy ${money(t.buy)}</div>
         </li>`;
       }).join("") : `<li class="pl-none">Hold: no trade adds enough this window.</li>`;
       const known = w.known ? "" : `<span class="pl-est" data-tip="${escapeHtml(`<div class="tip-dim">Round ${w.round}'s fixture list isn't saved yet, so games are a typical ${TYPICAL_GAMES} a team. The plan updates once it is.</div>`)}">games estimated</span>`;
       return `<section class="pl-win ${w.boost ? "boost" : ""}" aria-label="Round ${w.round} trade window">
         <header class="pl-win-h">
           <div><span class="pl-win-t">Before Round ${w.round}</span>${w.boost ? `<span class="pl-boost">Boost</span>` : ""}</div>
-          <span class="pl-win-d">${span(w.round) || (k === 0 && firstOpen ? "open now" : "")}${w.round === 7 || w.round === 17 ? " · two weeks" : ""}</span>
+          <span class="pl-win-d">${span(w.round) || (k === 0 && firstOpen ? "open now" : "")}${w.round === 7 || w.round === 17 ? " two weeks" : ""}</span>
         </header>
         <ul class="pl-trades">${trades}</ul>
         <footer class="pl-win-f">
@@ -414,7 +414,7 @@
           const when = c.stillRising ? `still rising after Round ${res.last}` : c.peakR <= res.rounds[0] ? `rise runs out now: sell before Round ${c.peakR}` : `rise runs out by Round ${c.peakR}: sell in that window`;
           return `<div class="pl-cow">
             ${renderAvatar(c.p, 28)}
-            <div class="pl-cow-main"><span class="pl-n">${escapeHtml(c.p.name)}</span><span class="pl-cow-sub">${money(now)} → ${money(c.peak)} · ${when}${c.soldIn ? ` · <b>plan sells him before Round ${c.soldIn}</b>` : ""}</span></div>
+            <div class="pl-cow-main"><span class="pl-n">${escapeHtml(c.p.name)}</span><span class="pl-cow-sub">${money(now)} → ${money(c.peak)} ${when}${c.soldIn ? ` <b>plan sells him before Round ${c.soldIn}</b>` : ""}</span></div>
             <div class="pl-steps" aria-hidden="true">${steps}</div>
           </div>`;
         }).join("")}
@@ -426,7 +426,7 @@
     const ex = (state.tradeLab.planExclude || []).length;
     return `<div class="plan-v">
       <div class="pl-sum" role="status">
-        <div><span class="pl-l">Planned trades</span><b class="mono">${t.trades}</b><span class="pl-sub">over ${res.windows.length} windows${state.tradeLab.tradesLeft !== undefined && state.tradeLab.tradesLeft !== null && state.tradeLab.tradesLeft !== "" ? ` · ${state.tradeLab.tradesLeft} left` : ""}</span></div>
+        <div><span class="pl-l">Planned trades</span><b class="mono">${t.trades}</b><span class="pl-sub">over ${res.windows.length} windows${state.tradeLab.tradesLeft !== undefined && state.tradeLab.tradesLeft !== null && state.tradeLab.tradesLeft !== "" ? ` ${state.tradeLab.tradesLeft} left` : ""}</span></div>
         <div><span class="pl-l">Points vs holding</span><b class="mono ${t.pts > 0 ? "pos-text" : t.pts < 0 ? "neg-text" : ""}">${pts(t.pts * (honesty.shrink || 1))}</b><span class="pl-sub">Rounds ${res.rounds[0]}–${res.last}, expected</span></div>
         <div><span class="pl-l">Price rise vs holding</span><b class="mono ${t.cash > 0 ? "pos-text" : t.cash < 0 ? "neg-text" : ""}">${formatMoney(Math.round(t.cash * (honesty.cashShrink || 1) / 10000) * 10000)}</b><span class="pl-sub">by Round ${res.last + 1}</span></div>
         ${ex ? `<button type="button" class="pl-reset" data-pl-reset="1">Bring back ${ex} dropped trade${ex === 1 ? "" : "s"}</button>` : ""}

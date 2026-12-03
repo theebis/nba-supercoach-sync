@@ -136,7 +136,7 @@
     const st = document.createElement("style");
     st.id = "rcStyles";
     st.textContent = `
-      .rc-bg { position: fixed; inset: 0; z-index: 520; background: rgba(var(--th-scrim, 6, 6, 9), calc(0.78 * var(--th-scrim-k, 1))); backdrop-filter: blur(6px);
+      .rc-bg { position: fixed; inset: 0; z-index: 520; background: rgba(var(--th-scrim, 6, 6, 9), calc(0.78 * var(--th-scrim-k, 1)));
         display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none;
         transition: opacity 160ms ease; }
       .rc-bg.open { opacity: 1; pointer-events: auto; }
@@ -184,108 +184,119 @@
     ctx.closePath();
   }
 
+  // SC Lab type on the card (the page has loaded these fonts; the canvas falls back cleanly if not yet ready)
+  const SERIF = "'Hedvig Letters Serif', Georgia, serif";
+  const UI = "Figtree, 'Helvetica Neue', Arial, sans-serif";
+  const NUM = "'Hedvig Letters Sans', Figtree, 'Helvetica Neue', Arial, sans-serif";
+
   function drawShareCard(canvas, rec) {
     const W = 900, H = 1200;
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Deep SCHOOPS background + subtle top glow
-    ctx.fillStyle = "#0A0A0D";
+    // SC Lab Night: obsidian ground, one charcoal island, a charcoal-to-cobalt plate behind the score
+    ctx.fillStyle = "#060708";
     ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W * 0.5, 80, 10, W * 0.5, 160, 520);
-    glow.addColorStop(0, "rgba(110, 123, 242, 0.16)");
-    glow.addColorStop(1, "rgba(10, 10, 13, 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, 620);
-
-    // Outer card hairline
-    roundRect(ctx, 28, 28, W - 56, H - 56, 28);
-    ctx.fillStyle = "#101014";
+    roundRect(ctx, 28, 28, W - 56, H - 56, 10);
+    ctx.fillStyle = "#111216";
     ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.085)";
     ctx.lineWidth = 2;
     ctx.stroke();
+    const plate = ctx.createLinearGradient(28, 140, W - 28, 300);
+    plate.addColorStop(0, "#111216");
+    plate.addColorStop(0.55, "#151924");
+    plate.addColorStop(1, "#1C2E57");
+    ctx.save();
+    roundRect(ctx, 44, 136, W - 88, 170, 8);
+    ctx.clip();
+    ctx.fillStyle = plate;
+    ctx.fillRect(44, 136, W - 88, 170);
+    ctx.restore();
 
-    // Brand bar
-    roundRect(ctx, 64, 68, 34, 34, 8);
-    ctx.fillStyle = "#22C58B";
-    ctx.fill();
-    ctx.fillStyle = "#061911";
-    ctx.font = "800 21px Inter, Segoe UI, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("S", 81, 92);
-
+    // Lockup: flask + SC Lab (serif) + NBA
+    ctx.save();
+    ctx.translate(62, 66);
+    ctx.scale(0.36, 0.36);
+    ctx.strokeStyle = "#F2F3F5";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (typeof Path2D !== "undefined") {
+      ["M37 14H63", "M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67", "M58 14V27C58 30 59.5 32.5 62 34.5L65 37"]
+        .forEach((d) => ctx.stroke(new Path2D(d)));
+    }
+    ctx.restore();
     ctx.textAlign = "left";
-    ctx.fillStyle = "#F2F2F5";
-    ctx.font = "700 22px Inter, Segoe UI, system-ui, sans-serif";
-    ctx.fillText("SCHOOPS", 112, 93);
+    ctx.fillStyle = "#F2F3F5";
+    ctx.font = `400 32px ${SERIF}`;
+    ctx.fillText("SC Lab", 106, 96);
+    const wmW = ctx.measureText("SC Lab").width;
+    ctx.fillStyle = "#787D89";
+    ctx.font = `500 15px ${UI}`;
+    ctx.fillText("NBA", 106 + wmW + 10, 96);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#9499A3";
-    ctx.font = "600 20px Inter, Segoe UI, system-ui, sans-serif";
-    ctx.fillText(`ROUND ${rec.round} RECAP`, W - 64, 93);
+    ctx.fillStyle = "#A8ADB8";
+    ctx.font = `500 19px ${UI}`;
+    ctx.fillText(`Round ${rec.round} recap`, W - 64, 93);
 
     // Hero score block
     ctx.textAlign = "left";
-    ctx.fillStyle = "#9499A3";
-    ctx.font = "600 18px Inter, Segoe UI, system-ui, sans-serif";
-    ctx.fillText("FINAL SCORE", 64, 178);
+    ctx.fillStyle = "#A6AEC2";
+    ctx.font = `500 18px ${UI}`;
+    ctx.fillText("Final score", 68, 178);
 
-    ctx.fillStyle = "#F2F2F5";
-    ctx.font = "800 108px Consolas, 'JetBrains Mono', ui-monospace, monospace";
-    ctx.fillText(rec.totalPts.toLocaleString(), 60, 278);
+    ctx.fillStyle = "#EEEDF0";
+    ctx.font = `400 108px ${NUM}`;
+    ctx.fillText(rec.totalPts.toLocaleString(), 62, 280);
 
     // Cash gen + Team Value pills beside score
     const boxY = 324;
     const drawStatBox = (x, w, label, val, sub, valCol) => {
-      roundRect(ctx, x, boxY, w, 134, 18);
-      ctx.fillStyle = "#16161C";
+      roundRect(ctx, x, boxY, w, 134, 6);
+      ctx.fillStyle = "#0B0C0F";
       ctx.fill();
       ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = "#7D828E";
-      ctx.font = "600 15px Inter, Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = "#787D89";
+      ctx.font = `500 15px ${UI}`;
       ctx.fillText(label, x + 22, boxY + 34);
-      ctx.fillStyle = valCol || "#F2F2F5";
-      ctx.font = "700 40px Consolas, 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillStyle = valCol || "#F2F3F5";
+      ctx.font = `400 40px ${NUM}`;
       ctx.fillText(val, x + 22, boxY + 84);
-      ctx.fillStyle = "#9499A3";
-      ctx.font = "500 16px Inter, Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = "#A8ADB8";
+      ctx.font = `400 16px ${UI}`;
       ctx.fillText(sub, x + 22, boxY + 114);
     };
-    drawStatBox(64, 376, "CASH GENERATED", signedM(rec.cashGen), rec.topRiser ? `Top: ${rec.topRiser.name} (${signedM(rec.topRiser.chg)})` : "Round price changes", rec.cashGen >= 0 ? "#34D399" : "#F87171");
-    drawStatBox(460, 376, "TEAM VALUE", M(rec.endVal), `Started at ${M(rec.startVal)}`, "#F2F2F5");
+    drawStatBox(64, 376, "Cash generated", signedM(rec.cashGen), rec.topRiser ? `Top: ${rec.topRiser.name} (${signedM(rec.topRiser.chg)})` : "Round price changes", rec.cashGen >= 0 ? "#5FC39A" : "#E8735A");
+    drawStatBox(460, 376, "Team value", M(rec.endVal), `Started at ${M(rec.startVal)}`, "#F2F3F5");
 
     // Highlight rows
     let y = 496;
     const drawRow = (label, title, note, rightVal, rightCol, accentCol) => {
-      roundRect(ctx, 64, y, W - 128, 122, 18);
-      ctx.fillStyle = "#16161C";
+      roundRect(ctx, 64, y, W - 128, 122, 6);
+      ctx.fillStyle = "#0B0C0F";
       ctx.fill();
       ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      if (accentCol) {
-        roundRect(ctx, 64, y + 18, 5, 86, 3);
-        ctx.fillStyle = accentCol;
-        ctx.fill();
-      }
       ctx.textAlign = "left";
-      ctx.fillStyle = "#7D828E";
-      ctx.font = "700 14px Inter, Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = "#787D89";
+      ctx.font = `500 14px ${UI}`;
       ctx.fillText(label, 90, y + 34);
-      ctx.fillStyle = "#F2F2F5";
-      ctx.font = "700 26px Inter, Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = "#F2F3F5";
+      ctx.font = `400 27px ${SERIF}`;
       ctx.fillText(title.slice(0, 30), 90, y + 68);
-      ctx.fillStyle = "#9499A3";
-      ctx.font = "500 17px Inter, Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = "#A8ADB8";
+      ctx.font = `400 17px ${UI}`;
       ctx.fillText(note.slice(0, 52), 90, y + 99);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = rightCol || "#F2F2F5";
-      ctx.font = "700 34px Consolas, 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillStyle = rightCol || "#F2F3F5";
+      ctx.font = `400 36px ${NUM}`;
       ctx.fillText(rightVal, W - 90, y + 73);
       ctx.textAlign = "left";
       y += 140;
@@ -296,29 +307,29 @@
         ? (rec.capBeatNextBy > 0 ? `Nailed it! +${rec.capBeatNextBy} pts ahead of next best` : "Tied for top starter on your team")
         : `${rec.capDiff} pts vs ${rec.bestStarter.name} (${rec.bestStarter.pts})`;
       drawRow(
-        rec.captain.vcStoodIn ? "CAPTAIN (VC STOOD IN)" : "CAPTAIN CALL",
+        rec.captain.vcStoodIn ? "Captain (vice-captain stood in)" : "Captain call",
         rec.captain.name,
         capNote,
         `${rec.captain.doubled}`,
-        rec.nailedCap ? "#34D399" : "#FBBF24",
+        rec.nailedCap ? "#5FC39A" : "#D9B26A",
         "#E5A032"
       );
     }
     if (rec.hero) {
-      drawRow("WEEKLY HERO", rec.hero.name, `${rec.hero.team || ""} · ${rec.hero.games}G played`, `${rec.hero.pts} pts`, "#34D399", "#22C58B");
+      drawRow("Weekly hero", rec.hero.name, `${rec.hero.team || ""} ${rec.hero.games}G played`, `${rec.hero.pts} pts`, "#5FC39A");
     }
     if (rec.flop) {
-      drawRow("TOUGHEST STARTER", rec.flop.name, `${rec.flop.team || ""} · ${rec.flop.games}G played${rec.dropped ? ` · dropped ${rec.dropped.name} (${rec.dropped.pts})` : ""}`, `${rec.flop.pts} pts`, "#F87171", "#F87171");
+      drawRow("Toughest starter", rec.flop.name, `${rec.flop.team || ""} ${rec.flop.games}G played${rec.dropped ? ` dropped ${rec.dropped.name} (${rec.dropped.pts})` : ""}`, `${rec.flop.pts} pts`, "#E8735A");
     }
     if (rec.trades && y + 122 <= H - 96) {
       const trNames = rec.trades.ins.map((x) => x.name.split(" ").slice(-1)[0]).join(", ");
       const sign = rec.trades.netPts >= 0 ? "+" : "−";
-      drawRow("TRADES IMPACT", `In: ${trNames || "—"}`, `Cash swing ${signedM(rec.trades.netCash)} this round`, `${sign}${Math.abs(rec.trades.netPts)} pts`, rec.trades.netPts >= 0 ? "#34D399" : "#F87171", "#6E7BF2");
+      drawRow("Trades impact", `In: ${trNames || "–"}`, `Cash swing ${signedM(rec.trades.netCash)} this round`, `${sign}${Math.abs(rec.trades.netPts)} pts`, rec.trades.netPts >= 0 ? "#5FC39A" : "#E8735A");
     }
 
     // Footer
-    ctx.fillStyle = "#626670";
-    ctx.font = "500 17px Inter, Segoe UI, system-ui, sans-serif";
+    ctx.fillStyle = "#787D89";
+    ctx.font = `400 17px ${UI}`;
     ctx.textAlign = "left";
     ctx.fillText("NBA SuperCoach 2026–27", 64, H - 62);
     ctx.textAlign = "right";
@@ -365,7 +376,7 @@
     const file = new File([blob], `schoops-round-${lastRecap.round}-recap.png`, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ title: `SCHOOPS Round ${lastRecap.round} Recap`, files: [file] });
+        await navigator.share({ title: `SC Lab Round ${lastRecap.round} Recap`, files: [file] });
         setStatus("Shared!");
         return;
       } catch (err) {
@@ -375,7 +386,7 @@
     if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
       try {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        setStatus("Copied image to clipboard — paste straight into group chat!");
+        setStatus("Copied image to clipboard, paste straight into group chat!");
         return;
       } catch (err) {}
     }
@@ -404,10 +415,10 @@
           </div>
           <div class="rc-list">
             ${rec.captain ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">${rec.captain.vcStoodIn ? "Captain (VC stood in)" : "Captain hindsight"}</span><span class="rc-row-name">${esc(rec.captain.name)}</span><span class="rc-row-note">${esc(capSub)}</span></div><span class="rc-row-val ${rec.nailedCap ? "pos-text" : "warn-text"}">${rec.captain.doubled}</span></div>` : ""}
-            ${rec.hero ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Weekly hero</span><span class="rc-row-name">${esc(rec.hero.name)}</span><span class="rc-row-note">${esc(rec.hero.team || "")} · ${rec.hero.games}G played</span></div><span class="rc-row-val pos-text">${rec.hero.pts} pts</span></div>` : ""}
-            ${rec.flop ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Toughest starter</span><span class="rc-row-name">${esc(rec.flop.name)}</span><span class="rc-row-note">${esc(rec.flop.team || "")} · ${rec.flop.games}G${rec.dropped ? ` · dropped ${esc(rec.dropped.name)} (${rec.dropped.pts})` : ""}</span></div><span class="rc-row-val neg-text">${rec.flop.pts} pts</span></div>` : ""}
+            ${rec.hero ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Weekly hero</span><span class="rc-row-name">${esc(rec.hero.name)}</span><span class="rc-row-note">${esc(rec.hero.team || "")} ${rec.hero.games}G played</span></div><span class="rc-row-val pos-text">${rec.hero.pts} pts</span></div>` : ""}
+            ${rec.flop ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Toughest starter</span><span class="rc-row-name">${esc(rec.flop.name)}</span><span class="rc-row-note">${esc(rec.flop.team || "")} ${rec.flop.games}G${rec.dropped ? ` dropped ${esc(rec.dropped.name)} (${rec.dropped.pts})` : ""}</span></div><span class="rc-row-val neg-text">${rec.flop.pts} pts</span></div>` : ""}
             ${rec.topRiser ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Top cash cow</span><span class="rc-row-name">${esc(rec.topRiser.name)}</span><span class="rc-row-note">Biggest price rise on your roster</span></div><span class="rc-row-val pos-text">${signedM(rec.topRiser.chg)}</span></div>` : ""}
-            ${rec.trades ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Trades impact</span><span class="rc-row-name">In: ${esc(rec.trades.ins.map((x) => x.name).join(", ") || "—")}</span><span class="rc-row-note">Out: ${esc(rec.trades.outs.map((x) => x.name).join(", ") || "—")} · Cash ${signedM(rec.trades.netCash)}</span></div><span class="rc-row-val ${rec.trades.netPts >= 0 ? "pos-text" : "neg-text"}">${rec.trades.netPts >= 0 ? "+" : "−"}${Math.abs(rec.trades.netPts)} pts</span></div>` : ""}
+            ${rec.trades ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Trades impact</span><span class="rc-row-name">In: ${esc(rec.trades.ins.map((x) => x.name).join(", ") || "–")}</span><span class="rc-row-note">Out: ${esc(rec.trades.outs.map((x) => x.name).join(", ") || "–")} Cash ${signedM(rec.trades.netCash)}</span></div><span class="rc-row-val ${rec.trades.netPts >= 0 ? "pos-text" : "neg-text"}">${rec.trades.netPts >= 0 ? "+" : "−"}${Math.abs(rec.trades.netPts)} pts</span></div>` : ""}
           </div>
         </div>
         <div class="rc-card-col">

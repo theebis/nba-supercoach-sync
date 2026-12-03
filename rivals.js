@@ -186,7 +186,7 @@
     if (!t.started) return `<span class="${c(g)}" title="Projected: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round">${fmtM(g)}</span>`;
     const locked = t.cashLocked || 0, toCome = g - locked;
     const tip = `Live estimate: team value $${((t.value + g) / 1e6).toFixed(2)}M after this round. Locked = players whose games this round are all done.`;
-    return `<span class="rv-val" title="${tip}"><span class="rv-val-desk">${locked ? `<span class="${c(locked)}">${fmtM(locked)}</span> <small>locked</small> · ` : ""}<span class="${c(toCome)}">${fmtM(toCome)}</span> <small>to come</small></span><span class="rv-val-mob ${c(g)}">${fmtM(g)}</span></span>`;
+    return `<span class="rv-val" title="${tip}"><span class="rv-val-desk">${locked ? `<span class="${c(locked)}">${fmtM(locked)}</span> <small>locked</small> ` : ""}<span class="${c(toCome)}">${fmtM(toCome)}</span> <small>to come</small></span><span class="rv-val-mob ${c(g)}">${fmtM(g)}</span></span>`;
   }
   function mine() {
     const st = S().getState();
@@ -328,7 +328,7 @@
     const tradeList = trades === null ? `<span class="rv-note">Add their Round ${R - 1} team to see this round's trades</span>`
       : trades === undefined ? `<span class="rv-note">…</span>`
       : !trades.length ? `<span class="rv-note">No trades this round</span>`
-      : trades.map((t) => `<div class="rv-trade"><span class="neg-text">${t.out ? nm(t.out) : "—"}</span><span class="rv-arr">→</span><span class="pos-text">${t.in ? nm(t.in) : "—"}</span><span class="rv-tp">${M(t.sell)} → ${M(t.buy)}</span></div>`).join("");
+      : trades.map((t) => `<div class="rv-trade"><span class="neg-text">${t.out ? nm(t.out) : "–"}</span><span class="rv-arr">→</span><span class="pos-text">${t.in ? nm(t.in) : "–"}</span><span class="rv-tp">${M(t.sell)} → ${M(t.buy)}</span></div>`).join("");
     const tradesTile = `<div class="rv-big rv-trades"><span class="rv-l">Trades this round${trades && trades.length ? ` <b>${trades.length}</b>` : ""}</span>${tradeList}</div>`;
     const rounds = Object.keys(r.history).map(Number).sort((x, y) => x - y);
     const grid = me && window.SchoopsH2H && window.SchoopsH2H.gridHtml ? window.SchoopsH2H.gridHtml(me, them, "You", r.name, { lid: r.id, editB: true, attr: "rv" }) : "";
@@ -353,7 +353,7 @@
       <div class="rv-bigs rv-bigs4">${score}${tv}${bankTile}${tradesTile}</div>
       ${them.assumed ? `<div class="rv-assumed-note" role="status"><span><b>Lineup assumed.</b> The screenshot didn't show ${esc(r.name)}'s bench, so we've picked their best lineup.</span><button type="button" class="ghost-btn" data-rv-lineup="${esc(r.id)}">Set lineup</button></div>` : ""}
       ${grid || `<div class="rv-empty">Add your own squad in My team to compare player by player.</div>`}
-      <div class="rv-rounds"><span class="rv-note">Rounds saved: ${savedRounds.map((k) => `R${k}`).join(" · ")}. Saved in this browser.</span>${addEarlier}</div>
+      <div class="rv-rounds"><span class="rv-note">Rounds saved: ${savedRounds.map((k) => `R${k}`).join(" ")}. Saved in this browser.</span>${addEarlier}</div>
     </section>`;
   }
 
@@ -430,16 +430,16 @@
         <span class="mu-who">${esc(label)}</span>
         <span class="mu-score">${started ? `<b>${t.soFar}</b><small>→ ${t.finish}</small>` : `<b>${t.proj}</b><small>projected</small>`}</span>
         <span class="mu-games"><b>${fmtG(g)}</b> game${g === 1 ? "" : "s"} left</span>
-        <span class="mu-cap">C ${t.captain ? esc(surname(t.captain.name)) : "—"}</span>
+        <span class="mu-cap">C ${t.captain ? esc(surname(t.captain.name)) : "–"}</span>
       </div>`;
     const dRow = (x) => {
       const p = x.p;
-      return `<button type="button" class="mu-d" data-rv-player="${esc(p.id)}">${S().renderAvatar(p, 26)}<span class="rv-pn"><span>${esc(p.name)}${x.cap ? ` <i class="rv-c">C</i>` : ""}</span><small>${started ? `${Math.round(x.o.has * (x.cap ? 2 : 1))} so far · ` : ""}~${Math.round(x.o.mean * (x.cap ? 2 : 1))} to come · ${fmtG(x.o.left)} game${x.o.left === 1 ? "" : "s"} left${x.both ? " · both have him, captain here" : ""}</small></span></button>`;
+      return `<button type="button" class="mu-d" data-rv-player="${esc(p.id)}">${S().renderAvatar(p, 26)}<span class="rv-pn"><span>${esc(p.name)}${x.cap ? ` <i class="rv-c">C</i>` : ""}</span><small>${started ? `${Math.round(x.o.has * (x.cap ? 2 : 1))} so far ` : ""}~${Math.round(x.o.mean * (x.cap ? 2 : 1))} to come ${fmtG(x.o.left)} game${x.o.left === 1 ? "" : "s"} left${x.both ? " both have him, captain here" : ""}</small></span></button>`;
     };
     const tone = pct >= 60 ? "win" : pct <= 40 ? "lose" : "even";
     const tip = `<div class="tip-h">Chance you win: ${pct}%</div><div class="tip-dim">From simulating both teams 2,000 times: every player's likely range (${started ? "his live score so far plus the rest of his games" : "projected, frozen at his tip-off"}), each team's real lineup, best 9 of 10 + captain x2. A player you both have scores the same for both of you, so only the differences decide it.</div>`;
     return `<section class="rv-card mu" aria-label="Matchup: you versus ${esc(r.name)}">
-      <div class="mu-h"><span>Round ${S().getState().round} matchup${r.league ? ` · ${esc(r.league)}` : ""}</span>
+      <div class="mu-h"><span>Round ${S().getState().round} matchup${r.league ? ` ${esc(r.league)}` : ""}</span>
         <label class="mu-league">League <input data-rv-league="${esc(r.id)}" value="${esc(r.league || "")}" maxlength="24" placeholder="name (optional)" /></label></div>
       <div class="mu-main">
         ${sideHtml("You", me, gl[0], "me")}
@@ -468,7 +468,7 @@
         <p>Follow a friend or rival all season: their score against yours, team value, bank and the trades they make each round, kept round to round.</p>
         <ol>
           <li><b>Screenshot:</b> once the round starts, open their team in the SuperCoach app, screenshot it and import it here.</li>
-          <li><b>Their link:</b> if they use SCHOOPS, they tap <b>Share</b> in My Squad and send you the link; open it and choose <b>Add as rival</b>.</li>
+          <li><b>Their link:</b> if they use SC Lab, they tap <b>Share</b> in My Squad and send you the link; open it and choose <b>Add as rival</b>.</li>
         </ol>
         <button type="button" class="lc-import-btn big" data-rv-add>+ Track a coach</button>
         <p class="rv-note">Saved in this browser only. Import their screenshot once a round (after lockout) and their trades are worked out for you.</p>
@@ -482,7 +482,7 @@
     const key = (x) => (started ? x.t.finish : x.t.proj);
     all.sort((a, b) => key(b) - key(a));
     const table = `<section class="rv-card rv-league" aria-label="Mini-league">
-      <div class="rv-lh"><span>Tracked coaches · Round ${S().getState().round}</span><span>${started ? "live: so far → heading for" : "projected (frozen at tip-off)"}</span></div>
+      <div class="rv-lh"><span>Tracked coaches Round ${S().getState().round}</span><span>${started ? "live: so far → heading for" : "projected (frozen at tip-off)"}</span></div>
       <table class="rv-table"><thead><tr><th>#</th><th>Coach</th><th class="num">${started ? "Score" : "Proj"}</th><th class="num">Team value</th><th class="num" title="Projected change in team value this round: the 15 players' projected price changes added up">Value change</th><th class="num rv-hide-s">Bank</th><th class="num rv-hide-s">Trades</th></tr></thead>
       <tbody>${all.map((x, i) => `<tr class="${x.r.id === "me" ? "me" : ""} ${x.r.id === openId ? "open" : ""}" ${x.r.id !== "me" ? `data-rv-open="${esc(x.r.id)}" tabindex="0"` : ""}>
         <td class="rk">${i + 1}</td>

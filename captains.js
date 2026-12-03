@@ -269,53 +269,63 @@
     const where = pool.source === "starters" ? "from your starting 10" : pool.source === "squad" ? "from your squad" : "from every player";
 
     el.classList.toggle("min", isMin);
+    // Ledger on the plate: your squad's value and projected cash, and the league's top cash cow
+    const fm = window.SCHOOPS.formatMoney;
+    const all = Object.values(state.computedById);
+    const mine = all.filter((p) => p.inSquad);
+    const value = mine.reduce((s, p) => s + (p.price || 0), 0);
+    const cash = mine.reduce((s, p) => s + (p.priceChange || 0), 0);
+    const cow = all.filter((p) => !p.isInactive).sort((a, b) => b.priceChange - a.priceChange)[0];
+    const modeSeg = hasSquad ? `<span class="lp-modes" role="group" aria-label="Pick from">
+        <button type="button" class="lp-tb ${mode === "team" ? "on" : ""}" data-cp-mode="team" aria-pressed="${mode === "team"}">My team</button>
+        <button type="button" class="lp-tb ${mode === "all" ? "on" : ""}" data-cp-mode="all" aria-pressed="${mode === "all"}">Everyone</button></span>` : "";
     if (isMin) {
       el.innerHTML = cap ? `
-        <button type="button" class="cp-line" data-cp-toggle aria-expanded="false">
-          <span class="cp-l-txt">Captain pick <b>${escapeHtml(cap.name)}</b> ${pct(cap)}${vc ? ` · VC <b>${escapeHtml(vc.name)}</b>` : ""}</span>
-          <span class="cp-l-more">Show picks</span>
+        <button type="button" class="lp-line" data-cp-toggle aria-expanded="false">
+          <span class="lp-k">Round ${state.round}</span><span class="lp-line-t">Who to captain</span>
+          <span class="lp-line-p">${escapeHtml(cap.name)} <b>${pct(cap)}</b>${vc ? `&emsp;Vice-captain ${escapeHtml(vc.name)}` : ""}</span>
+          <span class="lp-tb">Show</span>
         </button>` : "";
       return;
     }
 
-    // "Use these" sets C/VC in My Court; only offered when the picks are your starters and differ from what's set
+    // "Use C and VC" sets them in My Squad; only offered when the picks are your starters and differ from what's set
     const court = state.court || {};
     // Locked players can't be made C / VC any more, so don't offer to set them
     const canApply = mode === "team" && pool.source === "starters" && cap && !cap.locked && !(vc && vc.locked);
-    const anyLocked = cards.some((p) => p.locked);
     const alreadySet = canApply && court.captainId === cap.id && (!vc || court.viceCaptainId === vc.id);
+    const ROLE = { c: "Captain", vc: "Vice-captain" };
 
     el.innerHTML = `
-      <div class="cp-head">
-        <div class="cp-title"><b>Round ${state.round} captain picks</b><span>Captain scores double · ${where} · % = chance he's the top scorer${anyLocked ? " · locked players keep their pre-game odds" : ""}</span></div>
-        <div class="cp-ctrls">
-          ${hasSquad ? `<div class="cp-seg" role="group" aria-label="Pick from">
-            <button type="button" class="${mode === "team" ? "on" : ""}" data-cp-mode="team" aria-pressed="${mode === "team"}">My team</button>
-            <button type="button" class="${mode === "all" ? "on" : ""}" data-cp-mode="all" aria-pressed="${mode === "all"}">Everyone</button>
-          </div>` : ""}
-          ${canApply ? `<button type="button" class="cp-btn ${alreadySet ? "" : "primary"}" data-cp-apply ${alreadySet ? "disabled" : ""} title="Set these as Captain and Vice-Captain in My Squad">${alreadySet ? "Set in My Squad" : "Use C & VC"}</button>` : ""}
-          <button type="button" class="cp-btn quiet" data-cp-toggle aria-expanded="true" title="Shrink to one line">Hide</button>
+      <div class="lp-col lp-lead">
+        <div class="lp-k">Round ${state.round}<span class="lp-where">&ensp;${escapeHtml(where.replace(/^from /, "from "))}</span></div>
+        <div class="lp-top">${modeSeg}
+          ${canApply ? `<button type="button" class="lp-tb lp-apply" data-cp-apply ${alreadySet ? "disabled" : ""} title="Set these as Captain and Vice-captain in My Squad">${alreadySet ? "Set in My Squad" : "Use C and VC"}</button>` : ""}
+          <button type="button" class="lp-tb lp-hide" data-cp-toggle aria-expanded="true" title="Shrink to one line">Hide</button></div>
+        <div class="lp-t">Who to captain</div>
+        <div class="lp-ledger">
+          <div class="lp-lg"><span>Squad value</span><b>${mine.length ? `$${(value / 1e6).toFixed(2)}M` : "&ndash;"}</b></div>
+          <div class="lp-lg"><span>Projected cash gen</span><b class="${cash > 0 ? "up" : cash < 0 ? "down" : ""}">${mine.length ? escapeHtml(fm(cash)) : "&ndash;"}</b></div>
+          <div class="lp-lg"><span>Top cash cow</span><b>${cow ? `<span class="lp-cow" data-cp-player="${escapeHtml(cow.id)}" role="button" tabindex="0">${escapeHtml(cow.name)}</span>` : "&ndash;"}</b></div>
         </div>
       </div>
-      ${cards.length ? `<div class="cp-grid">${cards.map((p) => {
+      ${cards.length ? cards.map((p) => {
         const role = roleOf(p);
         const chance = chances[p.id] || 0;
-        const range = p.projIsOurs && p.ppgLo !== null ? `averages ${p.ppgLo}–${p.ppgHi} a game this round` : "SuperCoach proj";
+        const range = p.projIsOurs && p.ppgLo !== null ? `averages ${p.ppgLo}–${p.ppgHi} a game this round` : "SuperCoach projection";
+        const why = reasonFor(p, role, top, chance, cap).replace(/\.$/, "");
         const tag = p.locked
-          ? `<span class="cp-lock" title="His first game started ${escapeHtml(new Date(p.lockTip).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }))}, so he can't be made captain now. His odds are frozen as they stood before that game.">${LOCK_ICON}<span>Locked ${escapeHtml(new Date(p.lockTip).toLocaleDateString(undefined, { weekday: "short" }))}</span></span>`
-          : p.injuryStatus ? `<span class="micro-tag ${isOut(p) ? "out" : "dtd"}">${isOut(p) ? "OUT" : "DTD"}</span>` : "";
+          ? `<span class="lp-tag" title="His first game started ${escapeHtml(new Date(p.lockTip).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }))}, so he can't be made captain now. His odds are frozen as they stood before that game.">Locked</span>`
+          : p.injuryStatus ? `<span class="lp-tag ${isOut(p) ? "out" : "dtd"}">${isOut(p) ? "Out" : "DTD"}</span>` : "";
         return `
-        <button type="button" class="cp-card ${role} ${p.locked ? "is-locked" : ""}" data-cp-player="${escapeHtml(p.id)}" title="${escapeHtml(`${p.name}: projected ${p.proj} (${range}), ${p.games} games. As captain: ${p.proj * 2}. Click for details.`)}">
-          <span class="cp-role">${role ? role.toUpperCase() : "3rd"}</span>
-          ${renderAvatar(p, 32)}
-          <span class="cp-mid">
-            <span class="cp-name"><span>${escapeHtml(p.name)}</span>${tag}</span>
-            <span class="cp-why">${escapeHtml(reasonFor(p, role, top, chance, cap))}</span>
-          </span>
-          <span class="cp-num"><b>${pct(p)}</b><small>proj ${p.proj}</small></span>
-          <span class="cp-bar" aria-hidden="true"><i style="transform:scaleX(${Math.min(1, chance).toFixed(3)})"></i></span>
+        <button type="button" class="lp-col lp-spec ${role}" data-cp-player="${escapeHtml(p.id)}" title="${escapeHtml(`${p.name}: projected ${p.proj} (${range}), ${p.games} games. As captain: ${p.proj * 2}. Click for details.`)}">
+          <span class="lp-k">${role ? ROLE[role] : "Third pick"}${tag}</span>
+          <span class="lp-who">${renderAvatar(p, 40)}<span class="lp-id"><span class="lp-nm">${escapeHtml(p.name)}</span><span class="lp-meta">${escapeHtml(p.team)}&ensp;${escapeHtml(p.pos)}&ensp;${p.games} game${p.games === 1 ? "" : "s"}</span></span></span>
+          <span class="lp-fig-row"><span class="lp-fig">${Math.round(chance * 100)}<small>%</small></span>
+            <span class="lp-sub"><span class="lp-sub-long">Chance of the top score.<br>Projected <b>${p.proj}</b>, ${escapeHtml(why.charAt(0).toLowerCase() + why.slice(1))}.</span><span class="lp-sub-short">proj <b>${p.proj}</b></span></span></span>
         </button>`;
-      }).join("")}</div>` : `<div class="cp-empty">No projections yet for this round.</div>`}`;
+      }).join("") : `<div class="lp-col lp-empty">No projections yet for this round.</div>`}`;
+    if (window.SCLabGrain) requestAnimationFrame(() => window.SCLabGrain.paintPlate(el));
   }
 
   function init() {
@@ -325,7 +335,7 @@
     const strip = host && host.querySelector(".context-strip");
     if (!host || !strip) return;
     const el = document.createElement("section");
-    el.className = "cp";
+    el.className = "cp lab-plate";
     el.id = "captainPicks";
     el.setAttribute("aria-label", "Captain picks");
     strip.insertAdjacentElement("afterend", el);

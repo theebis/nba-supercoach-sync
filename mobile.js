@@ -1,6 +1,6 @@
 /* SCHOOPS: phone layer (screens up to 760px wide). The desktop site is untouched.
-   - Bottom tab bar: Market · My Squad · Trades · Live · Versus; the side menu (views, settings, install, About) opens from ☰ top-left.
-   - Market as player cards (photo, name, team · position · price, three numbers that line up like columns).
+   - Bottom tab bar: Market My Squad Trades Live Versus; the side menu (views, settings, install, About) opens from ☰ top-left.
+   - Market as player cards (photo, name, team position price, three numbers that line up like columns).
      Tap a column label to sort by it; "Sort" picks any other order. Tap a card for his profile.
    - Hover boxes never pop up from a tap (index.html skips them on touch screens).
    Reads the same state and rows as the desktop table (state.visibleRows), so filters, views and search all apply. */
@@ -8,19 +8,20 @@
   const PHONE = "(max-width: 760px)";
   const isPhone = () => window.matchMedia(PHONE).matches;
 
+  // SC Lab hairline icons (1.25px, square ends), same set as the desktop masthead
   const ICONS = {
-    market: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>`,
-    court: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="3"/></svg>`,
-    tradelab: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>`,
-    live: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg>`,
-    versus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l7 7"/><path d="M4 5h4"/><path d="M4 5v4"/><path d="M20 5l-7 7"/><path d="M20 5h-4"/><path d="M20 5v4"/><path d="M8 19l4-4 4 4"/><line x1="12" y1="15" x2="12" y2="21"/></svg>`
+    market: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg>`,
+    court: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>`,
+    tradelab: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
+    live: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>`,
+    versus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M4 4l7 8-7 8"/><path d="M20 4l-7 8 7 8"/></svg>`
   };
   const TABS = [
     { key: "market", label: "Market" },
-    { key: "court", label: "My Squad" },
-    { key: "tradelab", label: "Trades" },
-    { key: "live", label: "Live" },
-    { key: "versus", label: "Versus" } // Batch 3A: "More" (the side menu) moved to the ☰ button top-left
+    { key: "court", label: "My squad" },
+    { key: "versus", label: "Versus" },
+    { key: "tradelab", label: "Trade" },
+    { key: "live", label: "Live" }
   ];
 
   // Three numbers per card. Cash mode: breakeven, projection, projected price change. Points mode: this round,
@@ -69,7 +70,7 @@
         .mobile-menu-btn svg { width: 17px; height: 17px; }
         .m-tabs { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
           height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-          background: rgba(var(--th-bar-rgb, 14, 14, 17), 0.88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          background: rgba(var(--th-bar-rgb, 14, 14, 17), 0.88);
           border-top: 1px solid var(--border-subtle); }
         .m-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none;
           background: transparent; color: var(--text-tertiary); font-family: var(--sans); font-size: 10.5px; font-weight: 550; cursor: pointer;
@@ -85,7 +86,7 @@
         #marketTable, #showingCount { display: none !important; }
         .m-market { display: block; }
         .m-head { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px 66px; align-items: center;
-          gap: 0 2px; padding: 0 12px 0 0; height: 42px; background: rgba(var(--th-bar-rgb, 12, 12, 14), 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          gap: 0 2px; padding: 0 12px 0 0; height: 42px; background: rgba(var(--th-bar-rgb, 12, 12, 14), 0.94);
           border-bottom: 1px solid var(--border-subtle); }
         /* (2 Dec, Option B) quick views as chips in the same bar as Sort: one bar, scrolls sideways, columns stay put */
         .m-chips { display: flex; align-items: center; gap: 4px; min-width: 0; height: 42px; padding: 0 10px 0 8px; overflow-x: auto; scrollbar-width: none;
@@ -351,7 +352,7 @@
     const cls = `m-num ${on ? "on" : ""}`;
     switch (sort) {
       case "be": {
-        if (p.be === null || p.be === undefined) return `<span class="${cls}">—</span>`;
+        if (p.be === null || p.be === undefined) return `<span class="${cls}">–</span>`;
         const rf = p.roundFinish;
         const d = p.dist;
         if (rf && rf.atFloor && p.priceChange >= 0 && (d === null || d < 0)) {
@@ -363,7 +364,7 @@
       case "proj": return `<span class="${cls}">${p.proj}<small class="dim-text">${p.games}G</small></span>`;
       case "priceChange": return `<span class="${cls} ${p.priceChange > 0 ? "m-up" : p.priceChange < 0 ? "m-down" : ""}">${S.formatMoney(p.priceChange)}</span>`;
       case "pts3": return `<span class="${cls}">${p.pts3}</span>`;
-      case "ptsPerM": return `<span class="${cls} ${p.ptsPerM >= 15 ? "pos-text" : ""}">${p.ptsPerM === null ? "—" : p.ptsPerM.toFixed(1)}</span>`;
+      case "ptsPerM": return `<span class="${cls} ${p.ptsPerM >= 15 ? "pos-text" : ""}">${p.ptsPerM === null ? "–" : p.ptsPerM.toFixed(1)}</span>`;
       default: return `<span class="${cls}"></span>`;
     }
   }
@@ -400,7 +401,7 @@
       return `<button type="button" class="m-card ${p.inSquad ? "sq" : ""} ${dim ? "dim" : ""}" data-m-player="${S.escapeHtml(p.id)}">
         <span class="m-ava">${S.renderAvatar(p, 40)}${p.inSquad ? `<span class="m-sq">SQ</span>` : ""}</span>
         <span class="m-who"><span class="m-name"><span>${S.escapeHtml(p.name)}</span>${tagFor(p)}</span>
-          <span class="m-sub">${S.escapeHtml(p.team)} · ${S.escapeHtml(p.pos)} · ${price}${p.games >= 4 ? ` · <span class="m-g4">4G</span>` : ""}</span></span>
+          <span class="m-sub">${S.escapeHtml(p.team)} ${S.escapeHtml(p.pos)} ${price}${p.games >= 4 ? ` <span class="m-g4">4G</span>` : ""}</span></span>
         ${cols.map((c) => cell(p, c.sort, c.sort === st.sortKey)).join("")}
       </button>`;
     }).join("");
@@ -472,8 +473,8 @@
     const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", `${p.name}: actions`);
     sh.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
       <div class="m-sheet-head">${S.renderAvatar(p, 44)}<div style="min-width:0"><div class="m-sheet-name">${S.escapeHtml(p.name)}</div>
-        <div class="m-sheet-sub">${S.escapeHtml(p.team)} · ${S.escapeHtml(p.pos)} · $${(p.price / 1e6).toFixed(2)}M${score ? ` · ${S.escapeHtml(score.trim())} pts` : ""}</div></div></div>
-      ${locked ? `<div class="m-sheet-note">His first game this round has started, so SuperCoach has locked him. Changes here only update SCHOOPS (use them to match your real lineup).</div>` : ""}
+        <div class="m-sheet-sub">${S.escapeHtml(p.team)} ${S.escapeHtml(p.pos)} $${(p.price / 1e6).toFixed(2)}M${score ? ` ${S.escapeHtml(score.trim())} pts` : ""}</div></div></div>
+      ${locked ? `<div class="m-sheet-note">His first game this round has started, so SuperCoach has locked him. Changes here only update SC Lab (use them to match your real lineup).</div>` : ""}
       ${acts.join("")}`;
     document.body.appendChild(bg); document.body.appendChild(sh);
     requestAnimationFrame(() => { bg.classList.add("open"); sh.classList.add("open"); });
@@ -512,7 +513,7 @@
     if (!side || document.querySelector(".m-install")) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "m-install";
-    b.innerHTML = `<img src="icons/icon-192.png" alt=""><span>Install SCHOOPS<small>Home-screen icon, opens instantly, works on bad signal</small></span>`;
+    b.innerHTML = `<img src="icons/icon-192.png" alt=""><span>Install SC Lab<small>Home-screen icon, opens instantly, works on bad signal</small></span>`;
     const top = side.querySelector(".sb-top");
     if (top && top.nextSibling) side.insertBefore(b, top.nextSibling); else side.prepend(b);
     b.addEventListener("click", async () => {
@@ -520,10 +521,10 @@
       // iPhone/iPad (and browsers without an install prompt): show the steps
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
       const bg = document.createElement("div"); bg.className = "m-sheet-bg";
-      const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Install SCHOOPS");
+      const sh = document.createElement("div"); sh.className = "m-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Install SC Lab");
       sh.innerHTML = `<div class="m-grab" aria-hidden="true"></div>
-        <div class="m-sheet-head"><img src="icons/icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div><div class="m-sheet-name">Install SCHOOPS</div>
-          <div class="m-sheet-sub">Free · no app store · nothing to sign up for</div></div></div>
+        <div class="m-sheet-head"><img src="icons/icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div><div class="m-sheet-name">Install SC Lab</div>
+          <div class="m-sheet-sub">Free no app store nothing to sign up for</div></div></div>
         <ol class="m-steps">${isIos
           ? `<li>Tap <b>Share</b> (the square with an arrow) at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>`
           : `<li>Open your browser's <b>menu</b> (⋮)</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li>`}</ol>

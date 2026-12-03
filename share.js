@@ -16,7 +16,7 @@
     const s = document.createElement("style");
     s.id = "shareStyles";
     s.textContent = `
-      .sh-backdrop { position: fixed; inset: 0; z-index: 170; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1))); backdrop-filter: blur(4px);
+      .sh-backdrop { position: fixed; inset: 0; z-index: 170; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
         display: flex; align-items: flex-start; justify-content: center; padding: min(10vh, 80px) 16px 24px; }
       .sh-dialog { width: 100%; max-width: 420px; background: var(--bg-elevated); border-radius: 14px; box-shadow: var(--shadow-popover);
         overflow: hidden; animation: shIn 200ms var(--ease-out) both; }
@@ -149,13 +149,13 @@
     showDialog(`
       <div class="sh-head">
         <div><div class="sh-title" id="shTitle">${onPhone ? "Open your squad on another device" : "Send your squad to your phone"}</div>
-        <div class="sh-sub">Scan this with ${onPhone ? "the other device's" : "your phone's"} camera. SCHOOPS opens with your squad ready, no sign-in needed.</div></div>
+        <div class="sh-sub">Scan this with ${onPhone ? "the other device's" : "your phone's"} camera. SC Lab opens with your squad ready, no sign-in needed.</div></div>
         <button type="button" class="sh-x" data-sh-close aria-label="Close">✕</button>
       </div>
       <div class="sh-body">
         <div class="sh-qr" id="shQr">Drawing QR code…</div>
         ${faces(squad)}
-        <div class="sh-meta">${squad.length} player${squad.length === 1 ? "" : "s"}${cap ? ` · Captain ${S.escapeHtml(cap.name)}` : ""}</div>
+        <div class="sh-meta">${squad.length} player${squad.length === 1 ? "" : "s"}${cap ? ` Captain ${S.escapeHtml(cap.name)}` : ""}</div>
         <div class="sh-link">
           <input type="text" id="shLinkInput" readonly value="${S.escapeHtml(link)}" aria-label="Squad link" />
           <button type="button" class="sh-btn" data-sh-copy data-sh-focus>Copy link</button>
@@ -181,7 +181,7 @@
     showDialog(`
       <div class="sh-head">
         <div><div class="sh-title" id="shTitle">Open this squad?</div>
-        <div class="sh-sub">${found.length} player${found.length === 1 ? "" : "s"}${cap ? ` · Captain ${S.escapeHtml(cap.name)}` : ""}.
+        <div class="sh-sub">${found.length} player${found.length === 1 ? "" : "s"}${cap ? ` Captain ${S.escapeHtml(cap.name)}` : ""}.
         ${have ? `Load it as your squad (replaces the ${have} player${have === 1 ? "" : "s"} saved here), or keep it as a rival to race against.` : "It'll be saved on this device."}</div></div>
         <button type="button" class="sh-x" data-sh-close aria-label="Close">✕</button>
       </div>

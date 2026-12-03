@@ -5,8 +5,8 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "schoops-v16";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const VERSION = "sclab-v18";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "grain.js?v=1", "sclab.css?v=3", "sclab.js?v=1"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -64,8 +64,8 @@ self.addEventListener("fetch", (e) => {
 // Phone notifications (late-out alerts, scripts/send_alerts.mjs via the data sync): show them, and open SCHOOPS on tap
 self.addEventListener("push", (e) => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "SCHOOPS", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "SCHOOPS", {
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "SC Lab", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "SC Lab", {
     body: d.body || "", tag: d.tag || undefined, data: { url: d.url || "./" }, icon: "icons/icon-192.png", badge: "icons/icon-192.png"
   }));
 });

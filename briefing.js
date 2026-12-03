@@ -51,9 +51,6 @@
       .bf-start-actions { display: flex; gap: 8px; flex-wrap: wrap; }
       .bf-start-actions .ghost-btn:disabled { opacity: 0.55; cursor: default; }
       .bf-sev { width: 3px; border-radius: 2px; align-self: stretch; }
-      .bf-item.sev-bad { box-shadow: inset 3px 0 0 var(--neg-soft); }
-      .bf-item.sev-warn { box-shadow: inset 3px 0 0 var(--warn-bright); }
-      .bf-item.sev-good { box-shadow: inset 3px 0 0 var(--pos-bright); }
     `;
     document.head.appendChild(style);
   }
@@ -70,7 +67,7 @@
         <span style="min-width:0">
           <span class="bf-name"><span>${escapeHtml(p.name)}</span>${tag}</span>
           ${note ? `<span class="bf-note">${note}</span>` : ""}
-          <span class="bf-meta">${escapeHtml(p.team)} · $${(p.price / 1000000).toFixed(2)}M · BE ${p.be === null ? "—" : p.be} · proj ${p.proj}</span>
+          <span class="bf-meta">${escapeHtml(p.team)} $${(p.price / 1000000).toFixed(2)}M BE ${p.be === null ? "–" : p.be} proj ${p.proj}</span>
         </span>
         <span class="bf-right">${right || ""}</span>
       </button>`;
@@ -87,12 +84,21 @@
     return Number.isNaN(d.getTime()) ? "" : ` Est. return ${d.toLocaleDateString(undefined, { day: "numeric", month: "short" })}.`;
   }
 
+  // SC Lab: the briefing is its own island under the bench in My Squad (court.js calls mount() after each render).
+  // The Market island takes the full width, so it is never docked beside the table any more.
+  let panel = null;
+  const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+  function mount(slot) {
+    if (!panel || !slot) return;
+    if (panel.parentElement !== slot) slot.appendChild(panel);
+    render();
+  }
+
   function render() {
-    const panel = document.getElementById("briefingPanel");
     if (!panel || !window.SCHOOPS) return;
     const state = window.SCHOOPS.getState();
     const onMarket = state.activeNav === "market";
-    const show = onMarket && !state.inspectorId && window.SCHOOPS.marketExtras().briefing;
+    const show = state.activeNav === "court" && panel.isConnected && !!panel.closest(".lc-brief-slot") && !isPhone();
     panel.classList.toggle("show", show);
     // "Briefing" button in the Market header brings it back after hiding (only if it would fit)
     const reopen = document.getElementById("bfShowBtn");
@@ -159,7 +165,6 @@
       <div class="bf-head">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <div class="bf-title">Round ${state.round} briefing</div>
-          <button type="button" class="bf-hide" id="bfHideBtn" title="Hide the briefing (bring it back with the Briefing button)" aria-label="Hide briefing">Hide</button>
         </div>
         <div class="bf-sub">What matters for your team right now. Click a player for details.</div>
       </div>
@@ -177,7 +182,7 @@
           }).join("")}
         </div>` : ""}
         <div class="bf-sec">
-          <div class="bf-sec-title">Injury report <span>owned 2%+ or $9M+ · <button type="button" class="bf-link" data-bf-go="injured">See all ${all.filter(isListed).length}</button></span></div>
+          <div class="bf-sec-title">Injury report <span>owned 2%+ or $9M+ <button type="button" class="bf-link" data-bf-go="injured">See all ${all.filter(isListed).length}</button></span></div>
           ${injuries.map((p) => item(p, `${escapeHtml(p.injuryOfficialReason || p.injuryDetail || p.injury || p.injuryOfficial || "")}${returnTxt(p)}`, `<span class="muted-text">${p.owned.toFixed(1)}%</span>`)).join("") || `<div class="bf-empty">No injuries to note.</div>`}
         </div>
         <div class="bf-sec">
@@ -205,11 +210,12 @@
     }
     const frame = document.querySelector(".workspace-frame");
     const insp = document.getElementById("playerInspector");
-    const panel = document.createElement("aside");
+    panel = document.createElement("aside");
     panel.className = "briefing";
     panel.id = "briefingPanel";
     panel.setAttribute("aria-label", "Round briefing");
     frame.insertBefore(panel, insp);
+    window.SchoopsBriefing = { mount, render };
     panel.addEventListener("click", (e) => {
       if (e.target.closest("#bfHideBtn")) { setHidden(true); return; }
       const b = e.target.closest("[data-bf-player]");

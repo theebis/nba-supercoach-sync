@@ -52,7 +52,7 @@
       .lv { padding: 14px 18px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       .lv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neg); display: inline-block; flex-shrink: 0; }
       @media (prefers-reduced-motion: no-preference) {
-        .lv-dot.pulse { animation: lvPulse 1.6s ease-in-out infinite; }
+        .lv-dot.pulse { animation: none; /* SC Lab: no looping motion */ }
         .lv-flash { animation: lvFlash 1.2s ease-out; }
       }
       @keyframes lvPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -100,9 +100,15 @@
       .lv-gc-body { display: grid; grid-template-columns: minmax(0, 1fr); }
       .lv-boxes { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; align-content: start; }
       .lv-boxes > .lv-box + .lv-box { border-top: 1px solid var(--border-subtle); }
-      @container (min-width: 980px) {
+      /* Away and Home box scores side by side once the game centre is 880px+ wide (owner, 4 Dec); compact cells so
+         Player | SC | MIN | PTS | REB | AST | STL | BLK | TO | FG | FT fit for both teams without clipping */
+      @container (min-width: 880px) {
         .lv-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .lv-boxes > .lv-box + .lv-box { border-top: none; border-left: 1px solid var(--border-subtle); }
+        .lv-boxes .lv-bt th, .lv-boxes .lv-bt td { padding-left: 4px; padding-right: 4px; }
+        .lv-boxes .lv-bt .pl { padding-left: 12px; }
+        .lv-boxes .lv-bt td.pl .nm { max-width: 128px; }
+        .lv-boxes .lv-bt td.pl .sc-avatar { margin-right: 6px; }
       }
       .lv-box { min-width: 0; }
       .lv-box-h { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; font-size: 12.5px; font-weight: 600; }
@@ -125,7 +131,7 @@
       .lv-bt tr[data-lv-player] { cursor: pointer; }
       @media (hover: hover) { .lv-bt tbody tr[data-lv-player]:hover td { background-color: var(--bg-hover); } }
       .lv-bt tr.mine td { background-color: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.08); }
-      .lv-bt tr.mine td.pl { box-shadow: inset 2px 0 0 var(--accent); }
+      .lv-bt tr.mine td.pl { }
       .lv-bt tr.dnp td { color: var(--text-tertiary); }
       .lv-bt td.why { text-align: left; font-family: var(--sans); font-size: 11px; }
       .lv-bt td.why .lv-wait { color: var(--text-tertiary); opacity: 0.85; }
@@ -147,14 +153,14 @@
       .lv-qlive { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--neg-bg); color: var(--neg-soft); font-size: 10px; text-transform: uppercase; }
       .lv-follow { display: flex; align-items: center; gap: 7px; padding: 7px 14px; font-size: 11.5px; color: var(--text-tertiary); border-bottom: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.04); }
       .lv-follow i { width: 6px; height: 6px; border-radius: 50%; background: var(--neg); }
-      @media (prefers-reduced-motion: no-preference) { .lv-follow i, .lv-qdot { animation: lvPulse 1.6s ease-in-out infinite; } }
+      @media (prefers-reduced-motion: no-preference) { .lv-follow i, .lv-qdot { animation: none; /* SC Lab: no looping motion */ } }
       .lv-plays { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow-y: auto; overscroll-behavior: contain; }
       .lv-play { display: grid; grid-template-columns: 40px 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 14px; border-top: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.035); }
       .lv-play:first-child { border-top: none; }
       .lv-play[data-lv-player] { cursor: pointer; }
       @media (hover: hover) { .lv-play[data-lv-player]:hover { background: var(--bg-hover); } }
       /* Your players: soft accent wash from the left, ringed photo, points in an accent pill */
-      .lv-play.mine { background: linear-gradient(90deg in oklab, rgba(var(--th-indigo-rgb, 110, 123, 242), 0.16), rgba(var(--th-indigo-rgb, 110, 123, 242), 0.03) 60%); box-shadow: inset 3px 0 0 var(--accent); }
+      .lv-play.mine { background: linear-gradient(90deg in oklab, rgba(var(--th-indigo-rgb, 110, 123, 242), 0.16), rgba(var(--th-indigo-rgb, 110, 123, 242), 0.03) 60%); }
       .lv-play.main-mine .sc-avatar { box-shadow: 0 0 0 2px var(--th-panel, #0F0F12), 0 0 0 3.5px var(--accent); }
       .lv-play.mine .lv-play-t { color: var(--th-accent-ink, #A5AEFF); }
       .lv-play-t { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
@@ -206,10 +212,10 @@
 
       /* Section bands: Starters (count) and Bench (doesn't count) are told apart by the band, not by fading the players */
       .lv-sec { display: flex; align-items: center; gap: 8px; padding: 6px 14px; margin-top: 0; font-size: 11.5px; font-weight: 600; color: var(--text-primary);
-        background: rgba(var(--th-ink, 255, 255, 255), 0.025); border-top: 1px solid var(--border-subtle); box-shadow: inset 3px 0 0 var(--accent); }
+        background: rgba(var(--th-ink, 255, 255, 255), 0.025); border-top: 1px solid var(--border-subtle); }
       .lv-sec b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-tertiary); }
       .lv-sec span { margin-left: auto; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
-      .lv-sec.bench { margin-top: 4px; box-shadow: inset 3px 0 0 var(--text-tertiary); }
+      .lv-sec.bench { margin-top: 4px; }
       .lv-row.bench .lv-pts b { color: var(--text-secondary); }
       /* [photo][name + status][game pips][THIS GAME][total]. Owner, 3 Dec: no pace bar; the pips column is exactly 4 pips
          wide (4 x 7 + 3 x 3 = 37px) and hugs THIS GAME. Narrow cards (< 520px) keep the same columns, a little tighter. */
@@ -224,8 +230,8 @@
       @media (hover: hover) { .lv-row:hover { background: var(--bg-hover); } }
       .lv-row.dropped .lv-pts b { opacity: 0.55; }
       /* In tonight's game: on the floor = green edge (below); on the bench = calm neutral edge. Red is only for OUT. */
-      .lv-row.is-live { background: rgba(var(--th-ink, 255, 255, 255), 0.018); box-shadow: inset 3px 0 0 rgba(var(--th-ink, 255, 255, 255), 0.16); }
-      .lv-row.is-out { box-shadow: inset 3px 0 0 rgba(var(--th-red-rgb, 248, 113, 113), 0.45); }
+      .lv-row.is-live { background: rgba(var(--th-ink, 255, 255, 255), 0.018); }
+      .lv-row.is-out { }
       .lv-av { display: flex; align-self: center; }
       .lv-main { min-width: 0; }
       .lv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
@@ -282,14 +288,14 @@
       .sc-tile.on b { color: var(--pos-bright); } .sc-tile.on small { color: rgba(var(--th-mint-rgb, 110, 231, 183), 0.62); }
       .sc-tile.bn { background: rgba(var(--th-ink, 255, 255, 255), 0.035); border: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.08); }
       .sc-tile.bn b { color: var(--th-text-hi, #E4E6EC); } .sc-tile.bn small { color: var(--text-tertiary); }
-      @media (prefers-reduced-motion: no-preference) { .sc-chip.on .dot { animation: scChipPulse 1.6s ease-in-out infinite; } }
+      @media (prefers-reduced-motion: no-preference) { .sc-chip.on .dot { animation: none; /* SC Lab: no looping motion */ } }
       @keyframes scChipPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(var(--th-mint-rgb, 52, 211, 153), 0.14); } 50% { box-shadow: 0 0 0 4px rgba(var(--th-mint-rgb, 52, 211, 153), 0.04); } }
       .lv-oc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pos-bright); display: inline-block; flex-shrink: 0; }
-      .lv-row.is-oncourt { background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.05); box-shadow: inset 3px 0 0 var(--pos-bright); }
+      .lv-row.is-oncourt { background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.05); }
       .lv-nowcount { display: inline-flex; align-items: center; gap: 6px; color: var(--pos-bright); white-space: nowrap; }
       .lv-bt td.pl .lv-oc-dot { margin-left: 6px; vertical-align: 1px; }
-      .lv-bt tr.oc td.pl { box-shadow: inset 2px 0 0 var(--pos-bright); }
-      @media (prefers-reduced-motion: no-preference) { .lv-oc-dot.pulse { animation: lvPulse 1.6s ease-in-out infinite; } }
+      .lv-bt tr.oc td.pl { }
+      @media (prefers-reduced-motion: no-preference) { .lv-oc-dot.pulse { animation: none; /* SC Lab: no looping motion */ } }
 
       /* Game view: two compact team columns */
       .lv-gv-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); }
@@ -310,7 +316,7 @@
       .lv-prow .nm span:first-child { overflow: hidden; text-overflow: ellipsis; }
       .lv-prow .min { font-family: var(--mono); font-size: 10.5px; color: var(--text-tertiary); margin-right: 6px; }
       .lv-prow .v { font-family: var(--mono); font-weight: 600; }
-      .lv-prow.mine { background: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.08); box-shadow: inset 2px 0 0 var(--accent); }
+      .lv-prow.mine { background: rgba(var(--th-indigo-rgb, 110, 123, 242), 0.08); }
       .lv-prow.dnp { color: var(--text-tertiary); }
       .lv-prow.dnp .v { font-weight: 400; }
       .lv-sq { font-size: 9.5px; font-weight: 700; color: var(--th-accent-ink, #A5AEFF); }
@@ -374,8 +380,8 @@
   // suspension, not with team, rest) are known before the game, so those keep their reason.
   const ABSENT_RE = /injur|illness|sick|suspen|not with team|personal|rest|health|protocol|g league|two-way|inactive/i;
   function notPlayedText(r, gameState) {
-    if (gameState === "post") return `DNP${r.reason ? ` · ${esc(r.reason)}` : ""}`;
-    if (r.reason && ABSENT_RE.test(r.reason)) return `Out · ${esc(r.reason)}`;
+    if (gameState === "post") return `DNP${r.reason ? ` ${esc(r.reason)}` : ""}`;
+    if (r.reason && ABSENT_RE.test(r.reason)) return `Out ${esc(r.reason)}`;
     if (!r.espnDnp) return `<span class="lv-wait">No stats yet</span>`; // checked in, under a minute played
     return `<span class="lv-wait">Yet to check in</span>`;
   }
@@ -694,8 +700,8 @@
   function statusChip(s, detail) {
     const e = window.SCHOOPS.escapeHtml;
     const clk = shortClock(detail);
-    if (s.onCourt) return `<span class="sc-chip on" title="${e(`On the floor right now · ${detail}`)}"><i class="dot"></i><span class="lb">On court</span><span class="ck">${e(clk)}</span></span>`;
-    if (s.onBench) return `<span class="sc-chip bn" title="${e(`In tonight's game, on the bench right now · ${detail}`)}"><i class="dot"></i><span class="lb">Bench</span><span class="ck">${e(clk)}</span></span>`;
+    if (s.onCourt) return `<span class="sc-chip on" title="${e(`On the floor right now ${detail}`)}"><i class="dot"></i><span class="lb">On court</span><span class="ck">${e(clk)}</span></span>`;
+    if (s.onBench) return `<span class="sc-chip bn" title="${e(`In tonight's game, on the bench right now ${detail}`)}"><i class="dot"></i><span class="lb">Bench</span><span class="ck">${e(clk)}</span></span>`;
     return clk ? `<span class="sc-ock" title="${e(detail)}">${e(clk)}</span>` : "";
   }
   // A game pip: the one on now is green on the floor, light grey on the bench / waiting, red only when he's out tonight
@@ -716,7 +722,7 @@
     if (r.stl) bits.push(`${r.stl} stl`);
     if (r.blk) bits.push(`${r.blk} blk`);
     if (r.to) bits.push(`${r.to} to`);
-    return bits.join(" · ");
+    return bits.join(" ");
   };
   const gameStatus = (g) => {
     if (g.state === "in") return `<span class="live"><span class="lv-dot pulse"></span>${esc(g.detail || "Live")}</span>`;
@@ -809,7 +815,7 @@
       if (s.inGame) return ""; // actively playing tonight: don't show stale pre-game tag
       const off = String(p.injuryOfficial || "").toLowerCase();
       if (off === "available") return "";
-      const tip = esc([off ? `NBA official: ${p.injuryOfficial}${p.injuryOfficialReason ? ` (${p.injuryOfficialReason})` : ""}` : "", p.injury, p.injuryDetail].filter(Boolean).join(" — ") || p.injuryStatus || p.injuryOfficial || "");
+      const tip = esc([off ? `NBA official: ${p.injuryOfficial}${p.injuryOfficialReason ? ` (${p.injuryOfficialReason})` : ""}` : "", p.injury, p.injuryDetail].filter(Boolean).join(", ") || p.injuryStatus || p.injuryOfficial || "");
       if (off === "out") return `<span class="lv-pill out" title="${tip}">OUT</span>`;
       if (off === "doubtful") return `<span class="lv-pill out" title="${tip}">DOUBT</span>`;
       if (off === "questionable") return `<span class="lv-pill q" title="${tip}">Q</span>`;
@@ -835,11 +841,11 @@
       const clk = s.now ? shortClock(s.now.detail) : "";
       // One chip with the clock inside (on court / bench); at a break nobody is "on", so just the quiet clock
       const chip = s.now ? statusChip(s, s.now.detail) : "";
-      if (s.liveOut) line = `<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> · ${esc(s.absentReason || p.injury || "Out tonight")}`;
+      if (s.liveOut) line = `<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> ${esc(s.absentReason || p.injury || "Out tonight")}`;
       else if (stats) line = chip;
-      else if (s.now) line = `${chip}<span>· yet to check in</span>`;
+      else if (s.now) line = `${chip}<span> yet to check in</span>`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
-      else if (s.total) line = `Done · ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
+      else if (s.total) line = `Done ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
       else line = "No games this round";
       // Captain (or the VC standing in) shows his doubled score, as it counts in your total
       const isCapRow = !isBench && cap && p.id === cap.id;
@@ -861,7 +867,7 @@
       const started = s.played > 0 || !!s.now;
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}" data-tip="${tip}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
-        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep">·</span>${esc(stats)}</span>` : ""}</span></span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep"> </span>${esc(stats)}</span>` : ""}</span></span>
         <span class="lv-pcol"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
@@ -880,8 +886,8 @@
     const order = (arr) => [...arr].sort((a, b) => rank(b) - rank(a) || eff(b) - eff(a));
     return `<section class="lv-card lv-myteam" aria-label="My team live">
       <div class="lv-card-head"><div><div class="lv-card-title">My team</div>
-        <div class="lv-card-sub">${lu.fromCourt ? "Your starting 10 from My Squad" : "Best lineup from your squad (set it in My Squad)"} · best 9 of 10 + captain ×2</div></div>
-        ${liveNow ? `<span class="lv-card-sub lv-nowcount"><span class="lv-oc-dot ${onCourtNow ? "pulse" : ""}"></span>${onCourtNow} on court${liveNow > onCourtNow ? `<span class="dim-text"> · ${liveNow - onCourtNow} on the bench</span>` : ""}</span>` : ""}
+        <div class="lv-card-sub">${lu.fromCourt ? "Your starting 10 from My Squad" : "Best lineup from your squad (set it in My Squad)"} best 9 of 10 + captain&nbsp;×2</div></div>
+        ${liveNow ? `<span class="lv-card-sub lv-nowcount"><span class="lv-oc-dot ${onCourtNow ? "pulse" : ""}"></span>${onCourtNow} on court${liveNow > onCourtNow ? `<span class="dim-text"> ${liveNow - onCourtNow} on the bench</span>` : ""}</span>` : ""}
       </div>
       <div class="lv-sum">
         <div><div class="lv-sum-l">Scored so far</div><div class="lv-sum-v">${soFar.sum}</div>
@@ -890,7 +896,7 @@
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
       ${h2hStrip}
-      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count · games · total</span></div>
+      <div class="lv-sec">Starters <b>${ev.starters.length}</b><span>best 9 count games total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
@@ -939,7 +945,7 @@
     const side = (code, logo, score, right) => {
       const img = logo ? `<img src="${esc(logo)}" alt="" />` : "";
       const big = g.state === "pre" || score === null ? esc(code) : score;
-      const sub = g.state === "pre" ? "" : `${esc(code)} · ${sum(code)} SC`;
+      const sub = g.state === "pre" ? "" : `${esc(code)} ${sum(code)} SC`;
       return `<div class="lv-gv-team ${right ? "r" : ""}">${right ? "" : img}<div><b>${big}</b><br><span>${sub}</span></div>${right ? img : ""}</div>`;
     };
     const mid = g.state === "pre" ? `${esc(dayFmt(g.ms))}<br>${esc(timeFmt(g.ms))}` : gameStatus(g);
@@ -971,7 +977,7 @@
         const oc = showCourt && r.onCourt && !r.dnp;
         const attrs = r.p ? `data-lv-player="${esc(r.p.id)}" tabindex="0" role="button"` : "";
         const who = `<td class="pl">${face(r, 22)}<span class="nm">${esc(r.name)}</span>${oc ? `<span class="lv-oc-dot" title="On the court now" aria-label="On the court now"></span>` : ""}${mine ? `<span class="lv-sq">YOURS</span>` : ""}</td>`;
-        if (r.dnp) return `<tr class="dnp" ${attrs}>${who}<td class="scv">—</td><td colspan="9" class="why">${notPlayedText(r, g.state)}</td></tr>`;
+        if (r.dnp) return `<tr class="dnp" ${attrs}>${who}<td class="scv">–</td><td colspan="9" class="why">${notPlayedText(r, g.state)}</td></tr>`;
         return `<tr class="${mine ? "mine" : ""} ${oc ? "oc" : ""}" ${attrs}>${who}<td class="scv ${r.sc < 0 ? "neg" : ""}">${r.sc}</td><td>${r.min}</td><td>${r.pts}</td><td>${r.reb}</td><td>${r.ast}</td><td>${r.stl}</td><td>${r.blk}</td><td>${r.to}</td><td class="sh">${esc(r.fg || "")}</td><td class="sh">${esc(r.ft || "")}</td></tr>`;
       };
       const img = logo ? `<img src="${esc(logo)}" alt="" />` : "";
@@ -1126,7 +1132,7 @@
     const count = document.getElementById("vhCount");
     if (crumb) crumb.textContent = "Live";
     const n = live.games.filter((g) => g.state === "in").length;
-    if (count) count.textContent = `Round ${live.round || state.liveRound || state.round}${n ? ` · ${n} live` : ""}`;
+    if (count) count.textContent = `Round ${live.round || state.liveRound || state.round}${n ? ` ${n} live` : ""}`;
     const mkt = document.getElementById("marketHeaderControls");
     const mod = document.getElementById("moduleHeaderActions");
     if (mkt) mkt.style.display = "none";

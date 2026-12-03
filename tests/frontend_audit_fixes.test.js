@@ -156,8 +156,8 @@ test("Light Mode: dark by default, set before first paint, saved with prefs, dar
   assert.match(html, /theme: state\.theme,/);
   assert.match(html, /id="themeSeg"[\s\S]*data-theme-pick="dark"[\s\S]*data-theme-pick="light"[\s\S]*data-theme-pick="system"/);
   assert.match(html, /:root\[data-theme="light"\] \{/);
-  // the dark :root block itself is untouched
-  assert.match(html, /--bg-shell: #0A0A0B;[\s\S]*--text-primary: #F2F2F5;/);
+  // the dark :root block holds the SC Lab Night palette and maps the app's tokens onto it
+  assert.match(html, /--ground: #060708;[\s\S]*--surface: #111216;[\s\S]*--ink: #F2F3F5;[\s\S]*--bg-shell: var\(--ground\);[\s\S]*--text-primary: var\(--ink\);/);
   // module colours are tokens that fall back to their dark value; none is defined outside the light block
   for (const f of ["court.js", "live.js", "h2h.js", "tradelab.js", "mobile.js"]) {
     const src = read(f);

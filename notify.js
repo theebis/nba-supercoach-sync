@@ -261,7 +261,7 @@
         if (g.state === "in" && g.played && ppg > 0 && g.sc >= ppg + 12 && g.sc >= ppg * 1.35) {
           if (silent) { store.sent[`hot-${base}`] = Date.now(); }
           else if (!store.sent[`hot-${base}`] && store.live) {
-            add({ kind: "hot", pid: p.id, key: `hot-${base}`, lead: p.name, tail: ` is on fire: ${g.sc} SC already vs ${g.vs}.`, sub: `${g.detail} · he averages about ${Math.round(ppg)} a game.` }, pop);
+            add({ kind: "hot", pid: p.id, key: `hot-${base}`, lead: p.name, tail: ` is on fire: ${g.sc} SC already vs ${g.vs}.`, sub: `${g.detail} he averages about ${Math.round(ppg)} a game.` }, pop);
             changed = true;
           }
         }
@@ -332,7 +332,7 @@
   function lateOutHtml(lo) {
     const S = window.SCHOOPS;
     const tag = lo.severity === "out" ? "OUT" : "DOUBT";
-    const sub = [lo.detail, lo.isCap ? "He's your captain — pick a new C or VC doubles." : ""].filter(Boolean).join(" · ");
+    const sub = [lo.detail, lo.isCap ? "He's your captain, pick a new C or VC doubles." : ""].filter(Boolean).join(" ");
     const swapBtn = lo.swap
       ? `<button type="button" class="nt-swap-btn" data-nt-swap="${esc(lo.slot)}|${esc(lo.swap.slot)}">Swap in ${esc(lo.swap.player.name)} (${Math.round(lo.swap.player.proj || 0)} proj)</button>`
       : `<span class="nt-late-note">No eligible unlocked bench player available.</span>`;

@@ -81,8 +81,8 @@
       }
       .tl-slot-btn:active { transform: scale(0.99); }
       .tl-slot-btn.empty { border-style: dashed; background: transparent; color: var(--text-secondary); justify-content: center; font-size: 13px; }
-      .tl-slot-btn.out-side { box-shadow: inset 3px 0 0 var(--neg-soft); }
-      .tl-slot-btn.in-side { box-shadow: inset 3px 0 0 var(--pos-bright); }
+      .tl-slot-btn.out-side { }
+      .tl-slot-btn.in-side { }
       .tl-slot-btn.empty.out-side, .tl-slot-btn.empty.in-side { box-shadow: none; }
       @media (hover: hover) { .tl-slot-btn:hover { border-color: var(--border-strong); background: var(--th-card, #18181D); } }
       .tl-slot-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -300,7 +300,7 @@
       .ta-list-h > span:nth-child(2), .ta-list-h > span:nth-child(3) { text-align: right; }
       .ta-sug { padding-top: 12px; padding-bottom: 12px; border-top: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.05); transition: background-color 120ms ease; }
       .ta-list-h + .ta-sug { border-top: none; }
-      .ta-sug.inplan { background: linear-gradient(90deg in oklab, rgba(var(--th-mint-rgb, 52, 211, 153), 0.08), transparent 55%); box-shadow: inset 3px 0 0 var(--pos-bright); }
+      .ta-sug.inplan { background: linear-gradient(90deg in oklab, rgba(var(--th-mint-rgb, 52, 211, 153), 0.08), transparent 55%); }
       .ta-swaps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
       .ta-watchnote { margin-top: -2px; font-size: 11.5px; color: var(--th-gold-ink, #f5b14c); text-wrap: pretty; }
       .ta-watchnote::before { content: "⚠ "; }
@@ -448,7 +448,7 @@
         .ta-act .ta-add { height: 40px; padding: 0 18px; font-size: 13.5px; }
         .ta-plan { position: static; }
         .ta-tray { position: sticky; bottom: 10px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: 14px;
-          background: rgba(var(--th-raise-rgb, 28, 28, 36), 0.94); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(var(--th-ink, 255, 255, 255), 0.08), 0 16px 36px rgba(0, 0, 0, calc(0.55 * var(--th-shadow, 1))); }
+          background: rgba(var(--th-raise-rgb, 28, 28, 36), 0.94); box-shadow: 0 0 0 1px rgba(var(--th-ink, 255, 255, 255), 0.08), 0 16px 36px rgba(0, 0, 0, calc(0.55 * var(--th-shadow, 1))); }
         .ta-tray-faces { display: inline-flex; flex-shrink: 0; }
         .ta-tray-faces .sc-avatar + .sc-avatar { margin-left: -8px; box-shadow: 0 0 0 2px var(--th-raise, #1c1c24); }
         .ta-tray-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; font-size: 12px; color: var(--text-secondary); }
@@ -573,14 +573,14 @@
   function evaluateSquadMetrics(players, lockedBenchIds) {
     const byId = {};
     players.forEach((p) => { byId[p.id] = p; });
-    let optScore = 0, starterGames = 0, captainName = "—";
+    let optScore = 0, starterGames = 0, captainName = "–";
     if (window.SCHOOPS_SOLVER && players.length) {
       const solved = window.SCHOOPS_SOLVER.solveOptimalLineup(players, lockedBenchIds || {});
       if (solved) {
         const res = window.SCHOOPS_SOLVER.evaluateLineup(solved.slots, byId, solved.captainId, solved.viceCaptainId);
         optScore = res.totalProj;
         starterGames = res.starterGames;
-        captainName = res.captain ? res.captain.name : "—";
+        captainName = res.captain ? res.captain.name : "–";
       }
     } else {
       optScore = Math.round(players.reduce((s, p) => s + (p.proj || 0), 0));
@@ -690,8 +690,8 @@
       // 3-round view, or when there's no basketball news to show instead)
       const peak = cashCowPeak(o, state), jump = scheduleJump(i);
       const bits = [];
-      const oTxt = [so && so.t, peak && peakText(peak)].filter(Boolean).join(" · ");
-      const iTxt = [si && si.t, jump && (advisor.horizon === 3 || !si) && jumpText(jump)].filter(Boolean).join(" · ");
+      const oTxt = [so && so.t, peak && peakText(peak)].filter(Boolean).join(" ");
+      const iTxt = [si && si.t, jump && (advisor.horizon === 3 || !si) && jumpText(jump)].filter(Boolean).join(" ");
       if (oTxt) bits.push(`<b>${escapeHtml(surnameOf(o.name))}</b> ${escapeHtml(oTxt)}`);
       if (iTxt) bits.push(`<b>${escapeHtml(surnameOf(i.name))}</b> ${escapeHtml(iTxt)}`);
       if (!bits.length) {
@@ -1301,12 +1301,12 @@
     if (w.open) {
       return `<div class="tl-lock open" role="status">
         <span class="tl-lock-pill">Trades open</span>
-        <span class="tl-lock-txt">Round ${w.round} locks in <strong class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</strong> <span class="dim-text">· ${when(w.lockMs)}</span></span>
+        <span class="tl-lock-txt">Round ${w.round} locks in <strong class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</strong> <span class="dim-text"> ${when(w.lockMs)}</span></span>
       </div>`;
     }
     return `<div class="tl-lock" role="status">
       <span class="tl-lock-pill">Trades closed</span>
-      <span class="tl-lock-txt">Trading reopens after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Round ${w.round} locks in <strong class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</strong> <span class="dim-text">· ${when(w.lockMs)}</span></span>
+      <span class="tl-lock-txt">Trading reopens after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Round ${w.round} locks in <strong class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</strong> <span class="dim-text"> ${when(w.lockMs)}</span></span>
     </div>`;
   }
 
@@ -1377,7 +1377,7 @@
       const parts = [];
       if (goal !== "cash" && r.dPtsRaw !== undefined) parts.push(`${sgn(r.dPtsRaw)}${r.dPtsRaw} pts`);
       if (goal !== "points" && cashRaw !== undefined) parts.push(formatMoney(Math.round(cashRaw)));
-      raw = `<div class="tip-dim">If every projection were right: ${parts.join(" · ")}</div>`;
+      raw = `<div class="tip-dim">If every projection were right: ${parts.join(" ")}</div>`;
     }
     // Batch 3A (owner, 2 Dec): no ± "typical swing" row: the % already says how sure it is
     rows += raw;
@@ -1448,13 +1448,13 @@
           <span class="ta-faces">${renderAvatar(o, 32)}${renderAvatar(i, 32)}</span>
           <span class="ta-sw-txt">
             <span class="ta-sw-names"><button type="button" class="ta-out ta-pname" data-ta-profile="${escapeHtml(o.id)}" title="Open ${escapeHtml(o.name)}'s profile">${escapeHtml(o.name)}</button><span class="ta-arrow" aria-hidden="true">→</span><button type="button" class="ta-in ta-pname" data-ta-profile="${escapeHtml(i.id)}" title="Open ${escapeHtml(i.name)}'s profile">${escapeHtml(i.name)}</button></span>
-            <span class="ta-sw-meta">${escapeHtml(i.team)} · ${i.games ?? 0} game${i.games === 1 ? "" : "s"}</span>
+            <span class="ta-sw-meta">${escapeHtml(i.team)} ${i.games ?? 0} game${i.games === 1 ? "" : "s"}</span>
           </span>
           ${multi ? `<button type="button" class="ta-add sm ${done ? "done" : ""}" data-adv-swap="${idx}:${k}" aria-label="${done ? `Remove ${escapeHtml(o.name)} to ${escapeHtml(i.name)} from ${escapeHtml(plan.name)}` : `Add ${escapeHtml(o.name)} to ${escapeHtml(i.name)} to ${escapeHtml(plan.name)}`}">${done ? "✓" : "+"}</button>` : ""}
         </div>`;
       }).join("");
       return `<article class="ta-sug ${allIn ? "inplan" : ""}">
-        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && /·/.test(i.injury) ? ` (${i.injury.split("·").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}${whyHtml(r, state)}${altsHtml(card)}</div>
+        <div class="ta-swaps">${swaps}${r.trades.filter(({ i }) => injuryRisk(i)).map(({ i }) => `<div class="ta-watchnote">Keep an eye on ${escapeHtml(i.name)}: ${escapeHtml((/doubtful/i.test(i.injuryDetail || "") ? "doubtful" : /questionable/i.test(i.injuryDetail || "") ? "questionable" : String(i.injuryStatus).toLowerCase()) + (i.injury && / /.test(i.injury) ? ` (${i.injury.split(" ").pop().trim().toLowerCase()})` : ""))}</div>`).join("")}${r.funded ? `<div class="ta-fund">Downgrades ${escapeHtml(r.funded.out.name)} to ${escapeHtml(r.funded.cheap.name)} to afford ${escapeHtml(r.funded.premium.name)}</div>` : ""}${whyHtml(r, state)}${altsHtml(card)}</div>
         ${(() => {
           // One number: the expected gain for your goal (owner, 1 Dec: less clutter); the rest is under Details
           const three = advisor.horizon === 3;
@@ -1468,14 +1468,14 @@
             : `<span class="ta-v ${cls(P)}">${P > 0 ? "+" : ""}${P}<small> pts</small></span>${advisor.goal === "balanced" ? `<span class="ta-this ta-money-${C > 0 ? "up" : C < 0 ? "down" : "flat"}" title="${cashTip}">${formatMoney(C)}</span>` : ""}`;
           return `<div class="ta-stat ta-pts"><span class="ta-l">Expected${three ? " (3 rds)" : ""}</span>${main}</div>`;
         })()}
-        <div class="ta-stat ta-chance" data-tip="${escapeHtml(tip)}"><span class="ta-l">Chance it helps</span><span class="ta-conf ${cls}">${label} · ${pct}%</span><span class="ta-meter ${cls}"><i style="transform:scaleX(${(pct / 100).toFixed(2)})"></i></span></div>
+        <div class="ta-stat ta-chance" data-tip="${escapeHtml(tip)}"><span class="ta-l">Chance it helps</span><span class="ta-conf ${cls}">${label} ${pct}%</span><span class="ta-meter ${cls}"><i style="transform:scaleX(${(pct / 100).toFixed(2)})"></i></span></div>
         <div class="ta-act">
           <button type="button" class="ta-add ${allIn ? "done" : ""}" data-adv-addall="${idx}" ${allIn ? `data-tip="${escapeHtml(`<div>Click to take ${multi ? "these" : "it"} out of ${escapeHtml(plan.name)}.</div>`)}"` : ""}>${allIn ? `✓ In ${escapeHtml(plan.name)}` : `+ Add${multi ? ` all ${r.trades.length}` : ""}`}</button>
           <button type="button" class="ta-more-btn" data-adv-more="${idx}" aria-expanded="${advisor.open.has(idx)}">${advisor.open.has(idx) ? "Hide details" : "Details"}</button>
         </div>
         ${advisor.open.has(idx) ? `<div class="ta-more">
-          ${r.trades.map(({ o, i }) => `<div class="ta-more-row"><b>${escapeHtml(i.name)}</b> ${escapeHtml(i.team)} · ${escapeHtml(i.pos)} · ${money(i.price)} · ${i.games ?? 0} game${i.games === 1 ? "" : "s"} · projected ${i.proj} (${escapeHtml(o.name)} ${o.proj})</div>`).join("")}
-          <div class="ta-more-row">Price change ${formatMoney(advisor.horizon === 3 ? (r.dCash3Disp ?? r.dCash3) : (r.dCashDisp ?? r.dCash))}${advisor.horizon === 3 ? ` (${formatMoney(r.dCashDisp ?? r.dCash)} this round)` : ""} · bank after ${money(r.bankAfter)}</div>
+          ${r.trades.map(({ o, i }) => `<div class="ta-more-row"><b>${escapeHtml(i.name)}</b> ${escapeHtml(i.team)} ${escapeHtml(i.pos)} ${money(i.price)} ${i.games ?? 0} game${i.games === 1 ? "" : "s"} projected ${i.proj} (${escapeHtml(o.name)} ${o.proj})</div>`).join("")}
+          <div class="ta-more-row">Price change ${formatMoney(advisor.horizon === 3 ? (r.dCash3Disp ?? r.dCash3) : (r.dCashDisp ?? r.dCash))}${advisor.horizon === 3 ? ` (${formatMoney(r.dCashDisp ?? r.dCash)} this round)` : ""} bank after ${money(r.bankAfter)}</div>
           ${swingNoteHtml(r.trades, state)}
         </div>` : ""}
       </article>`;
@@ -1557,7 +1557,7 @@
         const games = p.expGames !== null && p.expGames !== undefined ? `likely ${p.expGames} of ${p.games} games` : `${p.games} games`;
         const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
         return { p, score: 0, watch: true, tag: status,
-          why: out ? `Out, back about ${fmtDate(h.ret)}: ${games} · projected ${p.proj}` : `${cap(games)} this round · projected ${p.proj}` };
+          why: out ? `Out, back about ${fmtDate(h.ret)}: ${games} projected ${p.proj}` : `${cap(games)} this round projected ${p.proj}` };
       }
       let peak = null;
       if (st.startsWith("out")) {
@@ -1573,7 +1573,7 @@
         // Below a falling price (that's already selling), above a quiet round: a timing call, not an emergency
         score = 250 + peak.up / 100000;
         tag = "Peak";
-        why = `Cash out near peak: ${formatMoney(peak.now)} this round, ${formatMoney(peak.next)} next · up ${formatMoney(peak.up).replace("+", "")}`;
+        why = `Cash out near peak: ${formatMoney(peak.now)} this round, ${formatMoney(peak.next)} next up ${formatMoney(peak.up).replace("+", "")}`;
       } else if (form !== null && h.ppg > 0 && form < h.ppg * (elite.has(p.id) ? 0.5 : 0.75)) {
         score = 100 + (h.ppg - form);
         tag = "Form down";
@@ -1601,7 +1601,7 @@
         else if ((p.gamesNext ?? 0) >= 4) bits.push(`4 games next round`);
         else if (p.games >= 4) bits.push(`4 games this round`);
         if (!bits.length) bits.push(`projected ${p.proj} at ${(p.price / 1e6).toFixed(2)}M`);
-        return { p, score, tag: "Hot", why: bits.slice(0, 2).join(" · ") };
+        return { p, score, tag: "Hot", why: bits.slice(0, 2).join(" ") };
       }).sort((a, b) => b.score - a.score).slice(0, 5);
   }
   function renderPriorities(state, squad) {
@@ -1624,7 +1624,7 @@
     let open = true;
     try { const v = localStorage.getItem(phone ? "schoops_ta_pri_m2" : "schoops_ta_pri"); if (v !== null) open = v !== "0"; } catch (e) {}
     return `<details class="ta-pri-fold" ${open ? "open" : ""} data-ta-prifold>
-      <summary><span class="ta-pri-sum">Sell first <b>${sells.length}</b> · Hot buys <b>${buys.length}</b>${watch.length ? ` · Keep an eye on <b>${watch.length}</b>` : ""}</span><span class="ta-pri-chev" aria-hidden="true"></span></summary>
+      <summary><span class="ta-pri-sum">Sell first <b>${sells.length}</b> Hot buys <b>${buys.length}</b>${watch.length ? ` Keep an eye on <b>${watch.length}</b>` : ""}</span><span class="ta-pri-chev" aria-hidden="true"></span></summary>
       <div class="ta-pri">
       <section class="ta-pri-col out" aria-label="Sell first">
         <div class="ta-pri-h"><span>Sell first</span><span class="ta-pri-sub">long injuries, then price and form</span></div>
@@ -1654,8 +1654,8 @@
     const tip = w.open
       ? `<div class="tip-h">Trades are open</div><div>Round ${w.round} locks at the first tip-off: ${when(w.lockMs)}.</div>`
       : `<div class="tip-h">Round ${w.round - 1} is locked</div><div>Trades reopen after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Plan your Round ${w.round} trades now: they're checked against Round ${w.round}'s games. Round ${w.round} locks ${when(w.lockMs)}.</div>`;
-    if (w.open) return `<span class="ta-lock open" data-tip="${S.escapeHtml(tip)}"><i></i>Trades open · locks in <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
-    return `<span class="ta-lock locked" data-tip="${S.escapeHtml(tip)}"><i></i><span>Locked for Round ${w.round - 1}<span class="ta-lock-x"> · plan now</span> · next lockout <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span></span>`;
+    if (w.open) return `<span class="ta-lock open" data-tip="${S.escapeHtml(tip)}"><i></i>Trades open locks in <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
+    return `<span class="ta-lock locked" data-tip="${S.escapeHtml(tip)}"><i></i><span>Locked for Round ${w.round - 1}<span class="ta-lock-x"> plan now</span> next lockout <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span></span>`;
   }
 
   // ---------- rendering ----------
@@ -1667,11 +1667,11 @@
       <span class="tl-p-main">
         <span class="tl-slot-tag ${side}">${side === "out" ? "Out" : "In"}</span>
         <span class="tl-p-name">${escapeHtml(p.name)}</span>
-        <span class="tl-p-sub">${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</span>
+        <span class="tl-p-sub">${escapeHtml(p.team)} ${escapeHtml(p.pos)} $${(p.price / 1000000).toFixed(2)}M</span>
       </span>
       <span class="tl-p-right">
         <strong>${p.proj} pts</strong>
-        <span>BE ${p.be === null ? "—" : p.be}</span>
+        <span>BE ${p.be === null ? "–" : p.be}</span>
         <span class="${exactPc(p) > 0 ? "pos-text" : exactPc(p) < 0 ? "neg-text" : ""}">${formatMoney(exactPc(p))}</span>
       </span>`;
   }
@@ -1683,7 +1683,7 @@
         ${renderAvatar(p, 26)}
         <span class="tl-p-main">
           <span class="tl-p-name">${escapeHtml(p.name)}${extra || ""}</span>
-          <span class="tl-p-sub">${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M · ${p.games}G</span>
+          <span class="tl-p-sub">${escapeHtml(p.team)} ${escapeHtml(p.pos)} $${(p.price / 1000000).toFixed(2)}M ${p.games}G</span>
         </span>
         <span class="tl-p-right">
           <strong>${p.proj}</strong>
@@ -1698,7 +1698,7 @@
     const list = [...squad].sort((a, b) => exactPc(a) - exactPc(b));
     return `
       <div class="tl-pop" role="listbox" aria-label="Choose a player to trade out">
-        <div class="tl-pop-label">Your squad · biggest projected price drops first</div>
+        <div class="tl-pop-label">Your squad biggest projected price drops first</div>
         <div class="tl-pop-list">
           ${list.map((p) => optionRow(p, `data-pick-out="${idx}" data-player-id="${window.SCHOOPS.escapeHtml(p.id)}" ${used.has(p.id) ? "disabled" : ""}`)).join("")}
         </div>
@@ -1884,7 +1884,7 @@
           <table class="tl-cmp">
             <thead><tr><th>Plan</th><th class="num">Trades</th><th class="num">Round score</th><th class="num">vs now</th><th class="num">Price change</th><th class="num">Bank left</th><th class="num">Games (3 rds)</th></tr></thead>
             <tbody>
-              <tr><td class="muted-text">Current squad</td><td class="num muted-text">0</td><td class="num">${baseline.optScore}</td><td class="num muted-text">—</td><td class="num">${formatMoney(baseline.exactCashGen)}</td><td class="num muted-text">$${bankM.toFixed(2)}M</td><td class="num muted-text">—</td></tr>
+              <tr><td class="muted-text">Current squad</td><td class="num muted-text">0</td><td class="num">${baseline.optScore}</td><td class="num muted-text">–</td><td class="num">${formatMoney(baseline.exactCashGen)}</td><td class="num muted-text">$${bankM.toFixed(2)}M</td><td class="num muted-text">–</td></tr>
               ${evals.map((e) => `
                 <tr class="${e.plan.id === plan.id ? "active-plan" : ""}" data-select-plan="${escapeHtml(e.plan.id)}">
                   <td><strong style="font-weight:600">${escapeHtml(e.plan.name)}</strong>${!e.isLegalCap ? ` <span class="tl-tag-over">over cap</span>` : ""}</td>
@@ -1944,7 +1944,7 @@
         <div class="ta-top">
           <div>
             <h2 class="ta-title">Trade Advisor</h2>
-            <div class="ta-sub">The best trades for your squad ${advisor.horizon === 3 ? "over the next 3 rounds" : "for this round"}, using ${state.projSource === "sc" ? "SuperCoach's" : "SCHOOPS"} projections. Add the ones you like; your plan adds them up and checks your bank.</div>
+            <div class="ta-sub">The best trades for your squad ${advisor.horizon === 3 ? "over the next 3 rounds" : "for this round"}, using ${state.projSource === "sc" ? "SuperCoach's" : "SC Lab"} projections. Add the ones you like; your plan adds them up and checks your bank.</div>
             ${viewSwitch}
           </div>
           ${renderLockPill()}
@@ -1964,7 +1964,7 @@
         ${renderPriorities(state, squad)}
         <div class="ta-grid">
           <section class="ta-list ${advisor.busy && advisor.results ? "is-stale" : ""}" aria-label="Suggested trades" aria-busy="${advisor.busy ? "true" : "false"}">
-            <div class="ta-list-h"><span>Suggested trade</span><span>Expected${advisor.horizon === 3 ? " · 3 rds" : ""}</span><span>Chance it helps</span><span></span></div>
+            <div class="ta-list-h"><span>Suggested trade</span><span>Expected${advisor.horizon === 3 ? " 3 rds" : ""}</span><span>Chance it helps</span><span></span></div>
             ${renderSuggestions(state, plan)}
             <div class="ta-foot">"Chance it helps" allows for how far projections usually miss. Balanced counts $50K of price rise as 1 point. 3–4 trade ideas are built one swap at a time: strong, but not guaranteed to be the very best combination.</div>
           </section>
@@ -1978,9 +1978,9 @@
               </div>
             </div>
             <div class="ta-score">
-              <div data-tip="${escapeHtml(`<div class="tip-h">Expected gain this round</div><div class="tip-row"><span>Expected (what past advice really delivered)</span><b>${sign(ev.ptsExp)}${ev.ptsExp} pts · ${formatMoney(ev.cashExp)}</b></div><div class="tip-row"><span>If every projection were right</span><b>${sign(ev.ptsDelta)}${ev.ptsDelta} pts · ${formatMoney(ev.cashGenDelta)}</b></div><div class="tip-dim">Same basis as the suggestion cards. Projections run a little high on the trades that look best, so the expected numbers are scaled by what replays of past rounds actually delivered.</div>`)}">${ev.validCount
-                ? `<span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsExp > 0 ? "pos-text" : ev.ptsExp < 0 ? "neg-text" : ""}">${sign(ev.ptsExp)}${ev.ptsExp}</span><span class="ta-note">${ev.optScore} total · C ${escapeHtml(ev.captainName)}</span>`
-                : `<span class="ta-l">Your team now</span><span class="ta-big">${baseline.optScore}</span><span class="ta-note">projected · C ${escapeHtml(baseline.captainName)}</span>`}</div>
+              <div data-tip="${escapeHtml(`<div class="tip-h">Expected gain this round</div><div class="tip-row"><span>Expected (what past advice really delivered)</span><b>${sign(ev.ptsExp)}${ev.ptsExp} pts ${formatMoney(ev.cashExp)}</b></div><div class="tip-row"><span>If every projection were right</span><b>${sign(ev.ptsDelta)}${ev.ptsDelta} pts ${formatMoney(ev.cashGenDelta)}</b></div><div class="tip-dim">Same basis as the suggestion cards. Projections run a little high on the trades that look best, so the expected numbers are scaled by what replays of past rounds actually delivered.</div>`)}">${ev.validCount
+                ? `<span class="ta-l">Round ${state.round} points</span><span class="ta-big ${ev.ptsExp > 0 ? "pos-text" : ev.ptsExp < 0 ? "neg-text" : ""}">${sign(ev.ptsExp)}${ev.ptsExp}</span><span class="ta-note">${ev.optScore} total C ${escapeHtml(ev.captainName)}</span>`
+                : `<span class="ta-l">Your team now</span><span class="ta-big">${baseline.optScore}</span><span class="ta-note">projected C ${escapeHtml(baseline.captainName)}</span>`}</div>
               <div>${ev.validCount
                 ? `<span class="ta-l">Price change</span><span class="ta-big ${ev.cashExp > 0 ? "pos-text" : ev.cashExp < 0 ? "neg-text" : ""}">${formatMoney(ev.cashExp)}</span><span class="ta-note">squad ${formatMoney(ev.cashGen)} this round</span>`
                 : `<span class="ta-l">Cash gen now</span><span class="ta-big ${baseline.exactCashGen > 0 ? "pos-text" : baseline.exactCashGen < 0 ? "neg-text" : ""}">${formatMoney(baseline.exactCashGen)}</span><span class="ta-note">your squad's price change</span>`}</div>
@@ -2012,7 +2012,7 @@
         <!-- Phones: the plan as a tray along the bottom; Review jumps to the full plan -->
         ${ev.validCount ? `<div class="ta-tray" aria-label="Plan summary">
           <span class="ta-tray-faces">${faces}</span>
-          <span class="ta-tray-txt"><b>${escapeHtml(plan.name)} · ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}</b><span><span class="${ev.ptsExp >= 0 ? "pos-text" : "neg-text"}">${sign(ev.ptsExp)}${ev.ptsExp} pts</span> · ${formatMoney(ev.cashExp)} · bank ${formatMoney(ev.remainingBank).replace("+", "")}</span></span>
+          <span class="ta-tray-txt"><b>${escapeHtml(plan.name)} ${ev.validCount} trade${ev.validCount === 1 ? "" : "s"}</b><span><span class="${ev.ptsExp >= 0 ? "pos-text" : "neg-text"}">${sign(ev.ptsExp)}${ev.ptsExp} pts</span> ${formatMoney(ev.cashExp)} bank ${formatMoney(ev.remainingBank).replace("+", "")}</span></span>
           <button type="button" class="ta-tray-btn" data-ta-review>Review</button>
         </div>` : ""}
       </div>`;

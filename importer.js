@@ -28,7 +28,7 @@
   function injectStyles() {
     const s = document.createElement("style");
     s.textContent = `
-      .im-backdrop { position: fixed; inset: 0; z-index: 160; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1))); backdrop-filter: blur(4px);
+      .im-backdrop { position: fixed; inset: 0; z-index: 160; background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
         display: flex; align-items: flex-start; justify-content: center; padding: min(8vh, 64px) 16px 24px; }
       .im-dialog { width: 100%; max-width: 620px; max-height: calc(100dvh - 48px); display: flex; flex-direction: column;
         background: var(--bg-elevated); border-radius: 12px; box-shadow: var(--shadow-popover); overflow: hidden;
@@ -117,7 +117,7 @@
       .im-pos span.on { background: var(--pos-bg); color: var(--pos-bright); }
       .im-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
       .im-slot { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 26px 6px 10px; border-radius: 8px;
-        background: var(--th-card, #18181D); border: 1px solid var(--border-subtle); box-shadow: inset 3px 0 0 var(--team-accent, transparent);
+        background: var(--th-card, #18181D); border: 1px solid var(--border-subtle);
         animation: imSlotIn 180ms var(--ease-out) both; }
       @keyframes imSlotIn { from { opacity: 0; transform: scale(0.96); } }
       .im-slot.empty { border-style: dashed; background: transparent; box-shadow: none; justify-content: center; animation: none; padding: 6px; }
@@ -534,7 +534,7 @@
         ${renderAvatar(p, 30)}
         <span style="min-width:0">
           <div class="im-name">${escapeHtml(p.name)}</div>
-          <div class="im-meta">${r.captain ? `<span class="im-role c" title="Captain badge seen in the screenshot">C</span>` : r.vice ? `<span class="im-role vc" title="Vice-captain badge seen in the screenshot">VC</span>` : ""}${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</div>
+          <div class="im-meta">${r.captain ? `<span class="im-role c" title="Captain badge seen in the screenshot">C</span>` : r.vice ? `<span class="im-role vc" title="Vice-captain badge seen in the screenshot">VC</span>` : ""}${escapeHtml(p.team)} ${escapeHtml(p.pos)} $${(p.price / 1000000).toFixed(2)}M</div>
           ${alts}
         </span>
         ${ui.hasLineup ? `<button type="button" class="im-lu ${r.bench ? "bench" : ""}" data-im-bench="${i}" title="Tap to switch: starter or bench (read from the screenshot)">${r.bench ? "Bench" : "Starter"}</button>` : ""}
@@ -577,7 +577,7 @@
         return `
           <div class="im-slot" style="--team-accent:${window.SCHOOPS.getTeamColor(p.team)}">
             ${renderAvatar(p, 26)}
-            <span class="im-slot-main"><span class="im-slot-name">${escapeHtml(p.name)}</span><span class="im-meta">${escapeHtml(p.pos)} · $${(p.price / 1e6).toFixed(2)}M</span></span>
+            <span class="im-slot-main"><span class="im-slot-name">${escapeHtml(p.name)}</span><span class="im-meta">${escapeHtml(p.pos)} $${(p.price / 1e6).toFixed(2)}M</span></span>
             <button type="button" class="im-slot-x" data-im-unpick="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.name)}">×</button>
           </div>`;
       }).join("");
@@ -597,13 +597,13 @@
           ${results.length ? `<div class="im-results-pop" id="imResults" role="listbox">${results.map((p, i) => `
             <button type="button" class="im-result ${i === ui.hi ? "hi" : ""}" role="option" aria-selected="${i === ui.hi}" data-im-pickp="${escapeHtml(p.id)}">
               ${renderAvatar(p, 24)}
-              <span class="im-slot-main"><span class="im-slot-name">${highlight(p.name, ui.query)}</span><span class="im-meta">${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1e6).toFixed(2)}M</span></span>
+              <span class="im-slot-main"><span class="im-slot-name">${highlight(p.name, ui.query)}</span><span class="im-meta">${escapeHtml(p.team)} ${escapeHtml(p.pos)} $${(p.price / 1e6).toFixed(2)}M</span></span>
               <span class="im-add-hint">${i === ui.hi ? "Enter ↵" : "+"}</span>
             </button>`).join("")}</div>` : (ui.query.trim().length >= 2 ? `<div class="im-results-pop"><div class="im-note" style="padding:10px">No player matches "${escapeHtml(ui.query)}".</div></div>` : "")}
         </div>
         <div class="im-tray">
           <div class="im-tray-head">
-            <span><strong>${picked.length}/${SQUAD_SIZE}</strong> selected · <span class="mono">$${(value / 1e6).toFixed(2)}M</span></span>
+            <span><strong>${picked.length}/${SQUAD_SIZE}</strong> selected <span class="mono">$${(value / 1e6).toFixed(2)}M</span></span>
             <span class="im-pos">${Object.entries(posCount).map(([k, v]) => `<span class="${v ? "on" : ""}" title="${v} player${v === 1 ? "" : "s"} who can play ${k}">${k} ${v}</span>`).join("")}</span>
           </div>
           <div class="im-slots">${slots}</div>
@@ -635,7 +635,7 @@
       const have = new Set(ui.rows.map((r) => r.player.id));
       const results = q.length >= 2 ? Object.values(state.computedById).filter((p) => !have.has(p.id) && p.name.toLowerCase().includes(q)).slice(0, 6) : [];
       body = `
-        <div class="im-section">Found ${ui.rows.length} player${ui.rows.length === 1 ? "" : "s"} <span>Untick anything wrong · "Check" means confirm it</span></div>
+        <div class="im-section">Found ${ui.rows.length} player${ui.rows.length === 1 ? "" : "s"} <span>Untick anything wrong "Check" means confirm it</span></div>
         ${ui.hasLineup ? (() => { const nb = ui.rows.filter((r) => r.checked && r.bench).length; return `<div class="im-lu-note ${nb === 5 ? "" : "warn"}" role="status">${nb === 5 ? "Lineup read from the screenshot: 10 starters, 5 on the bench. Tap Starter / Bench to fix one."
           : nb === 6 ? "6 players are in SuperCoach's non-scoring group: the 5 on the bench plus the starter who isn't counting right now. Tap the one who started to make him a Starter."
           : `${nb} on the bench: a lineup has 5. Tap Starter / Bench to fix it.`}</div>`; })() : ""}
@@ -654,14 +654,14 @@
         <div>
           <label class="im-label" for="imAdd">Add a missing player</label>
           <input class="im-search" id="imAdd" value="${escapeHtml(ui.addQuery)}" placeholder="Search by name…" autocomplete="off" />
-          <div class="im-results">${results.map((p) => `<button type="button" class="im-result" data-im-add="${escapeHtml(p.id)}">${renderAvatar(p, 22)} ${escapeHtml(p.name)} <span class="im-meta">${escapeHtml(p.team)} · ${escapeHtml(p.pos)}</span></button>`).join("")}</div>
+          <div class="im-results">${results.map((p) => `<button type="button" class="im-result" data-im-add="${escapeHtml(p.id)}">${renderAvatar(p, 22)} ${escapeHtml(p.name)} <span class="im-meta">${escapeHtml(p.team)} ${escapeHtml(p.pos)}</span></button>`).join("")}</div>
         </div>
         ${chosen.length > SQUAD_SIZE ? `<div class="im-err" role="alert">That's ${chosen.length} players. A squad holds ${SQUAD_SIZE}, so untick ${chosen.length - SQUAD_SIZE}.</div>` : ""}
         ${chosen.length < SQUAD_SIZE ? `<div class="im-warn" role="status"><b>${SQUAD_SIZE - chosen.length} missing.</b> ${rival ? "Their scores and cash gen will be short until you add them" : "Add the rest"} with the search above${ui.rows.some((r) => !r.checked) ? `, or tick a player marked <b>Check</b> if he's right` : ""}.</div>` : ""}`;
       const value = chosen.reduce((s, r) => s + r.player.price, 0);
       const ok = chosen.length > 0 && chosen.length <= SQUAD_SIZE;
       foot = `
-        <span class="im-count"><strong>${chosen.length}/${SQUAD_SIZE}</strong> selected · <strong>$${(value / 1000000).toFixed(2)}M</strong></span>
+        <span class="im-count"><strong>${chosen.length}/${SQUAD_SIZE}</strong> selected <strong>$${(value / 1000000).toFixed(2)}M</strong></span>
         <span style="display:flex; gap:8px; flex-wrap:wrap">
           <button type="button" class="ghost-btn" id="imBackBtn">Start over</button>
           ${current && !rival ? `<button type="button" class="ghost-btn" id="imAddToBtn" ${ok && current + chosen.length <= SQUAD_SIZE ? "" : "disabled"}>Add to my squad</button>` : ""}

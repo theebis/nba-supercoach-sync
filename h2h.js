@@ -85,7 +85,7 @@
     if (lp && lp.inGame) return null; // actively playing tonight
     const off = String(cur.injuryOfficial || "").toLowerCase();
     if (off === "available") return null;
-    const tip = [off ? `NBA official: ${cur.injuryOfficial}${cur.injuryOfficialReason ? ` (${cur.injuryOfficialReason})` : ""}` : "", cur.injury, cur.injuryDetail].filter(Boolean).join(" — ") || cur.injuryStatus || cur.injuryOfficial || "";
+    const tip = [off ? `NBA official: ${cur.injuryOfficial}${cur.injuryOfficialReason ? ` (${cur.injuryOfficialReason})` : ""}` : "", cur.injury, cur.injuryDetail].filter(Boolean).join(", ") || cur.injuryStatus || cur.injuryOfficial || "";
     if (off === "out") return { cls: "out", txt: "OUT", tip };
     if (off === "doubtful") return { cls: "out", txt: "DOUBT", tip };
     if (off === "questionable") return { cls: "q", txt: "Q", tip };
@@ -153,7 +153,7 @@
         <button type="button" class="${vc ? "on v" : ""}" data-${ctx.attr || "hh"}-setv="${esc(`${ctx.lid}:${ctx.key}:${p.id}`)}" aria-pressed="${vc}" aria-label="Make ${esc(p.name)} vice-captain" title="${fixTip}">VC</button>
       </span>` : ctx.editable ? `<span class="hh-cv ghost" aria-hidden="true"></span>` : "";
     const items = subItems(p, t, st, ctx);
-    const sub = (side === "b" ? items.reverse() : items).join(`<span class="hh-dot">·</span>`);
+    const sub = (side === "b" ? items.reverse() : items).join(`<span class="hh-dot"> </span>`);
     const name = `<span class="hh-pn"><span class="hh-nm"><button type="button" class="hh-nmb" data-hh-player="${esc(p.id)}" title="Open ${esc(p.name)}'s profile"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span></button>${badge}</span>
         <small class="hh-subline">${sub}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
@@ -237,9 +237,9 @@
   function gamesHtml(t, label) {
     const gi = gamesInfo(t);
     const tip = gi.outs.length
-      ? `<div class="tip-h">${esc(label)}: ${fmtG(gi.left)} games left</div>${gi.outs.map((o) => `<div class="tip-row"><span>${esc(o.p.name)} · out${o.ret ? `, back about ${esc(fmtDate(o.ret))}` : ""}</span><b>−${fmtG(o.lose)}</b></div>`).join("")}<div class="tip-dim" style="margin-top:4px">Starters' games still to play. Players who are out don't count (a return date counts the games after it).</div>`
+      ? `<div class="tip-h">${esc(label)}: ${fmtG(gi.left)} games left</div>${gi.outs.map((o) => `<div class="tip-row"><span>${esc(o.p.name)} out${o.ret ? `, back about ${esc(fmtDate(o.ret))}` : ""}</span><b>−${fmtG(o.lose)}</b></div>`).join("")}<div class="tip-dim" style="margin-top:4px">Starters' games still to play. Players who are out don't count (a return date counts the games after it).</div>`
       : `<div class="tip-h">${esc(label)}: ${fmtG(gi.left)} games left</div><div class="tip-dim">Starters' games still to play. Nobody in this lineup is out.</div>`;
-    return `<span class="hh-games" data-tip="${esc(tip)}"><b>${fmtG(gi.left)}</b>${gi.total ? `<span class="hh-of">/${fmtG(gi.total)}</span>` : ""} <span class="hh-gw">games </span>left${gi.lost ? ` <span class="hh-lost">· ${gi.outs.length} out</span>` : ""}</span>`;
+    return `<span class="hh-games" data-tip="${esc(tip)}"><b>${fmtG(gi.left)}</b>${gi.total ? `<span class="hh-of">/${fmtG(gi.total)}</span>` : ""} <span class="hh-gw">games </span>left${gi.lost ? ` <span class="hh-lost"> ${gi.outs.length} out</span>` : ""}</span>`;
   }
 
   // ---------- a league ----------
@@ -264,7 +264,7 @@
       if (!t.started || !t.live) return "";
       const on = list.filter((p) => t.live[p.id] && t.live[p.id].inGame).length;
       const done = list.filter((p) => t.live[p.id] && t.live[p.id].left === 0 && t.live[p.id].played > 0 && !t.live[p.id].now).length;
-      return `${on ? `<b>${on} live</b> · ` : ""}${done}/${list.length} done`;
+      return `${on ? `<b>${on} live</b> ` : ""}${done}/${list.length} done`;
     };
     return `<div class="hh-band" role="presentation"><span class="hh-bl a">${esc(label)}<i>${n}</i></span><span class="hh-bc a">${cnt(A, a)}</span><span class="hh-bc b">${cnt(B, b)}</span><span class="hh-bl b">${esc(label)}<i>${n}</i></span></div>`;
   }
@@ -383,7 +383,7 @@
           <span class="hh-pl">${over ? "final" : `chance ${esc(whoWins)}`}</span>
           <span class="hh-bar" aria-hidden="true"><i style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></span>
         </div></div>
-        <div class="hh-sbr">${who(aName, A, "a")}${tot(A, "a")}<span class="hh-dash" aria-hidden="true">—</span>${tot(B, "b")}${who(bName, B, "b")}</div>
+        <div class="hh-sbr">${who(aName, A, "a")}${tot(A, "a")}<span class="hh-dash" aria-hidden="true">–</span>${tot(B, "b")}${who(bName, B, "b")}</div>
       </div>
       ${gridHtml(A, B, aName, bName, { lid: l.id, editA: watch, editB: true, colHead: false })}
       <p class="hh-foot">${watch ? "" : "Your lineup and captain come from My team. "}${esc(watch ? "Captains" : `${bName}'s captain`)} can still change for players who haven't played: use the C / VC buttons beside their rows${l.cvEdit ? "" : " (or Set C/VC to show them all)"}. Not counting = the bench plus each team's lowest starter (best 9 of 10).</p>

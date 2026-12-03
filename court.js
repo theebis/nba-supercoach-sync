@@ -576,8 +576,8 @@
         position: fixed;
         inset: 0;
         background: rgba(var(--th-scrim, 5, 5, 7), calc(0.72 * var(--th-scrim-k, 1)));
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
+
+
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -702,7 +702,7 @@
       .lc-hprog { display: block; width: 110px; height: 4px; margin-top: 0; border-radius: 2px; background: rgba(var(--th-ink, 255, 255, 255), 0.08); overflow: hidden; }
       .lc-hprog i { display: block; height: 100%; background: var(--th-neg-ink, #FCA5A5); transform-origin: left; }
       .lc-pulse { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--neg); vertical-align: 2px; }
-      @media (prefers-reduced-motion: no-preference) { .lc-pulse { animation: lcPulse 1.6s ease-in-out infinite; } }
+      @media (prefers-reduced-motion: no-preference) { .lc-pulse { animation: none; /* SC Lab: no looping motion */ } }
       @keyframes lcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .lc-pts.live { }
       .lc-pts.live.cap { color: var(--warn-bright); }
@@ -1617,12 +1617,12 @@
                   ${renderAvatar(p, 30)}
                   <span style="min-width:0;">
                     <div style="font-size:13px; font-weight:600;">${escapeHtml(p.name)}</div>
-                    <div class="mono muted-text" style="font-size:11px;">${escapeHtml(p.team)} · ${escapeHtml(p.pos)} · $${(p.price / 1000000).toFixed(2)}M</div>
+                    <div class="mono muted-text" style="font-size:11px;">${escapeHtml(p.team)} ${escapeHtml(p.pos)} $${(p.price / 1000000).toFixed(2)}M</div>
                   </span>
                 </span>
                 <span class="lc-picker-right">
                   <span>${p.games}G</span>
-                  <span>BE ${p.be === null ? "—" : p.be}</span>
+                  <span>BE ${p.be === null ? "–" : p.be}</span>
                   <span class="${p.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(p.priceChange)}</span>
                   <strong style="color:var(--text-primary); min-width:34px; text-align:right;">${p.proj}p</strong>
                 </span>
@@ -1690,7 +1690,7 @@
     }
     const mv = lc.movers.map((r) => `<div>${escapeHtml(r.p.name)}: <span class="${r.chg >= r.was ? "tip-pos" : "tip-neg"}">${formatMoney(r.chg)}</span> <span class="tip-dim">(projected ${formatMoney(r.was)})</span></div>`).join("");
     return `<div class="tip-h">Cash gen, heading for</div>
-      <div>Heading for <b>${formatMoney(lc.total)}</b> · projected <b>${formatMoney(projected)}</b></div>
+      <div>Heading for <b>${formatMoney(lc.total)}</b> projected <b>${formatMoney(projected)}</b></div>
       ${mv ? `<div class="tip-dim" style="margin-top:6px">Biggest differences</div>${mv}` : ""}
       <div class="tip-dim" style="margin-top:6px">Price change if each player finishes on his "heading for" score: his live score so far plus his projection for the games he has left. Projected = frozen at each player's tip-off.</div>${teamValueNote(teamAfter)}`;
   }
@@ -1721,7 +1721,7 @@
     }).filter((r) => Math.round(r.d) !== 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
     const total = liveTeam.finish - evalRes.totalProj;
     const line = (r) => `<div class="hd-row"><span>${escapeHtml(r.name)}${r.tags.length ? ` <span class="tip-dim">(${r.tags.join(", ")})</span>` : ""}</span><span class="${r.d >= 0 ? "tip-pos" : "tip-neg"}">${r.d >= 0 ? "+" : "−"}${Math.abs(Math.round(r.d))}</span></div>`;
-    return `<div class="tip-h">Heading for ${liveTeam.finish} · projected ${evalRes.totalProj} (${total >= 0 ? "+" : "−"}${Math.abs(total)})</div>
+    return `<div class="tip-h">Heading for ${liveTeam.finish} projected ${evalRes.totalProj} (${total >= 0 ? "+" : "−"}${Math.abs(total)})</div>
       ${rows.length ? `<div class="tip-dim" style="margin:4px 0 2px">Where the ${total >= 0 ? "+" : "−"}${Math.abs(total)} comes from</div>${rows.map(line).join("")}` : `<div class="tip-dim">Everyone is heading for exactly his projection so far.</div>`}
       <div class="tip-dim" style="margin-top:6px">Each player: his "heading for" score (live so far + projection for games left, ×2 for the captain) minus his projection frozen at tip-off. The lowest starter doesn't count.</div>`;
   }
@@ -1767,7 +1767,7 @@
       return `
         <div class="${cls.join(" ")}" data-slot-key="${slotDef.key}" title="Click to choose a ${label} player">
           <span class="lc-empty-main"><span class="lc-plus" aria-hidden="true">+</span>Add ${escapeHtml(label)}</span>
-          ${sugg ? `<span class="lc-sugg">Top pick <b>${escapeHtml(sugg.name)}</b> ${sugg.proj} pts · $${(sugg.price / 1000000).toFixed(2)}M
+          ${sugg ? `<span class="lc-sugg">Top pick <b>${escapeHtml(sugg.name)}</b> ${sugg.proj} pts $${(sugg.price / 1000000).toFixed(2)}M
             <button type="button" class="lc-sugg-add" data-quick-add="${escapeHtml(sugg.id)}" data-quick-slot="${slotDef.key}">Add</button></span>` : ""}
         </div>`;
     }
@@ -1801,7 +1801,7 @@
 
     return `
       <div class="${cls.join(" ")}" data-slot-key="${slotDef.key}" style="--team-accent:${accent};">
-        ${isDrop ? `<div class="lc-drop-strip" title="Your lineup score counts your best 9 of 10 starters. This is the lowest projected starter, so his points don't count this round. If someone on your bench projects higher, Optimise will swap them in.">Not counted · best 9 score</div>` : ""}
+        ${isDrop ? `<div class="lc-drop-strip" title="Your lineup score counts your best 9 of 10 starters. This is the lowest projected starter, so his points don't count this round. If someone on your bench projects higher, Optimise will swap them in.">Not counted best 9 score</div>` : ""}
         <div class="lc-top">
           <div class="lc-id">
             ${renderAvatar(player, avSz)}
@@ -1809,9 +1809,9 @@
               <div class="lc-name" title="${escapeHtml(player.name)}"><span class="lc-nm-full">${escapeHtml(player.name)}</span><span class="lc-nm-short">${escapeHtml(shortName(player.name))}</span></div>
               <div class="lc-sub">
                 <span>${escapeHtml(player.team)}</span>
-                <span>·</span>
+                <span> </span>
                 <span>${escapeHtml(player.pos)}</span>
-                <span>·</span>
+                <span> </span>
                 <span>$${(player.price / 1000000).toFixed(2)}M</span>
               </div>
             </div>
@@ -1840,7 +1840,7 @@
             </div>
           </div>
           ${lv ? liveFoot(lv)
-          : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}<span class="lc-fin-be">BE ${player.be === null ? "—" : player.be}</span><span class="lc-fin-chg"> · <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></span></div>`}
+          : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}<span class="lc-fin-be">BE ${player.be === null ? "–" : player.be}</span><span class="lc-fin-chg"> <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></span></div>`}
         </div>
       </div>
     `;
@@ -1864,7 +1864,7 @@
             ${renderAvatar(player, ctx.compact ? 30 : 36)}
             <div class="lc-name-col">
               <div class="lc-name">${escapeHtml(player.name)}</div>
-              <div class="lc-sub">${escapeHtml(player.team)} · ${escapeHtml(player.pos)}</div>
+              <div class="lc-sub">${escapeHtml(player.team)} ${escapeHtml(player.pos)}</div>
             </div>
           </div>
           <div class="lc-score-col">
@@ -1910,7 +1910,7 @@
       if (headerActions) {
         headerActions.innerHTML = `
           <button type="button" class="ghost-btn" id="courtAddPlayerBtn">${ICON_PLUS}<span>Add players</span></button>
-          <button type="button" class="lc-import-btn" id="courtImportBtn">${ICON_UPLOAD}<span>Import team</span></button>
+          <button type="button" class="lc-import-btn" id="courtImportBtn">${ICON_UPLOAD}<span>Import squad</span></button>
         `;
       }
       root.innerHTML = `
@@ -1959,7 +1959,7 @@
         ${lockCount > 0 ? `<button type="button" class="ghost-btn" id="courtClearLocksBtn">Clear pins (${lockCount})</button>` : ""}
         <button type="button" class="ghost-btn" id="courtSendPhoneBtn" title="Open your squad on your phone: a QR code and link that carry your squad">${ICON_PHONE}<span class="lc-share-long">Send to phone</span><span class="lc-share-short">Share</span></button>
         <button type="button" class="ghost-btn" id="courtAddPlayerBtn" title="Add players to your squad one by one">${ICON_PLUS}<span>Add players</span></button>
-        <button type="button" class="${squadFull ? "ghost-btn" : "lc-import-btn"}" id="courtImportBtn" title="Import your squad: a screenshot of your SuperCoach team, or a list of names">${ICON_UPLOAD}<span>Import team</span></button>
+        <button type="button" class="lc-import-btn" id="courtImportBtn" title="Import your squad: a screenshot of your SuperCoach team, or a list of names">${ICON_UPLOAD}<span>Import squad</span></button>
       `;
     }
 
@@ -1968,7 +1968,7 @@
     if (allLocked) {
       optBtnHtml = `<span class="lc-opt-big ok locked" role="status" title="Every player in your squad has played a game this round, so SuperCoach has locked your lineup. Optimise comes back when the next round opens.">${ICON_LOCK_CLOSED}<span>Lineup locked</span></span>`;
     } else if (optGain > 0) {
-      optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="${lockedIds.size ? `Rearrange the ${frozenSquad.length - lockedIds.size} players who haven't played yet. Players whose first game has started are locked by SuperCoach and stay put.` : "Apply the best legal lineup: best 9 of 10 starters + 2× captain"}">${ICON_BOLT}<span>${lockedIds.size ? "Optimise unlocked" : "Optimise lineup"}</span><span class="gain">+${optGain} pts</span></button>`;
+      optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="${lockedIds.size ? `Rearrange the ${frozenSquad.length - lockedIds.size} players who haven't played yet. Players whose first game has started are locked by SuperCoach and stay put.` : "Apply the best legal lineup: best 9 of 10 starters + 2× captain"}">${ICON_BOLT}<span>${lockedIds.size ? "✦ Optimise unlocked" : "✦ Optimise"}</span><span class="gain">+${optGain} pts</span></button>`;
     } else if (lockedOnStarter) {
       optBtnHtml = `<button type="button" class="lc-opt-big locks" id="courtOptimiseBtn" title="Move bench-locked players to the bench and re-optimise">${ICON_BOLT}<span>Apply bench locks</span></button>`;
     } else {
@@ -2001,7 +2001,7 @@
         : "";
       msgHtml = `<span class="lc-banner ${ui.bannerMsg.tone}" role="status"><span>${escapeHtml(ui.bannerMsg.text)}</span>${undoHtml}</span>`;
     } else if (ui.selectedSource) {
-      msgHtml = `<span class="lc-banner">Now click a highlighted slot to swap · Esc to cancel</span>`;
+      msgHtml = `<span class="lc-banner">Now click a highlighted slot to swap Esc to cancel</span>`;
     }
 
     const squadValue = squadPlayers.reduce((s, p) => s + p.price, 0);
@@ -2015,7 +2015,7 @@
     const mSummary = `<button type="button" class="lc-msum" data-lc-msum aria-expanded="${!!ui.msumOpen}" aria-label="Show all the numbers for your round">
         <span class="lc-msum-txt">${liveTeam
           ? `<b class="mono">${liveTeam.soFar}</b> so far → <b class="mono">${liveTeam.finish}</b>`
-          : `<b class="mono">${evalRes.totalProj}</b> projected`}<i>·</i><b class="mono ${sumCash >= 0 ? "pos-text" : "neg-text"}">${window.SCHOOPS.formatMoney(sumCash)}</b><i>·</i>${escapeHtml(capNow)}<i>·</i><b class="mono">$${(squadValue / 1e6).toFixed(2)}M</b></span>
+          : `<b class="mono">${evalRes.totalProj}</b> projected`}<i> </i><b class="mono ${sumCash >= 0 ? "pos-text" : "neg-text"}">${window.SCHOOPS.formatMoney(sumCash)}</b><i> </i>${escapeHtml(capNow)}<i> </i><b class="mono">$${(squadValue / 1e6).toFixed(2)}M</b></span>
         <span class="lc-msum-chev" aria-hidden="true">›</span></button>`;
 
     root.innerHTML = `
@@ -2046,18 +2046,18 @@
             const squadSlot = `<div class="lc-hstat lc-hero-squad" data-tip="${escapeHtml(`<div class="tip-h">Team Value now</div>${teamValueNote(squadValue + cashV)}`)}">
               <span class="lc-hero-label">Team Value</span>
               <span class="lc-hv mono">$${(squadValue / 1000000).toFixed(2)}M</span>
-              <span class="lc-hsub">${gaps > 0 ? `<span class="warn-text">${squadPlayers.length}/${SQUAD_SIZE} · ${gaps} empty</span>` : `${SQUAD_SIZE}/${SQUAD_SIZE} players`}</span></div>`;
+              <span class="lc-hsub">${gaps > 0 ? `<span class="warn-text">${squadPlayers.length}/${SQUAD_SIZE} ${gaps} empty</span>` : `${SQUAD_SIZE}/${SQUAD_SIZE} players`}</span></div>`;
             let mid;
             if (liveTeam) {
               const d = liveTeam.finish - evalRes.totalProj;
               const frac = liveTeam.allGames ? liveTeam.doneGames / liveTeam.allGames : 0;
               mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs projected ${evalRes.totalProj}`, "lc-hstat-head", `data-tip="${escapeHtml(headingTip(liveTeam, evalRes))}"`)
                 + slot("Starter games played", `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}</small></span>`, `<span class="lc-hprog"><i style="transform:scaleX(${frac.toFixed(3)})"></i></span>`)
-                + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` · ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
+                + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
             } else {
-              mid = slot("Captain", evalRes.captain ? `<span title="${escapeHtml(evalRes.captain.name)}">${escapeHtml(capNow)}</span>` : "—", evalRes.captain ? `proj ${Math.round(evalRes.captain.proj)} × 2 = ${Math.round(evalRes.captain.proj * 2)}` : "pick one with C")
+              mid = slot("Captain", evalRes.captain ? `<span title="${escapeHtml(evalRes.captain.name)}">${escapeHtml(capNow)}</span>` : "–", evalRes.captain ? `proj ${Math.round(evalRes.captain.proj)} × 2 = ${Math.round(evalRes.captain.proj * 2)}` : "pick one with C")
                 + slot("Starter games", `<span class="mono">${evalRes.starterGames}</span>`, "across your 10 starters")
-                + slot("Not counted", evalRes.droppedPlayer ? escapeHtml(evalRes.droppedPlayer.name) : "—", evalRes.droppedPlayer ? `lowest starter · proj ${Math.round(evalRes.droppedPlayer.proj)}` : "best 9 of 10 count");
+                + slot("Not counted", evalRes.droppedPlayer ? escapeHtml(evalRes.droppedPlayer.name) : "–", evalRes.droppedPlayer ? `lowest starter proj ${Math.round(evalRes.droppedPlayer.proj)}` : "best 9 of 10 count");
             }
             return `<div class="lc-hstats">${cash + mid + squadSlot}</div>`;
           })()}
@@ -2071,7 +2071,7 @@
               <button type="button" class="lc-hist-btn" id="lcHistUndo" title="${escapeHtml(`Go back to: ${last.label}${last.at ? ` (${when(last.at)})` : ""}`)}">${ICON_UNDO}<span>Undo</span></button>
               <button type="button" class="lc-hist-btn" id="lcHistMore" aria-expanded="${!!ui.histOpen}" aria-haspopup="true" title="All restore points">History</button>
               ${ui.histOpen ? `<div class="lc-hist-pop" role="menu">${pts.map((h, i) => `<button type="button" role="menuitem" class="lc-hist-opt ${h.start ? "start" : ""}" data-hist="${i}">
-                <span>${escapeHtml(h.label)}</span><small>${h.at ? when(h.at) : ""}${h.ids ? ` · ${h.ids.length} players` : ""}</small></button>`).join("")}
+                <span>${escapeHtml(h.label)}</span><small>${h.at ? when(h.at) : ""}${h.ids ? ` ${h.ids.length} players` : ""}</small></button>`).join("")}
                 <div class="lc-hist-note">Restoring saves your current team first, so you can always come back.</div></div>` : ""}
             </span>`;
           })()}</div>
@@ -2083,22 +2083,23 @@
             ${renderCourtSvg()}
             <div class="lc-section-head">
               <span class="lc-section-title">On-Court Starters (${evalRes.starters.length}/10)</span>
-              <span class="lc-section-hint">Your best 9 of 10 starters score · captain counts double</span>
+              <span class="lc-section-hint">Your best 9 of 10 starters score captain counts double</span>
             </div>
             <div class="lc-formation">
-              <div class="lc-pair-row"><div class="lc-pos-lbl">PG</div>${card("PG1")}${card("PG2")}</div>
-              <div class="lc-pair-row"><div class="lc-pos-lbl">SG</div>${card("SG1")}${card("SG2")}</div>
-              <div class="lc-center-row"><div class="lc-center-wrap"><div class="lc-pos-lbl">C</div>${card("C1")}</div></div>
-              <div class="lc-pair-row"><div class="lc-pos-lbl">SF</div>${card("SF1")}${card("SF2")}</div>
-              <div class="lc-pair-row"><div class="lc-pos-lbl">PF</div>${card("PF1")}${card("PF2")}</div>
-              <div class="lc-center-row"><div class="lc-center-wrap"><div class="lc-pos-lbl">FLX</div>${card("FLX")}</div></div>
+              <div class="lc-pair-row"><div class="lc-pos-lbl">Point guards</div>${card("PG1")}${card("PG2")}</div>
+              <div class="lc-pair-row"><div class="lc-pos-lbl">Shooting guards</div>${card("SG1")}${card("SG2")}</div>
+              <div class="lc-center-row"><div class="lc-center-wrap"><div class="lc-pos-lbl">Centre</div>${card("C1")}</div></div>
+              <div class="lc-pair-row"><div class="lc-pos-lbl">Small forwards</div>${card("SF1")}${card("SF2")}</div>
+              <div class="lc-pair-row"><div class="lc-pos-lbl">Power forwards</div>${card("PF1")}${card("PF2")}</div>
+              <div class="lc-center-row"><div class="lc-center-wrap"><div class="lc-pos-lbl">Flex</div>${card("FLX")}</div></div>
             </div>
           </div>
 
+          <div class="lc-side">
           <div class="lc-bench-panel">
             <div class="lc-section-head">
               <span class="lc-section-title">Bench (${evalRes.bench.length}/5)</span>
-              <span class="lc-section-hint">Pin injured · Click empty to add</span>
+              <span class="lc-section-hint">Pin injured Click empty to add</span>
             </div>
             <div class="lc-bench-stack">
               ${BENCH_SLOTS.map((s) => renderTile(s, slots[s.key] ? byId[slots[s.key]] : null, ctx)).join("")}
@@ -2110,10 +2111,14 @@
               </div>
             ` : ""}
           </div>
+          <div class="lc-brief-slot" id="lcBriefSlot"></div>
+          </div>
         </div>
       </div>
       ${renderAddPlayerModal(state)}
     `;
+    // Round briefing (briefing.js) sits under the bench on My Squad
+    if (window.SchoopsBriefing) window.SchoopsBriefing.mount(document.getElementById("lcBriefSlot"));
   }
 
   function runOptimise() {
@@ -2149,10 +2154,10 @@
     const after = evaluateLineup(state.court.slots, byId, state.court.captainId, state.court.viceCaptainId);
     const diff = after.totalProj - before.totalProj;
     const locks = Object.keys(state.court.lockedBenchIds).filter((k) => state.court.lockedBenchIds[k]).length;
-    const suffix = locks ? ` · ${locks} lock${locks > 1 ? "s" : ""}` : "";
+    const suffix = locks ? ` ${locks} lock${locks > 1 ? "s" : ""}` : "";
 
     const nLocked = frozenSquad.filter((p) => gameLocked(p)).length;
-    const lockNote = nLocked ? ` · ${nLocked} locked player${nLocked > 1 ? "s" : ""} kept in place` : "";
+    const lockNote = nLocked ? ` ${nLocked} locked player${nLocked > 1 ? "s" : ""} kept in place` : "";
     if (diff > 0) setBanner(`Optimised: +${diff} pts (${before.totalProj} → ${after.totalProj})${suffix}${lockNote}`, "pos", moved.length ? undo : null);
     else if (diff === 0) setBanner(`Lineup already optimal (${after.totalProj} pts)${suffix}`, "pos");
     else setBanner(`Applied locks: ${after.totalProj} pts (${diff} vs unlocked)${suffix}`, "warn", moved.length ? undo : null);
