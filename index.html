@@ -4215,6 +4215,8 @@
       // If today's projection has moved since, Properties shows both, labelled, so they never silently disagree.
       const RLi = window.SCHOOPS && window.SCHOOPS.roundLock;
       const fz = isLiveRound && RLi ? RLi.frozen(p) : p;
+      // Once he has played this round, "Projected (now)" is dropped: it came from the last data save (before tonight's
+      // game) and sat above a live "Heading for" that disagreed with it (4 Dec: 60 vs 72). Heading for is the now number.
       const tipProj = Math.round(fz.proj || 0);
       const frozenNow = isLiveRound && !!fz.frozen;
       const nowProj = Math.round(p.proj || 0);
@@ -4225,7 +4227,7 @@
       const headCls = started ? (finish - tipProj >= 3 ? "pos-text" : finish - tipProj <= -3 ? "neg-text" : "") : "";
       const projRows = frozenNow
         ? `<div class="prop-row"><span class="prop-key">Projected (at tip-off)</span><span class="prop-val">${tipProj}</span></div>
-           ${nowProj !== tipProj ? `<div class="prop-row" title="Today's projection, with the latest news. My Squad and Live keep comparing against the tip-off number."><span class="prop-key">Projected (now)</span><span class="prop-val muted-text">${nowProj}</span></div>` : ""}`
+           ${nowProj !== tipProj && !started && !(p.progress && Number(p.progress.gp) > 0) ? `<div class="prop-row" title="Today's projection, with the latest news. My Squad and Live keep comparing against the tip-off number."><span class="prop-key">Projected (now)</span><span class="prop-val muted-text">${nowProj}</span></div>` : ""}`
         : `<div class="prop-row"><span class="prop-key">Round ${r} projection</span><span class="prop-val">${p.proj}</span></div>`;
 
       inner.innerHTML = `
@@ -5492,7 +5494,7 @@
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
   <script src="live.js?v=46"></script>
-  <script src="notify.js?v=8"></script>
+  <script src="notify.js?v=9"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=22"></script>
   <script src="share.js?v=6"></script>

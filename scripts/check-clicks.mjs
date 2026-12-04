@@ -418,6 +418,30 @@ async function suite(label, ctxOpts) {
     return how === "new tab" ? "opened in a new tab (Tally's pop-up script didn't load)" : "";
   });
 
+  // 4 Dec false alarm: "Peterson's projection dropped to 60 (was 75)" while he was heading for 72. Once a player's round
+  // has started his projection is frozen and the "now" number moves with live scores, so visits must never be compared.
+  // Replays it: your last visit saw a very different projection for a player who has tipped off -> no alert.
+  await run("Notifications: no projection alert for a player whose round has started", page, async (p) => {
+    const pid = await p.evaluate(() => {
+      const s = window.SCHOOPS.getState(), RL = window.SCHOOPS.roundLock;
+      const x = Object.values(s.computedById).find((r) => r.inSquad && r.proj > 20 && RL.isLocked(r));
+      return x ? x.id : null;
+    });
+    if (!pid) return "skipped: nobody in the squad has tipped off yet this round";
+    await p.evaluate((id) => {
+      const k = "schoops_notify_v1", st = JSON.parse(localStorage.getItem(k) || "{}");
+      const cur = window.SCHOOPS.getState().computedById[id];
+      st.snap = st.snap || {};
+      st.snap[id] = { ...(st.snap[id] || {}), name: cur.name, proj: Math.round(cur.proj) + 40, squad: true };
+      st.items = (st.items || []).filter((i) => !String(i.key || "").startsWith(`proj-${id}-`));
+      localStorage.setItem(k, JSON.stringify(st));
+    }, pid);
+    await reloadReady(p); await p.waitForTimeout(2500);
+    const bad = await p.evaluate((id) => (JSON.parse(localStorage.getItem("schoops_notify_v1") || "{}").items || [])
+      .filter((i) => String(i.key || "").startsWith(`proj-${id}-`)).map((i) => i.lead + i.tail), pid);
+    expect(!bad.length, `false projection alert: ${bad.join(" | ")}`);
+  });
+
   await run("Every page loads without errors", page, async () => {
     expect(!errors.length, errors.slice(0, 3).join(" | "));
   });

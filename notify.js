@@ -195,11 +195,14 @@
     if (toast) showToast(store.items[0]);
   }
 
+  // His team's first tip-off of the round has passed (SCHOOPS.roundLock)
+  const isLocked = (p) => { const RL = window.SCHOOPS && window.SCHOOPS.roundLock; return !!(RL && RL.isLocked && RL.isLocked(p)); };
+
   // Players worth tracking: your squad (everything) and watchlist (injuries only)
   function tracked(state) {
     const out = {};
     Object.values(state.computedById || {}).forEach((p) => {
-      if (p.inSquad || p.inWatchlist) out[p.id] = { name: p.name, inj: effectiveInj(p), det: effectiveDet(p), proj: p.proj || 0, squad: !!p.inSquad };
+      if (p.inSquad || p.inWatchlist) out[p.id] = { name: p.name, inj: effectiveInj(p), det: effectiveDet(p), proj: p.proj || 0, squad: !!p.inSquad, locked: isLocked(p) };
     });
     return out;
   }
@@ -231,8 +234,11 @@
           else add({ kind: isOut(cur.inj) ? "injury" : "cleared", pid: id, key: `inj-${id}-${cur.inj}-${state.round}`,
             lead: cur.name, tail: ` ${isOut(cur.inj) ? "downgraded to" : "upgraded to"} ${injLabel(cur.inj)}.`, sub: cur.det });
         }
-        // Big projection moves for your squad (same round only)
-        if (cur.squad && store.round === state.round && was.proj > 0) {
+        // Big projection moves for your squad (same round only), and only before his first tip-off. After it, his
+        // projection is frozen and p.proj moves with live scores (it depends on whether ESPN has loaded yet), so
+        // comparing visits gave false alarms (4 Dec: "Peterson dropped to 60 (was 75)" while heading for 72).
+        // Live alerts and "heading for" cover a round in progress.
+        if (cur.squad && !cur.locked && !was.locked && store.round === state.round && was.proj > 0) {
           const d = cur.proj - was.proj;
           if (Math.abs(d) >= Math.max(10, was.proj * 0.2)) {
             add({ kind: d > 0 ? "up" : "down", pid: id, key: `proj-${id}-${state.round}-${cur.proj}`,
