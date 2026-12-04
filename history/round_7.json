@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-04T20:44:12.835018+00:00",
+  "lastUpdated": "2026-12-04T21:45:50.110945+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -21531,11 +21531,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.28,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Crawford (knee) has been ruled out for Tuesday's game against Toronto.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T14:57Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592857.png",
       "status": "watchlist",
       "trend": [
@@ -21576,11 +21576,11 @@
           3790000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 1,
+      "injury_note": null,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 2,
-      "exp_games": 0.3,
+      "proj_hi": 6,
+      "exp_games": 0.7,
       "exp_ppg": 4.3,
       "ppg_lo": 1,
       "ppg_hi": 8,
@@ -21601,7 +21601,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.265
+          0.697
         ]
       ],
       "progress": {
@@ -21614,8 +21614,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 2
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "186",
@@ -22922,11 +22922,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 1.22,
-      "injury": "Day-To-Day \u00b7 Rest",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "VanVleet (rest) is out for Tuesday's game against Toronto.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T14:57Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png",
       "status": "watchlist",
       "trend": [
@@ -22967,13 +22967,13 @@
           10820000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 23,
+      "injury_note": null,
+      "proj_v2": 32,
       "proj_lo": 17,
-      "proj_hi": 29,
-      "exp_games": 1.3,
+      "proj_hi": 50,
+      "exp_games": 1.9,
       "exp_ppg": 16.7,
-      "ppg_lo": 8,
+      "ppg_lo": 12,
       "ppg_hi": 22,
       "lock": {
         "proj": 43,
@@ -22992,7 +22992,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.346
+          0.909
         ]
       ],
       "progress": {
@@ -23005,8 +23005,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "199",
@@ -26580,9 +26580,9 @@
       "owned": 0.25,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Niederhauser (toe) is out for Wednesday's game against Minnesota, Farbod Esnaashari of SI.com reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T21:23Z",
+      "injury_detail": "Niederhauser (toe, illness) won't travel with the Clippers for Sunday's game in Minnesota, per Ohm Youngmisuk of ESPN.com.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-04T20:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -26623,7 +26623,7 @@
           4910000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 4,
       "proj_lo": 0,
       "proj_hi": 8,
@@ -55793,9 +55793,9 @@
       "owned": 1.02,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Leonard (knee) is anticipated to be cleared for live contact this week, Blake Murphy of Sportsnet.ca reports.",
-      "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-02T00:22Z",
+      "injury_detail": "Leonard (knee) is expected to return in the coming weeks, per Shams Charania of ESPN.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-04T20:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
       "status": "watchlist",
       "trend": [
@@ -55839,7 +55839,7 @@
       "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 11,
+      "proj_hi": 10,
       "exp_games": 0.2,
       "exp_ppg": 24.8,
       "ppg_lo": 5,
@@ -55861,7 +55861,7 @@
       "game_odds": [
         [
           "2026-12-14T07:30:00+11:00",
-          0.204
+          0.183
         ]
       ],
       "progress": {
@@ -70850,8 +70850,8 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_03_30PM.pdf",
-    "published": "2026-12-04T15:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_04_30PM.pdf",
+    "published": "2026-12-04T16:30",
     "rows": 15,
     "matched": 15,
     "used": 0
