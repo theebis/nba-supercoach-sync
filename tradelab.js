@@ -638,9 +638,12 @@
   // "Chance it helps" = P(the trade beats holding on your goal: points, price rise, or both), from how far
   // projections typically miss (likely ranges).
   const CASH_PER_POINT = 50000; // Balanced goal: $50K of projected price rise counts as 1 point
-  // 3-round advice is hidden until it has been judged on real 3-round results (owner, 1 Dec: reconvene after Round
-  // 7); ?threerounds=1 shows it. scripts/advisor_lab.mjs still tests both horizons (it passes horizon explicitly).
-  const THREE_ON = /[?&]threerounds=1/.test(location.search);
+  // "This round | Next 3 rounds" switch, "Next 3 rounds" first (owner, 4 Dec 2026). Judged on real 3-round results:
+  // asking every week, 3-round advice beat this-round advice on 4 rebuilt past seasons (points +56, balanced +96 over
+  // 6 weeks, 32 start weeks; scripts/history/horizon_rolling.mjs) and on the real Rounds 2-4 (3 trades: points +60,
+  // balanced +60 over 3 rounds). ?threerounds=0 starts on "This round".
+  const THREE_ON = true;
+  const START_H = /[?&]threerounds=0/.test(location.search) ? 1 : 3;
   // Price change the advisor RANKS on: the old model's estimate (better trade picks in the lab for now; see
   // pricing.js projectPriceLegacy). Displayed dollar figures everywhere use SuperCoach's exact formula (`exactPc`).
   // Lab switches (Batch 2 Stage 2A, 2 Dec 2026), so scripts/advisor_lab.mjs --query can A/B them on the same code:
@@ -653,7 +656,7 @@
   const pc = ADV_PRICE === "exact" ? exactPc : (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
   // Price rise over the next two rounds on the same model as pc()
   const cA = (h) => (ADV_PRICE === "exact" ? (h.cashAheadExact ?? h.cashAhead) : h.cashAhead);
-  const advisor = { goal: "balanced", n: 1, horizon: THREE_ON ? 3 : 1, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
+  const advisor = { goal: "balanced", n: 1, horizon: START_H, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
   // ---------- basketball reasons (data/player_signals.json, built by scripts/player_signals.py) ----------
@@ -910,9 +913,9 @@
     let v = aheadMemo.map.get(k);
     if (v === undefined) {
       v = 0;
-      [["r1", "gamesNext"], ["r2", "gamesAfter"]].forEach(([r, g]) => {
+      [["r1", "gamesNext"], ["r2", "gamesAfter"]].forEach(([r, g], k) => {
         const future = players.map((p) => { const h = horizon(p, state); return { ...p, proj: Math.round(h[r] || 0), games: p[g] ?? p.games }; });
-        v += evaluateSquadMetrics(future, state.court.lockedBenchIds).optScore;
+        v += evaluateSquadMetrics(future, state.court.lockedBenchIds).optScore * AHEAD_W[k]; // weighted per round
       });
       aheadMemo.map.set(k, v);
     }
@@ -923,8 +926,11 @@
   // Points expected this round and the next two (per-game projection x games x injury availability).
   // Shared with the Market's Points mode: horizonOf() in index.html.
   const horizon = (p) => window.SCHOOPS.horizon(p);
-  // Future rounds aren't solver-exact (lineups change), so count them a little below face value
-  const AHEAD_WEIGHT = 0.85;
+  // Future rounds aren't solver-exact (lineups change), so count them a little below face value.
+  // Lab switch (test 4, 4 Dec 2026): ?aheadw=W1,W2 weighs next round and the round after separately (projections fade
+  // further out). Default = the shipped 0.85 for both.
+  const AHEAD_W = (() => { const q = qs("aheadw"); const w = q ? q.split(",").map(Number) : []; return w.length === 2 && w.every((x) => x >= 0 && x <= 1.5) ? w : [0.85, 0.85]; })();
+  const aheadPts = (h) => (h.r1 || 0) * AHEAD_W[0] + (h.r2 || 0) * AHEAD_W[1];
 
   // A player coming IN who's on the injury report (not Out: those are never suggested). NBA tags are about his NEXT
   // game, and this round's projection already counts the game he's likely to miss (Caleb Martin, doubtful: 12, not
@@ -988,7 +994,7 @@
         if (i.price > bank + o.price || !legal([o], [i])) return;
         if (advisor.focusIn && i.id !== advisor.focusIn && !used.size) return;
         const hi = horizon(i, state);
-        const pts = (i.proj - o.proj) + (ahead ? (hi.ahead - ho.ahead) * AHEAD_WEIGHT : 0);
+        const pts = (i.proj - o.proj) + (ahead ? aheadPts(hi) - aheadPts(ho) : 0);
         const cash = (pc(i) - pc(o)) + (ahead ? cA(hi) - cA(ho) : 0);
         pairs.push({ o, i, proxy: goalValue(pts, cash) - riskCost(i, state) + riskCost(o, state) });
       });
@@ -1000,7 +1006,7 @@
       const dPts = m.optScore - base.optScore;
       const dCash = m.cashGen - base.cashGen;
       const hi = horizon(i, state), ho = horizon(o, state);
-      const dAhead = advisor.horizon === 3 ? Math.round((aheadScore(sim, state) - aheadScore(squad, state)) * AHEAD_WEIGHT) : 0;
+      const dAhead = advisor.horizon === 3 ? Math.round(aheadScore(sim, state) - aheadScore(squad, state)) : 0;
       const dCashAhead = Math.round((cA(hi) - cA(ho)) / 10000) * 10000;
       const dPts3 = dPts + dAhead, dCash3 = dCash + dCashAhead;
       const sd = Math.hypot(sigmaOf(i), sigmaOf(o));
@@ -1018,7 +1024,7 @@
     const m = memoMetrics(squad.filter((p) => !outIds.has(p.id)).concat(trades.map((t) => t.i)), state);
     const dPts = m.optScore - base.optScore, dCash = m.cashGen - base.cashGen;
     const after = squad.filter((p) => !outIds.has(p.id)).concat(trades.map((t) => t.i));
-    const ahead = advisor.horizon === 3 ? (aheadScore(after, state) - aheadScore(squad, state)) * AHEAD_WEIGHT : 0;
+    const ahead = advisor.horizon === 3 ? (aheadScore(after, state) - aheadScore(squad, state)) : 0;
     let cashAhead = 0, var2 = 0;
     trades.forEach(({ o, i }) => {
       const hi = horizon(i, state), ho = horizon(o, state);
@@ -1041,7 +1047,7 @@
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
-      S.set(p.id, { pts: (p.proj || 0) + (ahead ? h.ahead * AHEAD_WEIGHT : 0), cash: (pc(p) || 0) + (ahead ? cA(h) : 0) });
+      S.set(p.id, { pts: (p.proj || 0) + (ahead ? aheadPts(h) : 0), cash: (pc(p) || 0) + (ahead ? cA(h) : 0) });
     });
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
     const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state) + riskCost(o, state);

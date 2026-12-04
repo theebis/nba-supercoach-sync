@@ -335,6 +335,32 @@ function report(results) {
   lines.push(`| Illegal trades | 0 | ${S.illegal} |`);
   lines.push(`| "Chance it helps" honest within 10% | every band with 30+ <= 10 pts off | worst band ${Math.round(S.worstBin * 100)} pts off, average ${Math.round((S.ece || 0) * 100)} pts |`, ``);
 
+  // "Next 3 rounds" is the advisor's default since 4 Dec 2026 (owner). Every round whose next 2 rounds are final:
+  // same squad + question, 3-round advice vs this-round advice, both judged over the 3 rounds on the question's goal.
+  // ALARM if it loses in 3 rounds in a row or its overall lead is gone -> reconsider the default.
+  {
+    const v3 = (r) => (r.none ? 0 : typeof r.g3 !== "number" ? null : r.goal === "points" ? r.g3 : r.goal === "cash" ? r.c3 / 50000 : r.g3 + r.c3 / 50000);
+    const pairs = new Map();
+    all.forEach((r) => { const key = `${r.round}|${r.a}|${r.i}|${r.n}|${r.goal}`; if (!pairs.has(key)) pairs.set(key, {}); pairs.get(key)[r.h] = r; });
+    const byRound = new Map();
+    pairs.forEach((x, key) => {
+      if (!x[1] || !x[3] || key.endsWith("|cash")) return;
+      const a = v3(x[3]), b = v3(x[1]);
+      if (a === null || b === null) return;
+      const rd = Number(key.split("|")[0]);
+      if (!byRound.has(rd)) byRound.set(rd, []);
+      byRound.get(rd).push(a - b);
+    });
+    const rounds = [...byRound.keys()].sort((a, b) => a - b);
+    const avg = (a) => a.reduce((t, x) => t + x, 0) / Math.max(1, a.length);
+    const per = rounds.map((rd) => [rd, avg(byRound.get(rd))]);
+    const overall = avg(per.map((p) => p[1]));
+    const lastThree = per.slice(-3);
+    const alarm = per.length >= 2 && (overall <= 0 || (lastThree.length === 3 && lastThree.every((p) => p[1] < 0)));
+    lines.push(`## "Next 3 rounds" vs "This round" (the default since 4 Dec)`, ``,
+      per.length ? `Same squads and questions (points + balanced), judged over the 3 rounds: 3-round advice ${num(overall)} goal pts a question better on average. By round: ${per.map(([rd, v]) => `R${rd} ${num(v)}`).join(", ")}.${alarm ? " **ALARM: 3-round advice is no longer ahead (overall lead gone, or behind 3 rounds in a row). Reconsider the default.**" : " Still ahead."}` : `No round has its next 2 rounds final yet.`, ``);
+  }
+
   const table = (title, groups) => {
     lines.push(`## ${title}`, ``, `| | Questions | Helped | Avg gain (goal pts) | Pts | Cash | Pred pts | Said | Hold | Illegal | Chance off by |`, `|---|---|---|---|---|---|---|---|---|---|---|`);
     groups.forEach(([label, rows]) => {
