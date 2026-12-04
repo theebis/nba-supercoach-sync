@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-04T02:02:42.916231+00:00",
+  "lastUpdated": "2026-12-04T03:31:36.844666+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -31800,7 +31800,7 @@
           24640000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 99,
       "proj_lo": 59,
       "proj_hi": 131,
@@ -31839,11 +31839,11 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Left Posterior Tibialis Tightness",
-      "injury_source": "nba",
-      "missed_streak": 0
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "281",
@@ -32865,11 +32865,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Larsson (ankle) won't return to Thursday's game against the Wizards, Anthony Chiang of the Miami Herald reports.",
+      "injury_return": "2026-12-07",
+      "injury_updated": "2026-12-04T02:15Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -32910,11 +32910,11 @@
           10060000
         ]
       ],
-      "injury_note": "clear",
-      "proj_v2": 32,
+      "injury_note": "left_game",
+      "proj_v2": 25,
       "proj_lo": 9,
-      "proj_hi": 58,
-      "exp_games": 2.7,
+      "proj_hi": 43,
+      "exp_games": 2.1,
       "exp_ppg": 13.9,
       "ppg_lo": 4,
       "ppg_hi": 22,
@@ -32935,7 +32935,7 @@
       "game_odds": [
         [
           "2026-12-04T11:30:00+11:00",
-          0.826
+          0.314
         ],
         [
           "2026-12-13T12:30:00+11:00",
@@ -32949,10 +32949,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Left Hip Inflammation",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0
     },
     {
@@ -59147,7 +59147,7 @@
           9800000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -59186,10 +59186,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Right Foot Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 17
     },
     {
@@ -60407,10 +60407,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Left Hip Impingement",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -60479,7 +60479,7 @@
           7470000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -60518,10 +60518,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-03",
-      "injury_official_reason": "Injury/Illness - Left ACL Repair / Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null
     },
     {
@@ -71295,11 +71295,11 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_45PM.pdf",
-    "published": "2026-12-03T20:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_10_15PM.pdf",
+    "published": "2026-12-03T22:15",
     "rows": 36,
     "matched": 36,
-    "used": 21
+    "used": 16
   },
   "scoresUpdated": "2026-12-03T10:07:48.525548+00:00"
 }
