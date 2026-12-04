@@ -424,3 +424,10 @@ Owner's answers:
   running. 6 "chance it helps": honest on real rounds (1-4 pts off), no change. 8 3-round advice asking every week:
   points +56 ± 37, balanced +96 ± 42 (32 start weeks); real Rounds 2-4 +60 points with 3 trades. **Owner: "Next 3
   rounds" goes live as the default** ("push it live"), with a weekly report line + alarm.
+- **3 player props: PASSED both exams** (4 Dec night). Past seasons (76 rounds): +1.31 ± 0.69 goal pts a question
+  (points +1.34, balanced +1.66, cash +0.92; worse in 21 of 76 rounds). Real Rounds 2-6 (27,600 questions): +1.83 ± 0.50
+  (points +1.25, balanced +2.94, cash +1.30) but Rounds 5-6 level (0.00, -0.16). 8 re-run with 3 trades a week: points
+  +42 ± 38, balanced +128 ± 52 (3-round ahead in 20 / 27 of 32 start weeks). **Owner: "Build now"**, with an eye on it
+  every round: the private round review (health check 7, "Player props": tip-off projections with vs without props,
+  action if worse overall or 3 rounds in a row) and the weekly advisor lab ("Player props vs no props", same squads,
+  ALARM on the same rule). Audit notes for the owner's other agent in the private repo.

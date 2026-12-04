@@ -7,6 +7,7 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve, join } from "node:path";
 import { ROOT, MS, SEASON_DIRS } from "./lib_history.mjs";
+import { PROPS_W, blendProps } from "../lib/props_blend.mjs";
 
 const PY = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 
@@ -25,10 +26,8 @@ function projected(season, r, base, modelRoot, cacheDir) {
 }
 
 // R = loadSeason(season); opts: { modelRoot, injuries (default true), cacheDir }
-// props: blend bookmakers' player props into this round's projection for games whose lines existed at lockout
-// (the round's first two days; props_rounds.py), PROPS_W x props + (1 - PROPS_W) x our points a game (PROPS_W chosen on
-// 2024-25 in props_research.py: +0.13 to +0.24 points a game better in every season)
-export const PROPS_W = 0.45;
+// props: blend bookmakers' player props into this round's projection (scripts/lib/props_blend.mjs)
+export { PROPS_W };
 export function buildData(season, R, r, { modelRoot = ROOT, injuries = true, cacheDir, props = false } = {}) {
   const d = R[r];
   const fx = (k) => (R[k] ? R[k].fixtures.map((g) => ({ t: g.utc, home: g.home, away: g.away })) : []);
@@ -64,13 +63,7 @@ export function buildData(season, R, r, { modelRoot = ROOT, injuries = true, cac
   if (props) {
     const pf = resolve(MS, "seasons", SEASON_DIRS[season] || season, `props_r${r}.json`);
     const pp = existsSync(pf) ? JSON.parse(readFileSync(pf, "utf8")).players : {};
-    data.players.forEach((p) => {
-      const games = pp[String(p.id)];
-      if (!games || !(p.exp_ppg > 0) || !(p.games > 0)) return;
-      const chance = Math.min(1, (p.exp_games || 0) / p.games); // his chance of playing a game, as the model has it
-      const delta = games.reduce((t, [, est]) => t + (PROPS_W * est + (1 - PROPS_W) * p.exp_ppg - p.exp_ppg) * chance, 0);
-      for (const k of ["proj_v2", "proj_lo", "proj_hi"]) if (typeof p[k] === "number") p[k] = Math.max(0, Math.round(p[k] + delta));
-    });
+    blendProps(data.players, pp);
   }
   // proj = SuperCoach's projection on the live site (the "inactive" rule reads it); here our own, like the replays
   data.players.forEach((p) => { p.proj = p.proj_v2 || 0; });

@@ -53,6 +53,8 @@ jobs:
         if: steps.tok.outputs.ok == 'true'
         run: |
           npm ci --silent && npx playwright install --with-deps chromium > /dev/null
+          # Player props watch: the same rounds with props taken out (the report compares the two; ALARM if props lose)
+          SCHOOPS_PROPS=0 node scripts/advisor_lab.mjs --needed --tag noprops --out "$RUNNER_TEMP/private/lab"
           node scripts/advisor_lab.mjs --needed --out "$RUNNER_TEMP/private/lab"
           # Mid-season watch (Round 10+): checks whether exact SuperCoach pricing overtakes legacy in the advisor
           node scripts/exact_pricing_watch.mjs --out "$RUNNER_TEMP/private/lab" || echo "Exact pricing watch skipped"

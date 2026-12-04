@@ -1000,6 +1000,13 @@ def attach_projections(live_data, target_round, official=None, previous=None):
                                                    p.get("injury_status")) if p.get("injury_status") else None)
     for p in live_data["players"]:
         p.update(pm.project_player(params, p, p["id"], target_round, hist, round_end, game_days.get(p.get("team")), today))
+    # Bookmakers' player props for the next two days' games, 45% into this round's projection (props_live.py; tested
+    # on 4 past seasons + real Rounds 2-6 before going live, 4 Dec 2026). Never blocks: any failure = model only.
+    try:
+        import props_live
+        props_live.attach(live_data, target_round, now)
+    except Exception as err:
+        print(f"Player props skipped: {err}")
     # rangeLevel: how much of real outcomes the likely range covers (0.8 = middle 80%), so the site sizes spreads right
     try:
         with open(pm.PARAMS_FILE, encoding="utf-8") as f:
@@ -1016,7 +1023,7 @@ def attach_projections(live_data, target_round, official=None, previous=None):
 LOCK_FIELDS = {"proj": "proj_v2", "lo": "proj_lo", "hi": "proj_hi", "exp_games": "exp_games", "exp_ppg": "exp_ppg",
                "ppg_lo": "ppg_lo", "ppg_hi": "ppg_hi", "sc_proj": "proj", "injury": "injury_status",
                "injury_note": "injury_note", "injury_detail": "injury_detail", "injury_return": "injury_return",
-               "official": "injury_official", "missed_streak": "missed_streak"}
+               "official": "injury_official", "missed_streak": "missed_streak", "props_adj": "props_adj"}
 
 
 def round_game_days(live_data, round_num, sydney=False):

@@ -1,4 +1,4 @@
-"""Weekly health check (scripts/health_checks.py): six checks for the private accuracy report."""
+"""Weekly health check (scripts/health_checks.py): seven checks for the private accuracy report."""
 import json
 import os
 import random
@@ -249,7 +249,7 @@ def test_render_all_healthy_message():
     lines = hc.render_health_markdown(res)
     assert lines[0] == "## Weekly health check"
     assert "All systems healthy — nothing needs fixing this week." in lines
-    assert sum(1 for l in lines if l.startswith("| ") and "Check | Status" not in l) == 6
+    assert sum(1 for l in lines if l.startswith("| ") and "Check | Status" not in l) == 7
     assert all(l.count("|") == 5 for l in lines if l.startswith("| "))  # a | inside a reading can't break the table
 
 
@@ -272,3 +272,14 @@ def test_real_data_smoke():
     assert res["range_health"]["absurd_count"] == 0
     text = "\n".join(lines)
     assert "@" not in text and "nan" not in text.lower().split()
+
+
+def test_props_watch_compares_with_and_without_props():
+    def snap(rows):
+        return {"players": [{"actual_points": a, "lock": {"proj": pr, "props_adj": adj}} for a, pr, adj in rows]}
+    assert hc.props_watch({7: snap([(50, 50, 0)])})["status"] == "info"   # no props in that round
+    good = snap([(60, 58, 4), (40, 42, -3)])     # with props 2 off each; without 6 and 5 off
+    bad = snap([(60, 64, 4), (40, 37, -3)])      # with props 4 and 3 off; without 0 off
+    assert hc.props_watch({8: good})["status"] == "ok"
+    assert hc.props_watch({8: good, 9: bad})["status"] == "warn"
+    assert hc.props_watch({8: bad, 9: bad, 10: bad})["status"] == "action"

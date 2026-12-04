@@ -182,8 +182,8 @@ def check_live_projections(path, data, box_done=None):
                     bad(3, p, f"projected {pv} but {actual} so far + {ppg} x {rest:.2f} games to come")
             if abs(pv - (actual + ppg * (eg - gp))) > tol:
                 bad(3, p, f"projected {pv} but {actual} so far + {ppg} x {eg - gp:.1f} games to come")
-        elif abs(pv - ppg * eg) > tol:
-            bad(3, p, f"projected {pv} but {ppg} x {eg} games")
+        elif abs(pv - float(p.get("props_adj") or 0) - ppg * eg) > tol:   # props_adj: bookmakers' lines (props_live.py)
+            bad(3, p, f"projected {pv} but {ppg} x {eg} games" + (f" + props {p.get('props_adj')}" if p.get("props_adj") else ""))
         # 4
         if lo is not None and hi is not None and not (lo <= pv <= hi):
             bad(4, p, f"range {lo}-{hi} doesn't hold projection {pv}")
@@ -202,7 +202,7 @@ def check_live_projections(path, data, box_done=None):
         lock = p.get("lock") if isinstance(p.get("lock"), dict) else None
         if lock and lock.get("proj") is not None and lock.get("exp_games") is not None and lock.get("exp_ppg") is not None:
             lppg, leg = float(lock["exp_ppg"]), float(lock["exp_games"])
-            if abs(lock["proj"] - lppg * leg) > max(1.5, 0.055 * abs(lppg) + 1.0):
+            if abs(lock["proj"] - float(lock.get("props_adj") or 0) - lppg * leg) > max(1.5, 0.055 * abs(lppg) + 1.0):
                 bad(6, p, f"lock {lock['proj']} isn't {lppg} x {leg} games: not a pre-round number")
             if leg > games + 0.05:
                 bad(6, p, f"lock expects {leg} games of {games}")

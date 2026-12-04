@@ -71,6 +71,8 @@ const CASH_PER_POINT = 50000; // the advisor's own exchange rate for "balanced" 
 async function runRound(round, siteRoot) {
   const R = loadReplay(round);
   if (!R.final) { console.log(`Round ${round}: not final yet, skipped`); return null; }
+  // The props watch (SCHOOPS_PROPS=0) only means something on rounds saved with props (Round 8 on)
+  if (process.env.SCHOOPS_PROPS === "0" && /no player props in the saved data/.test(R.projection)) { console.log(`Round ${round}: saved without player props, skipped`); return null; }
   const plan = [];
   ARCHETYPES.forEach((a) => { for (let i = 0; i < Math.max(1, Math.round(a.n * SCALE)); i++) plan.push({ arch: a.key, i }); });
   const port = 8810 + Math.floor(Math.random() * 80);
@@ -359,6 +361,33 @@ function report(results) {
     const alarm = per.length >= 2 && (overall <= 0 || (lastThree.length === 3 && lastThree.every((p) => p[1] < 0)));
     lines.push(`## "Next 3 rounds" vs "This round" (the default since 4 Dec)`, ``,
       per.length ? `Same squads and questions (points + balanced), judged over the 3 rounds: 3-round advice ${num(overall)} goal pts a question better on average. By round: ${per.map(([rd, v]) => `R${rd} ${num(v)}`).join(", ")}.${alarm ? " **ALARM: 3-round advice is no longer ahead (overall lead gone, or behind 3 rounds in a row). Reconsider the default.**" : " Still ahead."}` : `No round has its next 2 rounds final yet.`, ``);
+  }
+
+  // Player props are in the projections since 4 Dec 2026 (props_live.py; tested on 4 past seasons + real Rounds 2-6).
+  // The weekly run also replays every round with them taken out (SCHOOPS_PROPS=0, tag "noprops", same squads):
+  // ALARM if props are behind overall, or behind 3 rounds in a row -> switch them off (SCHOOPS_NO_PROPS / PROPS_W).
+  if (!TAG) {
+    const per = [];
+    results.forEach((R) => {
+      if (!/player props as saved/.test(R.data.projection || "")) return;
+      const B = load(R.round, "noprops");
+      if (!B) return;
+      const bm = new Map(B.rows.map((r) => [`${r.a}:${r.i}:${r.n}:${r.goal}:${r.h}`, r]));
+      const d = [];
+      R.rows.forEach((r) => {
+        const b = bm.get(`${r.a}:${r.i}:${r.n}:${r.goal}:${r.h}`);
+        if (!b) return;
+        const jc = judge(r), jb = judge(b);
+        d.push((jc ? jc.value : 0) - (jb ? jb.value : 0));
+      });
+      if (d.length) per.push([R.round, d.reduce((t, x) => t + x, 0) / d.length]);
+    });
+    const overall = per.length ? per.reduce((t, p) => t + p[1], 0) / per.length : 0;
+    const lastThree = per.slice(-3);
+    const alarm = per.length >= 2 && (overall <= 0 || (lastThree.length === 3 && lastThree.every((p) => p[1] < 0)));
+    lines.push(`## Player props vs no props (live since 4 Dec)`, ``,
+      per.length ? `Same squads and questions, advice with props in the projections minus advice with them taken out: ${num(overall, 2)} goal pts a question on average. By round: ${per.map(([rd, v]) => `R${rd} ${num(v, 2)}`).join(", ")}.${alarm ? " **ALARM: props are no longer helping (behind overall, or 3 rounds in a row). Consider switching them off.**" : " Still helping (or level)."} Before going live: real Rounds 2-6 +1.83 ± 0.50 (Rounds 5-6 level), 4 past seasons +1.31 ± 0.69.`
+        : `No round saved with props yet (first: Round 8, locks 15 Dec). Before going live: real Rounds 2-6 +1.83 ± 0.50 (Rounds 5-6 level), 4 past seasons +1.31 ± 0.69.`, ``);
   }
 
   const table = (title, groups) => {

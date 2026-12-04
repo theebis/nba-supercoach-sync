@@ -2,7 +2,7 @@
 
 Reads data/nba_games.json (NBA.com box scores: minutes, SuperCoach points) first, data/games.json (ESPN box scores:
 starts, shot attempts, DNPs) as the fallback and for the fields NBA.com doesn't save, and supercoach_data.json (prices,
-injuries, games per round, projections). Writes data/player_signals.json, keyed by SuperCoach player id:
+injuries, games per round, projections, bookmakers' player props). Writes data/player_signals.json, keyed by SuperCoach player id:
 
   {"generated": iso, "round": 7, "players": {"123": [{"k": "min_up", "t": "minutes up to 31 a game in his last 3 (24 in the 7 before)",
                                                        "n": {...the numbers quoted...}, "w": 3, "d": 1}, ...]}}
@@ -32,6 +32,7 @@ FGA_DELTA = 2.5               # shot attempts a game
 STAR_PRICE = 9_000_000        # a teammate this expensive being out frees real minutes
 BOOST_MIN = 4.0               # points a game better without that teammate
 BE_EASY, BE_HARD = 15, -20    # projection minus breakeven
+PROPS_GAP = 4                 # bookmakers' SuperCoach score for his next game vs our points a game
 ESPN_TEAM = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -264,6 +265,14 @@ def build(sc, nba, espn, now_iso=None):
         if int(p.get("next_round_games") or 0) >= 4:
             add(pid, "four_games", f"{int(p['next_round_games'])} games in Round {live_round + 1}",
                 {"games": int(p["next_round_games"]), "round": live_round + 1}, 2, 1)
+        # --- bookmakers' player props for his next game (props_live.py; already 45% inside the projection) ---
+        pr = p.get("props") or []
+        if pr and p.get("exp_ppg") and int(p.get("games_played") or 0) == 0:
+            line, ppg = r1(pr[0][1]), r1(float(p["exp_ppg"]))
+            if abs(line - ppg) >= PROPS_GAP:
+                n = {"line": line, "ppg": ppg, "round": live_round}
+                add(pid, "props_up" if line > ppg else "props_down",
+                    f"bookmakers' lines point to about {line} in his next game (we had {ppg} a game)", n, 2, 1 if line > ppg else -1)
         # --- injuries ---
         st = str(p.get("injury_status") or "")
         part = body_part(p)

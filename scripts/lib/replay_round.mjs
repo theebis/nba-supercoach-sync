@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { blendProps } from "./props_blend.mjs";
 
 export const ROOT = resolve(import.meta.dirname, "..", "..");
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
@@ -113,6 +114,25 @@ export function loadReplay(round) {
       { cwd: ROOT, input: JSON.stringify(pre), encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["pipe", "pipe", "inherit"] }));
     projection = (reconstructed ? "SCHOOPS model, recreated on a RECONSTRUCTED pre-round file (no injury news)" : "SCHOOPS model, recreated (the data then only had SuperCoach's projections)")
       + (walk ? ", settings fitted on earlier rounds only (walk-forward)" : ", today's settings") + (modelRoot ? `, model code from ${modelRoot}` : "");
+  }
+
+  // Player props (live since 4 Dec 2026, props_live.py: saved as p.props_adj, already inside proj_v2/lo/hi).
+  // Lab switch SCHOOPS_PROPS: "0" = take them out again (the weekly "props vs no props" watch); "1" = blend them into
+  // data saved before props went live (scripts/history/props_real.py -> props_real/props_r{N}.json); unset = as saved.
+  const saved = pre.players.filter((p) => typeof p.props_adj === "number" && p.props_adj !== 0);
+  if (process.env.SCHOOPS_PROPS === "0") {
+    saved.forEach((p) => {
+      for (const k of ["proj_v2", "proj_lo", "proj_hi"]) if (typeof p[k] === "number") p[k] = Math.max(0, Math.round(p[k] - p.props_adj));
+      delete p.props_adj; delete p.props;
+    });
+    projection += saved.length ? `, player props taken out (${saved.length} players)` : ", no player props in the saved data";
+  } else if (saved.length) {
+    projection += `, player props as saved (${saved.length} players)`;
+  } else if (process.env.SCHOOPS_PROPS === "1") {
+    const pf = resolve(process.env.SCHOOPS_HISTORY_DIR || resolve(ROOT, ".private", "lab", "multi_season"), "props_real", `props_r${round}.json`);
+    if (!existsSync(pf)) throw new Error(`SCHOOPS_PROPS=1 but no ${pf} (run scripts/history/props_real.py)`);
+    const n = blendProps(pre.players, JSON.parse(readFileSync(pf, "utf8")).players);
+    projection += `, player props blended in (${n} players)`;
   }
 
   const act = {};

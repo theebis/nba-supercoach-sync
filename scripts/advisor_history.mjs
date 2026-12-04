@@ -71,7 +71,7 @@ const fileFor = (season, r, tag) => join(OUT, `${season}_r${r}${tag ? `_${tag}` 
 function fingerprint(siteRoot, modelRoot) {
   const h = createHash("sha1");
   // the exam itself, the projection code and the injury builder: changing any of them re-tests too
-  for (const f of [join(ROOT, "scripts", "advisor_history.mjs"), join(ROOT, "scripts", "history", "round_data.mjs"), join(ROOT, "scripts", "history", "ownership_model.py"), join(ROOT, "scripts", "project_round.py"), join(modelRoot, "projection_model.py"), join(ROOT, "scripts", "history", "injury_rounds.py")])
+  for (const f of [join(ROOT, "scripts", "advisor_history.mjs"), join(ROOT, "scripts", "history", "round_data.mjs"), join(ROOT, "scripts", "lib", "props_blend.mjs"), join(ROOT, "scripts", "history", "ownership_model.py"), join(ROOT, "scripts", "project_round.py"), join(modelRoot, "projection_model.py"), join(ROOT, "scripts", "history", "injury_rounds.py")])
     if (existsSync(f)) h.update(readFileSync(f));
   readdirSync(siteRoot).filter((f) => f.endsWith(".js") || f === "index.html").sort()
     .forEach((f) => { h.update(f); h.update(readFileSync(join(siteRoot, f))); });

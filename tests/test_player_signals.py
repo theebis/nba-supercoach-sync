@@ -188,6 +188,10 @@ def test_real_signals_match_the_raw_data():
                 field = "games" if n["round"] == sc["round"] else "next_round_games"
                 assert int(p[field]) == n["games"] >= 4
                 checked[k] = checked.get(k, 0) + 1
+            elif k in ("props_up", "props_down"):
+                assert n["line"] == round(p["props"][0][1]) and n["ppg"] == round(float(p["exp_ppg"]))
+                assert abs(n["line"] - n["ppg"]) >= ps.PROPS_GAP and (n["line"] > n["ppg"]) == (k == "props_up")
+                checked[k] = checked.get(k, 0) + 1
             elif k in ("injury_out", "injury_doubt"):
                 assert n["status"] == p["injury_status"] and n.get("return") == p.get("injury_return")
                 if n["part"]:
@@ -197,3 +201,15 @@ def test_real_signals_match_the_raw_data():
                 raise AssertionError(f"unknown signal kind {k}")
     # The checks above must actually have run on a good share of the kinds the data produced
     assert sum(checked.values()) >= 50, checked
+
+
+def test_props_signal():
+    sc, nba, espn = _league()
+    p = sc["players"][2]
+    p.update({"props": [["2026-12-02T00:00Z", 41.3]], "exp_ppg": 30.2, "games_played": 0})
+    res = ps.build(sc, nba, espn, now_iso="2026-12-01T00:00Z")
+    sig = {s["k"]: s for s in res["players"][p["id"]]}["props_up"]
+    assert sig["t"] == "bookmakers' lines point to about 41 in his next game (we had 30 a game)" and sig["d"] == 1
+    p["props"] = [["2026-12-02T00:00Z", 32.0]]   # within PROPS_GAP: no reason line
+    res = ps.build(sc, nba, espn, now_iso="2026-12-01T00:00Z")
+    assert not any(s["k"].startswith("props") for s in res["players"].get(p["id"], []))

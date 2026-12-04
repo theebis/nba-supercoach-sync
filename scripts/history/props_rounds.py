@@ -10,31 +10,48 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import HERE, RAW
 
 
+def load_props(season):
+    """(props by game id, totals_before(pid, date) -> his season-to-date totals before that date, or None)"""
+    import bisect
+    props = json.load(open(os.path.join(RAW, f"props_{season}.json"), encoding="utf-8"))["games"]
+    raw = json.load(open(os.path.join(RAW, f"gamelogs_{season}.json")))
+    H = raw["headers"]
+    logs = sorted((dict(zip(H, r)) for r in raw["rows"]), key=lambda r: r["GAME_DATE"])
+    hist = collections.defaultdict(lambda: ([], []))  # pid -> (dates, cumulative totals after that date's game)
+    tot = collections.defaultdict(collections.Counter)
+    for g in logs:
+        if (g["MIN"] or 0) > 0:
+            T = tot[g["PLAYER_ID"]]; T["gp"] += 1
+            for k in ("PTS", "REB", "AST", "STL", "BLK", "TOV", "FGA", "FGM", "FTA", "FTM"):
+                T[k] += g[k] or 0
+            ds, cs = hist[g["PLAYER_ID"]]
+            ds.append(g["GAME_DATE"][:10]); cs.append(dict(T))
+
+    def totals_before(pid, date):
+        ds, cs = hist.get(pid, ([], []))
+        i = bisect.bisect_left(ds, date)
+        return cs[i - 1] if i > 0 else None
+    return props, totals_before
+
+
+def estimate(pl, T):
+    """SuperCoach score a game from one player's opening lines; None with fewer than 3 games before"""
+    if T is None or T.get("gp", 0) < 3:
+        return None
+    avg = lambda k: T.get(k, 0) / T["gp"]
+    line = lambda k: (pl.get(k) or [None])[0]
+    val = lambda k, K: line(k) if line(k) is not None else avg(K)
+    pts = val("pts", "PTS")
+    mpp = (T.get("FGA", 0) - T.get("FGM", 0) + T.get("FTA", 0) - T.get("FTM", 0)) / max(1, T.get("PTS", 0))
+    return pts + val("reb", "REB") + val("ast", "AST") + 2 * val("stl", "STL") + 2 * val("blk", "BLK") - val("tov", "TOV") - mpp * pts
+
+
 def main(seasons):
     for season in seasons:
         pf = os.path.join(RAW, f"props_{season}.json")
         if not os.path.exists(pf):
             print(season, "no props yet"); continue
-        props = json.load(open(pf, encoding="utf-8"))["games"]
-        raw = json.load(open(os.path.join(RAW, f"gamelogs_{season}.json")))
-        H = raw["headers"]
-        logs = sorted((dict(zip(H, r)) for r in raw["rows"]), key=lambda r: r["GAME_DATE"])
-        # season-to-date totals per player, as of the start of any date (bisect on his game dates)
-        import bisect
-        hist = collections.defaultdict(lambda: ([], []))  # pid -> (dates, cumulative totals after that date's game)
-        tot = collections.defaultdict(collections.Counter)
-        for g in logs:
-            if (g["MIN"] or 0) > 0:
-                T = tot[g["PLAYER_ID"]]; T["gp"] += 1
-                for k in ("PTS", "REB", "AST", "STL", "BLK", "TOV", "FGA", "FGM", "FTA", "FTM"):
-                    T[k] += g[k] or 0
-                ds, cs = hist[g["PLAYER_ID"]]
-                ds.append(g["GAME_DATE"][:10]); cs.append(dict(T))
-
-        def totals_before(pid, date):
-            ds, cs = hist.get(pid, ([], []))
-            i = bisect.bisect_left(ds, date)
-            return cs[i - 1] if i > 0 else None
+        props, totals_before = load_props(season)
         sdir = os.path.join(HERE, "seasons", season)
         n_r = n_p = 0
         for f in sorted(os.listdir(sdir)):
@@ -47,15 +64,9 @@ def main(seasons):
                 if g["date"] not in (D, D1):
                     continue
                 for pid, pl in (props.get(g["gid"]) or {}).get("players", {}).items():
-                    T = totals_before(int(pid), D)  # what was known at lockout
-                    if T is None or T.get("gp", 0) < 3:
+                    est = estimate(pl, totals_before(int(pid), D))  # what was known at lockout
+                    if est is None:
                         continue
-                    avg = lambda k: T.get(k, 0) / T["gp"]
-                    line = lambda k: (pl.get(k) or [None])[0]
-                    val = lambda k, K: line(k) if line(k) is not None else avg(K)
-                    pts = val("pts", "PTS")
-                    mpp = (T.get("FGA", 0) - T.get("FGM", 0) + T.get("FTA", 0) - T.get("FTM", 0)) / max(1, T.get("PTS", 0))
-                    est = pts + val("reb", "REB") + val("ast", "AST") + 2 * val("stl", "STL") + 2 * val("blk", "BLK") - val("tov", "TOV") - mpp * pts
                     out[pid].append([g["date"], round(est, 1)])
             json.dump({"season": season, "round": d["round"], "lockout_date": D, "players": out},
                       open(os.path.join(sdir, f"props_r{d['round']}.json"), "w", encoding="utf-8"))

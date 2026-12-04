@@ -600,6 +600,38 @@ def exact_pricing_watch(live_round, lab_dir=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# 7. Player props watch (props live since 4 Dec 2026, props_live.py)
+def props_watch(snaps):
+    """Every finished round saved with props: did the tip-off projection WITH props (lock.proj) miss the real round
+    score by less than the same projection with them taken out (lock.proj - lock.props_adj)? Players with props only.
+    Action if props did worse overall (3+ rounds) or 3 rounds in a row -> consider switching them off."""
+    per = []
+    for r in sorted(snaps):
+        rows = []
+        for p in _players(snaps[r]):
+            lk = p.get("lock") if isinstance(p.get("lock"), dict) else None
+            if not lk or lk.get("proj") is None or not lk.get("props_adj"):
+                continue
+            act = _num(p.get("actual_points"))
+            withp = _num(lk["proj"])
+            rows.append((abs(withp - act), abs(withp - _num(lk["props_adj"]) - act)))
+        if rows:
+            per.append((r, len(rows), sum(a for a, _ in rows) / len(rows), sum(b for _, b in rows) / len(rows)))
+    name, target = "Player props", "props miss less than no props; action if worse overall (3+ rounds) or 3 rounds in a row"
+    if not per:
+        return _check(name, "info", "no finished round saved with props yet (first: Round 8)", target)
+    gain = [b - a for _, _, a, b in per]   # + = props missed by less
+    total = sum(g * n for g, (_, n, _, _) in zip(gain, per)) / sum(n for _, n, _, _ in per)
+    reading = (f"{len(per)} round(s); props cut the miss by {total:+.2f} pts a player overall; "
+               + ", ".join(f"R{r} {a:.1f} vs {b:.1f} ({n} players)" for r, n, a, b in per[-3:]))
+    if (len(per) >= 3 and total < 0) or (len(per) >= 3 and all(g < 0 for g in gain[-3:])):
+        return _check(name, "action", reading, target, "Player props are making projections worse: consider switching them off (SCHOOPS_NO_PROPS=1 in weekly-sync, or PROPS_W).", rounds=per)
+    if gain[-1] < 0:
+        return _check(name, "warn", reading, target, f"Round {per[-1][0]}: projections with props missed by more than without. One round can be noise; watch next round.", rounds=per)
+    return _check(name, "ok", reading, target, rounds=per)
+
+
+# ---------------------------------------------------------------------------------------------------------------
 def _load_json(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -641,19 +673,21 @@ def run_all(root=ROOT, snaps=None, live_data=None, lab_dir=None, games=None):
         "injury_pdf_health": injury_pdf_health(live_data),
         "h2h_calibration": h2h_calibration(snaps, games),
         "exact_pricing_watch": exact_pricing_watch(live_round, lab_dir),
+        "props_watch": props_watch(snaps),
     }
     res["alerts"] = [c["note"] or c["reading"] for k, c in res.items() if isinstance(c, dict) and c.get("status") in ("warn", "action")]
     return res
 
 
-ORDER = ("scale_drift", "be_contradictions", "range_health", "injury_pdf_health", "h2h_calibration", "exact_pricing_watch")
+ORDER = ("scale_drift", "be_contradictions", "range_health", "injury_pdf_health", "h2h_calibration", "exact_pricing_watch",
+         "props_watch")
 LABEL = {"ok": "✅ OK", "warn": "⚠️ Check", "action": "🚦 Action", "watching": "👀 Watching", "info": "ℹ️ No data yet"}
 
 
 def render_health_markdown(results):
     cell = lambda s: str(s).replace("|", "/").replace("\n", " ")
     lines = ["## Weekly health check", "",
-             "Six quick checks that the numbers on the site are still honest. Worked out from the saved data each sync.", "",
+             "Seven quick checks that the numbers on the site are still honest. Worked out from the saved data each sync.", "",
              "| Check | Status | Current reading | Target / trigger |", "|---|---|---|---|"]
     checks = [results[k] for k in ORDER if isinstance(results.get(k), dict)]
     for c in checks:
