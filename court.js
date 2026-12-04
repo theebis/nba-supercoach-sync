@@ -1806,7 +1806,7 @@
           <div class="lc-id">
             ${renderAvatar(player, avSz)}
             <div class="lc-name-col">
-              <div class="lc-name" title="${escapeHtml(player.name)}"><span class="lc-nm-full">${escapeHtml(player.name)}</span><span class="lc-nm-short">${escapeHtml(shortName(player.name))}</span></div>
+              <div class="lc-name" title="${escapeHtml(player.name)}"><span class="lc-nm-full">${escapeHtml(player.name)}</span><span class="lc-nm-short">${escapeHtml(shortName(player.name))}</span>${isCap ? `<span class="lc-nm-role c">C</span>` : isVc ? `<span class="lc-nm-role vc">VC</span>` : ""}</div>
               <div class="lc-sub">
                 <span>${escapeHtml(player.team)}</span>
                 <span> </span>
@@ -1959,7 +1959,7 @@
         ${lockCount > 0 ? `<button type="button" class="ghost-btn" id="courtClearLocksBtn">Clear pins (${lockCount})</button>` : ""}
         <button type="button" class="ghost-btn" id="courtSendPhoneBtn" title="Open your squad on your phone: a QR code and link that carry your squad">${ICON_PHONE}<span class="lc-share-long">Send to phone</span><span class="lc-share-short">Share</span></button>
         <button type="button" class="ghost-btn" id="courtAddPlayerBtn" title="Add players to your squad one by one">${ICON_PLUS}<span>Add players</span></button>
-        <button type="button" class="lc-import-btn" id="courtImportBtn" title="Import your squad: a screenshot of your SuperCoach team, or a list of names">${ICON_UPLOAD}<span>Import squad</span></button>
+        <button type="button" class="lc-import-btn ${squadFull ? "is-full" : ""}" id="courtImportBtn" title="Import your squad: a screenshot of your SuperCoach team, or a list of names">${ICON_UPLOAD}<span>Import squad</span></button>
       `;
     }
 
@@ -2015,7 +2015,7 @@
     const mSummary = `<button type="button" class="lc-msum" data-lc-msum aria-expanded="${!!ui.msumOpen}" aria-label="Show all the numbers for your round">
         <span class="lc-msum-txt">${liveTeam
           ? `<b class="mono">${liveTeam.soFar}</b> so far → <b class="mono">${liveTeam.finish}</b>`
-          : `<b class="mono">${evalRes.totalProj}</b> projected`}<i> </i><b class="mono ${sumCash >= 0 ? "pos-text" : "neg-text"}">${window.SCHOOPS.formatMoney(sumCash)}</b><i> </i>${escapeHtml(capNow)}<i> </i><b class="mono">$${(squadValue / 1e6).toFixed(2)}M</b></span>
+          : `<b class="mono">${evalRes.totalProj}</b> projected`}<i> </i><b class="mono ${sumCash >= 0 ? "pos-text" : "neg-text"}">${window.SCHOOPS.formatMoney(sumCash)}</b><i> </i>${evalRes.captain ? `C ${escapeHtml(capNow)}` : escapeHtml(capNow)}<i> </i><b class="mono">$${(squadValue / 1e6).toFixed(2)}M</b></span>
         <span class="lc-msum-chev" aria-hidden="true">›</span></button>`;
 
     root.innerHTML = `
@@ -2050,9 +2050,13 @@
             let mid;
             if (liveTeam) {
               const d = liveTeam.finish - evalRes.totalProj;
-              const frac = liveTeam.allGames ? liveTeam.doneGames / liveTeam.allGames : 0;
+              const doneFrac = liveTeam.allGames ? liveTeam.doneGames / liveTeam.allGames : 0;
+              const playFrac = liveTeam.allGames ? Math.min(1 - doneFrac, (liveTeam.playing || 0) / liveTeam.allGames) : 0;
+              const gamesVal = liveTeam.doneGames === 0 && liveTeam.playing > 0
+                ? `<span class="mono">${liveTeam.playing}<small class="lc-hv-of">/${liveTeam.allGames} live</small></span>`
+                : `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}${liveTeam.playing ? ` + ${liveTeam.playing} live` : ""}</small></span>`;
               mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs projected ${evalRes.totalProj}`, "lc-hstat-head", `data-tip="${escapeHtml(headingTip(liveTeam, evalRes))}"`)
-                + slot("Starter games played", `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}</small></span>`, `<span class="lc-hprog"><i style="transform:scaleX(${frac.toFixed(3)})"></i></span>`)
+                + slot("Starter games", gamesVal, `<span class="lc-hprog"><i style="transform:scaleX(${doneFrac.toFixed(3)})"></i>${playFrac > 0 ? `<em style="left:${(doneFrac * 100).toFixed(1)}%;width:${(playFrac * 100).toFixed(1)}%"></em>` : ""}</span>`)
                 + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
             } else {
               mid = slot("Captain", evalRes.captain ? `<span title="${escapeHtml(evalRes.captain.name)}">${escapeHtml(capNow)}</span>` : "–", evalRes.captain ? `proj ${Math.round(evalRes.captain.proj)} × 2 = ${Math.round(evalRes.captain.proj * 2)}` : "pick one with C")

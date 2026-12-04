@@ -110,6 +110,10 @@ html.sclab .primary-btn, html.sclab .lc-import-btn {
 html.sclab .lc-import-btn { height: 36px; padding: 0 16px !important; }
 html.sclab .primary-btn:hover, html.sclab .lc-import-btn:hover { background: #3A66F2 !important; }
 html.sclab .lc-import-btn svg, html.sclab .primary-btn svg { color: #fff !important; stroke-width: 1.5 !important; }
+html.sclab .lc-import-btn.is-full { background: transparent !important; border-color: var(--line) !important; color: var(--ink-2) !important; font-weight: 500 !important; }
+html.sclab .lc-import-btn.is-full svg { color: var(--ink-2) !important; }
+html.sclab .lc-import-btn.is-full:hover { background: transparent !important; border-color: var(--line-2) !important; color: var(--ink) !important; }
+html.sclab .lc-import-btn.is-full:hover svg { color: var(--ink) !important; }
 html.sclab .danger-btn { color: var(--down) !important; }
 html.sclab .inline-search-wrap { height: 36px !important; width: 300px !important; background: var(--field) !important; display: flex !important; align-items: center; gap: 9px; padding: 0 11px !important; position: relative; }
 html.sclab .inline-search { border: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; height: 100% !important; padding: 0 !important; width: 100% !important; flex: 1; font: 400 14px var(--ui) !important; color: var(--ink) !important; }
@@ -165,7 +169,7 @@ html.sclab .imp-banner { border-radius: 10px !important; border: 1px solid var(-
 html.sclab #captainPicks.lab-plate {
   position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; margin: 0 0 14px; padding: 0 !important; height: 195px; flex-shrink: 0;
   border-radius: 10px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  background: linear-gradient(118deg, #111216 0%, #151924 55%, #1C2E57 100%) center / 100% 100% no-repeat;
+  background: linear-gradient(118deg, #1C2E57 0%, #151924 45%, #111216 100%) center / 100% 100% no-repeat;
   background-size: 100% 100%;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.48);
 }
@@ -340,14 +344,20 @@ html.sclab .lc-hero, html.sclab .lc-wrap.is-live .lc-hero {
   background: var(--surface) var(--panel-grain) repeat !important; border: 1px solid var(--line) !important; border-radius: 10px !important;
   box-shadow: var(--island-shadow) !important; padding: 12px 20px !important; margin: 0 0 10px !important;
 }
-html.sclab .lc-hero-big { font: 400 36px/1 var(--num) !important; letter-spacing: -0.03em; color: var(--ink) !important; }
+html.sclab .lc-hero-big { font: 400 38px/1 var(--num) !important; letter-spacing: -0.03em; color: var(--ink) !important; }
 html.sclab .lc-hero-big small { font: 400 14px var(--ui) !important; color: var(--ink-3) !important; margin-left: 6px; }
 html.sclab .lc-hero-label { font: 500 12.5px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.sclab .lc-hv { font: 400 22px/1.1 var(--num) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+html.sclab .lc-hv { font: 400 28px/1.05 var(--num) !important; letter-spacing: -0.025em; color: var(--ink) !important; }
+html.sclab .lc-hv-of { font-size: 16px !important; color: var(--ink-3) !important; margin-left: 2px; }
+html.sclab .lc-hprog { position: relative; }
+html.sclab .lc-hprog em { position: absolute; top: 0; bottom: 0; background: var(--up); opacity: 0.65; border-radius: 1px; }
 html.sclab .lc-hsub { font: 400 12.5px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
 html.sclab .lc-hstat + .lc-hstat { border-left: 1px solid var(--line) !important; }
 html.sclab .lc-hstat { display: flex !important; flex-direction: column; gap: 5px !important; padding: 2px 18px !important; }
 html.sclab .lc-hero-score { gap: 5px !important; }
+html.sclab .lc-nm-role { display: inline-block; margin-left: 6px; font: 600 11px/1 var(--ui); letter-spacing: 0.05em; vertical-align: 1px; }
+html.sclab .lc-nm-role.c { color: var(--amber); }
+html.sclab .lc-nm-role.vc { color: var(--brand-ink); }
 @media (min-width: 761px) {
   html.sclab .lc-hero-score { flex: 0 0 196px !important; width: 196px !important; }
   html.sclab .lc-hero-score .lc-hero-label { height: 18px !important; line-height: 18px !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important; }
@@ -418,11 +428,15 @@ html.sclab .lc-drop-strip {
 }
 html.sclab .lc-act-btn { width: 24px; height: 24px; display: grid; place-items: center; }
 html.sclab .lc-act-btn.on-c, html.sclab .lc-act-btn.on-vc { border: 0 !important; background: transparent !important; color: var(--brand-ink) !important; font: 600 12px/1 var(--ui) !important; letter-spacing: 0.06em; padding: 0 !important; width: auto !important; }
+@media (hover: hover) and (min-width: 761px) {
+  html.sclab .lc-tile:not(:hover):not(.selected):not(:focus-within) .lc-acts:not(.always) { opacity: 0 !important; transition: opacity 120ms ease; }
+  html.sclab .lc-tile:hover .lc-acts, html.sclab .lc-tile.selected .lc-acts, html.sclab .lc-tile:focus-within .lc-acts { opacity: 1 !important; }
+}
 html.sclab .lc-pill { border-radius: 0 !important; background: transparent !important; color: var(--brand-ink) !important; padding: 0 !important; font: 600 11px/1 var(--ui) !important; letter-spacing: 0.06em; }
 
 /* Round briefing island (briefing.js, mounted under the bench) */
 html.sclab .lc-brief-slot:empty { display: none; }
-html.sclab .briefing.show { width: auto !important; display: flex !important; flex-direction: column; max-height: 680px; overflow: hidden; border-left: 1px solid var(--line) !important; }
+html.sclab .briefing.show { width: auto !important; display: flex !important; flex-direction: column; max-height: 460px; overflow: hidden; border-left: 1px solid var(--line) !important; }
 html.sclab .briefing .bf-head { padding: 18px 18px 14px !important; border-bottom: 1px solid var(--line) !important; }
 html.sclab .briefing .bf-title { font: 400 22px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
 html.sclab .briefing .bf-sub { font: 400 13px/1.35 var(--ui) !important; color: var(--ink-3) !important; margin-top: 6px; }
@@ -459,7 +473,9 @@ html.sclab .sc-chip .dot { box-shadow: none !important; width: 5px !important; h
 html.sclab .sc-tile { font-family: var(--num) !important; border-radius: 0 !important; }
 html.sclab .lv { gap: 12px !important; }
 html.sclab .lv-strip-wrap { padding: 10px 12px !important; }
-html.sclab .lv-strip { gap: 8px !important; padding-bottom: 0 !important; scrollbar-width: none; }
+html.sclab .lv-strip { gap: 8px !important; padding-bottom: 0 !important; padding-right: 20px !important; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 html.sclab .lv-strip::-webkit-scrollbar { display: none; }
 html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 6px 8px !important; gap: 5px !important; }
 html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 12px/1 var(--ui) !important; }
@@ -489,15 +505,17 @@ html.sclab .lv-line { font-size: 12px !important; line-height: 1.25 !important; 
 html.sclab .lv-line-t { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 html.sclab .lv-pts b { font-size: 17px !important; line-height: 1.12 !important; }
 html.sclab .lv-pts small { font-size: 12.5px !important; margin-top: 1px !important; }
+html.sclab .lv-pts small .lv-arr { font-style: normal; color: var(--ink-3) !important; }
 html.sclab .sc-tile b { font-size: 16.5px !important; }
 html.sclab .sc-tile small.sc-clk { font-family: var(--num) !important; font-size: 11px !important; }
 html.sclab .sc-tile.on small.sc-clk { color: var(--up) !important; }
 html.sclab .sc-tile.bn small.sc-clk { color: var(--ink-2) !important; }
 html.sclab .sc-chip { height: 18px !important; font-size: 11px !important; }
 html.sclab .lv-pip { border-radius: 0 !important; }
-html.sclab .lv-gv-team b { font: 400 40px/1 var(--num) !important; letter-spacing: -0.03em; }
+html.sclab .lv-gv-team b { font: 400 50px/0.95 var(--num) !important; letter-spacing: -0.03em; }
 html.sclab .lv-gv-team span { font: 400 12.5px var(--ui) !important; color: var(--ink-3) !important; }
 html.sclab .lv-gv-mid { font: 500 12.5px/1.2 var(--ui) !important; }
+html.sclab .lv-gc-tabs { display: none; }
 html.sclab .lv-box-h { font: 600 13px/1 var(--ui) !important; }
 html.sclab .lv-bt th { font: 500 12px/1 var(--ui) !important; color: var(--ink-3) !important; background: transparent !important; }
 html.sclab .lv-bt th.scv { color: var(--brand-ink) !important; }
@@ -506,8 +524,21 @@ html.sclab .lv-bt td.pl, html.sclab .lv-bt td.why { font-family: var(--ui) !impo
 html.sclab .lv-bt .scv { background: transparent !important; font-weight: 400 !important; color: var(--ink) !important; }
 html.sclab .lv-bt td.scv.neg { color: var(--down) !important; }
 html.sclab .lv-sq { background: transparent !important; color: var(--brand-ink) !important; padding: 0 !important; border: 0 !important; }
+@media (min-width: 761px) and (max-height: 1320px) {
+  /* 1440p real browser windows (~1246px tall): fit all 15 players (10 starters + 5 bench) cleanly above the fold */
+  html.sclab .lv { gap: 10px !important; }
+  html.sclab .lv-strip-wrap { padding: 7px 12px !important; }
+  html.sclab .lv-card-head { padding: 8px 14px !important; }
+  html.sclab .lv-sum > div { padding: 6px 14px 7px !important; }
+  html.sclab .lv-sum-v { font-size: 28px !important; }
+  html.sclab .lv-h2h-main { padding: 4.5px 14px !important; }
+  html.sclab .lv-sec { padding: 4px 14px !important; }
+  html.sclab .lv-row { padding: 5px 14px !important; grid-template-columns: 30px minmax(0, 1fr) 34px 66px 56px !important; }
+  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 30px minmax(0, 1fr) 34px 66px 56px !important; }
+  html.sclab .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
+}
 @media (min-width: 761px) and (max-height: 1020px) {
-  /* 1080p Live: keep all 10 scoring starters cleanly above the fold */
+  /* 1080p Live: keep all 10 scoring starters cleanly above the fold, and toggle Box score / SC feed cleanly */
   html.sclab .lv-strip-wrap { padding: 6px 10px !important; }
   html.sclab .lv-card-head { padding: 8px 14px 7px !important; }
   html.sclab .lv-sum > div { padding: 5px 14px !important; }
@@ -520,6 +551,14 @@ html.sclab .lv-sq { background: transparent !important; color: var(--brand-ink) 
   html.sclab .lv-pts b { font-size: 15.5px !important; }
   html.sclab .sc-tile b { font-size: 15px !important; }
   html.sclab .sc-tile small.sc-clk { font-size: 10.5px !important; }
+  html.sclab .lv-gv-team b { font-size: 40px !important; }
+  html.sclab .lv-gc-tabs { display: inline-flex; margin: 10px 14px 0; border: 1px solid var(--line); align-self: flex-start; }
+  html.sclab .lv-gc-tabs button { padding: 7px 14px; background: none; border: 0; font: 500 12.5px/1 var(--ui); color: var(--ink-2); cursor: pointer; }
+  html.sclab .lv-gc-tabs button + button { border-left: 1px solid var(--line); }
+  html.sclab .lv-gc-tabs button.on { background: var(--raise); color: var(--ink); font-weight: 600; }
+  html.sclab .lv-gc[data-gc-tab="box"] .lv-feed { display: none !important; }
+  html.sclab .lv-gc[data-gc-tab="feed"] .lv-boxes { display: none !important; }
+  html.sclab .lv-gc[data-gc-tab="feed"] .lv-feed { border-top: 0 !important; }
 }
 
 /* ------------------------------------------------------------------ Versus (H2H) */
@@ -561,7 +600,7 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
 
 /* ------------------------------------------------------------------ phone (<= 760px) */
 @media (max-width: 760px) {
-  html.sclab .app-shell { padding: 0 10px calc(52px + env(safe-area-inset-bottom)) !important; padding-top: env(safe-area-inset-top) !important; }
+  html.sclab .app-shell { padding: 0 16px calc(52px + env(safe-area-inset-bottom)) !important; padding-top: env(safe-area-inset-top) !important; }
   .lab-mast { padding: 5px 0 0; }
   .lab-mast-in { height: 44px; padding: 0 11px; border-radius: 8px; }
   .lab-nav { display: none; }
@@ -570,14 +609,15 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
   .lab-lockup svg.flask { width: 20px; height: 20px; }
   .lab-lockup .sport { font-size: 10px; }
   .lab-mast-r { gap: 4px; }
-  .lab-lock { gap: 6px; font-size: 12px; padding: 4px 2px; }
+  .lab-lock { gap: 5px; font-size: 11.5px; padding: 4px 2px; }
   .lab-lock svg.ic { display: none; }
-  .lab-lock span { display: none; }
-  .lab-lock b { font-size: 15px; }
+  .lab-lock span { display: inline !important; color: var(--ink-3); font-size: 11.5px; }
+  .lab-lock b { font-size: 14.5px; }
   .lab-menu { margin: auto 6px auto -4px; width: 32px; height: 32px; }
   .lab-gear { width: 32px; height: 32px; }
   html.sclab .workspace-frame { padding-bottom: 6px; }
   html.sclab .view-header { padding: 8px 0 6px !important; row-gap: 6px !important; }
+  html.sclab .vh-left { width: 100%; }
   html.sclab .vh-crumb { font-size: 23px !important; }
   html.sclab .vh-meta { font-size: 12px !important; }
   html.sclab .vh-right { width: 100%; gap: 6px !important; }
@@ -612,22 +652,25 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
   .lp-line .lp-k { display: none; }
   .lp-line-t { font-size: 15px; }
 
-  .lab-mkt { padding: 0 10px; border-radius: 8px; }
+  .lab-mkt { padding: 0 12px; border-radius: 8px; }
   .lab-views-bar { flex-wrap: wrap; gap: 0; }
-  .lab-views { width: 100%; }
+  .lab-views { width: 100%; padding-right: 22px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
   .lab-view { padding: 8px 8px 9px; font-size: 12px; }
   .lab-views-r { width: 100%; padding: 5px 0; justify-content: space-between; gap: 6px; }
   .lab-views-r .lab-seg { flex: 1 1 auto; }
   .lab-views-r .lab-seg button { flex: 1; padding: 5px 0; font-size: 11.5px; }
   html.sclab .mkt-mode button { padding: 5px 8px !important; font-size: 11.5px !important; }
 
-  /* compact market list rows: 5-6+ players immediately visible */
+  /* compact market list rows: 5-6+ players immediately visible, SQ badge unclipped */
   html.sclab .m-head { height: 32px !important; padding: 0 6px 0 0 !important; grid-template-columns: minmax(0, 1fr) 44px 44px 62px !important; }
   html.sclab .m-chips { height: 32px !important; padding: 0 6px 0 2px !important; }
   html.sclab .m-sortsel { height: 24px !important; font-size: 11px !important; padding: 0 6px !important; }
   html.sclab .m-col { height: 32px !important; font-size: 11px !important; }
-  html.sclab .m-card { grid-template-columns: 32px minmax(0, 1fr) 44px 44px 62px !important; padding: 6px 6px 6px 2px !important; }
-  html.sclab .m-card .sc-avatar, html.sclab .m-ava { width: 32px !important; height: 32px !important; }
+  html.sclab .m-card { grid-template-columns: 34px minmax(0, 1fr) 44px 44px 62px !important; padding: 7px 6px 7px 4px !important; overflow: visible !important; }
+  html.sclab .m-card .sc-avatar, html.sclab .m-ava { width: 32px !important; height: 32px !important; overflow: visible !important; }
+  html.sclab .m-sq { right: -2px !important; bottom: -2px !important; }
   html.sclab .m-who { padding-left: 8px !important; }
   html.sclab .m-name { font-size: 13.5px !important; line-height: 1.18 !important; }
   html.sclab .m-sub { font-size: 11px !important; margin-top: 1px !important; }
@@ -655,13 +698,28 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
   html.sclab .lc-center-wrap { width: 100% !important; }
   html.sclab .lc-pos-lbl, html.sclab .lc-center-wrap .lc-pos-lbl { font-size: 13.5px !important; margin: 0 0 5px !important; }
   html.sclab .lc-tile { padding: 6px 8px !important; gap: 2px !important; border-radius: 6px !important; }
+  html.sclab .lc-tile .lc-id { gap: 6px !important; align-items: center !important; }
+  html.sclab .lc-tile .sc-avatar { display: inline-flex !important; width: 22px !important; height: 22px !important; flex-shrink: 0 !important; }
+  html.sclab .lc-tile .lc-nm-role { display: none !important; }
   html.sclab .lc-tile .lc-name { font-size: 12.5px !important; line-height: 1.15 !important; }
   html.sclab .lc-tile .lc-pts { font-size: 16px !important; line-height: 1.05 !important; }
   html.sclab .lc-tile .lc-fin { font-size: 10px !important; }
 
-  /* Live: compact strip, single-line My team head, tight scoreboard and player rows */
+  /* Live & Versus phone polish */
   html.sclab .lv-strip-wrap { padding: 6px 8px !important; border-radius: 8px !important; }
-  html.sclab .hh-league { padding: 8px 10px 14px !important; }
+  html.sclab .hh-league { padding: 6px 12px 14px !important; }
+  html.sclab .hh-mid { padding: 2px 14px 4px !important; gap: 2px !important; }
+  html.sclab .hh-pct { font-size: 30px !important; }
+  html.sclab .hh-day { display: none !important; }
+  html.sclab .hh-subline { gap: 4px !important; max-width: 100% !important; }
+  html.sclab .hh-subline .hh-next { flex-shrink: 1 !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  html.sclab .hh-cell.b .hh-subline { justify-content: flex-end !important; }
+  html.sclab .se-card { padding: 14px 12px !important; }
+  html.sclab .se-sum > div { padding: 10px 10px !important; }
+  html.sclab .se-sum > div:nth-child(odd) { padding-left: 0 !important; border-left: 0 !important; }
+  html.sclab .se-sum > div:nth-child(n+3) { border-top: 1px solid var(--line) !important; }
+  html.sclab .se-sum b, html.sclab .se-fixed { font-size: 24px !important; }
+  html.sclab .ta-pri-fold > summary { padding: 9px 12px !important; font-size: 12.5px !important; }
 }
 @media (max-width: 760px) and (display-mode: standalone) {
   /* iOS Home Screen PWA (status-bar-style="black") reports 0px for safe-area-inset-top while still
@@ -684,6 +742,24 @@ html.sclab .lv-play.main-mine .sc-avatar { box-shadow: 0 0 0 1.5px var(--brand-i
 
 /* ------------------------------------------------------------------ pass 3: Versus + Trade advisor */
 html.sclab .hh-wrap, html.sclab .rv-wrap, html.sclab .se-wrap { padding-left: 0 !important; padding-right: 0 !important; padding-top: 0 !important; }
+html.sclab .hh-league:not(.closed) .hh-sum { display: none !important; }
+html.sclab .hh-gcol .sc-tile small { display: none !important; }
+html.sclab .se-wrap, html.sclab .se-wrap.se-one { max-width: none !important; }
+html.sclab .se-main:only-child { max-width: none !important; }
+html.sclab .se-card { padding: 20px 24px !important; }
+html.sclab .se-h { margin-bottom: 16px !important; }
+html.sclab .se-h h3 { font: 400 24px/1.1 var(--serif) !important; letter-spacing: -0.024em; color: var(--ink) !important; }
+html.sclab .se-sum { gap: 0 !important; margin-bottom: 18px !important; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+html.sclab .se-sum > div { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 14px 18px !important; gap: 5px !important; }
+html.sclab .se-sum > div:first-child { padding-left: 0 !important; }
+html.sclab .se-sum > div + div { border-left: 1px solid var(--line) !important; }
+html.sclab .se-sum b, html.sclab .se-fixed { font: 400 30px/1 var(--num) !important; letter-spacing: -0.025em; color: var(--ink) !important; }
+html.sclab .se-sum .se-l { font: 500 12.5px/1 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .se-sum small { font: 400 12.5px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .se-tr { font-size: 14px !important; min-height: 46px !important; }
+html.sclab .se-th { font-size: 12.5px !important; min-height: 36px !important; }
+html.sclab .se-rtrades { font-size: 12.5px !important; }
+html.sclab .se-who button { border-radius: 0 !important; }
 html.sclab .ta { padding: 0 0 32px !important; max-width: none !important; }
 html.sclab .hh-c, html.sclab .hh-vc { background: transparent !important; color: var(--brand-ink) !important; padding: 0 0 0 2px !important; border-radius: 0 !important; font: 600 11px/15px var(--ui) !important; letter-spacing: 0.06em; }
 html.sclab .hh-c { color: var(--amber) !important; }
@@ -699,19 +775,24 @@ html.sclab .ta-pri-col, html.sclab .ta-pri-col.out, html.sclab .ta-pri-col.in {
 html.sclab .ta-pri-h { font: 400 20px/1.1 var(--serif) !important; letter-spacing: -0.02em; padding: 16px 16px 10px !important; }
 html.sclab .ta-pri-h .ta-pri-sub { font: 400 12.5px/1.3 var(--ui) !important; letter-spacing: 0; }
 html.sclab .ta-pri-h-watch { border-top: 1px solid var(--line); margin-top: 6px; }
+html.sclab .ta-pri-h-watch > span:first-child { color: var(--ink) !important; }
 html.sclab .ta-pri-tag, html.sclab .ta-pri-tag.out, html.sclab .ta-pri-tag.t-injured, html.sclab [class*="ta-pri-tag t-"] {
   background: transparent !important; padding: 0 !important; border-radius: 0 !important; font: 600 10.5px/1 var(--ui) !important; letter-spacing: 0.07em !important;
 }
-html.sclab .ta-pri-fold > summary { border-radius: 0 !important; background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; padding-left: 0 !important; }
-html.sclab .ta-lock, html.sclab .ta-lock.open, html.sclab .tl-lock-pill { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; font: 500 13px/1 var(--ui) !important; }
-html.sclab .ta-lock b { font: 400 15px/1 var(--num) !important; }
+html.sclab .ta-pri-fold > summary {
+  border-radius: 10px !important; background: var(--surface) var(--panel-grain) repeat !important;
+  border: 1px solid var(--line) !important; box-shadow: var(--island-shadow) !important;
+  padding: 11px 16px !important;
+}
+html.sclab .ta-pri-fold[open] > summary { margin-bottom: 10px !important; }
+html.sclab .ta-plan-title { font: 400 22px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+html.sclab .ta-out, html.sclab .ta-in { color: var(--ink) !important; }
+html.sclab .ta-arrow { color: var(--ink-3) !important; }
+html.sclab .ta-lock, html.sclab .ta-lock.open, html.sclab .tl-lock-pill { display: none !important; }
 html.sclab .ta-sug, html.sclab .ta-plan, html.sclab .ta-side { border-radius: 10px !important; }
 html.sclab .ta-sug + .ta-sug { margin-top: 0; }
-/* the page head already says Trade Advisor; the lock clock reads as plain text; alternatives are text links */
+/* the page head already says Trade Advisor; alternatives are text links */
 html.sclab .ta-title { display: none !important; }
-html.sclab .ta-lock i { display: none !important; }
-html.sclab .ta-lock, html.sclab .ta-lock.open { color: var(--ink-2) !important; gap: 6px !important; }
-html.sclab .ta-lock b { color: var(--ink) !important; }
 html.sclab .ta-alt, html.sclab .ta-alt.done { height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--ink-2) !important; font: 500 12px/18px var(--ui) !important; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 html.sclab .ta-alt.done { color: var(--up) !important; }
 @media (hover: hover) { html.sclab .ta-alt:hover { color: var(--ink) !important; background: transparent !important; text-decoration-color: var(--ink-3); } }

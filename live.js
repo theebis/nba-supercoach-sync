@@ -31,6 +31,7 @@
     playsPending: {},
     feedQ: null,           // quarter shown in the play feed (null = latest)
     feedMine: false,       // play feed: only your players
+    gcTab: "box",          // compact-height toggle: "box" | "feed"
     cache: {},             // eventId -> rows for finished games (also in localStorage)
     selected: null,        // game key shown in the game view
     lastFetch: null,
@@ -902,7 +903,7 @@
         <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
         <span class="lv-pcol" data-tip="${gamesTip}"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
-        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
+        <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}"><i class="lv-arr">→ </i>${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
       </button>`;
     };
     const h2hSum = window.SchoopsH2H && window.SchoopsH2H.primarySummary ? window.SchoopsH2H.primarySummary() : null;
@@ -1021,7 +1022,12 @@
           <tbody>${list.map(tr).join("")}</tbody></table></div></div>`;
     };
 
-    return `<section class="lv-card lv-gc" aria-label="Game centre">${head}
+    const gcTab = live.gcTab === "feed" ? "feed" : "box";
+    return `<section class="lv-card lv-gc" data-gc-tab="${gcTab}" aria-label="Game centre">${head}
+      <div class="lv-gc-tabs" role="tablist" aria-label="Game centre view">
+        <button type="button" role="tab" aria-selected="${gcTab === "box"}" class="${gcTab === "box" ? "on" : ""}" data-lv-gctab="box">Box score</button>
+        <button type="button" role="tab" aria-selected="${gcTab === "feed"}" class="${gcTab === "feed" ? "on" : ""}" data-lv-gctab="feed">SC feed</button>
+      </div>
       <div class="lv-gc-body">
         <div class="lv-boxes">${table(g.away, g.awayLogo)}${table(g.home, g.homeLogo)}</div>
         ${renderFeed(state, g, rows)}
@@ -1329,6 +1335,8 @@
     root.addEventListener("click", (e) => {
       const g = e.target.closest("[data-lv-game]");
       if (g) { live.selected = g.dataset.lvGame; live.feedQ = null; render(); return; }
+      const gct = e.target.closest("[data-lv-gctab]");
+      if (gct) { live.gcTab = gct.dataset.lvGctab === "feed" ? "feed" : "box"; render(); return; }
       if (e.target.closest("[data-lv-refresh]")) { refreshAll(false); return; }
       const q = e.target.closest("[data-lv-q]");
       if (q) {

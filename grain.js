@@ -56,9 +56,9 @@
         pc.width = w; pc.height = h;
         const g = pc.getContext("2d");
         const grad = g.createLinearGradient(0, 0, w, h * 0.55);
-        grad.addColorStop(0, "#111216");
-        grad.addColorStop(0.55, "#151924");
-        grad.addColorStop(1, "#1C2E57");
+        grad.addColorStop(0, "#1C2E57");
+        grad.addColorStop(0.45, "#151924");
+        grad.addColorStop(1, "#111216");
         g.fillStyle = grad;
         g.fillRect(0, 0, w, h);
         const im = g.getImageData(0, 0, w, h), pd = im.data;

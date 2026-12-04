@@ -34,13 +34,14 @@
   function lockText() {
     const st = S.getState();
     const fx = st.fixtures || {}, r = Number(st.round), now = Date.now();
-    if (st.isHistorical) return [`Round ${r}`, "past round"];
+    const mob = isPhone();
+    if (st.isHistorical) return [mob ? `R${r}` : `Round ${r}`, "past round"];
     const times = (n) => (fx[String(n)] || []).map((g) => Date.parse(g.t)).filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
     const cur = times(r), next = times(r + 1);
-    if (cur.length && now < cur[0]) return [`Round ${r} locks in`, countdown(cur[0] - now)];
-    if (next.length && now < next[0]) return [`Round ${r + 1} locks in`, countdown(next[0] - now)];
-    if (cur.length) return [`Round ${r} ends in`, countdown(cur[cur.length - 1] + 3 * 3600e3 - now)];
-    return [`Round ${r}`, ""];
+    if (cur.length && now < cur[0]) return [mob ? `R${r} locks` : `Round ${r} locks in`, countdown(cur[0] - now)];
+    if (next.length && now < next[0]) return [mob ? `R${r + 1} locks` : `Round ${r + 1} locks in`, countdown(next[0] - now)];
+    if (cur.length) return [mob ? `R${r} ends` : `Round ${r} ends in`, countdown(cur[cur.length - 1] + 3 * 3600e3 - now)];
+    return [mob ? `R${r}` : `Round ${r}`, ""];
   }
   function renderMast() {
     if (!mast) return;

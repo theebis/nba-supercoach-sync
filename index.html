@@ -2201,8 +2201,8 @@
     @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
-  <link rel="stylesheet" href="sclab.css?v=8" />
-  <script src="grain.js?v=1"></script>
+  <link rel="stylesheet" href="sclab.css?v=9" />
+  <script src="grain.js?v=2"></script>
 </head>
 <body>
   <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -2667,9 +2667,9 @@
       name: 300,
       price: 88,
       owned: 84,
-      form: 124,
-      games: 136,
-      be: 118,
+      form: 120,
+      games: 112,
+      be: 86,
       proj: 86,
       avg3: 80,
       avg5: 80,
@@ -3711,7 +3711,7 @@
         { key: "price", sort: "price", label: "Price", align: "num" }
       ];
       if (state.displayCols.owned) cols.push({ key: "owned", sort: "owned", label: "Own %", align: "num" });
-      if (state.displayCols.form) cols.push({ key: "form", sort: "r_minus_1", label: `W${Math.max(1, r - 2)}/W${Math.max(1, r - 1)} scores`, title: "Round totals for the last two rounds", align: "num" });
+      if (state.displayCols.form) cols.push({ key: "form", sort: "r_minus_1", label: "Last 2 rounds", title: `Round totals for Round ${Math.max(1, r - 2)} and Round ${Math.max(1, r - 1)}`, align: "num" });
       if (state.marketMode === "points") {
         // Points mode: who scores the most over the next 3 rounds, and who scores the most per dollar
         cols.push({ key: "games", sort: "games3", label: "Next 3", title: "Games each team plays this round and the next two. Sorts by the 3-round total.", align: "center" });
@@ -5485,24 +5485,24 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=48"></script>
-  <script src="tradelab.js?v=60"></script>
+  <script src="court.js?v=49"></script>
+  <script src="tradelab.js?v=61"></script>
   <script src="planner.js?v=10"></script>
   <script src="account.js?v=8"></script>
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
-  <script src="live.js?v=44"></script>
+  <script src="live.js?v=45"></script>
   <script src="notify.js?v=7"></script>
   <script src="importmatch.js?v=16"></script>
   <script src="importer.js?v=22"></script>
   <script src="share.js?v=6"></script>
   <script src="rivals.js?v=20"></script>
-  <script src="h2h.js?v=26"></script>
+  <script src="h2h.js?v=27"></script>
   <script src="season.js?v=12"></script>
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=3"></script>
   <script src="mobile.js?v=15"></script>
-  <script src="sclab.js?v=1"></script>
+  <script src="sclab.js?v=2"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

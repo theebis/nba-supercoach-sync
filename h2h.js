@@ -130,7 +130,7 @@
     const d = new Date(g.t);
     const day = d.toLocaleDateString(undefined, { weekday: "short" });
     const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: d.getMinutes() ? "2-digit" : undefined }).replace(/\s?([AP])M/i, (m, x) => x.toLowerCase() + "m");
-    return `${day} ${time} ${g.home === team ? "v" : "@"} ${g.home === team ? g.away : g.home}`;
+    return { day, rest: `${time} ${g.home === team ? "v" : "@"} ${g.home === team ? g.away : g.home}` };
   }
   // One player's cell. side "a" = left column (photo first), "b" = right column (mirrored, photo last). Approved 3 Dec:
   // the board is mirrored around the centre, so names sit on the outside edges and scores / THIS GAME tiles meet in the
@@ -173,7 +173,7 @@
       items.push(pill, `<span class="sc-ock" title="${esc((lp && lp.clock) || "")}">${esc(st.clock)}</span>`);
     } else {
       if (pill) items.push(pill);
-      if (st.next) items.push(`<span class="hh-next">${esc(st.next)}</span>`);
+      if (st.next) items.push(`<span class="hh-next">${typeof st.next === "object" ? `<span class="hh-day">${esc(st.next.day)} </span>${esc(st.next.rest)}` : esc(st.next)}</span>`);
       if (st.txt) items.push(`<span class="hh-st ${st.cls} ${st.next ? "has-next" : ""}">${esc(st.txt)}</span>`);
     }
     if (ctx.drop) items.push(`<span>lowest</span>`);
