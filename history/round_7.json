@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-03T23:30:09.036770+00:00",
+  "lastUpdated": "2026-12-04T01:39:57.458650+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -12123,11 +12123,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.61,
-      "injury": "Day-To-Day \u00b7 Illness",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Harden (illness) is questionable for Thursday's game against Chicago.",
-      "injury_return": "2026-12-03",
-      "injury_updated": "2026-12-02T23:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
       "status": "watchlist",
       "trend": [
@@ -12168,13 +12168,13 @@
           16350000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 33,
-      "proj_lo": 0,
-      "proj_hi": 71,
-      "exp_games": 1.5,
+      "injury_note": "clear",
+      "proj_v2": 41,
+      "proj_lo": 16,
+      "proj_hi": 60,
+      "exp_games": 1.8,
       "exp_ppg": 22.0,
-      "ppg_lo": 9,
+      "ppg_lo": 15,
       "ppg_hi": 30,
       "lock": {
         "proj": 46,
@@ -12193,7 +12193,7 @@
       "game_odds": [
         [
           "2026-12-04T12:00:00+11:00",
-          0.581
+          0.922
         ],
         [
           "2026-12-13T12:00:00+11:00",
@@ -12207,7 +12207,7 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Questionable",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-03",
       "injury_official_reason": "Injury/Illness - Illness",
       "injury_source": "nba",
@@ -53873,9 +53873,9 @@
       "owned": 0.15,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Head coach Mitch Johnson said Sunday that Harris (calf) has been ramping up with live reps, and the coach expects him to return to game action \"soon,\" NBA reporter Matthew Tynan reports.",
+      "injury_detail": "Harris (calf) is out for Friday's game against the Mavericks.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-11-29T19:26Z",
+      "injury_updated": "2026-12-03T23:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
       "status": "watchlist",
       "trend": [
@@ -53916,7 +53916,7 @@
           10970000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -54411,9 +54411,9 @@
       "owned": 0.1,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Quaintance has been around the team but has not yet been cleared for basketball activities, Matt Guzman of SI.com reports.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-10-05T21:43Z",
+      "injury_detail": "Quaintance (knee) has been ruled out for Friday's game against the Mavericks.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-03T23:20Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
       "status": "watchlist",
       "trend": [
@@ -54454,7 +54454,7 @@
           4300000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -54479,7 +54479,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.172
+          0.155
         ]
       ],
       "progress": {
@@ -71295,8 +71295,8 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_06_15PM.pdf",
-    "published": "2026-12-03T18:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_30PM.pdf",
+    "published": "2026-12-03T20:30",
     "rows": 36,
     "matched": 36,
     "used": 21
