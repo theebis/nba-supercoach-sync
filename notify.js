@@ -116,6 +116,11 @@
       .nt-count[hidden] { display: none; }
       .nt-bell-m { display: none; }
       @media (max-width: 760px) { .nt-bell-m { display: inline-flex; margin-left: auto; } }
+      .nt-bell-lab { width: 34px; height: 34px; border: 0; border-radius: 8px; color: var(--ink-2, var(--text-secondary)); }
+      .nt-bell-lab svg { width: 17px; height: 17px; }
+      @media (hover: hover) { .nt-bell-lab:hover { color: var(--ink, var(--text-primary)); background: var(--hov, var(--bg-hover)); border-color: transparent; } }
+      .nt-bell-lab .nt-count { top: -1px; right: -3px; box-shadow: 0 0 0 2px var(--surface, var(--bg-shell)); }
+      @media (max-width: 760px) { .nt-bell-lab { display: none; } }
 
       .nt-panel { position: fixed; z-index: 400; top: 12px; left: 12px; width: min(400px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 24px));
         display: flex; flex-direction: column; border-radius: 12px; background: var(--th-card, #16161A); box-shadow: var(--shadow-popover); overflow: hidden;
@@ -442,9 +447,13 @@
   function init() {
     if (!window.SCHOOPS) return;
     injectStyles();
-    // Desktop: in the sidebar, where the brand row has room. Phone: in the page header.
+    // Computers: in the SC Lab masthead, just left of Settings (the old sidebar is hidden there since the 3 Dec
+    // redesign, which took the bell with it until 4 Dec). Pages without the masthead: the sidebar. Phone: the page header.
+    const bellHtml = (cls) => `<button type="button" class="nt-bell ${cls}" id="ntBell" aria-label="Notifications" aria-haspopup="dialog" title="Notifications">${BELL}<span class="nt-count" hidden></span></button>`;
+    const gear = document.querySelector("#labMast #labSettingsBtn");
     const top = document.querySelector(".sb-top");
-    if (top) top.insertAdjacentHTML("beforeend", `<button type="button" class="nt-bell" id="ntBell" aria-label="Notifications" aria-haspopup="dialog">${BELL}<span class="nt-count" hidden></span></button>`);
+    if (gear) gear.insertAdjacentHTML("beforebegin", bellHtml("nt-bell-lab"));
+    else if (top) top.insertAdjacentHTML("beforeend", bellHtml(""));
     const vhLeft = document.querySelector(".vh-left");
     if (vhLeft) vhLeft.insertAdjacentHTML("beforeend", `<button type="button" class="nt-bell nt-bell-m" aria-label="Notifications" aria-haspopup="dialog">${BELL}<span class="nt-count" hidden></span></button>`);
     document.body.insertAdjacentHTML("beforeend", `<div class="nt-panel" id="ntPanel" role="dialog" aria-label="Notifications"></div><div class="nt-toasts" id="ntToasts" aria-live="polite"></div>`);
