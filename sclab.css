@@ -457,40 +457,41 @@ html.sclab .sc-chip, html.sclab .lv-pill, html.sclab .hh-pill, html.sclab .lv-ch
 html.sclab .sc-chip .ck { border-left: 0 !important; padding-left: 4px !important; color: var(--ink-2) !important; font-family: var(--num) !important; }
 html.sclab .sc-chip .dot { box-shadow: none !important; width: 5px !important; height: 5px !important; }
 html.sclab .sc-tile { font-family: var(--num) !important; border-radius: 0 !important; }
-html.sclab .lv { gap: 10px !important; }
-html.sclab .lv-strip-wrap { padding: 8px 10px !important; }
+html.sclab .lv { gap: 12px !important; }
+html.sclab .lv-strip-wrap { padding: 10px 12px !important; }
 html.sclab .lv-strip { gap: 8px !important; padding-bottom: 0 !important; scrollbar-width: none; }
 html.sclab .lv-strip::-webkit-scrollbar { display: none; }
-html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 5px 7px !important; gap: 4px !important; }
-html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 11.5px/1 var(--ui) !important; }
-html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 7px !important; margin-left: 0 !important; }
-html.sclab .lv-game { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 5px 9px !important; }
-html.sclab .lv-g-status { margin-bottom: 3px !important; }
-html.sclab .lv-g-team { height: 18px !important; }
+html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 6px 8px !important; gap: 5px !important; }
+html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 12px/1 var(--ui) !important; }
+html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 8px !important; margin-left: 0 !important; }
+html.sclab .lv-game { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 6px 10px !important; }
+html.sclab .lv-g-status { margin-bottom: 4px !important; }
+html.sclab .lv-g-team { height: 19px !important; }
 html.sclab .lv-game + .lv-game { border-left: 1px solid var(--line) !important; }
 html.sclab .lv-game.sel, html.sclab .lv-game.on, html.sclab .lv-game[aria-pressed="true"], html.sclab .lv-game.active { background: var(--sel) !important; }
-html.sclab .lv-card-head { border-bottom: 1px solid var(--line) !important; padding: 8px 14px 7px !important; background: transparent !important; }
-html.sclab .lv-card-title { font: 400 18px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
-html.sclab .lv-card-sub { font: 400 11.5px/1.25 var(--ui) !important; color: var(--ink-3) !important; }
-html.sclab .lv-sum > div { padding: 5px 14px 6px !important; }
-html.sclab .lv-sum-v { font: 400 24px/1 var(--num) !important; letter-spacing: -0.025em; }
-html.sclab .lv-sum-l { font: 500 11px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.sclab .lv-prog { margin-top: 3px !important; }
-html.sclab .lv-h2h-main { padding: 4px 14px !important; }
-html.sclab .lv-sec { background: transparent !important; padding: 3.5px 12px !important; font: 500 11.5px/1 var(--ui) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+html.sclab .lv-card-head { border-bottom: 1px solid var(--line) !important; padding: 14px 16px 12px !important; background: transparent !important; }
+html.sclab .lv-card-title { font: 400 21px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+html.sclab .lv-card-sub { font: 400 12.5px/1.3 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .lv-sum > div { padding: 9px 14px 10px !important; }
+html.sclab .lv-sum-v { font: 400 30px/1 var(--num) !important; letter-spacing: -0.025em; }
+html.sclab .lv-sum-l { font: 500 12px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
+html.sclab .lv-prog { margin-top: 5px !important; }
+html.sclab .lv-h2h-main { padding: 6px 14px !important; }
+html.sclab .lv-sec { background: transparent !important; padding: 6px 14px !important; font: 500 12.5px/1 var(--ui) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
 html.sclab .lv-sec.bench { margin-top: 0 !important; }
 html.sclab .lv-row, html.sclab .lv-row.is-oncourt, html.sclab .lv-row.is-live, html.sclab .lv-row.is-out { background: transparent !important; box-shadow: none !important; }
-html.sclab .lv-row { border-bottom: 1px solid var(--line) !important; padding: 3.5px 12px !important; grid-template-columns: 26px minmax(0, 1fr) 36px 56px 56px !important; gap: 0 8px !important; }
-html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 26px minmax(0, 1fr) 36px 56px 56px !important; gap: 0 8px !important; }
-html.sclab .lv-av .sc-avatar { width: 26px !important; height: 26px !important; }
+html.sclab .lv-row { border-bottom: 1px solid var(--line) !important; padding: 7px 14px !important; grid-template-columns: 34px minmax(0, 1fr) 38px 60px 62px !important; gap: 0 9px !important; }
+html.sclab .lv-row.is-live { padding-top: 4px !important; padding-bottom: 4px !important; }
+html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 34px minmax(0, 1fr) 38px 60px 62px !important; gap: 0 9px !important; }
+html.sclab .lv-av .sc-avatar { width: 34px !important; height: 34px !important; }
 html.sclab .lv-play.mine, html.sclab .lv-prow.mine, html.sclab .lv-bt tr.mine td { background: var(--sel) !important; }
-html.sclab .lv-name { font: 500 13px/1.15 var(--ui) !important; }
-html.sclab .lv-line { font-size: 10.5px !important; line-height: 1.15 !important; margin-top: 1px !important; }
-html.sclab .lv-stats { font-size: 10.5px !important; line-height: 1.15 !important; }
-html.sclab .lv-pts b { font-size: 14px !important; line-height: 1.1 !important; }
-html.sclab .lv-pts small { font-size: 10.5px !important; margin-top: 0 !important; }
-html.sclab .sc-tile b { font-size: 14px !important; }
-html.sclab .sc-chip { height: 16px !important; font-size: 10.5px !important; }
+html.sclab .lv-name { font: 500 14.5px/1.2 var(--ui) !important; }
+html.sclab .lv-line { font-size: 11.5px !important; line-height: 1.25 !important; margin-top: 2px !important; }
+html.sclab .lv-stats { font-size: 11.5px !important; line-height: 1.25 !important; }
+html.sclab .lv-pts b { font-size: 16px !important; line-height: 1.15 !important; }
+html.sclab .lv-pts small { font-size: 12px !important; margin-top: 1px !important; }
+html.sclab .sc-tile b { font-size: 15.5px !important; }
+html.sclab .sc-chip { height: 18px !important; font-size: 11px !important; }
 html.sclab .lv-pip { border-radius: 0 !important; }
 html.sclab .lv-gv-team b { font: 400 40px/1 var(--num) !important; letter-spacing: -0.03em; }
 html.sclab .lv-gv-team span { font: 400 12.5px var(--ui) !important; color: var(--ink-3) !important; }
@@ -503,6 +504,21 @@ html.sclab .lv-bt td.pl, html.sclab .lv-bt td.why { font-family: var(--ui) !impo
 html.sclab .lv-bt .scv { background: transparent !important; font-weight: 400 !important; color: var(--ink) !important; }
 html.sclab .lv-bt td.scv.neg { color: var(--down) !important; }
 html.sclab .lv-sq { background: transparent !important; color: var(--brand-ink) !important; padding: 0 !important; border: 0 !important; }
+@media (min-width: 761px) and (max-height: 1020px) {
+  /* 1080p Live: keep all 10 scoring starters cleanly above the fold */
+  html.sclab .lv-strip-wrap { padding: 6px 10px !important; }
+  html.sclab .lv-card-head { padding: 8px 14px 7px !important; }
+  html.sclab .lv-sum > div { padding: 5px 14px !important; }
+  html.sclab .lv-sum-v { font-size: 24px !important; }
+  html.sclab .lv-row { padding: 4px 12px !important; grid-template-columns: 28px minmax(0, 1fr) 36px 58px 58px !important; }
+  html.sclab .lv-row.is-live { padding: 2px 12px !important; }
+  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 28px minmax(0, 1fr) 36px 58px 58px !important; }
+  html.sclab .lv-av .sc-avatar { width: 28px !important; height: 28px !important; }
+  html.sclab .lv-name { font-size: 13px !important; line-height: 1.12 !important; }
+  html.sclab .lv-line, html.sclab .lv-stats { font-size: 10px !important; line-height: 1.1 !important; margin-top: 1px !important; }
+  html.sclab .sc-chip { height: 14px !important; font-size: 10px !important; }
+  html.sclab .lv-pts b { font-size: 14.5px !important; }
+}
 
 /* ------------------------------------------------------------------ Versus (H2H) */
 html.sclab .hh-league { max-width: none !important; padding: 8px 26px 22px !important; }
@@ -744,36 +760,37 @@ html.sclab .ta-alts { gap: 14px !important; }
   html.sclab .lc-tile .lc-g, html.sclab .lc-tile .lc-g.g4, html.sclab .lc-tile .lc-g.g2 { background: transparent !important; padding: 0 2px 0 0 !important; border-radius: 0 !important; color: var(--ink-3); }
   html.sclab .lc-tile .lc-g.g4 { color: var(--hi) !important; }
 
-  /* Live: single-line My team header, compact scoreboard, dense starter rows */
+  /* Live: single-line My team header, compact scoreboard, dense starter rows (fit 10 starters on phone) */
   html.sclab .lv-card { border-radius: 8px !important; }
-  html.sclab .lv-myteam .lv-card-head { flex-direction: row !important; align-items: baseline !important; justify-content: space-between !important; gap: 8px !important; padding: 7px 11px 6px !important; }
+  html.sclab .lv-myteam .lv-card-head { flex-direction: row !important; align-items: baseline !important; justify-content: space-between !important; gap: 8px !important; padding: 6px 10px 5px !important; }
   html.sclab .lv-myteam .lv-card-sub { display: none !important; }
-  html.sclab .lv-card-title { font-size: 18px !important; }
+  html.sclab .lv-card-title { font-size: 17px !important; }
   html.sclab .lv-nowcount { font-size: 11px !important; gap: 4px !important; }
-  html.sclab .lv-sum > div { padding: 6px 10px !important; }
+  html.sclab .lv-sum > div { padding: 5px 10px !important; }
   html.sclab .lv-sum-l { font-size: 10px !important; }
-  html.sclab .lv-sum-v { font-size: 22px !important; line-height: 1.05 !important; margin-top: 2px !important; }
-  html.sclab .lv-sum-v small { font-size: 11px !important; margin-left: 4px !important; }
-  html.sclab .lv-prog { margin-top: 4px !important; }
-  html.sclab .lv-h2h-main { padding: 5px 11px !important; font-size: 11px !important; }
-  html.sclab .lv-sec { padding: 4px 10px !important; font-size: 11px !important; }
-  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 30px minmax(0, 1fr) 26px 48px 48px !important; gap: 0 6px !important; }
+  html.sclab .lv-sum-v { font-size: 20px !important; line-height: 1.05 !important; margin-top: 1px !important; }
+  html.sclab .lv-sum-v small { font-size: 10.5px !important; margin-left: 4px !important; }
+  html.sclab .lv-prog { margin-top: 3px !important; }
+  html.sclab .lv-h2h-main { padding: 4px 10px !important; font-size: 11px !important; }
+  html.sclab .lv-sec { padding: 3px 10px !important; font-size: 10.5px !important; }
+  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 26px minmax(0, 1fr) 22px 46px 46px !important; gap: 0 6px !important; }
   html.sclab .lv-sec.lv-sec-cols .lv-sec-g { visibility: hidden; }
-  html.sclab .lv-row { grid-template-columns: 30px minmax(0, 1fr) 26px 48px 48px !important; gap: 2px 6px !important; padding: 5px 10px !important; }
-  html.sclab .lv-av .sc-avatar { width: 30px !important; height: 30px !important; }
-  html.sclab .lv-name { font-size: 12.5px !important; line-height: 1.15 !important; gap: 4px !important; }
-  html.sclab .lv-line { font-size: 10.5px !important; line-height: 1.2 !important; margin-top: 1px !important; gap: 1px 5px !important; }
-  html.sclab .lv-stats { font-size: 10.5px !important; line-height: 1.2 !important; }
+  html.sclab .lv-row { grid-template-columns: 26px minmax(0, 1fr) 22px 46px 46px !important; gap: 0 6px !important; padding: 3px 10px !important; }
+  html.sclab .lv-row.is-live { padding: 2.5px 10px !important; }
+  html.sclab .lv-av .sc-avatar { width: 26px !important; height: 26px !important; }
+  html.sclab .lv-name { font-size: 12px !important; line-height: 1.12 !important; gap: 4px !important; }
+  html.sclab .lv-line { font-size: 10px !important; line-height: 1.15 !important; margin-top: 1px !important; gap: 0 4px !important; }
+  html.sclab .lv-stats { font-size: 10px !important; line-height: 1.15 !important; }
   html.sclab .lv-pip { width: 5px !important; height: 5px !important; }
   html.sclab .lv-pips { gap: 2px !important; }
-  html.sclab .sc-tile { min-width: 44px !important; padding: 0 !important; gap: 1px !important; }
-  html.sclab .sc-tile b { font-size: 14px !important; }
-  html.sclab .sc-tile small { font-size: 7.5px !important; }
-  html.sclab .lv-pts { padding: 0 2px !important; line-height: 1.15 !important; }
-  html.sclab .lv-pts b { font-size: 14px !important; }
-  html.sclab .lv-pts small { font-size: 10.5px !important; margin-top: 1px !important; }
-  html.sclab .sc-chip { height: 16px !important; font-size: 10.5px !important; gap: 4px !important; }
-  html.sclab .sc-chip .ck { font-size: 10.5px !important; }
+  html.sclab .sc-tile { min-width: 42px !important; padding: 0 !important; gap: 1px !important; }
+  html.sclab .sc-tile b { font-size: 13.5px !important; }
+  html.sclab .sc-tile small { font-size: 7px !important; }
+  html.sclab .lv-pts { padding: 0 2px !important; line-height: 1.1 !important; }
+  html.sclab .lv-pts b { font-size: 13.5px !important; }
+  html.sclab .lv-pts small { font-size: 10px !important; margin-top: 0 !important; }
+  html.sclab .sc-chip { height: 14px !important; font-size: 10px !important; gap: 3px !important; }
+  html.sclab .sc-chip .ck { font-size: 10px !important; }
 }
 /* the day name stays readable when the games strip is scrolled to tonight's games */
 html.sclab .lv-day-label { position: sticky; left: 0; align-self: flex-start; }
