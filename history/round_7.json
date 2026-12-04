@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-04T12:32:39.361613+00:00",
+  "lastUpdated": "2026-12-04T20:02:23.596494+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -20030,7 +20030,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Moody (knee) is progressing toward a potential return between December and January after rupturing his left patellar tendon in March, Anthony Slater of ESPN reports.",
-      "injury_return": "2026-12-07",
+      "injury_return": "2026-12-30",
       "injury_updated": "2026-10-16T16:14Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
       "status": "watchlist",
@@ -20073,10 +20073,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 2,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 0.2,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 12.4,
       "ppg_lo": 1,
       "ppg_hi": 26,
@@ -20097,7 +20097,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.189
+          0.0
         ]
       ],
       "progress": {
@@ -23458,11 +23458,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.11,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Jackson did not return to Wednesday's 127-119 win over Atlanta due to left foot soreness, logging 14 minutes.",
-      "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-03T15:09Z",
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
+      "injury_return": "2027-02-26",
+      "injury_updated": "2026-12-04T18:42Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
       "trend": [
@@ -23503,14 +23503,14 @@
           8470000
         ]
       ],
-      "injury_note": "left_game",
-      "proj_v2": 33,
+      "injury_note": null,
+      "proj_v2": 29,
       "proj_lo": 29,
-      "proj_hi": 37,
-      "exp_games": 2.3,
+      "proj_hi": 29,
+      "exp_games": 2.0,
       "exp_ppg": 12.5,
-      "ppg_lo": 3,
-      "ppg_hi": 19,
+      "ppg_lo": 2,
+      "ppg_hi": 21,
       "lock": {
         "proj": 46,
         "lo": 20,
@@ -23528,7 +23528,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.315
+          0.0
         ]
       ],
       "progress": {
@@ -40467,9 +40467,9 @@
       "owned": 0.13,
       "injury": "Out \u00b7 Concussion",
       "injury_status": "Out",
-      "injury_detail": "Drummond (concussion) has been ruled out for Wednesday's game against Milwaukee.",
+      "injury_detail": "Drummond (concussion) was assigned to the G League's Westchester Knicks and recalled Thursday.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T18:56Z",
+      "injury_updated": "2026-12-04T15:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "trend": [
@@ -43154,9 +43154,9 @@
       "owned": 1.12,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Banchero (ankle) has been participating in on-court work and remains \"right on schedule,\" Jason Beede of the Orlando Sentinel reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-11-29T18:55Z",
+      "injury_detail": "Banchero (ankle) is \"progressing well\" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orlando Sentinel reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-04T17:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432573.png",
       "status": "watchlist",
       "trend": [
@@ -43198,10 +43198,10 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 5,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 11,
-      "exp_games": 0.2,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 26.4,
       "ppg_lo": 10,
       "ppg_hi": 36,
@@ -43209,7 +43209,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.198
+          0.0
         ]
       ],
       "progress": {
@@ -53642,9 +53642,9 @@
       "owned": 0.15,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Harris (calf) is out for Friday's game against the Mavericks.",
+      "injury_detail": "Harris was assigned to the G League's Austin Spurs and recalled Thursday.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-03T23:19Z",
+      "injury_updated": "2026-12-04T15:06Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
       "status": "watchlist",
       "trend": [
@@ -53685,7 +53685,7 @@
           10970000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -70850,8 +70850,8 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_07_15AM.pdf",
-    "published": "2026-12-04T07:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_02_45PM.pdf",
+    "published": "2026-12-04T14:45",
     "rows": 15,
     "matched": 15,
     "used": 0
