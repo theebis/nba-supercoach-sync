@@ -266,7 +266,12 @@
     const silent = firstEver && liveRuns === 0;
     liveRuns++;
     squad.forEach((p) => {
-      const ppg = (p.expPpg !== null && p.expPpg !== undefined) ? Number(p.expPpg) : (p.proj && (p.expGames || p.games) ? p.proj / (p.expGames || p.games) : 0);
+      // "He was projected X a game" = as it stood at his first tip-off (the same frozen number My Squad, Live and the
+      // profile compare against), not today's forecast, which can move after the round has started (4 Dec sweep)
+      const RL = S.roundLock, fz = RL && RL.frozen ? RL.frozen(p) : p;
+      const ppg = fz.frozen && p.lock
+        ? (p.projIsOurs && p.lock.exp_ppg != null ? Number(p.lock.exp_ppg) : (fz.proj || 0) / Math.max(1, Number(fz.expGames || p.games) || 1))
+        : (p.expPpg !== null && p.expPpg !== undefined) ? Number(p.expPpg) : (p.proj && (p.expGames || p.games) ? p.proj / (p.expGames || p.games) : 0);
       (L.games(p.id) || []).forEach((g) => {
         const base = `${g.eventId}-${p.id}`;
         if (g.state === "in" && g.played && ppg > 0 && g.sc >= ppg + 12 && g.sc >= ppg * 1.35) {
