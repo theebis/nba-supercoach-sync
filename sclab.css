@@ -348,6 +348,9 @@ html.sclab .lc-hero-big { font: 400 38px/1 var(--num) !important; letter-spacing
 html.sclab .lc-hero-big small { font: 400 14px var(--ui) !important; color: var(--ink-3) !important; margin-left: 6px; }
 html.sclab .lc-hero-label { font: 500 12.5px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
 html.sclab .lc-hv { font: 400 28px/1.05 var(--num) !important; letter-spacing: -0.025em; color: var(--ink) !important; }
+/* court.js gives .lc-hv a fixed 23px height with overflow hidden (sized for its old 18px numbers): at SC Lab's
+   bigger sizes that cut the bottom off the numbers (4 Dec, owner's 1440p screen). Let the box fit the text. */
+html.sclab .lc-hv { height: auto !important; line-height: 1.2 !important; }
 html.sclab .lc-hv-of { font-size: 16px !important; color: var(--ink-3) !important; margin-left: 2px; }
 html.sclab .lc-hprog { position: relative; }
 html.sclab .lc-hprog em { position: absolute; top: 0; bottom: 0; background: var(--up); opacity: 0.65; border-radius: 1px; }
