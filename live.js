@@ -89,7 +89,7 @@
       /* Phones / narrow: My team, game, top scorers stacked. Wide: My team + top scorers on the left, game on the right */
       .lv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
       @media (min-width: 1300px) {
-        .lv-grid { grid-template-columns: clamp(390px, 29%, 440px) minmax(0, 1fr); grid-template-areas: "team game" "top game"; }
+        .lv-grid { grid-template-columns: clamp(410px, 31%, 468px) minmax(0, 1fr); grid-template-areas: "team game" "top game"; }
         .lv-grid > .lv-myteam { grid-area: team; }
         .lv-grid > .lv-gc { grid-area: game; }
         .lv-grid > .lv-top { grid-area: top; }
@@ -220,6 +220,7 @@
       .lv-sec.lv-sec-cols .lv-sec-title { grid-column: 1 / 3; font-weight: 600; color: var(--text-primary); }
       .lv-sec.lv-sec-cols .lv-sec-title b { margin-left: 5px; }
       .lv-sec.lv-sec-cols .lv-sec-g { text-align: right; }
+      .lv-sec.lv-sec-cols .lv-sec-now { text-align: center; }
       .lv-sec.lv-sec-cols .lv-sec-t { text-align: right; padding-right: 4px; }
       @container (max-width: 519px) {
         .lv-sec.lv-sec-cols { grid-template-columns: 36px minmax(0, 1fr) 38px 60px 62px; gap: 0 8px; }
@@ -293,6 +294,10 @@
       .sc-tile { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 50px; padding: 4px 6px 3px; border-radius: 6px; box-sizing: border-box; line-height: 1; }
       .sc-tile b { font: 600 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
       .sc-tile small { font: 600 8.5px/1 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+      .sc-tile small.sc-clk { display: inline-flex; align-items: center; gap: 4px; font: 400 11px/1 var(--num, var(--mono)); letter-spacing: 0; text-transform: none; margin-top: 2px; }
+      .sc-tile .sc-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+      .sc-tile.on .sc-dot { background: var(--pos-bright); }
+      .sc-tile.bn .sc-dot { background: transparent; box-shadow: inset 0 0 0 1.25px currentColor; }
       .sc-tile.on { background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.07); border: 1px solid rgba(var(--th-mint-rgb, 52, 211, 153), 0.18); }
       .sc-tile.on b { color: var(--pos-bright); } .sc-tile.on small { color: rgba(var(--th-mint-rgb, 110, 231, 183), 0.62); }
       .sc-tile.bn { background: rgba(var(--th-ink, 255, 255, 255), 0.035); border: 1px solid rgba(var(--th-ink, 255, 255, 255), 0.08); }
@@ -848,11 +853,9 @@
       let line;
       const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
       const clk = s.now ? shortClock(s.now.detail) : "";
-      // One chip with the clock inside (on court / bench); at a break nobody is "on", so just the quiet clock
-      const chip = s.now ? statusChip(s, s.now.detail) : "";
-      if (s.liveOut) line = `<span class="live" title="${esc(s.now.detail)}">${esc(clk)}</span> ${esc(s.absentReason || p.injury || "Out tonight")}`;
-      else if (stats) line = chip;
-      else if (s.now) line = `${chip}<span> yet to check in</span>`;
+      if (s.liveOut) line = esc(s.absentReason || p.injury || "Out tonight");
+      else if (stats) line = esc(stats);
+      else if (s.now) line = `<span>Yet to check in</span>`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
       else if (s.total) line = `Done ${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played`;
       else line = "No games this round";
@@ -876,15 +879,27 @@
         remRows,
         !remRows.length && s.total ? `${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played.` : ""
       );
-      // This game's score sits beside the round total, in the live colour, labelled so the two can't be mixed up
-      const gamePill = s.gameSc !== null && s.gameSc !== undefined
-        ? `<span class="sc-tile ${s.onCourt ? "on" : "bn"}" title="${esc(`Scored in this game${isCapRow ? " (×2 as captain)" : ""}. The big number is his round total so far.`)}"><b>${s.gameSc * mult}</b><small>this game</small></span>`
-        : "";
+      // Option 1: this game's score on top + on-court/bench dot & live clock underneath, freeing Line 2 for 100% full stats
+      let gamePill = "";
+      if (s.gameSc !== null && s.gameSc !== undefined) {
+        const stLbl = s.onCourt ? "On court right now" : (s.onBench ? "On the bench right now" : (s.now && s.now.detail) || "Live");
+        const dotHtml = (s.onCourt || s.onBench) ? `<i class="sc-dot" aria-hidden="true"></i>` : "";
+        const gTip = tipBox(stLbl, [
+          ["This game", `${s.gameSc * mult}${isCapRow ? " (×2 captain)" : ""}`],
+          clk ? ["Clock", s.now ? s.now.detail : clk] : null
+        ]);
+        gamePill = `<span class="sc-tile ${s.onCourt ? "on" : "bn"}" data-tip="${gTip}"><b>${s.gameSc * mult}</b><small class="sc-clk">${dotHtml}${esc(clk || "Live")}</small></span>`;
+      } else if (s.now && !s.liveOut) {
+        const gTip = tipBox("Yet to check in", [clk ? ["Clock", s.now.detail] : null]);
+        gamePill = `<span class="sc-tile bn" data-tip="${gTip}"><b>–</b><small class="sc-clk"><i class="sc-dot" aria-hidden="true"></i>${esc(clk || "Live")}</small></span>`;
+      } else if (s.liveOut && clk) {
+        gamePill = `<span class="sc-tile bn"><small class="sc-clk">${esc(clk)}</small></span>`;
+      }
       const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
       const started = s.played > 0 || !!s.now;
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
-        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span>${stats ? `<span class="lv-stats"><span class="lv-stats-sep"> </span>${esc(stats)}</span>` : ""}</span></span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
         <span class="lv-pcol" data-tip="${gamesTip}"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}">→ ${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
@@ -902,9 +917,10 @@
     const rank = (p) => (st[p.id].onCourt ? 2 : (st[p.id].now && !st[p.id].liveOut) ? 1 : 0);
     const order = (arr) => [...arr].sort((a, b) => rank(b) - rank(a) || eff(b) - eff(a));
     return `<section class="lv-card lv-myteam" aria-label="My team live">
-      <div class="lv-card-head"><div><div class="lv-card-title">My team</div>
-        <div class="lv-card-sub">${lu.fromCourt ? "Your starting 10 from My Squad" : "Best lineup from your squad (set it in My Squad)"} best 9 of 10 + captain&nbsp;×2</div></div>
-        ${liveNow ? `<span class="lv-card-sub lv-nowcount"><span class="lv-oc-dot ${onCourtNow ? "pulse" : ""}"></span>${onCourtNow} on court${liveNow > onCourtNow ? `<span class="dim-text"> ${liveNow - onCourtNow} on the bench</span>` : ""}</span>` : ""}
+      <div class="lv-card-head"><div class="lv-card-title">My team</div>
+        ${liveNow
+          ? `<span class="lv-card-sub lv-nowcount"><span class="lv-oc-dot ${onCourtNow ? "pulse" : ""}"></span>${onCourtNow} on court${liveNow > onCourtNow ? `<span class="dim-text"> ${liveNow - onCourtNow} on bench</span>` : ""}</span>`
+          : `<span class="lv-card-sub">Best 9 of 10 + captain&nbsp;×2</span>`}
       </div>
       <div class="lv-sum">
         <div><div class="lv-sum-l">Scored so far</div><div class="lv-sum-v">${soFar.sum}</div>
@@ -913,7 +929,7 @@
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
       ${h2hStrip}
-      <div class="lv-sec lv-sec-cols"><span class="lv-sec-title">Starters <b>${ev.starters.length}</b></span><span class="lv-sec-g">Games</span><span></span><span class="lv-sec-t">Total</span></div>
+      <div class="lv-sec lv-sec-cols"><span class="lv-sec-title">Starters <b>${ev.starters.length}</b></span><span class="lv-sec-g">Games</span><span class="lv-sec-now">${liveNow ? "Game" : ""}</span><span class="lv-sec-t">Total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;
