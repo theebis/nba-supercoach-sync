@@ -401,3 +401,26 @@ Owner's answers:
 - **Binomial games in "chance it helps": no** (same trades; calibration better on Points and Most cash, worse on Balanced and overall; no speed cost).
 - **Season planner:** funded pairs now downgrade first (SuperCoach's order) and are replayed as a pair; future prices use the exact expected-price formula. Plan vs holding: Round 2 -117 → +63 pts, Round 3 +109 → +256 pts (skipped trades 39 / 47 → 0 / 3). Still hidden: owner's call.
 - Lab vs live main (57938b7, its own projections): +3.33 ± 1.09 goal pts a question (all from Round 6, the real pre-lockout round), 0 illegal trades.
+
+## 4 Dec 2026: past seasons become the advisor's exam (owner: "Yes")
+- **Past-season exam** (`scripts/advisor_history.mjs`, `scripts/history/`): 4 rebuilt seasons (2022-23..2025-26) from
+  NBA.com game logs, SuperCoach's exact price formula, injury news rebuilt from the official NBA reports, the real
+  projection model walk-forward. 76 rounds. A/A check (same code twice): identical on 21,720 questions. Rule: an advisor
+  change must pass this AND the advisor lab.
+- **Hot streaks / projection ideas on 4 seasons (none shipped):** momentum, rookie shrink, price target, minutes trend
+  (+0.03, premiums worse in 2023-24), teammate out (+0.01), back-to-backs (worse), game lines from ESPN (total, spread:
+  ~0). The live model already captures them.
+- **Season planner replay** (57 start weeks): following the 4-week plan +355 points+cash vs holding, asking the advisor
+  each week +683; plan behind in 56 of 57 weeks, predicted +454 pts, got +293. **Owner: planner stays hidden, not a
+  priority ("my main priority is having the best trade advisor to get an edge on my opponents").**
+- **Owner's answers:** game lines + player props from ESPN (free, no sign-up): yes. Realistic test squads from real
+  ownership: yes. **Advisor test queue (owner: "do all of them in whatever order"):** 1 exact pricing (running),
+  2 realistic test squads (ownership model fit on real 2026-27: squad overlap 63% vs 47% for the old proxy, every round
+  better), 3 player props for this round's projections, 4 trust far-off weeks less in the 3-round view, 5 when to hold,
+  6 honest "chance it helps" on 76 rounds, 7 timing tips (cash cow peak, hold a trade for 4-game weeks).
+- **Results so far (4 Dec evening):** 1 exact pricing: past seasons PASS (+0.79 ± 0.79, cash +1.78), real lab still
+  FAIL (2 Dec) -> re-test after Round 7. 2 realistic squads: switched (ownership_model.py). 3 player props (ESPN, free):
+  props + our projection 45/55 beats ours by 0.13-0.24 pts a game in every season; advisor exam with lockout-time props
+  running. 6 "chance it helps": honest on real rounds (1-4 pts off), no change. 8 3-round advice asking every week:
+  points +56 ± 37, balanced +96 ± 42 (32 start weeks); real Rounds 2-4 +60 points with 3 trades. **Owner: "Next 3
+  rounds" goes live as the default** ("push it live"), with a weekly report line + alarm.

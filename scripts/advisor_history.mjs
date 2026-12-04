@@ -10,7 +10,7 @@
 // Past rounds: real NBA.com scores and schedules, SuperCoach's exact price formula, our tested Round 1 prices
 // (scripts/history/build_season.py), walk-forward projections (lib_history.mjs: fitted only on earlier rounds of that
 // season; next 6 rounds of fixtures, like the live data). Limits, the same for both sides of any comparison: injury news rebuilt from the official reports (no ESPN
-// notes or return dates), no real ownership ("realistic" squads use a popularity proxy), simulated prices. So it answers "is version B better than
+// notes or return dates), no real past ownership ("realistic" squads draw from ownership learned on the real 2026-27 game, scripts/history/ownership_model.py), simulated prices. So it answers "is version B better than
 // version A?" with ~8x the evidence of the real rounds; the real rounds stay the judge of how good the advisor is.
 //
 // Results are PRIVATE (.private/lab/history/ or $SCHOOPS_HISTORY_OUT). Data: $SCHOOPS_HISTORY_DIR (default
@@ -21,6 +21,7 @@
 //     --trades 1,2   --workers 4   --query "advprice=exact"   --fresh (ignore saved rounds)
 //     --code-model      with --code: ALSO project with GIT_REF's projection_model.py (A/B a projection change)
 //     --no-injuries     leave the injury news out
+//     --props           blend the player props a coach could see at lockout into projections (test 3)
 //     --gate BASE_TAG   compare this run (--tag, default working copy) with BASE_TAG on identical questions;
 //                       exit 1 on FAIL. Rule: no advisor change ships if it does worse here OR in advisor_lab.mjs.
 //   Before shipping a change to tradelab.js / court.js solver / advisor_params:
@@ -51,12 +52,13 @@ const CODE = opt("code", "");
 const GATE = opt("gate", "");
 const QUERY = opt("query", "");
 const INJURIES = !flag("no-injuries");
+const PROPS = flag("props"); // test 3: blend lockout-time player props into projections (round_data.mjs)
 const OUT = resolve(process.env.SCHOOPS_HISTORY_OUT || resolve(ROOT, ".private", "lab", "history"));
 mkdirSync(OUT, { recursive: true });
 const CASH_PER_POINT = 50000;
 const CONFIGS = [];
 for (const n of TRADES) for (const goal of ["points", "balanced", "cash"]) for (const h of [1, 3]) CONFIGS.push({ n, goal, h });
-const DATA_VARIANT = { model: "projection_model.py walk-forward", injuries: INJURIES };
+const DATA_VARIANT = { model: "projection_model.py walk-forward", injuries: INJURIES, ownership: "learned", ...(PROPS ? { props: "lockout-time, w 0.45" } : {}) };
 const roundList = (R) => {
   const want = ROUNDS_ARG.includes("-")
     ? (([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k))(ROUNDS_ARG.split("-").map(Number))
@@ -69,7 +71,7 @@ const fileFor = (season, r, tag) => join(OUT, `${season}_r${r}${tag ? `_${tag}` 
 function fingerprint(siteRoot, modelRoot) {
   const h = createHash("sha1");
   // the exam itself, the projection code and the injury builder: changing any of them re-tests too
-  for (const f of [join(ROOT, "scripts", "advisor_history.mjs"), join(ROOT, "scripts", "history", "round_data.mjs"), join(ROOT, "scripts", "project_round.py"), join(modelRoot, "projection_model.py"), join(ROOT, "scripts", "history", "injury_rounds.py")])
+  for (const f of [join(ROOT, "scripts", "advisor_history.mjs"), join(ROOT, "scripts", "history", "round_data.mjs"), join(ROOT, "scripts", "history", "ownership_model.py"), join(ROOT, "scripts", "project_round.py"), join(modelRoot, "projection_model.py"), join(ROOT, "scripts", "history", "injury_rounds.py")])
     if (existsSync(f)) h.update(readFileSync(f));
   readdirSync(siteRoot).filter((f) => f.endsWith(".js") || f === "index.html").sort()
     .forEach((f) => { h.update(f); h.update(readFileSync(join(siteRoot, f))); });
@@ -80,7 +82,7 @@ const savedFp = (f) => { try { return JSON.parse(readFileSync(f, "utf8")).fp; } 
 
 // ---------- data file for one past round, as the live site would have had it before lockout ----------
 // (scripts/history/round_data.mjs, shared with the planner replay)
-const buildData = (season, R, r, modelRoot) => buildRoundData(season, R, r, { modelRoot, injuries: INJURIES, cacheDir: join(OUT, "proj_cache") });
+const buildData = (season, R, r, modelRoot) => buildRoundData(season, R, r, { modelRoot, injuries: INJURIES, props: PROPS, cacheDir: join(OUT, "proj_cache") });
 
 // ---------- in-page: one squad, every question, scored with real results (advisor_lab.mjs labSquad, trimmed) ----------
 async function labSquad({ job, act, later, round, configs }) {
@@ -331,7 +333,7 @@ function gate(cur, base) {
 if (!flag("report")) await runAll();
 const cur = loadRows(TAG);
 if (!cur.length) { console.log("No results yet."); process.exit(0); }
-const parts = [`# Advisor history exam (${SEASONS.join(", ")})`, "", `Generated ${new Date().toISOString().slice(0, 16)}Z. Past seasons: real NBA scores, SuperCoach's exact price formula, our Round 1 prices, the real projection model walk-forward, injury news rebuilt from the official NBA reports${INJURIES ? "" : " (OFF in this run)"}; popularity proxy for ownership. Good for "is B better than A", not for how good the advisor is this season (that's the real rounds in lab_report.md).`, "",
+const parts = [`# Advisor history exam (${SEASONS.join(", ")})`, "", `Generated ${new Date().toISOString().slice(0, 16)}Z. Past seasons: real NBA scores, SuperCoach's exact price formula, our Round 1 prices, the real projection model walk-forward, injury news rebuilt from the official NBA reports${INJURIES ? "" : " (OFF in this run)"}; test squads drawn from ownership learned on the real 2026-27 game. Good for "is B better than A", not for how good the advisor is this season (that's the real rounds in lab_report.md).`, "",
   report(cur, TAG ? `This run (${TAG})` : "This run (working copy)").md];
 let exit = 0;
 if (GATE) {

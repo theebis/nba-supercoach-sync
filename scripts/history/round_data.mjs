@@ -25,7 +25,11 @@ function projected(season, r, base, modelRoot, cacheDir) {
 }
 
 // R = loadSeason(season); opts: { modelRoot, injuries (default true), cacheDir }
-export function buildData(season, R, r, { modelRoot = ROOT, injuries = true, cacheDir } = {}) {
+// props: blend bookmakers' player props into this round's projection for games whose lines existed at lockout
+// (the round's first two days; props_rounds.py), PROPS_W x props + (1 - PROPS_W) x our points a game (PROPS_W chosen on
+// 2024-25 in props_research.py: +0.13 to +0.24 points a game better in every season)
+export const PROPS_W = 0.45;
+export function buildData(season, R, r, { modelRoot = ROOT, injuries = true, cacheDir, props = false } = {}) {
   const d = R[r];
   const fx = (k) => (R[k] ? R[k].fixtures.map((g) => ({ t: g.utc, home: g.home, away: g.away })) : []);
   const fixtures = {};
@@ -57,13 +61,32 @@ export function buildData(season, R, r, { modelRoot = ROOT, injuries = true, cac
   };
   const data = projected(season, r, base, modelRoot, cacheDir || resolve(ROOT, ".private", "lab", "history", "proj_cache"));
   delete data._roundEnd; delete data._today;
+  if (props) {
+    const pf = resolve(MS, "seasons", SEASON_DIRS[season] || season, `props_r${r}.json`);
+    const pp = existsSync(pf) ? JSON.parse(readFileSync(pf, "utf8")).players : {};
+    data.players.forEach((p) => {
+      const games = pp[String(p.id)];
+      if (!games || !(p.exp_ppg > 0) || !(p.games > 0)) return;
+      const chance = Math.min(1, (p.exp_games || 0) / p.games); // his chance of playing a game, as the model has it
+      const delta = games.reduce((t, [, est]) => t + (PROPS_W * est + (1 - PROPS_W) * p.exp_ppg - p.exp_ppg) * chance, 0);
+      for (const k of ["proj_v2", "proj_lo", "proj_hi"]) if (typeof p[k] === "number") p[k] = Math.max(0, Math.round(p[k] + delta));
+    });
+  }
   // proj = SuperCoach's projection on the live site (the "inactive" rule reads it); here our own, like the replays
   data.players.forEach((p) => { p.proj = p.proj_v2 || 0; });
-  // Popularity proxy: top projections + best points per dollar
-  const act = data.players.filter((p) => p.proj_v2 > 0);
-  const rp = new Map(act.slice().sort((a, b) => b.proj_v2 - a.proj_v2).map((p, i) => [p.id, i]));
-  const rv = new Map(act.filter((p) => p.proj_v2 > 15).sort((a, b) => b.proj_v2 / b.price - a.proj_v2 / a.price).map((p, i) => [p.id, i]));
-  data.players.forEach((p) => { p.owned = Math.round((0.1 + 25 * Math.exp(-(rp.get(p.id) ?? 999) / 30) + 15 * Math.exp(-(rv.get(p.id) ?? 999) / 25)) * 100) / 100; });
+  // Ownership: learned from the REAL 2026-27 ownership (scripts/history/ownership_model.py -> owned_r{N}.json; on rounds
+  // it never saw, test squads drawn from it share 63% of real pick odds vs 47% for the old guess). Fallback: the old
+  // guess (top projections + points per dollar), e.g. before ownership_model.py has been run.
+  const ownFile = resolve(MS, "seasons", SEASON_DIRS[season] || season, `owned_r${r}.json`);
+  const learned = existsSync(ownFile) ? JSON.parse(readFileSync(ownFile, "utf8")).owned : null;
+  if (learned) {
+    data.players.forEach((p) => { p.owned = learned[String(p.id)] ?? 0.05; });
+  } else {
+    const act = data.players.filter((p) => p.proj_v2 > 0);
+    const rp = new Map(act.slice().sort((a, b) => b.proj_v2 - a.proj_v2).map((p, i) => [p.id, i]));
+    const rv = new Map(act.filter((p) => p.proj_v2 > 15).sort((a, b) => b.proj_v2 / b.price - a.proj_v2 / a.price).map((p, i) => [p.id, i]));
+    data.players.forEach((p) => { p.owned = Math.round((0.1 + 25 * Math.exp(-(rp.get(p.id) ?? 999) / 30) + 15 * Math.exp(-(rv.get(p.id) ?? 999) / 25)) * 100) / 100; });
+  }
   return data;
 }
 
