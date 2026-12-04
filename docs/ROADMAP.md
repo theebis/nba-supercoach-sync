@@ -442,3 +442,16 @@ Owner's answers:
 - **4 Launch prep:** explained the launch bar (Rounds 7-9 real, top trade helps 70%+, beats holding, 0 illegal,
   "chance it helps" within 10 pts). Competitor review given (public pages only); ideas: public track record, team
   schedule grid with back-to-backs, past seasons + with/without teammate on the player page.
+
+## 5 Dec 2026 (later): owner's follow-ups
+- **Independence is a main background priority** (standing priority 3 in CLAUDE.md): shadow pipeline every round from
+  official NBA data, drift in the private round review, fix the biggest cause each week.
+- When to hold: owner agrees it will rarely fire (trades don't run out) -> folded into timing tips. Timing tips: the
+  season planner (incl. cash cow timing) failed its replay; narrow tips are still untested, stay in the queue.
+- New idea to test: game-level "teammate ruled out" boost for the opponent-aware window (players not yet locked).
+- Owner agrees: articles (auto-drafted from our numbers, owner approves each), public track record page (hidden until
+  the launch bar passes), schedule grid as a menu page (rows = my squad by default, next 5 rounds, back-to-back dot),
+  past seasons + with/without a teammate on the player page (from the NBA.com box scores we already have), an
+  onboarding / "this week" pass (site is dense for new users; Trade Advisor's controls push the first idea down on phones).
+- **Opponent-aware trades: owner accepted all 4 recommendations** (win chance, opponent's team as imported +
+  opponent-aware captain, show 3-round cost, chosen league or average across leagues). Next build.
