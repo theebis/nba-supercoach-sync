@@ -11,7 +11,8 @@ Trade Advisor on what our model would have said at the time.  Reads JSON on stdi
   Round 2's results for Round 3, defaults for Round 2).
 --model-root DIR: use the projection_model.py in DIR, e.g. an older version of the code checked out for an A/B lab
   run, so the baseline is replayed the same honest way. Code from DIR, data from NOW: the round history is always
-  this checkout's history/ (DIR's copy is as old as the code, and would miss rounds or older rebuilds)."""
+  this checkout's history/ (DIR's copy is as old as the code, and would miss rounds or older rebuilds).
+--history-dir DIR: read the rounds from DIR instead of history/ (a rebuilt past season, scripts/advisor_history.mjs)."""
 import json
 import os
 import sys
@@ -26,6 +27,8 @@ import projection_model as pm  # noqa: E402
 
 # Data from this checkout whichever model code is used (projection_model.HISTORY is read by load_history)
 pm.HISTORY = os.path.join(ROOT, "history")
+if "--history-dir" in args:
+    pm.HISTORY = os.path.abspath(args[args.index("--history-dir") + 1])
 
 rnd, round_end = int(args[0]), args[1]
 # --sc-pre-only: the file was RECONSTRUCTED from a round snapshot, whose `proj` is a later SuperCoach projection
@@ -64,16 +67,22 @@ def walk_forward_params(hist):
     return params
 
 
-data = json.load(sys.stdin)
+# UTF-8 both ways whatever the console's code page (Windows read accented names as cp1252: "Jokić" came out garbled)
+data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
 hist = {r: v for r, v in pm.load_history().items() if r < rnd}
 params = walk_forward_params(hist) if walk_forward else pm.load_params()
 for p in data["players"]:
     if sc_pre_only:
         sc = p.get("sc_pre")
         p["proj"] = sc if sc is not None else 0
-    p.update(pm.project_player(params, p, p["id"], rnd, hist, round_end))
+    # Optional per-player game dates and a "today" (past-season replays): the same inputs the scraper gives the model
+    game_days, today = p.pop("_game_days", None), data.get("_today")
+    try:
+        p.update(pm.project_player(params, p, p["id"], rnd, hist, round_end, game_days, today))
+    except TypeError:   # an older projection_model.py (--model-root) without game_days / today
+        p.update(pm.project_player(params, p, p["id"], rnd, hist, round_end))
     if sc_pre_only and p.get("sc_pre") is None:
         p["proj"] = p["proj_v2"]
 data.setdefault("projectionModel", {"version": 2, "roundEnd": round_end, "rangeLevel": params.get("range_level", 0.8),
                                     "walkForward": walk_forward})
-json.dump(data, sys.stdout)
+sys.stdout.buffer.write(json.dumps(data).encode("utf-8"))
