@@ -82,7 +82,7 @@ html.sclab #roundMenu { border-radius: 4px !important; background: var(--surface
 
 /* ------------------------------------------------------------------ page head (was the 48px view header) */
 html.sclab .view-header {
-  height: auto !important; min-height: 0; padding: 26px 2px 16px !important; border: 0 !important; background: transparent !important; align-items: flex-end !important;
+  height: auto !important; min-height: 0; padding: 16px 2px 10px !important; border: 0 !important; background: transparent !important; align-items: flex-end !important;
 }
 html.sclab .vh-crumb { font: 400 38px/1 var(--serif) !important; letter-spacing: -0.032em; color: var(--ink) !important; overflow: visible !important; gap: 14px !important; }
 html.sclab .vh-crumb * { font: inherit !important; }
@@ -355,6 +355,25 @@ html.sclab .lc-hero-score { gap: 5px !important; }
   html.sclab .lc-board-card .lc-tile, html.sclab .lc-bench-panel .lc-tile { min-height: 78px !important; padding: 7px 12px 6px !important; gap: 3px !important; }
   html.sclab .lc-tile .lc-foot { min-height: 22px !important; align-items: center !important; }
 }
+@media (min-width: 761px) and (max-height: 1020px) {
+  /* 1080p desktop screens (~960px browser viewport): keep My Squad through Flex above the fold */
+  .lab-mast { padding-top: 6px; }
+  .lab-mast-in { height: 46px; }
+  html.sclab .view-header { padding: 8px 2px 6px !important; }
+  html.sclab .vh-crumb { font-size: 28px !important; }
+  html.sclab .lc-hero, html.sclab .lc-wrap.is-live .lc-hero { padding: 7px 14px !important; margin-bottom: 6px !important; }
+  html.sclab .lc-hero-big { font-size: 26px !important; }
+  html.sclab .lc-hv { font-size: 18px !important; }
+  html.sclab .lc-board-card { padding: 8px 14px 9px !important; }
+  html.sclab .lc-section-head { padding-bottom: 5px !important; }
+  html.sclab .lc-section-title { font-size: 17px !important; }
+  html.sclab .lc-formation > div { padding: 3px 0 3px !important; }
+  html.sclab .lc-pos-lbl, html.sclab .lc-center-wrap .lc-pos-lbl { font-size: 13.5px !important; margin-bottom: 3px !important; }
+  html.sclab .lc-board-card .lc-tile, html.sclab .lc-bench-panel .lc-tile { min-height: 60px !important; padding: 4px 10px 3px !important; gap: 1px !important; }
+  html.sclab .lc-tile .lc-foot { min-height: 18px !important; }
+  html.sclab .lc-name { font-size: 13.5px !important; }
+  html.sclab .lc-pts { font-size: 18px !important; }
+}
 html.sclab #courtOptimiseBtn {
   background: var(--sel) !important; border: 1px solid var(--brand-ink) !important; color: var(--ink) !important; border-radius: 0 !important;
   box-shadow: none !important; font: 600 13px/1 var(--ui) !important; height: 36px !important; padding: 0 16px !important;
@@ -438,25 +457,40 @@ html.sclab .sc-chip, html.sclab .lv-pill, html.sclab .hh-pill, html.sclab .lv-ch
 html.sclab .sc-chip .ck { border-left: 0 !important; padding-left: 4px !important; color: var(--ink-2) !important; font-family: var(--num) !important; }
 html.sclab .sc-chip .dot { box-shadow: none !important; width: 5px !important; height: 5px !important; }
 html.sclab .sc-tile { font-family: var(--num) !important; border-radius: 0 !important; }
-html.sclab .lv-strip-wrap { padding: 12px 14px 10px; }
-html.sclab .lv-strip { gap: 10px !important; padding-bottom: 2px !important; scrollbar-width: none; }
+html.sclab .lv { gap: 10px !important; }
+html.sclab .lv-strip-wrap { padding: 8px 10px !important; }
+html.sclab .lv-strip { gap: 8px !important; padding-bottom: 0 !important; scrollbar-width: none; }
 html.sclab .lv-strip::-webkit-scrollbar { display: none; }
-html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 6px 8px 7px !important; gap: 6px !important; }
-html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 12px/1 var(--ui) !important; }
-html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 8px !important; margin-left: 0 !important; }
-html.sclab .lv-game { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 5px 7px !important; gap: 4px !important; }
+html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 11.5px/1 var(--ui) !important; }
+html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 7px !important; margin-left: 0 !important; }
+html.sclab .lv-game { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 5px 9px !important; }
+html.sclab .lv-g-status { margin-bottom: 3px !important; }
+html.sclab .lv-g-team { height: 18px !important; }
 html.sclab .lv-game + .lv-game { border-left: 1px solid var(--line) !important; }
 html.sclab .lv-game.sel, html.sclab .lv-game.on, html.sclab .lv-game[aria-pressed="true"], html.sclab .lv-game.active { background: var(--sel) !important; }
-html.sclab .lv-card-head { border-bottom: 1px solid var(--line) !important; padding: 16px 18px 14px !important; background: transparent !important; }
-html.sclab .lv-card-title { font: 400 22px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
-html.sclab .lv-card-sub { font: 400 13px/1.35 var(--ui) !important; color: var(--ink-3) !important; }
-html.sclab .lv-sum-v { font: 400 32px/1 var(--num) !important; letter-spacing: -0.025em; }
-html.sclab .lv-sum-l { font: 500 13px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.sclab .lv-sec { background: transparent !important; font: 500 13px/1 var(--ui) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+html.sclab .lv-card-head { border-bottom: 1px solid var(--line) !important; padding: 8px 14px 7px !important; background: transparent !important; }
+html.sclab .lv-card-title { font: 400 18px/1.1 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+html.sclab .lv-card-sub { font: 400 11.5px/1.25 var(--ui) !important; color: var(--ink-3) !important; }
+html.sclab .lv-sum > div { padding: 5px 14px 6px !important; }
+html.sclab .lv-sum-v { font: 400 24px/1 var(--num) !important; letter-spacing: -0.025em; }
+html.sclab .lv-sum-l { font: 500 11px/1 var(--ui) !important; color: var(--ink-3) !important; text-transform: none !important; letter-spacing: 0 !important; }
+html.sclab .lv-prog { margin-top: 3px !important; }
+html.sclab .lv-h2h-main { padding: 4px 14px !important; }
+html.sclab .lv-sec { background: transparent !important; padding: 3.5px 12px !important; font: 500 11.5px/1 var(--ui) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+html.sclab .lv-sec.bench { margin-top: 0 !important; }
 html.sclab .lv-row, html.sclab .lv-row.is-oncourt, html.sclab .lv-row.is-live, html.sclab .lv-row.is-out { background: transparent !important; box-shadow: none !important; }
-html.sclab .lv-row { border-bottom: 1px solid var(--line) !important; }
+html.sclab .lv-row { border-bottom: 1px solid var(--line) !important; padding: 3.5px 12px !important; grid-template-columns: 26px minmax(0, 1fr) 36px 56px 56px !important; gap: 0 8px !important; }
+html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 26px minmax(0, 1fr) 36px 56px 56px !important; gap: 0 8px !important; }
+html.sclab .lv-av .sc-avatar { width: 26px !important; height: 26px !important; }
 html.sclab .lv-play.mine, html.sclab .lv-prow.mine, html.sclab .lv-bt tr.mine td { background: var(--sel) !important; }
-html.sclab .lv-name { font: 500 14.5px/1.25 var(--ui) !important; }
+html.sclab .lv-name { font: 500 13px/1.15 var(--ui) !important; }
+html.sclab .lv-line { font-size: 10.5px !important; line-height: 1.15 !important; margin-top: 1px !important; }
+html.sclab .lv-stats { font-size: 10.5px !important; line-height: 1.15 !important; }
+html.sclab .lv-pts b { font-size: 14px !important; line-height: 1.1 !important; }
+html.sclab .lv-pts small { font-size: 10.5px !important; margin-top: 0 !important; }
+html.sclab .sc-tile b { font-size: 14px !important; }
+html.sclab .sc-chip { height: 16px !important; font-size: 10.5px !important; }
 html.sclab .lv-pip { border-radius: 0 !important; }
 html.sclab .lv-gv-team b { font: 400 40px/1 var(--num) !important; letter-spacing: -0.03em; }
 html.sclab .lv-gv-team span { font: 400 12.5px var(--ui) !important; color: var(--ink-3) !important; }
