@@ -4,6 +4,9 @@
 //   SCHOOPS_URL=https://theebis.github.io/nba-supercoach-sync/ npm run check:clicks  -> the LIVE site
 //   (.github/workflows/live-check.yml does that after every deploy and once a day)
 // Uses the local data file and live ESPN data (Live steps are skipped politely if no games are loaded).
+// SC Lab layout (3 Dec redesign): computers navigate with the masthead (#labMast: tabs, round clock, Settings);
+// the old sidebar is hidden there. Phones use the bottom tab bar (mobile.js) and the side menu behind ☰ (#labMenuBtn).
+// Every step presses the control a person can actually see, so a hidden or broken control fails here.
 import { chromium } from "playwright";
 import { startServer } from "./serve.mjs";
 import { cspSafeWaits } from "./lib/csp_wait.mjs";
@@ -14,6 +17,12 @@ const UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const UA_PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
 // Missing player photos (new signings) fall back to initials, so they aren't errors
 const IGNORE = [/cloudflareinsights\.com/, /cdn-cgi\/rum/, /ERR_NETWORK_CHANGED/, /headshots\//];
+// Outside services (ESPN scores, NBA.com, Tally, jsDelivr, fonts, Supabase) sometimes hiccup. A resource from one of
+// them failing to load is their outage, not a broken site, so it's noted but doesn't fail the run. Our own files
+// failing to load, and every JavaScript error, still fail it.
+const OWN_HOST = new URL(BASE).host;
+const thirdPartyLoadError = (text, where) => /^Failed to load resource/.test(text) && where && (() => { try { return new URL(where).host !== OWN_HOST; } catch { return false; } })();
+const notes = [];
 const SQUAD = ["Brayden Burries", "Devin Booker", "Cedric Coward", "Darryn Peterson", "Nikola Jokic", "Franz Wagner", "Yaxel Lendeborg",
   "Victor Wembanyama", "Karl-Anthony Towns", "Taylor Hendricks", "Darius Acuff Jr.", "Tyrese Proctor", "Mo Bamba", "Sidy Cissoko", "Cameron Boozer"];
 
@@ -30,10 +39,40 @@ async function run(name, page, fn) {
   }
 }
 const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
+// Opens a page the way a person does: the masthead tab on computers, the bottom tab bar on phones
 const nav = async (page, name) => {
-  await page.evaluate((n) => window.SCHOOPS.setActiveNav(n), name);
-  await page.waitForTimeout(250);
+  const tab = page.locator(`#labMast .lab-tab[data-lab-nav="${name}"]:visible, .m-tabs [data-m-tab="${name}"]:visible`).first();
+  if (!(await tab.count())) throw new Error(`no visible tab for "${name}" (masthead or phone tab bar)`);
+  await tab.click(); await page.waitForTimeout(250);
+  const now = await page.evaluate(() => window.SCHOOPS.getState().activeNav);
+  if (now !== name) throw new Error(`pressing the "${name}" tab left the page on "${now}"`);
 };
+// The page is ready once the player data is in. A slow GitHub Pages/CDN response gets two more tries before failing.
+// (reload = true reloads the current address; a goto to the same address with a #hash wouldn't reload)
+async function openReady(page, reload = false) {
+  let last;
+  for (let i = 1; i <= 3; i++) {
+    try {
+      if (reload) await page.reload({ waitUntil: "domcontentloaded", timeout: 45000 });
+      else await page.goto(BASE, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 45000 });
+      if (i > 1) notes.push(`page needed ${i} tries to load`);
+      return;
+    } catch (err) { last = err; await page.waitForTimeout(5000 * i); }
+  }
+  throw new Error(`site did not load after 3 tries: ${String(last && last.message || last).split("\n")[0]}`);
+}
+const reloadReady = (page) => openReady(page, true);
+// Phones: the side menu (☰ top-left) holds Feedback, the About note, account, round switcher and legal links
+async function openPhoneMenu(p) {
+  await p.locator("#labMenuBtn").click(); await p.waitForTimeout(400);
+  expect(await p.locator("#sidebar.mobile-open").count() === 1, "☰ did not open the side menu");
+}
+async function closePhoneMenu(p) {
+  if (!(await p.locator("#sidebar.mobile-open").count())) return;
+  await p.locator("#sbBackdrop").click({ position: { x: 370, y: 400 }, force: true }); await p.waitForTimeout(350);
+  expect(await p.locator("#sidebar.mobile-open").count() === 0, "side menu did not close");
+}
 
 async function suite(label, ctxOpts) {
   results.push(`${label}:`);
@@ -41,9 +80,14 @@ async function suite(label, ctxOpts) {
   const page = cspSafeWaits(await (await browser.newContext(ctxOpts)).newPage());
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => { const where = (m.location() || {}).url || ""; if (m.type() === "error" && !IGNORE.some((re) => re.test(m.text()) || re.test(where))) errors.push(m.text()); });
-  await page.goto(BASE);
-  await page.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100, null, { timeout: 30000 });
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const where = (m.location() || {}).url || "";
+    if (IGNORE.some((re) => re.test(m.text()) || re.test(where))) return;
+    if (thirdPartyLoadError(m.text(), where)) { notes.push(`${label}: outside service didn't load: ${where.slice(0, 90)}`); return; }
+    errors.push(m.text());
+  });
+  await openReady(page);
   const isPhone = (ctxOpts.viewport.width < 760);
   // Phones show the Market as cards (mobile.js), computers as a table
   const ROW = isPhone ? ".m-card" : "#tableBody tr";
@@ -78,30 +122,43 @@ async function suite(label, ctxOpts) {
     expect(st.mode === "points" && st.sort === "pts3" && st.saved === "points", JSON.stringify(st));
     const pts = await p.evaluate(() => window.SCHOOPS.getState().visibleRows.slice(0, 5).map((r) => r.pts3));
     expect(pts.every((v, i) => i === 0 || pts[i - 1] >= v), `not sorted by 3-round points: ${pts}`);
-    await p.reload(); await p.waitForFunction(() => window.SCHOOPS && window.SCHOOPS.getState().visibleRows, null, { timeout: 30000 });
+    await reloadReady(p);
     expect(await p.evaluate(() => window.SCHOOPS.getState().marketMode) === "points", "Points mode not remembered after reload");
     await p.locator("[data-market-mode=\"cash\"]").click(); await p.waitForTimeout(300);
     expect(/\bBE\b/.test(await heads()), "Cash mode did not bring back BE");
   });
 
+  // The views strip above the Market list (#labViews); pressing the active view again goes back to every player
+  const pressView = async (p, key) => {
+    await p.locator(`#labViews [data-lab-view="${key}"]`).click(); await p.waitForTimeout(300);
+  };
   await run("Market: Top Scorers view lists the top 3-round scorers in Points mode", page, async (p) => {
-    if (isPhone) { await p.evaluate(() => { document.querySelector("[data-view=\"topscorers\"]").click(); }); }
-    else { await p.locator("[data-view=\"topscorers\"]").click(); }
-    await p.waitForTimeout(300);
+    await nav(p, "market");
+    await pressView(p, "topscorers");
     const st = await p.evaluate(() => { const s = window.SCHOOPS.getState(); return { mode: s.marketMode, n: s.visibleRows.length, view: s.activeView }; });
     expect(st.view === "topscorers" && st.mode === "points" && st.n > 10 && st.n <= 50, JSON.stringify(st));
+    expect(await p.locator('#labViews [data-lab-view="topscorers"].active').count() === 1, "Top scorers isn't shown as the active view");
     await p.locator("[data-market-mode=\"cash\"]").click(); await p.waitForTimeout(200);
-    await p.evaluate(() => window.SCHOOPS.setActiveNav("market", "all"));
+    await pressView(p, "topscorers");
+    expect(await p.evaluate(() => window.SCHOOPS.getState().activeView) === "all", "pressing Top scorers again didn't go back to every player");
   });
 
   await run("Market: Injured view filters the list", page, async (p) => {
-    if (isPhone) { await p.evaluate(() => window.SCHOOPS.setActiveNav("market", "injured")); }
-    else { await p.locator('[data-view="injured"]').click(); }
-    await p.waitForTimeout(300);
+    await pressView(p, "injured");
     const n = await p.locator(ROW).count();
     const all = await p.evaluate(() => Object.values(window.SCHOOPS.getState().computedById).filter((x) => x.injuryStatus).length);
+    expect(await p.evaluate(() => window.SCHOOPS.getState().activeView) === "injured", "Injured view not selected");
     expect(n > 0 && n <= Math.max(all, 100), `injured rows ${n}, injured players ${all}`);
-    await p.evaluate(() => window.SCHOOPS.setActiveNav("market", "all"));
+    await pressView(p, "injured");
+  });
+
+  await run("Market: position switch filters the list", page, async (p) => {
+    await p.locator('#labPos [data-lab-pos="C"]').click(); await p.waitForTimeout(300);
+    const st = await p.evaluate(() => { const s = window.SCHOOPS.getState(); return { f: s.filterPos, pos: s.visibleRows.slice(0, 20).map((r) => String(r.pos || "")) }; });
+    expect(st.f === "C", `position filter is ${st.f}`);
+    expect(st.pos.length > 0 && st.pos.every((x) => x.toUpperCase().split(/[\/,\s]+/).includes("C")), `non-C players listed: ${st.pos.slice(0, 5)}`);
+    await p.locator('#labPos [data-lab-pos="ALL"]').click(); await p.waitForTimeout(300);
+    expect(await p.locator('#labPos [data-lab-pos="ALL"].on').count() === 1, "All didn't come back on");
   });
 
   await run("Market: clicking a player opens his profile, which shows Most games", page, async (p) => {
@@ -211,14 +268,14 @@ async function suite(label, ctxOpts) {
       localStorage.setItem("schoops_h2h_v1", JSON.stringify({ leagues: [{ id: "chk", name: "Check league", open: true, oppName: "Opp", opp: { ids, c: ids[0], v: ids[1], bench: ids.slice(10), round: st.round || 7 } }] }));
       localStorage.setItem("schoops_court_view", "h2h");
     });
-    await p.reload(); await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+    await reloadReady(p);
     await nav(p, "versus"); await p.waitForTimeout(400);
     expect(await p.locator(".rv-switch").count() === 1, "Versus is blank on the H2H tab (render error)");
     expect(await p.locator(".hh-league").count() >= 1, "no league card");
     const txt = await p.locator("#courtViewRoot").innerText();
     expect(/%/.test(txt), "no chance-you-win figure on the matchup");
     await p.evaluate(() => { localStorage.removeItem("schoops_h2h_v1"); localStorage.setItem("schoops_court_view", "team"); });
-    await p.reload(); await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+    await reloadReady(p);
   });
 
   await run("My Squad: Send to phone shows a QR code, and the link loads the squad on another device", page, async (p) => {
@@ -246,8 +303,7 @@ async function suite(label, ctxOpts) {
     await nav(p, "live");
     const hashBefore = await p.evaluate(() => location.hash);
     expect(hashBefore === "#live", `expected #live, got ${hashBefore}`);
-    await p.reload();
-    await p.waitForFunction(() => window.SCHOOPS && Object.keys(window.SCHOOPS.getState().computedById || {}).length > 100);
+    await reloadReady(p);
     const after = await p.evaluate(() => ({ nav: window.SCHOOPS.getState().activeNav, hash: location.hash }));
     expect(after.nav === "live" && after.hash === "#live", `after reload: ${after.nav} ${after.hash}`);
   });
@@ -300,37 +356,66 @@ async function suite(label, ctxOpts) {
     expect(above.every((r) => r.v >= rows[cap].v), "a lower score is listed above the captain");
   });
 
+  await run("Masthead: round clock opens the round switcher", page, async (p) => {
+    await nav(p, "market");
+    await p.locator("#labLock").click(); await p.waitForTimeout(250);
+    expect(await p.locator("#roundMenu.open").count() === 1, "round switcher did not open");
+    expect((await p.locator("#roundMenu").innerText()).trim().length > 0, "round switcher is empty");
+    await p.locator("#labLock").click(); await p.waitForTimeout(250);
+    expect(await p.locator("#roundMenu.open").count() === 0, "round switcher did not close");
+  });
+
+  // Computers: the SC Lab masthead has no bell (3 Dec redesign), so there's nothing to click; reported as a note.
   await run("Notifications: bell opens and closes the panel", page, async (p) => {
     await nav(p, "market");
-    const bell = isPhone ? p.locator(".nt-bell-m") : p.locator("#ntBell");
-    await bell.click(); await p.waitForTimeout(300);
+    const bell = p.locator(isPhone ? ".nt-bell-m:visible" : "#labMast .nt-bell:visible, .view-header .nt-bell:visible");
+    if (!(await bell.count())) {
+      if (isPhone) throw new Error("no notification bell on phones");
+      return "no bell on computers: the masthead doesn't have one";
+    }
+    await bell.first().click(); await p.waitForTimeout(300);
     expect(await p.locator("#ntPanel.open").count() === 1, "panel did not open");
     await p.keyboard.press("Escape"); await p.waitForTimeout(250);
     expect(await p.locator("#ntPanel.open").count() === 0, "panel did not close");
   });
 
-  await run("Sidebar note: shrinks and opens again", page, async (p) => {
-    if (isPhone) return "sidebar hidden on phones";
+  await run("Phone side menu: ☰ opens it, the About note shrinks and opens again, it closes", page, async (p) => {
+    if (!isPhone) {
+      expect(!(await p.locator("#labMenuBtn").isVisible()), "☰ shows on a wide screen");
+      return "computers use the masthead (no side menu)";
+    }
+    await openPhoneMenu(p);
     await p.locator("#sbAboutHide").click(); await p.waitForTimeout(200);
     expect(await p.locator("#sbAbout.mini").count() === 1, "note did not shrink");
     await p.locator("#sbAbout").click(); await p.waitForTimeout(200);
     expect(await p.locator("#sbAbout.mini").count() === 0, "note did not open again");
+    await closePhoneMenu(p);
   });
 
-  await run("Settings: opens and closes", page, async (p) => {
-    if (isPhone) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(300); }
-    await p.locator("#openSettingsBtn").click(); await p.waitForTimeout(300);
+  await run("Settings: the masthead button opens it and it closes", page, async (p) => {
+    await p.locator("#labSettingsBtn").click(); await p.waitForTimeout(300);
     expect(await p.locator("#settingsOverlay.open").count() === 1, "settings did not open");
     await p.locator("#closeSettingsBtn").click(); await p.waitForTimeout(250);
     expect(await p.locator("#settingsOverlay.open").count() === 0, "settings did not close");
   });
 
-  await run("Feedback button opens the feedback form", page, async (p) => {
-    if (isPhone && !(await p.locator("#feedbackBtn").isVisible())) { await p.locator("#mobileMenuBtn").click(); await p.waitForTimeout(400); }
-    await p.locator("#feedbackBtn").click();
-    const ok = await p.waitForFunction(() => [...document.querySelectorAll("iframe")].some((f) => /tally\.so/.test(f.src)), null, { timeout: 8000 }).then(() => true).catch(() => false);
-    expect(ok, "feedback form did not open");
+  // Computers: Settings -> Contact (the only route since the sidebar went). Phones: ☰ -> Feedback.
+  // Tally's own script can be slow or blocked; the site then opens the form in a new tab, which also counts.
+  await run("Feedback opens the feedback form", page, async (p) => {
+    const tab = p.context().waitForEvent("page", { timeout: 15000 }).then(async (w) => { await w.close().catch(() => {}); return "new tab"; }).catch(() => null);
+    if (isPhone) { await openPhoneMenu(p); await p.locator("#feedbackBtn").click(); }
+    else {
+      await p.locator("#labSettingsBtn").click(); await p.waitForTimeout(300);
+      await p.locator('#labLegal [data-info-open="contact"]').click();
+    }
+    const framed = p.waitForFunction(() => [...document.querySelectorAll("iframe")].some((f) => /tally\.so/.test(f.src)), null, { timeout: 15000 }).then(() => "form").catch(() => null);
+    // whichever happens first: the Tally pop-up inside the page, or the new-tab fallback
+    const how = await new Promise((resolve) => { let left = 2; const done = (v) => { if (v) resolve(v); else if (--left === 0) resolve(null); }; framed.then(done); tab.then(done); });
+    expect(how, "feedback form did not open (no Tally pop-up and no new tab)");
     await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+    expect(await p.locator("#settingsOverlay.open").count() === 0, "Settings stayed open behind the feedback form");
+    await closePhoneMenu(p);
+    return how === "new tab" ? "opened in a new tab (Tally's pop-up script didn't load)" : "";
   });
 
   await run("Every page loads without errors", page, async () => {
@@ -353,5 +438,6 @@ if (!process.env.SCHOOPS_URL) await startServer(PORT);
 await suite("Desktop 1440", { viewport: { width: 1440, height: 900 }, userAgent: UA_DESKTOP });
 await suite("Phone 390", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: UA_PHONE });
 console.log(results.join("\n"));
+if (notes.length) console.log(`\nNotes (not failures):\n  ${[...new Set(notes)].slice(0, 10).join("\n  ")}`);
 console.log(failed ? `\nClick check FAILED: ${failed} step(s) broken.` : "\nClick check passed: every button did its job.");
 process.exit(failed ? 1 : 0);

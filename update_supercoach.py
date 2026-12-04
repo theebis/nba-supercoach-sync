@@ -1250,7 +1250,10 @@ def espn_round_scores(data, rnd, games_path=None):
     (data/games.json, refreshed twice a day with stat corrections) between SuperCoach reads. Only the round's own
     games count (matched to the saved fixtures by both teams and tip-off time, so NBA Cup knockouts don't), scored
     with SuperCoach's formula. A player's SuperCoach numbers are only replaced when ESPN has MORE games for him
-    (newer); with the same games SuperCoach's official total stays. Rounds 1-6: 96% exact, 98.7% within 1 point."""
+    (newer); with the same games SuperCoach's official total stays. Rounds 1-6: 96% exact, 98.7% within 1 point.
+    4 Dec 2026: SuperCoach's numbers only count as official when they were read (scUpdated) 3.5 h+ after the
+    player's last counted tip-off. The feed updates during games, so a read mid-game saved half-game scores (Round 7:
+    read 1h39m into POR/MIN, Avdija kept 16 while the game finished on 31) that the box scores may now replace."""
     games_path = games_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "games.json")
     fixtures = (data.get("fixtures") or {}).get(str(rnd)) or []
     if not fixtures or not os.path.exists(games_path):
@@ -1288,10 +1291,15 @@ def espn_round_scores(data, rnd, games_path=None):
             keys.add(("id", str(r.get("id"))))
         sc = (r["pts"] + r["reb"] + r["ast"] + 2 * r["stl"] + 2 * r["blk"] - r["to"]
               - (r["fga"] - r["fgm"]) - (r["fta"] - r["ftm"]))
+        try:
+            t_row = ts(r.get("t") or "")
+        except Exception:
+            t_row = 0
         for k in keys:
-            a = tot.setdefault(k, [0, 0])
+            a = tot.setdefault(k, [0, 0, 0])
             a[0] += sc
             a[1] += 1
+            a[2] = max(a[2], t_row)
     # NBA.com's own box scores (data/nba_games.json) match SuperCoach better than ESPN's (98.6% vs 96.1% exact,
     # Rounds 1-6): used for every player they cover, ESPN for the rest (2 Dec 2026)
     nba = {}
@@ -1300,6 +1308,7 @@ def espn_round_scores(data, rnd, games_path=None):
         with open(nba_path, encoding="utf-8") as f:
             nbox = json.load(f)
         nba_in = {}
+        g_t = {gid: g.get("t") for gid, g in (nbox.get("games") or {}).items()}
         for gid, g in (nbox.get("games") or {}).items():
             try:
                 t = ts(g["t"])
@@ -1309,12 +1318,20 @@ def espn_round_scores(data, rnd, games_path=None):
         for r in nbox.get("rows") or []:
             if not r.get("played") or not nba_in.get(r.get("g")):
                 continue
-            a = nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0])
+            a = nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0, 0])
             a[0] += int(r.get("sc") or 0)
             a[1] += 1
+            try:
+                a[2] = max(a[2], ts(r.get("t") or g_t.get(r.get("g")) or ""))
+            except Exception:
+                pass
     # Source precedence for same-game-count updates (allows NBA.com to upgrade ESPN and stat corrections to apply,
     # without ever letting ESPN downgrade NBA.com or SuperCoach official scores).
     src_rank = {"": 0, "espn": 1, "nba": 2, "sc": 3}
+    try:
+        sc_read = ts(data["scUpdated"]) if data.get("scUpdated") else None
+    except Exception:
+        sc_read = None
     changed = 0
     for p in data.get("players", []):
         m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link (names differ)
@@ -1325,6 +1342,9 @@ def espn_round_scores(data, rnd, games_path=None):
         cur_src = p.get("score_src") or ("sc" if cur_gp > 0 else "")
         if not best:
             continue
+        # SuperCoach read while his last game was still on: a half-game number, not official
+        if cur_src == "sc" and sc_read is not None and best[1] == cur_gp and best[2] and sc_read < best[2] + 3.5 * 3600:
+            cur_src = ""
         newer_games = best[1] > cur_gp
         same_games_upgrade = (
             best[1] == cur_gp and cur_gp > 0

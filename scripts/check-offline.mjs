@@ -20,7 +20,8 @@ try {
     const icons = await Promise.all(j.icons.map((i) => fetch(i.src).then((x) => x.ok)));
     return { name: j.short_name, display: j.display, icons: icons.every(Boolean) };
   });
-  ok(man.name === "SCHOOPS" && man.display === "standalone" && man.icons, `manifest + icons load (${JSON.stringify(man)})`);
+  // short_name is what sits under the Home Screen icon ("SC Lab" since the 3 Dec rebrand)
+  ok(man.name === "SC Lab" && man.display === "standalone" && man.icons, `manifest + icons load (${JSON.stringify(man)})`);
   const ready = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; });
   ok(ready, "offline layer installed");
   // Let the controlled page fetch the data once through the worker, so it's saved

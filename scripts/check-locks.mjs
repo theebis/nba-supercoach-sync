@@ -28,11 +28,28 @@ try {
     const all = Object.values(st.computedById).filter((p) => !p.isInactive && p.games > 0 && tips[p.team]);
     const early = all.filter((p) => tips[p.team] <= mid).sort((a, b) => b.proj - a.proj);
     const late = all.filter((p) => tips[p.team] > mid).sort((a, b) => b.proj - a.proj);
-    // 8 locked (incl. the captain), 7 unlocked, with some strong unlocked players to bring in
-    const squad = [...early.slice(0, 8), ...late.slice(0, 7)];
-    return { mid, ids: squad.map((p) => p.id), earlyIds: early.slice(0, 8).map((p) => p.id) };
+    // 8 locked (incl. the captain), 7 unlocked, with some strong unlocked players to bring in.
+    // Built slot by slot so the squad can fill all 15 positions (4 Dec: the top-8/top-7 by projection had no
+    // small forwards in Round 7, the solver found no legal lineup and the check failed for a reason that wasn't the app).
+    const SV = window.SCHOOPS_SOLVER;
+    const posOf = (p) => String(p.pos || "").toUpperCase().split(/[\/,\s]+/);
+    const used = new Set(), earlyIds = [], lateIds = [];
+    [...SV.STARTER_SLOTS, ...SV.BENCH_SLOTS].forEach((slot, i) => {
+      const fits = (x) => !used.has(x.id) && (slot.req === "ANY" || posOf(x).includes(slot.req));
+      const tryEarly = earlyIds.length < 8 && (lateIds.length >= 7 || i % 2 === 0);
+      const groups = tryEarly ? [[early, earlyIds, 8], [late, lateIds, 7]] : [[late, lateIds, 7], [early, earlyIds, 8]];
+      for (const [pool, ids, cap] of groups) {
+        const p = ids.length < cap && pool.find(fits);
+        if (p) { used.add(p.id); ids.push(p.id); return; }
+      }
+    });
+    const ids = [...earlyIds, ...lateIds];
+    const byId = Object.fromEntries(all.map((p) => [p.id, p]));
+    if (ids.length !== 15 || earlyIds.length !== 8 || !SV.isLegalSquad(ids.map((id) => byId[id]))) return { bad: `couldn't build a legal 8 locked + 7 unlocked test squad (${earlyIds.length} + ${lateIds.length})` };
+    return { mid, ids, earlyIds };
   });
   if (setup.skip) { console.log(`skipped: ${setup.skip}`); process.exit(0); }
+  if (setup.bad) throw new Error(setup.bad);
 
   // The fake clock only takes hold on a fresh load
   await ctx.clock.setFixedTime(setup.mid);

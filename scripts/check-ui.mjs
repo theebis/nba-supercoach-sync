@@ -83,7 +83,8 @@ const VIEWS = {
   // off the tab bar (5th tab = Versus). The old sidebar brag box must be gone.
   more: async (page) => {
     if (await page.locator("#sbAboutBrag").count()) throw new Error("#sbAboutBrag should be removed");
-    const t = page.locator("#mobileMenuBtn");
+    // SC Lab (3 Dec): the ☰ in the masthead (#labMenuBtn) opens the side menu; wide screens have no menu
+    const t = page.locator("#labMenuBtn");
     if (await t.isVisible().catch(() => false)) { await t.click(); await page.waitForTimeout(450); }
   },
   // Versus (Batch 3A): its own page, H2H Matchups first; My Squad shows only your team
@@ -217,12 +218,20 @@ async function openNav(page, key) {
     await page.waitForTimeout(500);
     return;
   }
-  const toggle = page.locator("#mobileMenuBtn");
-  if (await toggle.isVisible()) {
+  // computers: the SC Lab masthead tabs (the old sidebar is hidden since the 3 Dec redesign)
+  const mast = page.locator(`#labMast .lab-tab[data-lab-nav="${key}"]`);
+  if (await mast.isVisible().catch(() => false)) {
+    await mast.click();
+    await page.waitForTimeout(500);
+    return;
+  }
+  // in-between widths (761-920px): the masthead ☰ opens the side menu
+  const toggle = page.locator("#labMenuBtn");
+  if (await toggle.isVisible().catch(() => false)) {
     await toggle.click();
     await page.waitForTimeout(450);
   }
-  await page.locator(`[data-nav="${key}"]`).click();
+  await page.locator(`#sidebar [data-nav="${key}"]`).click();
   await page.waitForTimeout(500);
 }
 

@@ -29,18 +29,28 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # deploy wait (up to 10 min) + two click-through runs (~4 min each)
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: Wait for GitHub Pages to publish the new version
+      # The browser download/apt mirrors occasionally hiccup; one retry before calling it broken
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium || { sleep 30; npx playwright install --with-deps chromium; }
+      # Waits until GitHub Pages serves exactly this commit's files (was a fixed 150 s sleep that raced slow deploys)
+      - name: Wait for GitHub Pages to publish this version
         if: github.event_name == 'push'
-        run: sleep 150
+        run: node scripts/wait-for-deploy.mjs https://theebis.github.io/nba-supercoach-sync/
+      # Only a failure that happens twice in a row emails the owner: a broken button fails both times, while a
+      # one-off network blip (GitHub Pages, ESPN, Tally, jsDelivr) passes on the second try (noted as a warning).
       - name: Click through the live site (desktop + phone)
         env:
           SCHOOPS_URL: https://theebis.github.io/nba-supercoach-sync/
-        run: npm run check:clicks
+        run: |
+          npm run check:clicks && exit 0
+          echo "::warning::Click check failed once; trying again in 90 s in case it was a network blip"
+          sleep 90
+          npm run check:clicks

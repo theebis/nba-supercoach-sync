@@ -33,3 +33,22 @@ def test_nba_first_then_espn_only_round_games(tmp_path):
     assert (by[3]["actual_points"], by[3]["score_src"]) == (12, "espn")                             # no NBA.com row: ESPN
     assert by[4]["actual_points"] == 30 and "score_src" not in by[4]                                # same games: SuperCoach's stays
     assert n == 3 and data.get("scoresUpdated")
+
+
+def test_mid_game_supercoach_read_is_replaced(tmp_path):
+    """4 Dec: SuperCoach read 1h39m after tip-off saved a half-game score; it isn't official, so the box score replaces
+    it at the same game count. A read 3.5 h+ after the tip stays official."""
+    tip = "2026-12-02T04:00Z"
+    write(tmp_path / "games.json", {"games": {"g1": {"t": tip, "teams": ["POR", "MIN"]}},
+                                    "rows": [{"e": "g1", "t": tip, "team": "POR", "id": "77", "name": "Deni Avdija", "dnp": False, "min": 34,
+                                              "pts": 31, "reb": 0, "ast": 0, "stl": 0, "blk": 0, "to": 0, "fgm": 0, "fga": 0, "ftm": 0, "fta": 0}]})
+    def data(read):
+        return {"round": 7, "scUpdated": read, "fixtures": {"7": [{"t": "2026-12-02T04:00:00Z", "home": "POR", "away": "MIN"}]},
+                "players": [{"id": 1, "name": "Deni Avdija", "team": "POR", "games_played": 1, "actual_points": 16,
+                             "photo": "https://a.espncdn.com/i/headshots/nba/players/full/77.png"}]}
+    mid = data("2026-12-02T05:39:13+00:00")
+    assert u.espn_round_scores(mid, 7, games_path=str(tmp_path / "games.json")) == 1
+    assert (mid["players"][0]["actual_points"], mid["players"][0]["score_src"]) == (31, "espn")
+    after = data("2026-12-02T08:00:00+00:00")
+    assert u.espn_round_scores(after, 7, games_path=str(tmp_path / "games.json")) == 0
+    assert after["players"][0]["actual_points"] == 16 and "score_src" not in after["players"][0]

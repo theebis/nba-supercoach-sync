@@ -78,8 +78,14 @@ jobs:
             *) echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (SuperCoach not contacted)";;
           esac
 
+      # One more try 2 minutes later on a one-off network hiccup (SuperCoach/ESPN timeout or 5xx) before the run fails
+      # and emails. The scraper leaves the saved data untouched when a read fails, so a retry starts clean.
       - name: Run SuperCoach Scraper
-        run: python update_supercoach.py ${{ steps.mode.outputs.args }}
+        run: |
+          python update_supercoach.py ${{ steps.mode.outputs.args }} && exit 0
+          echo "::warning::Scraper failed once; trying again in 2 minutes"
+          sleep 120
+          python update_supercoach.py ${{ steps.mode.outputs.args }}
 
       - name: Player signals for the Trade Advisor's "Why" lines (minutes, shots, starts, injured teammates, breakevens)
         continue-on-error: true
