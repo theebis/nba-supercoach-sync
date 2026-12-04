@@ -775,9 +775,9 @@ html.sclab .ta-alts { gap: 14px !important; }
   html.sclab .lv-prog { margin-top: 3px !important; }
   html.sclab .lv-h2h-main { padding: 4px 10px !important; font-size: 11px !important; }
   html.sclab .lv-sec { padding: 3px 10px !important; font-size: 10.5px !important; }
-  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 28px minmax(0, 1fr) 0px 58px 48px !important; gap: 0 6px !important; }
-  html.sclab .lv-sec.lv-sec-cols .lv-sec-g { visibility: hidden; }
-  html.sclab .lv-row { grid-template-columns: 28px minmax(0, 1fr) 0px 58px 48px !important; gap: 0 6px !important; padding: 4.5px 10px !important; }
+  html.sclab .lv-sec.lv-sec-cols { grid-template-columns: 28px minmax(0, 1fr) 58px 48px !important; gap: 0 6px !important; }
+  html.sclab .lv-sec.lv-sec-cols .lv-sec-g { display: none !important; }
+  html.sclab .lv-row { grid-template-columns: 28px minmax(0, 1fr) 58px 48px !important; gap: 0 6px !important; padding: 4.5px 10px !important; }
   html.sclab .lv-row .lv-pcol { display: none !important; }
   html.sclab .lv-av .sc-avatar { width: 28px !important; height: 28px !important; }
   html.sclab .lv-name { font-size: 13px !important; line-height: 1.15 !important; gap: 4px !important; }
