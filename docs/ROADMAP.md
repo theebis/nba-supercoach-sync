@@ -431,3 +431,14 @@ Owner's answers:
   every round: the private round review (health check 7, "Player props": tip-off projections with vs without props,
   action if worse overall or 3 rounds in a row) and the weekly advisor lab ("Player props vs no props", same squads,
   ALARM on the same rule). Audit notes for the owner's other agent in the private repo.
+
+## 5 Dec 2026: owner's answers (next builds)
+- **1 Rival-aware trade advice: yes.** Owner: after the round's first game you can see your opponent's team while
+  players whose games haven't started can still be traded; that window is the real edge. Design questions sent
+  (goal = chance to win the matchup, which league counts, cost to the season, opponent-aware captain).
+- **2 Import both teams from one matchup screenshot: yes.** Needs one real matchup screenshot from the owner.
+- **3 Independent mode: not now** (keep gathering data). Price formula itself is exact (1,916 / 1,916); the
+  independent-mode gap comes from ESPN scores matching SuperCoach's exactly 96% of the time.
+- **4 Launch prep:** explained the launch bar (Rounds 7-9 real, top trade helps 70%+, beats holding, 0 illegal,
+  "chance it helps" within 10 pts). Competitor review given (public pages only); ideas: public track record, team
+  schedule grid with back-to-backs, past seasons + with/without teammate on the player page.
