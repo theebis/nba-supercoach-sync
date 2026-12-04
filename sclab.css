@@ -56,14 +56,27 @@ svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wid
 .lab-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--down); margin-left: -4px; flex-shrink: 0; }
 .lab-live-dot[hidden] { display: none; }
 .lab-mast-r { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+/* Round clock (owner, 4 Dec): one calm line, text sitting on one baseline; it only gets big when lockout is
+   under 24 h away. data-mode from sclab.js: live | far | urgent | plain */
 .lab-lock {
-  display: flex; align-items: center; gap: 12px; font: 400 13.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap;
-  background: none; border: 0; padding: 6px 8px; cursor: pointer;
+  display: flex; align-items: baseline; gap: 8px; font: 400 13.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap;
+  background: none; border: 0; padding: 6px 8px; cursor: pointer; border-radius: 6px;
 }
-.lab-lock svg.ic { color: var(--ink-3); }
+.lab-lock svg.ic { color: var(--ink-3); align-self: center; width: 15px; height: 15px; }
 .lab-lock:hover { color: var(--ink); background: var(--hov); }
-.lab-lock b { font: 400 21px/1 var(--num); color: var(--ink); letter-spacing: -0.01em; }
-.lab-lock b:empty { display: none; }
+.lab-lock b { font: 500 13.5px/1 var(--ui); color: var(--ink); letter-spacing: 0; }
+.lab-lock b:empty, .lab-lock span:empty { display: none !important; }
+.lab-lock-dot { display: none; width: 7px; height: 7px; border-radius: 50%; background: var(--down); align-self: center; flex-shrink: 0; }
+.lab-lock[data-mode="live"] svg.ic { display: none; }
+.lab-lock[data-mode="live"] .lab-lock-dot { display: block; }
+.lab-lock[data-mode="live"].on-now .lab-lock-dot { animation: labLockPulse 2s ease-in-out infinite; }
+@keyframes labLockPulse { 50% { box-shadow: 0 0 0 4px rgba(var(--th-red-rgb, 248, 113, 113), 0.18); } }
+@media (prefers-reduced-motion: reduce) { .lab-lock[data-mode="live"].on-now .lab-lock-dot { animation: none; } }
+.lab-lock[data-mode="live"] span { color: var(--ink); font-weight: 500; }
+.lab-lock[data-mode="live"] b { font-weight: 400; color: var(--ink-3); padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--line-2); }
+.lab-lock[data-mode="urgent"] svg.ic, .lab-lock[data-mode="urgent"] b { color: var(--amber); }
+.lab-lock[data-mode="urgent"] b { font: 400 21px/1 var(--num); letter-spacing: -0.01em; }
+.lab-lock[data-mode="urgent"][data-fit="2"] b, .lab-lock[data-mode="urgent"][data-fit="3"] b { font-size: 17px; }
 .lab-icon-btn { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink-2); background: none; border: 0; cursor: pointer; flex-shrink: 0; }
 .lab-icon-btn:hover { color: var(--ink); background: var(--hov); }
 .lab-menu { display: none; margin: auto 10px auto -8px; }
@@ -73,9 +86,10 @@ html.sclab #roundMenu { border-radius: 4px !important; background: var(--surface
   .lab-lockup { margin-right: 24px; }
 }
 @media (max-width: 1040px) {
-  .lab-lock span { display: none; }
+  .lab-mast-r { gap: 6px; }
   .lab-tab { padding: 0 10px; }
 }
+.lab-mast.lab-tight .lab-tab svg.ic { display: none; }
 @media (max-width: 920px) {
   .lab-menu { display: grid; }
 }
@@ -89,10 +103,15 @@ html.sclab .vh-crumb * { font: inherit !important; }
 html.sclab .vh-crumb .vh-crumb-sep, html.sclab .vh-crumb > span:not(:first-child) { color: var(--ink-3) !important; }
 html.sclab .vh-count { font: 400 15px/1 var(--num) !important; color: var(--ink-3) !important; background: none !important; border: 0 !important; padding: 0 !important; align-self: baseline; margin-left: 4px; }
 html.sclab .vh-left { align-items: baseline !important; gap: 10px !important; }
-html.sclab .guide-anchor { align-self: center; margin-left: 10px; }
-html.sclab .help-icon-btn { background: none !important; border: 0 !important; box-shadow: none !important; padding: 4px 0 !important; color: var(--ink-3) !important; font: 500 13px/1 var(--ui) !important; }
-html.sclab .help-icon-btn:hover { color: var(--ink) !important; text-decoration: underline; text-underline-offset: 4px; }
-html.sclab .help-icon-btn .help-q, html.sclab .help-icon-btn::after, html.sclab .help-icon-btn::before, html.sclab .guide-anchor::after { display: none !important; }
+/* "How it works" (owner, 4 Dec: floated mid-height and read as stray grey text): a small outlined pill with a ? ring,
+   its text on the same baseline as the title and count */
+html.sclab .guide-anchor { align-self: baseline; margin-left: 6px; }
+html.sclab .help-icon-btn { height: 24px; background: none !important; border: 1px solid var(--line-2) !important; border-radius: 999px !important; box-shadow: none !important;
+  padding: 0 10px 0 5px !important; gap: 6px !important; color: var(--ink-2) !important; font: 500 12.5px/1 var(--ui) !important; }
+html.sclab .help-icon-btn .help-q { width: 15px; height: 15px; background: none !important; border: 1.25px solid currentColor; color: inherit !important; font: 600 9.5px/1 var(--ui) !important; }
+@media (hover: hover) { html.sclab .help-icon-btn:hover { color: var(--ink) !important; background: var(--hov) !important; } }
+html.sclab .help-icon-btn:active { transform: scale(0.97); }
+html.sclab .help-icon-btn::after, html.sclab .help-icon-btn::before, html.sclab .guide-anchor::after { display: none !important; }
 html.sclab .help-new, html.sclab .help-icon-btn [class*="new"], html.sclab .help-icon-btn [class*="dot"] { display: none !important; }
 
 /* controls: square, hairline */
@@ -656,8 +675,12 @@ html.sclab .sb-links span[aria-hidden] { display: none !important; }
   .lab-mast-r { gap: 4px; }
   .lab-lock { gap: 5px; font-size: 11.5px; padding: 4px 2px; }
   .lab-lock svg.ic { display: none; }
-  .lab-lock span { display: inline !important; color: var(--ink-3); font-size: 11.5px; }
-  .lab-lock b { font-size: 14.5px; }
+  .lab-lock span { display: inline !important; font-size: 12px; }
+  .lab-lock b { font-size: 12px; }
+  .lab-lock[data-mode="urgent"] b { font-size: 15px; }
+  /* phones hide the "How it works" words: just the ? ring, no second ring around it */
+  html.sclab .help-icon-btn { border: 0 !important; padding: 0 !important; width: 30px; height: 30px; justify-content: center; }
+  html.sclab .help-icon-btn .help-q { width: 19px; height: 19px; font-size: 11px !important; }
   .lab-menu { margin: auto 6px auto -4px; width: 32px; height: 32px; }
   .lab-gear { width: 32px; height: 32px; }
   html.sclab .workspace-frame { padding-bottom: 6px; }
