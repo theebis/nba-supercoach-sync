@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-04T01:39:57.458650+00:00",
+  "lastUpdated": "2026-12-04T02:02:42.916231+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -71295,8 +71295,8 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_30PM.pdf",
-    "published": "2026-12-03T20:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-03_08_45PM.pdf",
+    "published": "2026-12-03T20:45",
     "rows": 36,
     "matched": 36,
     "used": 21
