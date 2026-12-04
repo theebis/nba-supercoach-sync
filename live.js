@@ -854,7 +854,8 @@
       let line;
       const stats = s.now && s.nowLine && !s.nowLine.row.dnp ? statLine(s.nowLine.row) : "";
       const clk = s.now ? shortClock(s.now.detail) : "";
-      if (s.liveOut) line = esc(s.absentReason || p.injury || "Out tonight");
+      const outDuringGame = !!(s.now && (s.liveOut || (s.gameSc === null && window.SCHOOPS.isOutNow && window.SCHOOPS.isOutNow(p))));
+      if (outDuringGame) line = esc(s.absentReason || p.injuryOfficialReason || p.injury || "Out tonight");
       else if (stats) line = esc(stats);
       else if (s.now) line = `<span>Yet to check in</span>`;
       else if (s.next) line = `Next: ${esc(dayFmt(s.next.ms).split(",")[0])} ${esc(timeFmt(s.next.ms))} ${s.next.home === p.team ? "vs" : "@"} ${esc(s.next.home === p.team ? s.next.away : s.next.home)}`;
@@ -880,8 +881,11 @@
         remRows,
         !remRows.length && s.total ? `${s.played} of ${s.total} game${s.total === 1 ? "" : "s"} played.` : ""
       );
-      // Option 1: this game's score on top + on-court/bench dot & live clock underneath, freeing Line 2 for 100% full stats
+      // Option 1 + live-OUT coral box: this game's score on top + on-court/bench dot & live clock underneath, freeing Line 2 for 100% full stats
       let gamePill = "";
+      let liveTag = "";
+      if (s.onCourt) liveTag = `<span class="lv-st-tag on">On court</span>`;
+      else if (s.now && !outDuringGame) liveTag = `<span class="lv-st-tag bn">Bench</span>`;
       if (s.gameSc !== null && s.gameSc !== undefined) {
         const stLbl = s.onCourt ? "On court right now" : (s.onBench ? "On the bench right now" : (s.now && s.now.detail) || "Live");
         const dotHtml = (s.onCourt || s.onBench) ? `<i class="sc-dot" aria-hidden="true"></i>` : "";
@@ -890,17 +894,20 @@
           clk ? ["Clock", s.now ? s.now.detail : clk] : null
         ]);
         gamePill = `<span class="sc-tile ${s.onCourt ? "on" : "bn"}" data-tip="${gTip}"><b>${s.gameSc * mult}</b><small class="sc-clk">${dotHtml}${esc(clk || "Live")}</small></span>`;
-      } else if (s.now && !s.liveOut) {
+      } else if (outDuringGame) {
+        const gTip = tipBox("Out tonight", [(s.absentReason || p.injuryOfficialReason || p.injury) ? ["Reason", s.absentReason || p.injuryOfficialReason || p.injury] : null, clk ? ["Clock", s.now ? s.now.detail : clk] : null]);
+        gamePill = `<span class="sc-tile out" data-tip="${gTip}"><b>OUT</b><small class="sc-clk">${esc(clk || "Live")}</small></span>`;
+      } else if (s.now) {
         const gTip = tipBox("Yet to check in", [clk ? ["Clock", s.now.detail] : null]);
         gamePill = `<span class="sc-tile bn" data-tip="${gTip}"><b>–</b><small class="sc-clk"><i class="sc-dot" aria-hidden="true"></i>${esc(clk || "Live")}</small></span>`;
-      } else if (s.liveOut && clk) {
-        gamePill = `<span class="sc-tile bn"><small class="sc-clk">${esc(clk)}</small></span>`;
       }
       const fproj = Math.round(((window.SCHOOPS.roundLock ? window.SCHOOPS.roundLock.frozen(p) : p).proj || 0) * mult);
       const started = s.played > 0 || !!s.now;
-      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !s.liveOut ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${s.liveOut ? "is-out" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}">
+      const isOnBench = !!(s.now && !s.onCourt && !outDuringGame);
+      const isLiveOut = outDuringGame;
+      return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !outDuringGame ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${isOnBench ? "is-onbench" : ""} ${s.liveOut ? "is-out" : ""} ${isLiveOut ? "is-liveout" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
-        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${liveTag}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
         <span class="lv-pcol" data-tip="${gamesTip}"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}"><i class="lv-arr">→ </i>${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>
@@ -930,7 +937,7 @@
         <div data-tip="${tipBox("Projected", [["Your team", String(proj)]], "Each player's projection frozen when his first game of the round started, so live scores are compared with what we expected before he played.")}"><div class="lv-sum-l">Projected</div><div class="lv-sum-v" style="color:var(--text-secondary)">${proj}</div></div>
       </div>
       ${h2hStrip}
-      <div class="lv-sec lv-sec-cols"><span class="lv-sec-title">Starters <b>${ev.starters.length}</b></span><span class="lv-sec-g">Games</span><span class="lv-sec-now">${liveNow ? "Game" : ""}</span><span class="lv-sec-t">Total</span></div>
+      <div class="lv-sec lv-sec-cols"><span class="lv-sec-title">Starters <b>${ev.starters.length}</b></span><span class="lv-sec-g">Games</span><span class="lv-sec-now">${(liveNow || squad.some((p) => st[p.id].now)) ? "This game" : ""}</span><span class="lv-sec-t">Total</span></div>
       ${order(ev.starters).map((p) => row(p, false)).join("")}
       ${ev.bench.length ? `<div class="lv-sec bench">Bench <b>${ev.bench.length}</b><span>don't count this round</span></div>${order(ev.bench).map((p) => row(p, true)).join("")}` : ""}
     </section>`;

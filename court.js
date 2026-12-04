@@ -1738,15 +1738,16 @@
 
   // Live card footer: game pips + the shared status chip from live.js (same look as Live and H2H).
   // In his game now: ● On court | clock, ○ Bench | clock, or OUT + a quiet clock. Otherwise "2 to play" / "done".
-  function liveFoot(lv) {
+  function liveFoot(lv, player) {
     const { escapeHtml } = window.SCHOOPS;
     const L = window.SchoopsLive || {};
     const pip = (c) => (L.pipCls ? L.pipCls(c, lv) : c);
     const pips = `<span class="lc-livepips" aria-label="${lv.total - lv.left} of ${lv.total} games">${lv.pips.map((c) => `<i class="${pip(c)}"></i>`).join("")}</span>`;
+    const outNow = !!(lv.now && (lv.liveOut || (lv.gameSc === null && player && window.SCHOOPS.isOutNow && window.SCHOOPS.isOutNow(player))));
     let status;
-    if (lv.now && lv.liveOut) {
+    if (outNow) {
       const clk = lv.shortClock || lv.now;
-      status = `<span class="sc-outp" title="${escapeHtml(lv.absentReason || "Out tonight")}">OUT</span><span class="sc-ock" title="${escapeHtml(lv.now)}">${escapeHtml(clk)}</span>`;
+      status = `<span class="sc-outp" title="${escapeHtml(lv.absentReason || (player && (player.injuryOfficialReason || player.injury)) || "Out tonight")}">OUT</span><span class="sc-ock" title="${escapeHtml(lv.now)}">${escapeHtml(clk)}</span>`;
     } else if (lv.now) {
       status = L.statusChip ? L.statusChip(lv, lv.now) : `<span>${escapeHtml(lv.now)}</span>`;
     } else status = `<span>${lv.left ? `${lv.left} to play` : "done"}</span>`;
@@ -1839,7 +1840,7 @@
               <button type="button" class="lc-act-btn rem-btn" data-remove-squad="${escapeHtml(player.id)}" data-remove-slot="${slotDef.key}" title="Remove from Squad">${ICON_REMOVE}</button>
             </div>
           </div>
-          ${lv ? liveFoot(lv)
+          ${lv ? liveFoot(lv, player)
           : `<div class="lc-fin">${ctx.lockedIds && ctx.lockedIds.has(player.id) ? `<span class="lc-glock" data-tip="${escapeHtml(`<div class="tip-h">Locked by SuperCoach</div><div class="tip-dim">His first game of the round has started, so SuperCoach won't let you move him, captain him or trade him until the next round. Optimise leaves him where he is. His projection is frozen as it stood at tip-off.</div>`)}">Locked</span>` : ""}<span class="lc-fin-be">BE ${player.be === null ? "–" : player.be}</span><span class="lc-fin-chg"> <span class="${player.priceChange >= 0 ? "pos-text" : "neg-text"}">${formatMoney(player.priceChange)}</span></span></div>`}
         </div>
       </div>
@@ -2035,7 +2036,7 @@
             const lc = liveTeam ? liveCash(frozenSquad, liveTeam, state) : null;
             const cashV = lc ? lc.total : squadCash;
             const cashSub = lc
-              ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs projected ${window.SCHOOPS.formatMoney(squadCash)}`
+              ? `<span class="${lc.total - squadCash >= 0 ? "pos-text" : "neg-text"}">${lc.total - squadCash >= 0 ? "+" : "−"}${window.SCHOOPS.formatMoney(Math.abs(lc.total - squadCash)).replace(/^[+-]/, "")}</span> vs ${window.SCHOOPS.formatMoney(squadCash)} proj`
               : `Value after <b class="lc-hsub-v">$${((squadValue + cashV) / 1e6).toFixed(2)}M</b>`;
             const cash = `<div class="lc-hstat lc-hstat-cash ${cashV > 0 ? "pos" : cashV < 0 ? "neg" : ""}" data-tip="${escapeHtml(cashTip(lc, squadCash, lockedIds.size, squadValue + cashV))}">
               <span class="lc-hero-label">${lc ? "Cash gen, heading for" : "Projected cash gen"}</span>
@@ -2055,7 +2056,7 @@
               const gamesVal = liveTeam.doneGames === 0 && liveTeam.playing > 0
                 ? `<span class="mono">${liveTeam.playing}<small class="lc-hv-of">/${liveTeam.allGames} live</small></span>`
                 : `<span class="mono">${liveTeam.doneGames}<small class="lc-hv-of">/${liveTeam.allGames}${liveTeam.playing ? ` + ${liveTeam.playing} live` : ""}</small></span>`;
-              mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs projected ${evalRes.totalProj}`, "lc-hstat-head", `data-tip="${escapeHtml(headingTip(liveTeam, evalRes))}"`)
+              mid = slot("Heading for", `<span class="mono">${liveTeam.finish}</span>`, `<span class="${d >= 0 ? "pos-text" : "neg-text"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</span> vs ${evalRes.totalProj} proj`, "lc-hstat-head", `data-tip="${escapeHtml(headingTip(liveTeam, evalRes))}"`)
                 + slot("Starter games", gamesVal, `<span class="lc-hprog"><i style="transform:scaleX(${doneFrac.toFixed(3)})"></i>${playFrac > 0 ? `<em style="left:${(doneFrac * 100).toFixed(1)}%;width:${(playFrac * 100).toFixed(1)}%"></em>` : ""}</span>`)
                 + slot("On court now", `<span class="mono">${liveTeam.onCourt ? `<i class="lc-pulse"></i>` : ""}${liveTeam.onCourt}</span>`, liveTeam.onCourt ? `of your starters${liveTeam.playing > liveTeam.onCourt ? ` ${liveTeam.playing - liveTeam.onCourt} on the bench` : ""}` : (liveTeam.playing ? `${liveTeam.playing} playing, none on the floor` : "none right now"), "lc-hstat-now");
             } else {

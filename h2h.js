@@ -107,7 +107,7 @@
     const L = window.SchoopsLive;
     const clk = lp ? (lp.shortClock || (lp.clock && L && L.shortClock ? L.shortClock(lp.clock) : lp.clock) || "") : "";
     const inj = injuryPillOf(cur, lp);
-    if (lp && lp.liveOut) return { cls: "out", pill: { cls: "out", txt: "OUT", tip: lp.absentReason || cur.injury || "Out tonight" }, txt: lp.absentReason || "", clock: clk };
+    if (lp && (lp.liveOut || (lp.now && !lp.inGame && isOut(cur)))) return { cls: "out", pill: { cls: "out", txt: "OUT", tip: (lp && lp.absentReason) || cur.injuryOfficialReason || cur.injury || "Out tonight" }, txt: (lp && lp.absentReason) || "", clock: clk };
     // game clock in red beside it, as on the Live page
     if (lp && lp.inGame) return lp.onCourt
       ? { cls: "on", pill: { cls: "on", txt: "● On court" }, txt: "", clock: clk }
@@ -157,7 +157,17 @@
     const name = `<span class="hh-pn"><span class="hh-nm"><button type="button" class="hh-nmb" data-hh-player="${esc(p.id)}" title="Open ${esc(p.name)}'s profile"><span class="hh-full">${esc(p.name)}</span><span class="hh-short">${esc(short(p.name))}</span></button>${badge}</span>
         <small class="hh-subline">${sub}</small></span>`;
     const av = `<button type="button" class="hh-av" data-hh-player="${esc(p.id)}" aria-label="${esc(p.name)}">${S().renderAvatar(p, 30)}</button>`;
-    return `<span class="hh-cell ${side} ${cap ? "is-cap" : ""} ${st.cls === "out" ? "is-out" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+    const ls = liveStateOf(p, t);
+    return `<span class="hh-cell ${side} ${ls} ${cap ? "is-cap" : ""} ${st.cls === "out" ? "is-out" : ""}">${side === "a" ? cv + av + name : name + av + cv}</span>`;
+  }
+  function liveStateOf(p, t) {
+    const lp = p && t && t.started && t.live && t.live[p.id];
+    if (!lp) return "";
+    const cur = S().getState().computedById[p.id] || (t.byId && t.byId[p.id]) || p;
+    if (lp.liveOut || (lp.now && !lp.inGame && isOut(cur))) return "is-liveout";
+    if (lp.inGame && lp.onCourt) return "is-on";
+    if (lp.inGame || lp.now) return "is-bn";
+    return "";
   }
   // The status line's pieces, left to right for side "a" (side "b" shows them mirrored)
   function subItems(p, t, st, ctx) {
@@ -186,28 +196,43 @@
     const sub = (t.subs || []).find((x) => x.in.id === p.id || x.out.id === p.id);
     if (!sub) return "";
     const last = (n) => esc(String(n).split(" ").slice(-1)[0]);
-    return sub.in.id === p.id ? `<span class="hh-emg">emergency for ${last(sub.out.name)}</span>` : `<span class="hh-emg">no games, ${last(sub.in.name)} in</span>`;
+    return sub.in.id === p.id
+      ? `<span class="hh-emg" title="Emergency for ${esc(sub.out.name)}">sub for ${last(sub.out.name)}</span>`
+      : `<span class="hh-emg" title="No games, ${esc(sub.in.name)} in">${last(sub.in.name)} in</span>`;
   }
-  // THIS GAME tile, beside the round total: quiet green while he's on the floor, neutral grey on the bench
+  // THIS GAME tile, beside the round total: Option 1 (green on court, warm amber on bench) + Option 3 coral-red when OUT during an ongoing game
   function gamePillOf(p, t, side) {
     if (!p || !t.started || !t.live) return `<span class="hh-gcol ${side}"></span>`;
     const lp = t.live[p.id];
-    if (!lp || lp.gameSc === null || lp.gameSc === undefined) return `<span class="hh-gcol ${side}"></span>`;
+    const ls = liveStateOf(p, t);
+    if (!lp) return `<span class="hh-gcol ${side}"></span>`;
+    if (ls === "is-liveout") {
+      const L = window.SchoopsLive;
+      const cur = S().getState().computedById[p.id] || (t.byId && t.byId[p.id]) || p;
+      const clk = lp.shortClock || (lp.clock && L && L.shortClock ? L.shortClock(lp.clock) : lp.clock) || "";
+      const tip = lp.absentReason || cur.injuryOfficialReason || cur.injury || "Out tonight during an ongoing game";
+      return `<span class="hh-gcol ${side} ${ls}"><span class="sc-tile out" title="${esc(tip)}"><b>OUT</b><small>${esc(clk || "this game")}</small></span></span>`;
+    }
+    if (lp.gameSc === null || lp.gameSc === undefined) {
+      if (lp.now) return `<span class="hh-gcol ${side} ${ls}"><span class="sc-tile bn" title="Game in progress, yet to check in"><b>–</b><small>this game</small></span></span>`;
+      return `<span class="hh-gcol ${side}"></span>`;
+    }
     const isCap = !!(t.captain && t.captain.id === p.id);
     const mult = isCap ? 2 : 1;
     const tip = `Scored in this game${isCap ? " (×2 as captain)" : ""}. The middle score is the round total so far.`;
-    return `<span class="hh-gcol ${side}"><span class="sc-tile ${lp.onCourt ? "on" : "bn"}" title="${esc(tip)}"><b>${lp.gameSc * mult}</b><small>this game</small></span></span>`;
+    return `<span class="hh-gcol ${side} ${ls}"><span class="sc-tile ${lp.onCourt ? "on" : "bn"}" title="${esc(tip)}"><b>${lp.gameSc * mult}</b><small>this game</small></span></span>`;
   }
   function scoreOf(p, t, side) {
     if (!p) return `<span class="hh-sc ${side} empty"></span>`;
     const f = t.byId[p.id] || p;
     const lp = t.started && t.live && t.live[p.id];
+    const ls = liveStateOf(p, t);
     const mult = t.captain && t.captain.id === p.id ? 2 : 1;
     const fp = Math.round((f.proj || 0) * mult), fin = lp ? lp.finish * mult : 0;
     const begun = lp && (lp.played > 0 || lp.now || lp.inGame);
     const vc = lp ? S().vsCls(fp, fin, begun) : "";
     return lp
-      ? `<span class="hh-sc ${side} ${lp.inGame ? "live" : ""}"><b>${lp.sc * mult}</b><small class="${vc}" title="${esc(S().vsTitle(fp, fin, begun))}">→ ${fin}</small></span>`
+      ? `<span class="hh-sc ${side} ${ls} ${lp.inGame ? "live" : ""}"><b>${lp.sc * mult}</b><small class="${vc}" title="${esc(S().vsTitle(fp, fin, begun))}">→ ${fin}</small></span>`
       : `<span class="hh-sc ${side} pre"><b>${fp}</b><small>proj</small></span>`;
   }
   const short = (n) => { const w = String(n || "").split(" "); return w.length > 1 ? `${w[0][0]}. ${w.slice(1).join(" ")}` : String(n || ""); };
@@ -258,13 +283,22 @@
     return { val, drop, scoring: st.filter((p) => p.id !== drop).sort(byVal),
       non: t.players.filter((p) => !t.starterIds.has(p.id)).sort(byVal).concat(drop ? [t.byId[drop] || st.find((p) => p.id === drop)] : []) };
   }
-  // Section band, mirrored: labels on the outside edges, "N live · k/m done" meeting in the middle, a hairline under it
+  // Section band, mirrored: labels on the outside edges, "N live  played/total games" meeting in the middle
   function band(label, n, a, b, A, B) {
+    const st = S().getState();
     const cnt = (t, list) => {
-      if (!t.started || !t.live) return "";
-      const on = list.filter((p) => t.live[p.id] && t.live[p.id].inGame).length;
-      const done = list.filter((p) => t.live[p.id] && t.live[p.id].left === 0 && t.live[p.id].played > 0 && !t.live[p.id].now).length;
-      return `${on ? `<b>${on} live</b> ` : ""}${done}/${list.length} done`;
+      if (!list.length) return "";
+      let on = 0, played = 0, total = 0;
+      list.forEach((p) => {
+        const lp = t.live && t.live[p.id];
+        if (lp && lp.inGame) on++;
+        const tot = lp && lp.total ? lp.total : (Number((st.computedById[p.id] || p).games) || 0);
+        const doneG = lp ? Math.max(0, tot - (lp.left || 0) - (lp.now ? 1 : 0)) : 0;
+        played += doneG;
+        total += tot;
+      });
+      if (!total) return "";
+      return `${on ? `<b>${on} live</b> ` : ""}${played}/${total} games`;
     };
     return `<div class="hh-band" role="presentation"><span class="hh-bl a">${esc(label)}<i>${n}</i></span><span class="hh-bc a">${cnt(A, a)}</span><span class="hh-bc b">${cnt(B, b)}</span><span class="hh-bl b">${esc(label)}<i>${n}</i></span></div>`;
   }
