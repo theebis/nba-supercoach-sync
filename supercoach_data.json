@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-04T21:45:50.110945+00:00",
+  "lastUpdated": "2026-12-04T22:42:54.831283+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -17233,9 +17233,9 @@
       "owned": 6.46,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Cunningham (knee) is listed as out for Wednesday's game versus Memphis.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-02T18:05Z",
+      "injury_detail": "Cunningham (knee) won't play Saturday against the Celtics.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-04T22:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
       "status": "watchlist",
       "trend": [
@@ -17276,10 +17276,10 @@
           19960000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 15,
+      "injury_note": "out",
+      "proj_v2": 13,
       "proj_lo": 0,
-      "proj_hi": 32,
+      "proj_hi": 29,
       "exp_games": 0.5,
       "exp_ppg": 27.8,
       "ppg_lo": 11,
@@ -17301,7 +17301,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.536
+          0.482
         ]
       ],
       "progress": {
@@ -18309,9 +18309,9 @@
       "owned": 0.09,
       "injury": "Out \u00b7 Oblique",
       "injury_status": "Out",
-      "injury_detail": "The Pistons announced Tuesday that Okorie (oblique) will miss at least two weeks, per Eric Vincent of ClutchPoints.com.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-11-24T18:37Z",
+      "injury_detail": "Okorie (oblique) is questionable for Saturday's game versus Boston.",
+      "injury_return": "2026-12-05",
+      "injury_updated": "2026-12-04T22:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5258459.png",
       "status": "watchlist",
       "trend": [
@@ -18352,10 +18352,10 @@
           3800000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "questionable",
       "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 2,
+      "proj_hi": 1,
       "exp_games": 0.2,
       "exp_ppg": 3.1,
       "ppg_lo": 0,
@@ -18377,7 +18377,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.228
+          0.188
         ]
       ],
       "progress": {
@@ -70850,10 +70850,10 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_04_30PM.pdf",
-    "published": "2026-12-04T16:30",
-    "rows": 15,
-    "matched": 15,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_05_30PM.pdf",
+    "published": "2026-12-04T17:30",
+    "rows": 19,
+    "matched": 19,
     "used": 0
   },
   "scoresUpdated": "2026-12-04T08:44:45.471312+00:00"
