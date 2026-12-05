@@ -4522,7 +4522,7 @@
                     </div>
                   </td>`;
               }
-              if (c.key === "price") return `<td class="num mono">${(p.price / 1000000).toFixed(2)}</td>`;
+              if (c.key === "price") return `<td class="num mono">$${(p.price / 1000000).toFixed(2)}M</td>`;
               if (c.key === "owned") return `<td class="num mono muted-text">${p.owned.toFixed(1)}%</td>`;
               if (c.key === "form") return `<td class="num mono muted-text">${p.r_minus_2} / ${p.r_minus_1}</td>`;
               if (c.key === "games") return `<td class="center">${renderSchedStrip(p, state.round)}</td>`;
