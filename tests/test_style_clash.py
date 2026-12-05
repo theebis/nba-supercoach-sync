@@ -8,6 +8,9 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED = {"sb-account", "chip-btn", "insp-close", "lc-empty-page", "pill-row", "sb-live-dot", "ta-empty", "ta-view"}
+# edge.js ("Beat my opponent") draws its trade cards with the Trade Advisor's own card styles on purpose
+SHARED |= {"ta-act", "ta-add", "ta-arrow", "ta-faces", "ta-hold", "ta-in", "ta-l", "ta-out", "ta-pname", "ta-pts", "ta-stat",
+           "ta-sw", "ta-sw-meta", "ta-sw-names", "ta-sw-txt", "ta-swaps", "ta-this", "ta-v", "ta-why", "ta-why-l"}
 SHARED_PREFIXES = ("sc-", "pos-", "neg-", "muted", "warn", "mono", "dim-", "primary", "ghost", "lc-import", "linklike",
                    "sr-only", "tip-", "micro-tag")
 

@@ -124,7 +124,8 @@
       const isInit = symbolInitial || /^[A-Za-z][.,]$/.test(w) || bareInitial;
       const t = symbolInitial ? [w === "©" ? "c" : "r"] : isInit ? [w[0].toLowerCase()] : tokens(w);
       if (!t.length) return;
-      const short = /(\.\.\.|…)$/.test(w);
+      // cut short: "Wemban..." or, as the reader sometimes has it, "Wembany.." (matchup screenshot, 5 Dec 2026)
+      const short = /(\.{2,}|…)$/.test(w);
       t.forEach((x, k) => { out.push(x); cut.push(short && k === t.length - 1); init.push(isInit); });
     });
     return { lt: out, cut, init };
@@ -154,6 +155,10 @@
     // SAC v NOP ⟦nsc⟧"), and the piece with the name lost the mark (1 Dec: 3 real screenshots, one bench player each)
     const lines = String(text || "").replace(LABELS, " ").split(/\r?\n/).flatMap((raw) => {
       const parts = raw.split(/,|;/);
+      // ...and so does a captain / VC badge at the very end (the importer puts the name-bar colour there): it belongs
+      // to the name at the start ("J. Murray CLT | SG 68 $$: 48 780, SAC 45 ⓥ" lost Murray's VC, 5 Dec 2026)
+      const badge = parts.length > 1 && (raw.replace(BENCH_MARK, " ").trim().match(/(?:^|\s)(ⓒ|ⓥ)$/) || [])[1];
+      if (badge && !/(?:^|\s)(ⓒ|ⓥ)(?=\s|$)/.test(parts[0])) parts[0] = `${parts[0]} ${badge}`;
       return raw.includes(BENCH_MARK) ? parts.map((x) => (x.includes(BENCH_MARK) ? x : `${x} ${BENCH_MARK}`)) : parts;
     }).map((l) => l.trim()).filter((l) => l && l !== BENCH_MARK);
     const found = new Map();
@@ -185,7 +190,9 @@
           const a = m[1].toUpperCase(), b = m[2].toUpperCase();
           if (teams.has(a) && teams.has(b)) { barGame.add(a); barGame.add(b); }
         });
-        const opps = new Set([...line.matchAll(OPP)].map((m) => m[1].toUpperCase()).filter((t) => teams.has(t) && !barGame.has(t)));
+        // a code cut to two letters ("vNY" for v NYK on an app card, 5 Dec 2026) counts when only one team starts that way
+        const fullCode = (t) => (teams.has(t) || t.length !== 2 ? t : (([...teams].filter((x) => x.startsWith(t)).length === 1 && [...teams].find((x) => x.startsWith(t))) || t));
+        const opps = new Set([...line.matchAll(OPP)].map((m) => fullCode(m[1].toUpperCase())).filter((t) => teams.has(t) && !barGame.has(t)));
         // "MIL v OKC" (website list): he plays in that game, so his team is one of the two
         const inGame = new Set();
         // the reader often sees the "v" as "V", "Vv", "Ve" or "vs", sometimes with no space before the next team

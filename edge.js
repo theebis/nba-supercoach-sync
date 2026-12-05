@@ -23,6 +23,10 @@
   // Lab switches: ?edgecost=N (largest 2-round cost allowed, pts), ?edgedraws=N (simulations for the final ranking)
   const MAX_COST = (() => { const v = Number(qs("edgecost")); return Number.isFinite(v) && v > 0 ? v : 40; })();
   const DRAWS = (() => { const v = Number(qs("edgedraws")); return Number.isFinite(v) && v >= 200 ? v : 2000; })();
+  // The next two rounds count too (past-season exam, 5 Dec: ranking on this matchup alone won 2.3 more matchups in 100
+  // than the default advice but gave up 26 pts over the next two rounds; in that exam ~4 pts of score = 1 win in 100).
+  // FUT = win chance per goal point ahead. Lab switch ?edgefut=X.
+  const FUT = (() => { const v = Number(qs("edgefut")); return Number.isFinite(v) && v >= 0 && qs("edgefut") !== null ? v : 0.0024; })();
   const QUICK = 500; // first pass (antithetic pairs, so the noise is small already)
   const SHORTLIST = 60; // trades simulated in the first pass
 
@@ -132,7 +136,7 @@
   // opts: { leagueId: id | "all", n: 1 | 2, bank: $ }
   function advise(opts = {}) {
     const st = S().getState();
-    const all = opponents();
+    const all = opts.leagues || opponents(); // opts.leagues: [{ id, opp: { ids, c, v, bench } }] (the exams pass their own)
     const leagues = opts.leagueId && opts.leagueId !== "all" ? all.filter((l) => l.id === opts.leagueId) : all;
     if (!leagues.length) return { leagues: [], results: [], reason: "no-opponent" };
     const squad = S().getSquadPlayers();
@@ -168,7 +172,7 @@
       seen.add(k);
       const ids = ids0.filter((id) => id !== c.trades[0].o.id).concat([c.trades[0].i.id]);
       const ch = chance(statsFor(ids, cur), leagues, QUICK);
-      if (ch) scored.push({ ...c, ids, quick: ch.p });
+      if (ch) scored.push({ ...c, ids, quick: ch.p + FUT * cost3(c.trades).value });
     });
     scored.sort((a, b) => b.quick - a.quick);
 
@@ -191,7 +195,7 @@
         c2.sort((a, b) => b.proxy - a.proxy).slice(0, 12).forEach(({ o, i }) => {
           const ids = first.ids.filter((id) => id !== o.id).concat([i.id]);
           const ch = chance(statsFor(ids, cur), leagues, QUICK);
-          if (ch) combos.push({ trades: [t1, { o, i }], ids, quick: ch.p });
+          if (ch) combos.push({ trades: [t1, { o, i }], ids, quick: ch.p + FUT * cost3([t1, { o, i }]).value });
         });
       });
       const key = (r) => `${r.trades.map((t) => t.o.id).sort()}>${r.trades.map((t) => t.i.id).sort()}`;
@@ -207,9 +211,143 @@
       const ch = chance(me, leagues, DRAWS);
       return { trades: r.trades, p: ch ? ch.p : r.quick, per: ch ? ch.per : [], captain: cap, cost: cost3(r.trades),
         bankAfter: bank + r.trades.reduce((t, x) => t + x.o.price - x.i.price, 0) };
-    }).filter((r) => r.p > (now.p ?? 0) + 0.005).sort((a, b) => b.p - a.p).slice(0, 4);
+    }).map((r) => ({ ...r, score: r.p + FUT * r.cost.value }))
+      .filter((r) => r.p > (now.p ?? 0) + 0.005 && r.score > (now.p ?? 0) + 0.005).sort((a, b) => b.score - a.score).slice(0, 4);
     return { leagues, results, now, hold: holdCap, window: tradeWindow() };
   }
+
+  // ---------- the Trade Advisor's "Beat my opponent" view ----------
+  // Worked out in the background (a few hundred simulations per idea), remembered until the squad, bank, opponents,
+  // number of trades, league or locks change.
+  const ui = { key: "", busy: false, res: null, league: "auto" };
+  function uiKey(n) {
+    const st = S().getState();
+    const w = tradeWindow();
+    return [st.round, S().getSquadPlayers().map((p) => p.id).sort().join(","), st.tradeLab && st.tradeLab.bankM, n, ui.league,
+      JSON.stringify(opponents()), w.lockedTeams.size, st.court && st.court.captainId, st.court && st.court.viceCaptainId, st.projSource].join("|");
+  }
+  function leagueFor(all) {
+    if (ui.league === "all" && all.length > 1) return "all";
+    const pinned = window.SchoopsH2H && window.SchoopsH2H.pinnedId ? window.SchoopsH2H.pinnedId() : null;
+    const found = all.find((l) => l.id === ui.league) || all.find((l) => l.id === pinned) || all[0];
+    return found ? found.id : null;
+  }
+  function ensure(n) {
+    const key = uiKey(n);
+    if (ui.key === key || ui.busy) return;
+    ui.busy = true; ui.key = key;
+    setTimeout(() => {
+      let res;
+      try { res = advise({ n, leagueId: leagueFor(opponents()) }); } catch (err) { console.error("Beat my opponent:", err); res = { results: [], reason: "error" }; }
+      ui.busy = false;
+      if (uiKey(n) === key) ui.res = res; else ui.key = "";
+      if (S().getState().activeNav === "tradelab") S().render();
+    }, 30);
+  }
+  const pctOf = (p) => `${Math.max(1, Math.min(99, Math.round(p * 100)))}%`;
+  const surname = (n) => String(n || "").split(" ").filter((w) => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).pop() || n;
+  // Trade Advisor calls this instead of its own list while "Beat my opponent" is on
+  function panelHtml({ n, inPlan, planName }) {
+    const { escapeHtml: esc, renderAvatar } = S();
+    const st = S().getState();
+    const all = opponents();
+    if (!all.length) return `<div class="ta-empty">Add this round's opponent in Versus → H2H Matchups to see which trades help you beat them.</div>`;
+    ensure(n);
+    const lid = leagueFor(all);
+    const leagueSel = all.length > 1 ? `<div class="ed-leagues" role="group" aria-label="Which matchup">${all.map((l) => `<button type="button" class="${lid === l.id ? "on" : ""}" data-edge-league="${esc(l.id)}" aria-pressed="${lid === l.id}">vs ${esc(l.oppName)} <small>${esc(l.name)}</small></button>`).join("")}<button type="button" class="${lid === "all" ? "on" : ""}" data-edge-league="all" aria-pressed="${lid === "all"}">All ${all.length} matchups <small>average chance</small></button></div>` : "";
+    const res = ui.res;
+    if (!res || ui.busy && !res.results) return leagueSel + `<div class="ta-empty">Playing your team against ${lid === "all" ? "your opponents" : esc((all.find((l) => l.id === lid) || all[0]).oppName)} a few thousand times…</div>`;
+    const opp = lid === "all" ? `your ${all.length} opponents` : esc((all.find((l) => l.id === lid) || all[0]).oppName);
+    const now = res.hold ? res.hold.p : null;
+    const w = res.window || tradeWindow();
+    const head = now === null ? "" : `<div class="ed-head" role="status">
+        <div class="ed-now"><span class="ta-l">Chance you beat ${opp} now</span><b class="ed-big">${pctOf(now)}</b></div>
+        <div class="ed-note">${w.started ? `Only players on the ${w.openTeams} team${w.openTeams === 1 ? "" : "s"} that haven't played yet can be traded, either way. Players you bring in score for you this round.` : `Before the round starts every player can be traded. In SuperCoach you see your opponent's team after the round's first game.`}</div>
+      </div>`;
+    // Captain for this matchup (only when it changes something)
+    let capHtml = "";
+    const cap = res.now;
+    if (cap && cap.c && now !== null && (cap.c !== (st.court || {}).captainId || cap.v !== (st.court || {}).viceCaptainId) && cap.p > now + 0.005) {
+      const c = st.computedById[cap.c], v = st.computedById[cap.v];
+      capHtml = `<div class="ed-cap"><span class="ed-cap-txt"><span class="ta-l">Captain for this matchup</span><span><b>${esc(c ? c.name : "?")}</b>${v ? ` <span class="muted-text">VC ${esc(v.name)}</span>` : ""}</span></span>
+        <span class="ed-move"><span class="muted-text">${pctOf(now)}</span><span aria-hidden="true">→</span><b class="pos-text">${pctOf(cap.p)}</b></span>
+        <button type="button" class="ta-add" data-edge-cap="${esc(cap.c)}|${esc(cap.v || "")}">Use C &amp; VC</button></div>`;
+    }
+    if (res.reason === "all-locked") return leagueSel + head + capHtml + `<div class="ta-empty">Every player in your squad has played this round, so there's nobody left to trade. Trades open again for next round.</div>`;
+    if (!res.results.length) return leagueSel + head + capHtml + `<div class="ta-hold" role="status"><b>No trade raises your chance to win.</b> Keeping your team is the best call for this matchup${capHtml ? "; the captain change above still helps" : ""}.</div>`;
+    const cards = res.results.map((r, idx) => {
+      const allIn = r.trades.every(({ o, i }) => inPlan(o, i));
+      const swaps = r.trades.map(({ o, i }) => `<div class="ta-sw">
+          <span class="ta-faces">${renderAvatar(o, 32)}${renderAvatar(i, 32)}</span>
+          <span class="ta-sw-txt">
+            <span class="ta-sw-names"><button type="button" class="ta-out ta-pname" data-ta-profile="${esc(o.id)}">${esc(o.name)}</button><span class="ta-arrow" aria-hidden="true">→</span><button type="button" class="ta-in ta-pname" data-ta-profile="${esc(i.id)}">${esc(i.name)}</button></span>
+            <span class="ta-sw-meta">${esc(i.team)} ${i.games ?? 0} game${i.games === 1 ? "" : "s"}, projected ${Math.round(i.proj || 0)} (${esc(surname(o.name))} ${Math.round(o.proj || 0)})</span>
+          </span>
+        </div>`).join("");
+      const capNote = r.captain && r.captain.c && r.captain.c !== (cap && cap.c) && st.computedById[r.captain.c] ? `<div class="ta-why"><span class="ta-why-l">Then</span><span>captain <b>${esc(surname(st.computedById[r.captain.c].name))}</b> for this matchup</span></div>` : "";
+      const c = r.cost.value;
+      const costTip = `<div class="tip-h">Next two rounds</div><div>What this trade does to your points and price rise over the two rounds after this one, from projections ($50K of price rise = 1 pt). Ideas that would cost more than ${MAX_COST} pts there are never shown.</div><div class="tip-row"><span>Points</span><b>${r.cost.pts > 0 ? "+" : ""}${r.cost.pts}</b></div><div class="tip-row"><span>Price rise</span><b>${S().formatMoney(r.cost.cash)}</b></div>`;
+      const winTip = `<div class="tip-h">Chance you win this matchup</div><div>Both teams played out thousands of times from each player's likely range, with the points already scored this round. A player you both have scores the same for both of you. Best 9 of 10 count, captain doubled (vice-captain if the captain doesn't play).</div>${r.per.length > 1 ? r.per.map((p, k) => `<div class="tip-row"><span>vs ${esc((all[k] || {}).oppName || "")}</span><b>${pctOf(p)}</b></div>`).join("") : ""}`;
+      return `<article class="ta-sug ed-sug ${allIn ? "inplan" : ""}">
+        <div class="ta-swaps">${swaps}${capNote}</div>
+        <div class="ta-stat ta-pts" data-tip="${esc(winTip)}"><span class="ta-l">Win chance</span><span class="ta-v pos-text">${pctOf(r.p)}</span><span class="ta-this">from ${pctOf(now ?? 0)}</span></div>
+        <div class="ta-stat ed-cost" data-tip="${esc(costTip)}"><span class="ta-l">Next 2 rounds</span><span class="ed-costv ${c > 0 ? "pos-text" : c < 0 ? "neg-text" : "muted-text"}">${c > 0 ? "+" : ""}${c} pts</span></div>
+        <div class="ta-act"><button type="button" class="ta-add ${allIn ? "done" : ""}" data-edge-add="${idx}">${allIn ? `✓ In ${esc(planName)}` : `+ Add${r.trades.length > 1 ? ` both` : ""}`}</button></div>
+      </article>`;
+    }).join("");
+    return leagueSel + head + capHtml + cards;
+  }
+  function css() {
+    if (document.getElementById("edgeCss")) return;
+    const el = document.createElement("style");
+    el.id = "edgeCss";
+    el.textContent = `
+      .ed-leagues { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
+      .ed-leagues button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); font: 600 12px var(--sans); cursor: pointer; transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease; }
+      .ed-leagues button small { font-weight: 500; color: var(--text-tertiary); margin-left: 4px; }
+      .ed-leagues button.on { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-strong); }
+      .ed-leagues button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .ed-head { display: flex; align-items: center; gap: 18px; padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); }
+      .ed-now { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+      .ed-big { font: 600 26px/1.1 var(--mono); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+      .ed-note { font-size: 12px; line-height: 1.45; color: var(--text-tertiary); text-wrap: pretty; max-width: 60ch; }
+      .ed-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.05); }
+      .ed-cap-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 13px; }
+      .ed-move { display: inline-flex; gap: 6px; align-items: baseline; font: 600 14px var(--mono); font-variant-numeric: tabular-nums; }
+      .ed-costv { font: 600 15px var(--mono); font-variant-numeric: tabular-nums; }
+      @media (max-width: 1700px) { .ed-sug .ed-cost { grid-area: ch; } }
+      @media (max-width: 760px) {
+        .ed-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+        .ed-cap { grid-template-columns: minmax(0, 1fr) auto; }
+        .ed-cap .ta-add { grid-column: 1 / -1; }
+        .ta-sug.ed-sug .ta-l { display: block !important; font-size: 10px; }
+        .ed-leagues { padding: 10px 12px 0; }
+      }`;
+    document.head.appendChild(el);
+  }
+  // Clicks inside the panel (the Trade Advisor re-renders after each)
+  document.addEventListener("click", (e) => {
+    const lg = e.target.closest("[data-edge-league]");
+    if (lg) { ui.league = lg.dataset.edgeLeague; ui.key = ""; ui.res = null; S().render(); return; }
+    const cp = e.target.closest("[data-edge-cap]");
+    if (cp) {
+      const [c, v] = cp.dataset.edgeCap.split("|");
+      const st = S().getState();
+      if (!st.court) return;
+      st.court.captainId = c; if (v) st.court.viceCaptainId = v;
+      S().savePrefs(); S().render();
+      return;
+    }
+    const add = e.target.closest("[data-edge-add]");
+    if (add && ui.res && ui.res.results) {
+      const r = ui.res.results[Number(add.dataset.edgeAdd)];
+      if (!r) return;
+      const swaps = r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id }));
+      if (window.SchoopsAdvisor && window.SchoopsAdvisor.toggleSwaps) window.SchoopsAdvisor.toggleSwaps(swaps);
+      else if (window.SchoopsAdvisor) window.SchoopsAdvisor.addSwaps(swaps);
+    }
+  });
+  if (document.readyState !== "loading") css(); else document.addEventListener("DOMContentLoaded", css);
 
   window.SchoopsEdge = { tradeWindow, opponents, advise, bestCaptain: (leagueId) => {
     const st = S().getState();
@@ -217,5 +355,5 @@
     const leagues = leagueId && leagueId !== "all" ? all.filter((l) => l.id === leagueId) : all;
     const squad = S().getSquadPlayers();
     return leagues.length ? bestCaptain(squad.map((p) => p.id), withSlots(squad, st.court || {}), leagues, DRAWS) : null;
-  }, cost3, MAX_COST };
+  }, cost3, MAX_COST, panelHtml, available: () => opponents().length > 0 };
 })();

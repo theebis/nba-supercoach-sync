@@ -140,7 +140,13 @@
         .im-dialog { max-height: 92dvh; border-radius: 14px 14px 0 0; }
         .im-text, .im-search { font-size: 16px; }
       }
-    `;
+    
+      .im-howto { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; background: rgba(var(--th-ink, 255, 255, 255), 0.03); display: flex; flex-direction: column; gap: 8px; }
+      .im-howto-h { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+      .im-howto ol { margin: 0; padding-left: 20px; font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+      .im-howto ol b { color: var(--text-primary); font-weight: 600; }
+      .im-howto .primary-btn { align-self: flex-start; }
+`;
     document.head.appendChild(s);
   }
 
@@ -261,6 +267,9 @@
         for (let y = y0; y <= y1; y += 2) {
           for (let x = x0; x <= x1; x += 2) {
             const i = (y * W + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+            // Website list: only the row's background counts. Text, team logos and badges are left out, so a big dark
+            // logo inside the name box can't drown the tint (matchup screenshot, 5 Dec 2026: Wembanyama's VC row)
+            if (light && Math.min(r, g, b) < 200) continue;
             n++;
             if (light) {
               // Website list: the captain's whole row is tinted peach (246,235,223), the VC's pale blue (223,232,238);
@@ -295,7 +304,9 @@
         const all = ws.map((w) => w.text).join(" ");
         // cy = the middle of its words (median), so one tall piece of a team logo read as "==" or "O" at the start
         // of the game line can't drag the line up level with the name (owner's Round 2: Haliburton, Brown Jr.)
-        const mk = (list) => ({ text: list.map((w) => w.text).join(" "), x0: list[0].bbox.x0, x1: list[list.length - 1].bbox.x1,
+        // an initial stuck to the surname ("VWembany..": matchup screenshot, 5 Dec 2026) is split off here too, so the
+        // line is still seen as a name (and gets its captain / VC colour and bench mark)
+        const mk = (list) => ({ text: list.map((w) => w.text).join(" ").replace(/(^|\s|\))([A-Z])([A-Z][a-z]{2,})/g, "$1$2 $3"), x0: list[0].bbox.x0, x1: list[list.length - 1].bbox.x1,
           y0: Math.min(...list.map((w) => w.bbox.y0)), y1: Math.max(...list.map((w) => w.bbox.y1)), h,
           cy: list.map((w) => (w.bbox.y0 + w.bbox.y1) / 2).sort((a, b) => a - b)[list.length >> 1] });
         // One name on the line: keep it whole (its price/team further along are clues). Several: split at wide gaps.
@@ -354,6 +365,7 @@
       // friend's VC the captain), so read badges are dropped when the colour is clear.
       if ((posHead || benchCol || lastBand) && colorProbe) {
         const role = colorProbe(sg);
+        if (window.__probeDebug) window.__probeDebug.push(`${role || "-"} [${Math.round(sg.x0)},${Math.round(sg.y0)}-${Math.round(sg.x1)},${Math.round(sg.y1)}] ${sg.text}`);
         if (role) out = `${out.replace(/(^|\s)(©|ⓒ|Ⓒ|ⓥ|Ⓥ|\(c\)|\(v\))(?=\s|$)/gi, " ").trim()} ${role === "c" ? "ⓒ" : "ⓥ"}`;
       }
       return onBench(sg) ? `${out} ${BENCH_MARK}` : out;
@@ -404,25 +416,19 @@
     return best ? best.o : opponentsMap();
   }
 
-  async function readScreenshot(file) {
-    if (!file || !/^image\//.test(file.type)) { ui.error = "That file isn't an image. Use a PNG or JPG screenshot."; render(); return; }
-    ui.error = "";
-    if (ui.preview) URL.revokeObjectURL(ui.preview);
-    ui.preview = URL.createObjectURL(file);
-    ui.step = "reading";
-    ui.progress = 0.03;
-    ui.status = "Loading the text reader (first time only)…";
-    render();
-    try {
-      const T = await loadTesseract();
+  // One picture -> the text the matcher reads (normal pass, then a second pass when fewer than 15 are sure).
+  // part: [from, to] of the progress bar this reading fills.
+  async function readText(T, file, part = [0, 1]) {
+    const at = (x) => part[0] + (part[1] - part[0]) * x;
+    {
       const canvas = await prepareImage(file);
       colorProbe = await makeColorProbe(file, canvas, !!canvas.light);
       ui.status = "Reading names from your screenshot…";
       render();
       const worker = await T.createWorker("eng", 1, {
         logger: (m) => {
-          if (m.status === "recognizing text") { ui.progress = 0.25 + m.progress * 0.75; updateProgress(); }
-          else if (typeof m.progress === "number") { ui.progress = Math.max(ui.progress, m.progress * 0.25); updateProgress(); }
+          if (m.status === "recognizing text") { ui.progress = Math.max(ui.progress, at(0.25 + m.progress * 0.35)); updateProgress(); }
+          else if (typeof m.progress === "number") { ui.progress = Math.max(ui.progress, at(m.progress * 0.25)); updateProgress(); }
         }
       });
       // Automatic page layout (Tesseract's PSM 3). The library's default treats the picture as one uniform block of
@@ -436,7 +442,7 @@
       const found = window.SchoopsImportMatch.matchText(text, Object.values(window.SCHOOPS.getState().computedById || {}), { opponents: opponentsMap() }).matches.filter((m) => m.confidence === "high").length;
       if (found < SQUAD_SIZE) {
         ui.status = "Checking the coloured name bars…";
-        ui.progress = 0.6;
+        ui.progress = Math.max(ui.progress, at(0.6));
         render();
         // White names on coloured bars (app) need the white pass; on a light page (website list) that pass only
         // makes noise, so read it again with logos and coloured badges blanked out instead
@@ -445,6 +451,55 @@
         text = cardText(data, toCanvas(second.data, c2, canvas));
       }
       await worker.terminate();
+      return text;
+    }
+  }
+  // A SuperCoach head-to-head screenshot (both teams side by side, owner 5 Dec 2026: matchup -> share -> Copy -> paste,
+  // the same on a phone and a computer): cut it down the middle; each half reads like one team's (mirrored) list
+  async function halves(file) {
+    const bmp = await createImageBitmap(file);
+    const half = Math.floor(bmp.width / 2);
+    const cut = async (x) => {
+      const c = document.createElement("canvas");
+      c.width = half; c.height = bmp.height;
+      c.getContext("2d").drawImage(bmp, x, 0, half, bmp.height, 0, 0, half, bmp.height);
+      const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+      return new File([blob], x ? "right.png" : "left.png", { type: "image/png" });
+    };
+    return [await cut(0), await cut(bmp.width - half)];
+  }
+  async function readScreenshot(file) {
+    if (!file || !/^image\//.test(file.type)) { ui.error = "That file isn't an image. Use a PNG or JPG screenshot."; render(); return; }
+    ui.error = "";
+    ui.matchupNote = "";
+    if (ui.preview) URL.revokeObjectURL(ui.preview);
+    ui.preview = URL.createObjectURL(file);
+    ui.step = "reading";
+    ui.progress = 0.03;
+    ui.status = "Loading the text reader (first time only)…";
+    render();
+    try {
+      const T = await loadTesseract();
+      const players = Object.values(window.SCHOOPS.getState().computedById || {});
+      const distinct = (t) => new Set(window.SchoopsImportMatch.matchText(t, players, { opponents: opponentsMap() }).matches.map((m) => m.player.id)).size;
+      let text = await readText(T, file, ui.matchup ? [0, 0.4] : [0, 1]);
+      // Opponent import (H2H): a whole matchup screenshot has both teams, so 18+ different players. Read each side
+      // on its own and keep the one that isn't you (fewer of your squad's players; shared players are on both).
+      if (ui.matchup && distinct(text) >= 18) {
+        ui.status = "Two teams found. Reading each side…";
+        render();
+        const [L, R] = await halves(file);
+        const tl = await readText(T, L, [0.4, 0.7]), tr = await readText(T, R, [0.7, 1]);
+        const mine = new Set(window.SCHOOPS.getSquadPlayers().map((p) => p.id));
+        const overlap = (t) => window.SchoopsImportMatch.matchText(t, players, { opponents: opponentsMap() }).matches.filter((m) => mine.has(m.player.id)).length;
+        const ol = overlap(tl), or = overlap(tr);
+        const left = ol < or || (ol === or && ui.matchupSide === "left");
+        text = left ? tl : tr;
+        ui.matchupNote = mine.size ? `Both teams read. This is the ${left ? "left" : "right"}-hand team: the other side has ${Math.max(ol, or)} of your players, so that one's you.`
+          : `Both teams read. Showing the ${left ? "left" : "right"}-hand team.`;
+        ui.matchupOther = left ? tr : tl;
+        ui.matchupWhich = left ? "left" : "right";
+      }
       window.__lastOcrText = text;
       runMatch(text, await pickOpponents(text));
     } catch (err) {
@@ -590,6 +645,11 @@
           </span>
         </div>
         <input type="file" accept="image/*" id="imFile" hidden />
+        ${ui.matchup ? `<div class="im-howto">
+          <div class="im-howto-h">From your SuperCoach matchup (phone or computer)</div>
+          <ol><li>Open your head-to-head matchup in SuperCoach.</li><li>Tap the share button (the square with an arrow).</li><li>Tap <b>Copy</b>.</li><li>Paste it here${window.matchMedia("(pointer: coarse)").matches ? "" : " with Ctrl+V"}. Both teams are read and your opponent's is kept.</li></ol>
+          ${navigator.clipboard && navigator.clipboard.read ? `<button type="button" class="primary-btn" id="imPasteBtn">Paste the picture</button>` : ""}
+        </div>` : ""}
         <div class="im-or">or add players yourself</div>
         <div class="im-search-wrap">
           <input class="im-search" id="imQuery" value="${escapeHtml(ui.query)}" placeholder="Start typing a name or team… e.g. wemb, jok, PHI" autocomplete="off"
@@ -635,6 +695,7 @@
       const have = new Set(ui.rows.map((r) => r.player.id));
       const results = q.length >= 2 ? Object.values(state.computedById).filter((p) => !have.has(p.id) && p.name.toLowerCase().includes(q)).slice(0, 6) : [];
       body = `
+        ${ui.matchupNote ? `<div class="im-lu-note" role="status">${escapeHtml(ui.matchupNote)} <button type="button" class="ghost-btn" id="imOtherSide" style="margin-left:6px;height:28px">Use the ${ui.matchupWhich === "left" ? "right" : "left"}-hand team</button></div>` : ""}
         <div class="im-section">Found ${ui.rows.length} player${ui.rows.length === 1 ? "" : "s"} <span>Untick anything wrong "Check" means confirm it</span></div>
         ${ui.hasLineup ? (() => { const nb = ui.rows.filter((r) => r.checked && r.bench).length; return `<div class="im-lu-note ${nb === 5 ? "" : "warn"}" role="status">${nb === 5 ? "Lineup read from the screenshot: 10 starters, 5 on the bench. Tap Starter / Bench to fix one."
           : nb === 6 ? "6 players are in SuperCoach's non-scoring group: the 5 on the bench plus the starter who isn't counting right now. Tap the one who started to make him a Starter."
@@ -728,12 +789,32 @@
     const lu = t.closest("[data-im-bench]");
     if (lu) { e.preventDefault(); const r = ui.rows[Number(lu.dataset.imBench)]; r.bench = !r.bench; render(); return; }
     if (t.closest("[data-im-pick]")) { document.getElementById("imFile").click(); return; }
+    if (t.closest("#imPasteBtn")) {
+      // Phones can't paste into the page itself: read the copied picture from the clipboard (the browser asks first)
+      navigator.clipboard.read().then(async (items) => {
+        for (const it of items) {
+          const type = it.types.find((x) => x.startsWith("image/"));
+          if (type) { const blob = await it.getType(type); readScreenshot(new File([blob], "pasted.png", { type })); return; }
+        }
+        ui.error = "There's no picture on your clipboard. In SuperCoach, tap the share button, then Copy, and try again.";
+        render();
+      }).catch(() => { ui.error = "Your browser didn't allow reading the clipboard. Save the picture and choose it above instead."; render(); });
+      return;
+    }
     if (t.closest("#imFindBtn")) {
       const txt = document.getElementById("imText").value;
       if (!txt.trim()) { ui.error = "Add a screenshot or type some names first."; render(); return; }
       // copied from the SuperCoach website: each name's game is on the next line
       const joined = window.SchoopsImportMatch.joinRows(txt);
       pickOpponents(joined).then((o) => runMatch(joined, o));
+      return;
+    }
+    if (t.closest("#imOtherSide") && ui.matchupOther) {
+      const other = ui.matchupOther;
+      ui.matchupOther = ui.text;
+      ui.matchupWhich = ui.matchupWhich === "left" ? "right" : "left";
+      ui.matchupNote = `Showing the ${ui.matchupWhich}-hand team.`;
+      pickOpponents(other).then((o) => runMatch(other, o));
       return;
     }
     if (t.closest("#imBackBtn")) { ui.step = "choose"; ui.rows = []; ui.error = ""; render(); return; }
@@ -793,7 +874,8 @@
 
   function open(opts) {
     const o = opts || {};
-    Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "", round: Number(o.round) || null });
+    Object.assign(ui, { target: o.target || "squad", onSave: o.onSave || null, titleText: o.title || "", saveLabel: o.saveLabel || "", round: Number(o.round) || null,
+      matchup: !!o.matchup, matchupSide: o.matchupSide || "right", matchupNote: "", matchupOther: null, matchupWhich: null, help: o.help || "" });
     Object.assign(ui, { open: true, step: "choose", progress: 0, rows: [], unmatched: [], error: "", addQuery: "", hasLineup: false,
       picked: [], query: "", hi: 0, results: [], pasteOpen: false, focusQuery: !window.matchMedia("(pointer: coarse)").matches });
     // Start from players already known (e.g. a rival saved with some missing): straight to the review step

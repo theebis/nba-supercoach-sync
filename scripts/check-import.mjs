@@ -180,6 +180,7 @@ try {
       await page.waitForSelector(".im-section", { timeout: 180000 });
       const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), bench: !!e.querySelector(".im-lu.bench"), c: !!e.querySelector(".im-role.c"), v: !!e.querySelector(".im-role.vc") })));
       if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${file}:\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
+      if (process.env.SCHOOPS_IMPORT_DEBUG) console.log((await page.evaluate(() => window.SchoopsImportMatch.matchText(window.__lastOcrText, Object.values(window.SCHOOPS.getState().computedById)).matches.map((m) => `MATCH ${m.player.name} ${m.confidence}${m.captain ? " C" : ""}${m.vice ? " V" : ""} | ${m.line}`))).join(String.fromCharCode(10)));
       const got = rows.map((r) => r.name);
       const missed = want.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
       console.log(`real ${file}: found ${want.length - missed.length}/${want.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}${rows.some((r) => r.bench) ? ` · bench read: ${rows.filter((r) => r.bench).map((r) => r.name).join(", ")}` : ""}`);
@@ -203,6 +204,43 @@ try {
       }
       if (missed.length || extra.length) failed = true;
       await page.close();
+    }
+  }
+  // Whole H2H matchup screenshots (both teams side by side; private expected_matchup.json: { file: { left, right } }
+  // with ids = 15 names, c, v, nonScoring = the 6 in the bottom group). Opened as the H2H opponent import with your
+  // squad = one side: it must keep exactly the OTHER side, with its captain, VC and non-scoring group. Both ways round.
+  const mFile = resolve(FIX, "expected_matchup.json");
+  if ((!ONLY || ONLY === "real" || ONLY === "matchup") && existsSync(mFile)) {
+    for (const [file, M] of Object.entries(JSON.parse(readFileSync(mFile, "utf8")))) {
+      for (const [mine, theirs] of [["left", "right"], ["right", "left"]]) {
+        const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+        if (OCR_DIR) await serveOcrFromDisk(page);
+        await page.goto(`http://localhost:${PORT}/`, { waitUntil: "load" });
+        await page.waitForSelector("#tableBody tr", { state: "attached" });
+        await page.evaluate((names) => {
+          const st = window.SCHOOPS.getState();
+          const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+          st.squadIds = {};
+          names.forEach((n) => { const p = Object.values(st.computedById).find((x) => norm(x.name) === norm(n)); if (p) st.squadIds[p.id] = true; });
+          window.__probeDebug = [];
+          window.SchoopsImporter.open({ target: "rival", matchup: true, title: "Opponent", onSave() {} });
+        }, M[mine].ids);
+        await page.setInputFiles("#imFile", resolve(FIX, file));
+        await page.waitForSelector(".im-section", { timeout: 300000 });
+        const rows = await page.$$eval(".im-row", (els) => els.map((e) => ({ name: e.querySelector(".im-name").textContent.trim(), sure: /Matched/.test(e.textContent), bench: !!e.querySelector(".im-lu.bench"), c: !!e.querySelector(".im-role.c"), v: !!e.querySelector(".im-role.vc") })));
+        if (process.env.SCHOOPS_IMPORT_DEBUG) console.log((await page.evaluate(() => window.__probeDebug)).join(String.fromCharCode(10)));
+        if (process.env.SCHOOPS_IMPORT_DEBUG) console.log(`--- text read from ${file} (you = ${mine}):\n${await page.evaluate(() => window.__lastOcrText)}\n---`);
+        const want = M[theirs];
+        const got = rows.map((r) => r.name);
+        const missed = want.ids.filter((n) => !got.includes(n)), extra = got.filter((n) => !want.ids.includes(n)), unsure = rows.filter((r) => !r.sure).map((r) => r.name);
+        const gc = rows.filter((r) => r.c).map((r) => r.name), gv = rows.filter((r) => r.v).map((r) => r.name);
+        const gb = rows.filter((r) => r.bench).map((r) => r.name);
+        const roleOk = gc.length === 1 && gc[0] === want.c && gv.length === 1 && gv[0] === want.v;
+        const benchBad = (want.nonScoring || []).filter((n) => !gb.includes(n)).concat(gb.filter((n) => !(want.nonScoring || []).includes(n)));
+        console.log(`matchup ${file} (you = ${mine}): opponent ${want.ids.length - missed.length}/${want.ids.length}${extra.length ? `, wrong extras: ${extra.join(", ")}` : ""}${missed.length ? `, missed: ${missed.join(", ")}` : ""}${unsure.length ? `, to confirm: ${unsure.join(", ")}` : ", all sure"}; C ${gc.join("+") || "none"}, VC ${gv.join("+") || "none"} ${roleOk ? "right" : "WRONG"}; non-scoring ${benchBad.length ? `WRONG (${benchBad.join(", ")})` : "right"}`);
+        if (missed.length || extra.length || !roleOk || benchBad.length) failed = true;
+        await page.close();
+      }
     }
   }
 } finally {

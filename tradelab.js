@@ -656,7 +656,7 @@
   const pc = ADV_PRICE === "exact" ? exactPc : (p) => (p ? (p.priceChangeAdv ?? p.priceChange ?? 0) : 0);
   // Price rise over the next two rounds on the same model as pc()
   const cA = (h) => (ADV_PRICE === "exact" ? (h.cashAheadExact ?? h.cashAhead) : h.cashAhead);
-  const advisor = { goal: "balanced", n: 1, horizon: START_H, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
+  const advisor = { edge: false, goal: "balanced", n: 1, horizon: START_H, showAll: false, open: new Set(), focusOut: null, focusIn: null, results: null, key: "", busy: false, flash: "", flashTimer: null };
   const TOP_IDEAS = 4; // owner, 2 Dec: 4 ideas (was 3), so the list sits level with "Your plan"
 
   // ---------- basketball reasons (data/player_signals.json, built by scripts/player_signals.py) ----------
@@ -979,15 +979,18 @@
     // run over all 3 rounds: Gemini audit)
     return goalValue(t.tax * Math.max(0, p.proj || 0), t.tax * Math.max(0, pc(p) || 0));
   }
+  // SuperCoach's rolling lockout (owner, 5 Dec 2026): once a team has tipped off this round, its players can't be
+  // traded out OR in until the round ends. Before the round's first game nobody is locked, so this changes nothing then.
+  const lockedNow = (p) => { const S = window.SCHOOPS; return !S.getState().isHistorical && !!(S.roundLock && S.roundLock.isLocked(p)); };
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !used.has(p.id) && !p.isInactive
-      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
+      && !p.isLikelyDnp && !p.isFringeDnp && p.games > 0 && !isOut(p) && !lockedNow(p) && !squad.some((s) => s.id === p.id));
     const pairs = [];
     const ahead = advisor.horizon === 3;
     const legal = legalityChecker(squad);
     squad.forEach((o) => {
-      if (used.has(o.id)) return;
+      if (used.has(o.id) || lockedNow(o)) return;
       if (advisor.focusOut && o.id !== advisor.focusOut && !used.size) return;
       const ho = horizon(o, state);
       pool.forEach((i) => {
@@ -1043,7 +1046,7 @@
   function fundedPairs(state, squad, bank) {
     const ahead = advisor.horizon === 3;
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !p.isInactive && !p.isLikelyDnp && !p.isFringeDnp
-      && p.games > 0 && !isOut(p) && !squad.some((s) => s.id === p.id));
+      && p.games > 0 && !isOut(p) && !lockedNow(p) && !squad.some((s) => s.id === p.id));
     const S = new Map();
     pool.concat(squad).forEach((p) => {
       const h = horizon(p, state);
@@ -1060,10 +1063,11 @@
     const cands = [];
     premiums.forEach((P) => {
       squad.forEach((O) => {
+        if (lockedNow(O)) return;
         const gap = P.price - O.price - bank;
         if (gap <= 0 || gap > 12e6) return; // affordable straight up (the normal search has it), or out of reach
         squad.forEach((O2) => {
-          if (O2.id === O.id) return;
+          if (O2.id === O.id || lockedNow(O2)) return;
           // "Find replacements" for a player: he can be the one sold for the premium OR the one downgraded
           if (advisor.focusOut && O.id !== advisor.focusOut && O2.id !== advisor.focusOut) return;
           let n = 0;
@@ -1208,6 +1212,7 @@
   window.SchoopsAdvisor = {
     // planner.js: "Add these to my plan"
     addSwaps(swaps) { addSwapsToPlan(swaps); window.SCHOOPS.getState().tradeLab.view = "trades"; save(); },
+    toggleSwaps(swaps) { toggleSwaps(swaps); }, // edge.js "Beat my opponent" cards
     async run({ n = 1, goal = "balanced", horizon = 3 } = {}) {
       const state = window.SCHOOPS.getState();
       ensureTradeState(state);
@@ -1308,6 +1313,12 @@
       return `<div class="tl-lock open" role="status">
         <span class="tl-lock-pill">Trades open</span>
         <span class="tl-lock-txt">Round ${w.round} locks in <strong class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</strong> <span class="dim-text"> ${when(w.lockMs)}</span></span>
+      </div>`;
+    }
+    if (w.openTeams > 0) {
+      return `<div class="tl-lock open" role="status">
+        <span class="tl-lock-pill">Trades open for ${w.openTeams} teams</span>
+        <span class="tl-lock-txt">Round ${w.liveRound} has started. Players on teams that have played are locked; the ${w.openTeams} teams still to play can be traded until their first tip-off (next in <strong class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</strong>).</span>
       </div>`;
     }
     return `<div class="tl-lock" role="status">
@@ -1661,6 +1672,11 @@
       ? `<div class="tip-h">Trades are open</div><div>Round ${w.round} locks at the first tip-off: ${when(w.lockMs)}.</div>`
       : `<div class="tip-h">Round ${w.round - 1} is locked</div><div>Trades reopen after this round ends${w.roundEndMs ? ` (around ${when(w.roundEndMs)})` : ""}. Plan your Round ${w.round} trades now: they're checked against Round ${w.round}'s games. Round ${w.round} locks ${when(w.lockMs)}.</div>`;
     if (w.open) return `<span class="ta-lock open" data-tip="${S.escapeHtml(tip)}"><i></i>Trades open locks in <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
+    // Mid-round with teams still to play: trades are open for their players (owner, 5 Dec 2026)
+    if (w.openTeams > 0) {
+      const tipMid = `<div class="tip-h">Round ${w.liveRound} has started</div><div>Players on teams that have played this round are locked: they can't be traded out or in. Players on the ${w.openTeams} teams that haven't played yet can still be traded, and they score for you this round. Each team locks at its first tip-off; the next is ${when(w.nextTipMs)}.</div>`;
+      return `<span class="ta-lock open" data-tip="${S.escapeHtml(tipMid)}"><i></i>Open for ${w.openTeams} teams<span class="ta-lock-x"> next lock in <b class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</b></span></span>`;
+    }
     return `<span class="ta-lock locked" data-tip="${S.escapeHtml(tip)}"><i></i><span>Locked for Round ${w.round - 1}<span class="ta-lock-x"> plan now</span> next lockout <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span></span>`;
   }
 
@@ -1937,7 +1953,10 @@
       </div>`;
       return;
     }
-    ensureAdvisor(state, squad);
+    // "Beat my opponent" (edge.js): only offered when this round's H2H opponent is loaded
+    const edgeAvail = !!(window.SchoopsEdge && window.SchoopsEdge.available());
+    const edgeOn = edgeAvail && advisor.edge;
+    if (!edgeOn) ensureAdvisor(state, squad);
     loadSignals();
     const sign = (v) => (v > 0 ? "+" : "");
     const SQUAD_N = 15;
@@ -1950,19 +1969,20 @@
         <div class="ta-top">
           <div>
             <h2 class="ta-title">Trade Advisor</h2>
-            <div class="ta-sub">The best trades for your squad ${advisor.horizon === 3 ? "over the next 3 rounds" : "for this round"}, using ${state.projSource === "sc" ? "SuperCoach's" : "SC Lab"} projections. Add the ones you like; your plan adds them up and checks your bank.</div>
+            <div class="ta-sub">${edgeOn ? `The trades that most raise your chance to win this round's head-to-head, with the captain to pick for it. Add the ones you like; your plan adds them up and checks your bank.` : `The best trades for your squad ${advisor.horizon === 3 ? "over the next 3 rounds" : "for this round"}, using ${state.projSource === "sc" ? "SuperCoach's" : "SC Lab"} projections. Add the ones you like; your plan adds them up and checks your bank.`}</div>
             ${viewSwitch}
           </div>
           ${renderLockPill()}
         </div>
         <div class="ta-ctrls">
           <div class="ta-seg" role="group" aria-label="Goal">
-            ${chip("data-adv-goal", "points", "Most points", advisor.goal === "points")}
-            ${chip("data-adv-goal", "balanced", "Balanced", advisor.goal === "balanced")}
-            ${chip("data-adv-goal", "cash", "Most cash", advisor.goal === "cash")}
+            ${chip("data-adv-goal", "points", "Most points", !edgeOn && advisor.goal === "points")}
+            ${chip("data-adv-goal", "balanced", "Balanced", !edgeOn && advisor.goal === "balanced")}
+            ${chip("data-adv-goal", "cash", "Most cash", !edgeOn && advisor.goal === "cash")}
           </div>
-          <div class="ta-seg sm" role="group" aria-label="Number of trades"><span class="ta-seg-l">Trades</span>${[1, 2, 3, 4].map((n) => chip("data-adv-n", String(n), String(n), advisor.n === n)).join("")}</div>
-          ${THREE_ON ? `<div class="ta-seg" role="group" aria-label="Look ahead">${chip("data-adv-h", "1", "This round", advisor.horizon === 1)}${chip("data-adv-h", "3", "Next 3 rounds", advisor.horizon === 3)}</div>` : ""}
+          ${edgeAvail ? `<div class="ta-seg" role="group" aria-label="Head-to-head">${chip("data-adv-edge", "1", "Beat my opponent", edgeOn)}</div>` : ""}
+          <div class="ta-seg sm" role="group" aria-label="Number of trades"><span class="ta-seg-l">Trades</span>${(edgeOn ? [1, 2] : [1, 2, 3, 4]).map((n) => chip("data-adv-n", String(n), String(n), (edgeOn ? Math.min(2, advisor.n) : advisor.n) === n)).join("")}</div>
+          ${THREE_ON && !edgeOn ? `<div class="ta-seg" role="group" aria-label="Look ahead">${chip("data-adv-h", "1", "This round", advisor.horizon === 1)}${chip("data-adv-h", "3", "Next 3 rounds", advisor.horizon === 3)}</div>` : ""}
           ${advisor.focusOut || advisor.focusIn ? (() => { const fp = state.computedById[advisor.focusOut || advisor.focusIn]; return fp ? `<button type="button" class="ta-focus" data-ta-unfocus>${advisor.focusOut ? "Selling" : "Buying"} ${escapeHtml(fp.name)} <span aria-hidden="true">×</span><span class="sr-only">Show all trades</span></button>` : ""; })() : ""}
           ${advisor.flash ? `<span class="ta-flash" role="status">${escapeHtml(advisor.flash)}</span>` : ""}
         </div>
@@ -1970,9 +1990,9 @@
         ${renderPriorities(state, squad)}
         <div class="ta-grid">
           <section class="ta-list ${advisor.busy && advisor.results ? "is-stale" : ""}" aria-label="Suggested trades" aria-busy="${advisor.busy ? "true" : "false"}">
-            <div class="ta-list-h"><span>Suggested trade</span><span>Expected${advisor.horizon === 3 ? " 3 rds" : ""}</span><span>Chance it helps</span><span></span></div>
-            ${renderSuggestions(state, plan)}
-            <div class="ta-foot">"Chance it helps" allows for how far projections usually miss. Balanced counts $50K of price rise as 1 point. 3–4 trade ideas are built one swap at a time: strong, but not guaranteed to be the very best combination.</div>
+            <div class="ta-list-h">${edgeOn ? `<span>Suggested trade</span><span>Win chance</span><span>Next 2 rounds</span><span></span>` : `<span>Suggested trade</span><span>Expected${advisor.horizon === 3 ? " 3 rds" : ""}</span><span>Chance it helps</span><span></span>`}</div>
+            ${edgeOn ? window.SchoopsEdge.panelHtml({ n: Math.min(2, advisor.n), planName: plan.name, inPlan: (o, i) => plan.trades.some((t) => t.outId === o.id && t.inId === i.id) }) : renderSuggestions(state, plan)}
+            ${edgeOn ? `<div class="ta-foot">Ranked by your chance to win this matchup, not by points: when you're ahead a safer swap can be worth more, and a player your opponent doesn't have counts for more than one you both have.</div>` : `<div class="ta-foot">"Chance it helps" allows for how far projections usually miss. Balanced counts $50K of price rise as 1 point. 3–4 trade ideas are built one swap at a time: strong, but not guaranteed to be the very best combination.</div>`}
           </section>
 
           <aside class="ta-plan" id="taPlan" aria-label="Your plan">
@@ -2087,7 +2107,8 @@
     }
     if (e.target.closest("#tlNewPlanBtn")) { createNewPlan(null); return; }
     const goalBtn = e.target.closest("[data-adv-goal]");
-    if (goalBtn) { advisor.goal = goalBtn.dataset.advGoal; renderTradeLab(); return; }
+    if (goalBtn) { advisor.goal = goalBtn.dataset.advGoal; advisor.edge = false; renderTradeLab(); return; }
+    if (e.target.closest("[data-adv-edge]")) { advisor.edge = true; renderTradeLab(); return; }
     const hBtn = e.target.closest("[data-adv-h]");
     if (hBtn) { advisor.horizon = Number(hBtn.dataset.advH); renderTradeLab(); return; }
     const fBtn = e.target.closest("[data-ta-focus]");

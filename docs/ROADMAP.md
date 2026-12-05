@@ -474,3 +474,5 @@ Owner's answers:
   the normal trade allowance; (4) you only see your opponent's team after the round's first game. So the "edge
   window" = after the first tip-off, trading among teams that haven't played yet. SC Lab's "Trades closed" after the
   first tip-off is wrong and gets fixed with this build.
+- Owner, 5 Dec: the matchup share steps (open matchup -> share/export button -> Copy -> paste) are the same on a PC
+  as on a phone, so the H2H import help text can be one set of steps for both.

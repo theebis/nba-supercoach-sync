@@ -145,6 +145,18 @@ const VIEWS = {
     await page.waitForSelector(".lv-plays, .lv-feed .lv-pre:not(:empty)", { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(1500);
   },
+  // Schedule (side menu / masthead): squad rows, then All teams, then a cell tapped open
+  schedule: async (page) => {
+    await openNav(page, "schedule");
+    await page.waitForSelector(".sch-row", { timeout: 10000 });
+  },
+  "schedule-teams": async (page) => {
+    await openNav(page, "schedule");
+    await page.locator('[data-sch-mode="teams"]').click();
+    await page.waitForTimeout(200);
+    await page.locator(".sch-c.g4").first().click();
+    await page.waitForTimeout(200);
+  },
   // Trade Lab after clicking "Choose who leaves" and picking the first player: the IN suggestions open
   "tradelab-picker": async (page) => {
     await openNav(page, "tradelab");

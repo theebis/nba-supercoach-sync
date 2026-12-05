@@ -452,7 +452,9 @@
     const st = S().getState();
     const label = key === "a" ? (l.aName || "Team A") : (l.oppName || "your opponent");
     const opts = lineupOnly && o ? { presetIds: o.ids, presetBench: o.bench || (() => { const t = R().teamStats(o.ids, { c: o.c, v: o.v }); return t ? t.players.filter((p) => !t.starterIds.has(p.id)).map((p) => p.id) : []; })() } : {};
+    // Opponent import: a whole SuperCoach matchup screenshot works too (both teams read, the one that isn't you kept)
     I.open({ target: "rival", title: lineupOnly ? `${label}'s lineup` : `${l.name}: import ${label}'s team`, saveLabel: lineupOnly ? "Save lineup" : "Save team", ...opts,
+      matchup: !lineupOnly && key !== "a" && l.kind !== "watch",
       onSave(ids, roles) {
         const prev = o || {};
         setSide(l, key, { ids: ids.slice(0, 15), c: (roles && roles.c) || (lineupOnly ? prev.c : null) || null, v: (roles && roles.v) || (lineupOnly ? prev.v : null) || null,
@@ -773,7 +775,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsH2H = { render, gridHtml, primarySummary, pin: pinLeague, cyclePin: cyclePinned, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
+    window.SchoopsH2H = { render, gridHtml, primarySummary, pinnedId: () => pinnedId, pin: pinLeague, cyclePin: cyclePinned, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
