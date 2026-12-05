@@ -52,3 +52,22 @@ def test_mid_game_supercoach_read_is_replaced(tmp_path):
     after = data("2026-12-02T08:00:00+00:00")
     assert u.espn_round_scores(after, 7, games_path=str(tmp_path / "games.json")) == 0
     assert after["players"][0]["actual_points"] == 16 and "score_src" not in after["players"][0]
+
+
+def test_traded_mid_round_counts_both_teams(tmp_path):
+    """5 Dec: NBA.com rows are keyed by team, so a player traded mid-round lost his games for the old team (Nique
+    Clifford, Carson Cooper unmatched; Cameron Johnson a game short). A name only one player has adds them up."""
+    data = {"round": 7, "fixtures": {"7": [{"t": "2026-12-02T14:00:00+11:00", "home": "OKC", "away": "UTA"},
+                                           {"t": "2026-12-04T14:00:00+11:00", "home": "SAC", "away": "UTA"}]},
+            "players": [{"id": 1, "name": "Nique Clifford", "team": "SAC", "games_played": 0, "actual_points": 0},
+                        {"id": 2, "name": "Same Name", "team": "OKC", "games_played": 0, "actual_points": 0},
+                        {"id": 3, "name": "Same Name", "team": "SAC", "games_played": 0, "actual_points": 0}]}
+    write(tmp_path / "games.json", {"games": {}, "rows": []})
+    r = lambda g, t, team, name, sc: {"g": g, "t": t, "team": team, "pid": "1", "name": name, "played": True, "sc": sc}
+    write(tmp_path / "nba_games.json", {"games": {"a": {"t": "2026-12-02T03:00Z", "teams": ["OKC", "UTA"]}, "b": {"t": "2026-12-04T03:00Z", "teams": ["SAC", "UTA"]}},
+                                        "rows": [r("a", "2026-12-02T03:00Z", "OKC", "Nique Clifford", 10), r("b", "2026-12-04T03:00Z", "SAC", "Nique Clifford", 15),
+                                                 r("a", "2026-12-02T03:00Z", "OKC", "Same Name", 7), r("b", "2026-12-04T03:00Z", "SAC", "Same Name", 9)]})
+    u.espn_round_scores(data, 7, games_path=str(tmp_path / "games.json"))
+    by = {p["id"]: p for p in data["players"]}
+    assert (by[1]["actual_points"], by[1]["games_played"]) == (25, 2)   # both teams' games
+    assert (by[2]["actual_points"], by[3]["actual_points"]) == (7, 9)   # two players share the name: by team only

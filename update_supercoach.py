@@ -1310,6 +1310,10 @@ def espn_round_scores(data, rnd, games_path=None):
     # NBA.com's own box scores (data/nba_games.json) match SuperCoach better than ESPN's (98.6% vs 96.1% exact,
     # Rounds 1-6): used for every player they cover, ESPN for the rest (2 Dec 2026)
     nba = {}
+    nba_name = {}
+    name_count = {}
+    for p in data.get("players", []):
+        name_count[alias_key(p.get("name"))] = name_count.get(alias_key(p.get("name")), 0) + 1
     nba_path = os.path.join(os.path.dirname(games_path), "nba_games.json")
     if os.path.exists(nba_path):
         with open(nba_path, encoding="utf-8") as f:
@@ -1325,13 +1329,16 @@ def espn_round_scores(data, rnd, games_path=None):
         for r in nbox.get("rows") or []:
             if not r.get("played") or not nba_in.get(r.get("g")):
                 continue
-            a = nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0, 0])
-            a[0] += int(r.get("sc") or 0)
-            a[1] += 1
-            try:
-                a[2] = max(a[2], ts(r.get("t") or g_t.get(r.get("g")) or ""))
-            except Exception:
-                pass
+            # by team + name, and by name alone (a player traded mid-round has rows under both teams: 5 Dec 2026,
+            # Nique Clifford and Carson Cooper went unmatched in Rounds 1-3 and Cameron Johnson lost a game)
+            for a in (nba.setdefault((r.get("team"), alias_key(r.get("name"))), [0, 0, 0]),
+                      nba_name.setdefault(alias_key(r.get("name")), [0, 0, 0])):
+                a[0] += int(r.get("sc") or 0)
+                a[1] += 1
+                try:
+                    a[2] = max(a[2], ts(r.get("t") or g_t.get(r.get("g")) or ""))
+                except Exception:
+                    pass
     # Source precedence for same-game-count updates (allows NBA.com to upgrade ESPN and stat corrections to apply,
     # without ever letting ESPN downgrade NBA.com or SuperCoach official scores).
     src_rank = {"": 0, "espn": 1, "nba": 2, "sc": 3}
@@ -1344,6 +1351,9 @@ def espn_round_scores(data, rnd, games_path=None):
         m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link (names differ)
         e = (tot.get(("id", m.group(1))) if m else None) or tot.get((p.get("team"), alias_key(p.get("name"))))
         n = nba.get((p.get("team"), alias_key(p.get("name"))))
+        k = alias_key(p.get("name"))
+        if name_count.get(k) == 1 and nba_name.get(k) and (not n or nba_name[k][1] > n[1]):
+            n = nba_name[k]  # traded this round: his games for both teams (only when no other player shares the name)
         best, src = (n, "nba") if n and (not e or n[1] >= e[1]) else (e, "espn")
         cur_gp = int(p.get("games_played") or 0)
         cur_src = p.get("score_src") or ("sc" if cur_gp > 0 else "")
