@@ -254,7 +254,7 @@
     if (!all.length) return `<div class="ta-empty">Add this round's opponent in Versus → H2H Matchups to see which trades help you beat them.</div>`;
     ensure(n);
     const lid = leagueFor(all);
-    const leagueSel = all.length > 1 ? `<div class="ed-leagues" role="group" aria-label="Which matchup">${all.map((l) => `<button type="button" class="${lid === l.id ? "on" : ""}" data-edge-league="${esc(l.id)}" aria-pressed="${lid === l.id}">vs ${esc(l.oppName)} <small>${esc(l.name)}</small></button>`).join("")}<button type="button" class="${lid === "all" ? "on" : ""}" data-edge-league="all" aria-pressed="${lid === "all"}">All ${all.length} matchups <small>average chance</small></button></div>` : "";
+    const leagueSel = all.length > 1 ? `<div class="ed-leagues" role="group" aria-label="Which matchup">${all.map((l) => `<button type="button" class="${lid === l.id ? "on" : ""}" data-edge-league="${esc(l.id)}" aria-pressed="${lid === l.id}" title="vs ${esc(l.oppName)} · ${esc(l.name)}">vs ${esc(l.oppName)} <small>${esc(l.name)}</small></button>`).join("")}<button type="button" class="${lid === "all" ? "on" : ""}" data-edge-league="all" aria-pressed="${lid === "all"}">All ${all.length} matchups <small>average chance</small></button></div>` : "";
     const res = ui.res;
     if (!res || ui.busy && !res.results) return leagueSel + `<div class="ta-empty">Playing your team against ${lid === "all" ? "your opponents" : esc((all.find((l) => l.id === lid) || all[0]).oppName)} a few thousand times…</div>`;
     const opp = lid === "all" ? `your ${all.length} opponents` : esc((all.find((l) => l.id === lid) || all[0]).oppName);
@@ -304,6 +304,7 @@
     el.textContent = `
       .ed-leagues { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
       .ed-leagues button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); font: 600 12px var(--sans); cursor: pointer; transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease; }
+      .ed-leagues button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .ed-leagues button small { font-weight: 500; color: var(--text-tertiary); margin-left: 4px; }
       .ed-leagues button.on { background: var(--bg-active); color: var(--text-primary); border-color: var(--border-strong); }
       .ed-leagues button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
