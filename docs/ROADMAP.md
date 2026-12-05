@@ -510,3 +510,8 @@ Owner's answers:
 - **Owner answers (5 Dec, evening)**: (1) Beat my opponent: **hold**, keep working on it until the exams say it wins
   more overall, not just this week. (4) Track record: **wait** until more rounds with frozen projections exist.
   (2) This week and (3) Schedule: owner asked for options; still open.
+- **This week = end-of-round recap (owner, 5 Dec)**: not a getting-ready checklist (owner turned down the checklist,
+  the reminder bar and the bell). Pops up once, first visit after a round finishes. Owner picked look **A (Scorecard)**:
+  score, matchup result(s), 4 tiles (captain vs best captain, best player, cash made, team value), trade review, best
+  bench score left out, Share image + Plan next round; desktop = centred box. Several H2H leagues = a small list, one row
+  per league with "Won 2 of 3" on top; a league whose opponent wasn't added says so (never guesses). Built on recap.js.
