@@ -272,7 +272,7 @@ def build(sc, nba, espn, now_iso=None):
             if abs(line - ppg) >= PROPS_GAP:
                 n = {"line": line, "ppg": ppg, "round": live_round}
                 add(pid, "props_up" if line > ppg else "props_down",
-                    f"bookmakers project about {line} in his next game", n, 2, 1 if line > ppg else -1)
+                    f"bookmakers' lines add up to about {line} SC pts in his next game", n, 2, 1 if line > ppg else -1)
         # --- injuries ---
         st = str(p.get("injury_status") or "")
         part = body_part(p)

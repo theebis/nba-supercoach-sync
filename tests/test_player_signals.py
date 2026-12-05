@@ -209,7 +209,7 @@ def test_props_signal():
     p.update({"props": [["2026-12-02T00:00Z", 41.3]], "exp_ppg": 30.2, "games_played": 0})
     res = ps.build(sc, nba, espn, now_iso="2026-12-01T00:00Z")
     sig = {s["k"]: s for s in res["players"][p["id"]]}["props_up"]
-    assert sig["t"] == "bookmakers project about 41 in his next game" and sig["d"] == 1
+    assert sig["t"] == "bookmakers' lines add up to about 41 SC pts in his next game" and sig["d"] == 1
     p["props"] = [["2026-12-02T00:00Z", 32.0]]   # within PROPS_GAP: no reason line
     res = ps.build(sc, nba, espn, now_iso="2026-12-01T00:00Z")
     assert not any(s["k"].startswith("props") for s in res["players"].get(p["id"], []))
