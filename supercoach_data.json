@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T20:43:20.565443+00:00",
+  "lastUpdated": "2026-12-05T21:41:08.297836+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -19276,9 +19276,9 @@
       "owned": 2.92,
       "injury": "Out \u00b7 Abdomen",
       "injury_status": "Out",
-      "injury_detail": "Curry is expected to join the Warriors in full practices at the end of the week and could return as soon as next Monday against the Pelicans, Nick Friedell of The Athletic reports.",
+      "injury_detail": "Head coach Steve Kerr said Saturday that Curry (abdomen) will be listed as questionable for Monday's game against the Pelicans, Luca Evans of the San Francisco Chronicle reports.",
       "injury_return": "2026-12-07",
-      "injury_updated": "2026-11-30T20:31Z",
+      "injury_updated": "2026-12-05T21:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
       "status": "watchlist",
       "trend": [
@@ -19319,11 +19319,11 @@
           18120000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 8,
+      "injury_note": "questionable",
+      "proj_v2": 6,
       "proj_lo": 0,
-      "proj_hi": 18,
-      "exp_games": 0.3,
+      "proj_hi": 13,
+      "exp_games": 0.2,
       "exp_ppg": 26.2,
       "ppg_lo": 8,
       "ppg_hi": 38,
@@ -19344,7 +19344,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.322
+          0.238
         ]
       ],
       "progress": {
@@ -49768,11 +49768,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.82,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Holiday is questionable for Saturday's game against the Grizzlies due to left shoulder soreness.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-05T01:09Z",
+      "injury": "Out \u00b7 Shoulder",
+      "injury_status": "Out",
+      "injury_detail": "Holiday (shoulder) has been ruled out for Saturday's game against the Grizzlies.",
+      "injury_return": "2026-12-08",
+      "injury_updated": "2026-12-05T21:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png",
       "status": "watchlist",
       "trend": [
@@ -49813,14 +49813,14 @@
           12470000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 27,
+      "injury_note": "out",
+      "proj_v2": 35,
       "proj_lo": 18,
-      "proj_hi": 36,
-      "exp_games": 2.5,
+      "proj_hi": 55,
+      "exp_games": 3.0,
       "exp_ppg": 17.9,
-      "ppg_lo": 8,
-      "ppg_hi": 23,
+      "ppg_lo": 6,
+      "ppg_hi": 25,
       "lock": {
         "proj": 50,
         "lo": 22,
@@ -49838,7 +49838,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.479
+          0.958
         ]
       ],
       "progress": {
@@ -50735,11 +50735,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.06,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
-      "injury_detail": "Williams (illness) is listed as questionable for Saturday's game against the Grizzlies.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-05T01:10Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066211.png",
       "status": "watchlist",
       "trend": [
@@ -50780,11 +50780,11 @@
           10610000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 7,
+      "injury_note": null,
+      "proj_v2": 11,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 0.5,
+      "proj_hi": 24,
+      "exp_games": 0.8,
       "exp_ppg": 14.6,
       "ppg_lo": 4,
       "ppg_hi": 23,
@@ -50805,7 +50805,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.492
+          0.78
         ]
       ],
       "progress": {
@@ -50818,8 +50818,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 3
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "458",
@@ -57404,11 +57404,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 2.29,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
       "injury_detail": "Green (ankle) has been ruled out for Thursday's game against the Trail Blazers.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-04T05:50Z",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-05T21:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432811.png",
       "status": "watchlist",
       "trend": [
@@ -57450,13 +57450,13 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 3,
-      "proj_hi": 8,
-      "exp_games": 1.4,
+      "proj_hi": 3,
+      "exp_games": 1.0,
       "exp_ppg": 6.4,
       "ppg_lo": 1,
-      "ppg_hi": 12,
+      "ppg_hi": 13,
       "lock": {
         "proj": 21,
         "lo": 0,
@@ -57474,7 +57474,7 @@
       "game_odds": [
         [
           "2026-12-13T13:30:00+11:00",
-          0.36
+          0.0
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_30PM.pdf",
-    "published": "2026-12-05T15:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
+    "published": "2026-12-05T16:30",
     "rows": 20,
     "matched": 20,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-05T20:43:20.681325+00:00",
+    "at": "2026-12-05T21:41:08.439439+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
