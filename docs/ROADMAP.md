@@ -455,3 +455,15 @@ Owner's answers:
   onboarding / "this week" pass (site is dense for new users; Trade Advisor's controls push the first idea down on phones).
 - **Opponent-aware trades: owner accepted all 4 recommendations** (win chance, opponent's team as imported +
   opponent-aware captain, show 3-round cost, chosen league or average across leagues). Next build.
+
+## 5 Dec 2026 (evening): owner's go-aheads
+- **Props pushed live** (owner: "push props"). Reason line now reads "bookmakers' lines add up to about X SC pts in his
+  next game" (owner: so it isn't read as real points). First visible before Round 8 locks (lines appear ~1 day before
+  each game; props only apply before a player's first game of the round).
+- **Matchup import: real screenshot received** (`.private/import-fixtures/matchup-website-r7.png`, both teams + C/VC +
+  non-scoring group in `expected_matchup.json`; backed up in schoops-private). Owner's steps to get it, to show as help
+  text in the H2H import (only for H2H; importing your own team keeps its own steps):
+  1. Open your matchup in SuperCoach. 2. Tap the share/export button (the square with an arrow; no "Share" label).
+  3. Tap Copy. 4. Paste it into SC Lab's H2H import. So the H2H import must accept a pasted image (Ctrl+V on a
+  computer, long-press Paste on a phone) as well as a file.
+- **Opponent-aware trades: building now.**
