@@ -147,6 +147,12 @@ const VIEWS = {
   },
   // Trade Advisor settings opened (phones: the "Change" button)
   "tradelab-ctrls": async (page) => { await openNav(page, "tradelab"); await openAdvCtrls(page); },
+  // This week (side menu, #week)
+  week: async (page) => {
+    await page.evaluate(() => { location.hash = "#week"; });
+    await page.waitForSelector(".wk-step", { timeout: 10000 });
+    await page.waitForTimeout(2500); // the Trade Advisor's top idea
+  },
   // Schedule (side menu / masthead): squad rows, then All teams, then a cell tapped open
   schedule: async (page) => {
     await openNav(page, "schedule");

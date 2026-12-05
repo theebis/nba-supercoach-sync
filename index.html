@@ -2239,6 +2239,14 @@
 
       <!-- Primary Workspace Navigation -->
       <div class="sb-group" id="sbPrimaryNav">
+        <!-- This week (week.js): what to do before the next lockout, in order -->
+        <button type="button" class="sb-item" data-nav="week">
+          <span class="sb-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>This week</span>
+          </span>
+          <span class="sb-count"></span>
+        </button>
         <button type="button" class="sb-item active" data-nav="market">
           <span class="sb-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -4393,7 +4401,7 @@
       setActiveNav("market", "squad");
     });
 
-    const NAV_HASH_RE = /^#?(market|court|tradelab|live|versus|h2h|tracked|season|schedule)?$/;
+    const NAV_HASH_RE = /^#?(market|court|tradelab|live|versus|h2h|tracked|season|schedule|week)?$/;
     function syncUrlHash() {
       try {
         const cur = location.hash || "";
@@ -5490,7 +5498,7 @@
     // Deep-link hash routing (keeps active tab on refresh and supports #court / #live / #h2h / #tracked / #season)
     const applyHashNav = () => {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus" || h === "schedule") {
+      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus" || h === "schedule" || h === "week") {
         setActiveNav(h);
       } else if (h === "h2h" || h === "tracked" || h === "season") {
         const v = h === "tracked" ? "rivals" : h;
@@ -5515,6 +5523,7 @@
   <script src="live.js?v=46"></script>
   <script src="schedule.js?v=1"></script>
   <script src="playerctx.js?v=1"></script>
+  <script src="week.js?v=1"></script>
   <script src="notify.js?v=10"></script>
   <script src="importmatch.js?v=18"></script>
   <script src="importer.js?v=25"></script>
