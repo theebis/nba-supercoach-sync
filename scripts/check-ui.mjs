@@ -147,6 +147,9 @@ const VIEWS = {
   },
   // Trade Advisor settings opened (phones: the "Change" button)
   "tradelab-ctrls": async (page) => { await openNav(page, "tradelab"); await openAdvCtrls(page); },
+  // Round recap popup (recap.js), Round 6 with an example squad put into Season; one H2H result, then three
+  recap: async (page) => openRecap(page, 1),
+  "recap-multi": async (page) => openRecap(page, 3),
   // Track record (hidden, #track only)
   track: async (page) => {
     await page.evaluate(() => { location.hash = "#track"; });
@@ -241,6 +244,29 @@ async function emptySquad(page) {
     window.SCHOOPS.render();
   });
   await page.waitForTimeout(300);
+}
+
+async function openRecap(page, nMatch) {
+  await page.evaluate(async (nMatch) => {
+    const S = window.SCHOOPS, st = S.getState(), SOL = window.SCHOOPS_SOLVER;
+    const byName = (n) => Object.values(st.computedById).find((p) => p.name === n);
+    const names = ["Luka Doncic", "Darius Acuff Jr.", "Tyrese Maxey", "Darryn Peterson", "Yaxel Lendeborg", "Cooper Flagg", "Jaden McDaniels", "AJ Dybantsa",
+      "Nikola Jokic", "Victor Wembanyama", "Khaman Maluach", "Brayden Burries", "Mikel Brown Jr.", "Cameron Boozer", "Caleb Martin"];
+    const ps = names.map(byName).filter(Boolean);
+    const bench = ps.slice(10).map((p) => String(p.id));
+    const slots = SOL.lineupFrom(ps, bench) || {};
+    const ids = ps.map((p) => String(p.id));
+    const d = window.SchoopsSeason.data();
+    d.rounds[6] = { ids, c: String(byName("Nikola Jokic").id), v: String(byName("Victor Wembanyama").id), slots };
+    const cow = byName("Cedric Coward");
+    d.rounds[5] = { ids: ids.map((id) => (id === String(byName("Jaden McDaniels").id) && cow ? String(cow.id) : id)) };
+    const rec = await window.SchoopsRecap.build(6);
+    // made-up opponents' scores (the real ones come from imported matchups)
+    rec.matchups = [36, 25, -37].slice(0, nMatch).map((x) => ({ mine: rec.totalPts, theirs: rec.totalPts - x }));
+    window.SchoopsRecap.openWithData(rec);
+  }, nMatch);
+  await page.waitForSelector("#recapOverlay.open", { timeout: 10000 });
+  await page.waitForTimeout(600);
 }
 
 async function openNav(page, key) {

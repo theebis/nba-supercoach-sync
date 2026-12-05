@@ -1,4 +1,4 @@
-/* SCHOOPS: Monday Round Recap + Shareable Portrait Card (Batch B)
+/* SCHOOPS: Round recap popup (look A, owner 5 Dec) + shareable portrait card (Batch B)
  * Opens a clean post-round summary for any finished round saved in Season, with:
  * - Final score, Captain hindsight (gain/loss vs best starter), Cash gen & Team Value,
  *   Hero & Flop of the week, and Trade review (if previous round is saved).
@@ -97,9 +97,23 @@
       }
     }
 
+    // Best bench score that didn't count (only when he outscored the lowest starter who did), and projections at tip-off
+    const startSet = new Set(starters.map((p) => String(p.id)));
+    const benchPs = ps.filter((p) => !startSet.has(String(p.id)));
+    const benchTop = [...benchPs].sort((a, b) => scoreOf(b) - scoreOf(a))[0] || null;
+    const lowCounted = [...counting].sort((a, b) => scoreOf(a) - scoreOf(b))[0] || null;
+    const benchBest = benchTop && lowCounted && scoreOf(benchTop) > scoreOf(lowCounted)
+      ? { id: String(benchTop.id), name: benchTop.name, pts: scoreOf(benchTop), instead: { id: String(lowCounted.id), name: lowCounted.name, pts: scoreOf(lowCounted) } } : null;
+    const projOf = (p) => (p && p.lock && typeof p.lock.proj === "number" ? Math.round(p.lock.proj) : null);
+    const under = counting.filter((p) => (!cap || String(p.id) !== String(cap.id)) && projOf(p) !== null && gamesOf(p) > 0).map((p) => ({ p, d: projOf(p) - scoreOf(p) })).sort((a, b) => b.d - a.d)[0];
+    const belowPar = under && under.d >= 10 ? { id: String(under.p.id), name: under.p.name, pts: scoreOf(under.p), games: gamesOf(under.p), proj: projOf(under.p) } : null;
+
     return {
       round: Number(round),
       totalPts,
+      benchBest,
+      belowPar,
+      heroProj: projOf(bestStarter),
       isOfficialPts: typeof entry.pts === "number",
       startVal,
       endVal,
@@ -130,49 +144,6 @@
   let overlay = null;
   let lastRecap = null;
   let lastCanvas = null;
-
-  function injectStyles() {
-    if (document.getElementById("rcStyles")) return;
-    const st = document.createElement("style");
-    st.id = "rcStyles";
-    st.textContent = `
-      .rc-bg { position: fixed; inset: 0; z-index: 520; background: rgba(var(--th-scrim, 6, 6, 9), calc(0.78 * var(--th-scrim-k, 1)));
-        display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none;
-        transition: opacity 160ms ease; }
-      .rc-bg.open { opacity: 1; pointer-events: auto; }
-      .rc-dlg { width: min(820px, 100%); max-height: min(88vh, 840px); overflow-y: auto; border-radius: 14px;
-        background: var(--th-card, #111115); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-popover);
-        display: flex; flex-direction: column; }
-      .rc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
-        border-bottom: 1px solid var(--border-subtle); }
-      .rc-head h2 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; color: var(--text-primary); }
-      .rc-head-sub { font-size: 12px; color: var(--text-tertiary); margin-left: 8px; font-weight: 400; }
-      .rc-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; padding: 18px; align-items: start; }
-      .rc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .rc-tile { background: var(--th-card, #16161C); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
-      .rc-tile .l { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-      .rc-tile .v { font-family: var(--mono); font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1.1; font-variant-numeric: tabular-nums; }
-      .rc-tile .s { font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
-      .rc-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-      .rc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px;
-        border-radius: 9px; background: var(--th-card, #16161C); border: 1px solid var(--border-subtle); }
-      .rc-row-k { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
-      .rc-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-      .rc-row-name { font-size: 13.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .rc-row-note { font-size: 11.5px; color: var(--text-secondary); }
-      .rc-row-val { font-family: var(--mono); font-size: 15px; font-weight: 700; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-      .rc-card-col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
-      .rc-preview { width: 100%; border-radius: 10px; border: 1px solid var(--border-default); background: var(--th-well, #0A0A0D); display: block; aspect-ratio: 3 / 4; }
-      .rc-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-      .rc-btns button { flex: 1; height: 36px; justify-content: center; }
-      .rc-status { font-size: 11.5px; color: var(--pos-bright); min-height: 16px; text-align: center; }
-      @media (max-width: 760px) {
-        .rc-body { grid-template-columns: 1fr; padding: 14px; }
-        .rc-card-col { order: -1; max-width: 280px; margin: 0 auto; width: 100%; }
-      }
-    `;
-    document.head.appendChild(st);
-  }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -336,6 +307,73 @@
     ctx.fillText("theebis.github.io/nba-supercoach-sync", W - 64, H - 62);
   }
 
+  // ---------- Round recap popup (owner, 5 Dec: look "A", the scorecard) ----------
+  // Pops up once, the first time the site is opened after a round finishes (within RECENT_MS of the next round's first
+  // tip-off), when Season has your squad for that round. Matchups: one H2H league = "WON 827 – 791 against your matchup
+  // opponent"; several = "You won 2 of 3 matchups this round" (owner's wording). A league whose opponent for that round
+  // wasn't added (or has no bench, so it can't be scored) isn't counted.
+  const SEEN_KEY = "schoops_recap_seen_v1";
+  const RECENT_MS = 4 * 86400000;
+  let shownThisLoad = false;
+
+  function injectStyles() {
+    if (document.getElementById("rcStyles")) return;
+    const st = document.createElement("style");
+    st.id = "rcStyles";
+    st.textContent = `
+      .rc-bg { position: fixed; inset: 0; z-index: 520; background: rgba(var(--th-scrim, 6, 6, 9), calc(0.72 * var(--th-scrim-k, 1)));
+        display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+      .rc-bg.open { opacity: 1; pointer-events: auto; }
+      .rc-dlg { position: relative; width: min(760px, 100%); max-height: min(90vh, 760px); overflow: hidden auto; border-radius: 18px;
+        background: var(--th-card, #111216); border: 1px solid var(--border-default, rgba(255,255,255,.16)); box-shadow: 0 30px 70px rgba(0,0,0,.55);
+        display: grid; grid-template-columns: 300px minmax(0, 1fr); transform: translateY(8px) scale(.98); transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+      .rc-bg.open .rc-dlg { transform: none; }
+      .rc-dlg:focus, .rc-dlg:focus-visible { outline: none !important; }
+      .rc-l { padding: 26px 24px; border-right: 1px solid var(--border-subtle); background: radial-gradient(120% 90% at 0% 0%, rgba(47, 91, 234, .22) 0%, transparent 70%); display: flex; flex-direction: column; }
+      .rc-r { padding: 22px 24px 20px; display: flex; flex-direction: column; min-width: 0; }
+      .rc-kick { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); }
+      .rc-big { font: 400 76px/1 var(--num, inherit); font-variant-numeric: tabular-nums; color: var(--text-primary); margin: 12px 0 10px; letter-spacing: -0.01em; }
+      .rc-res { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+      .rc-pill { flex: none; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--pos-bg); color: var(--pos-bright); }
+      .rc-pill.l { background: var(--neg-bg); color: var(--neg); }
+      .rc-pill.t { background: var(--bg-active); color: var(--text-secondary); }
+      .rc-note { margin-top: 20px; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+      .rc-note b { color: var(--text-primary); font-weight: 600; }
+      .rc-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--bg-active); color: var(--text-secondary);
+        display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; z-index: 1; }
+      .rc-x:hover { color: var(--text-primary); }
+      .rc-tiles { display: none; }
+      .rc-list { display: flex; flex-direction: column; border-top: 1px solid var(--border-subtle); margin-top: 8px; }
+      .rc-li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13.5px; color: var(--text-primary); min-width: 0; }
+      .rc-li .t { flex: 1; min-width: 0; }
+      .rc-li .t div:last-child { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+      .rc-li .t div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .rc-li b { font: 400 17px var(--num, inherit); font-variant-numeric: tabular-nums; flex: none; }
+      .rc-acts { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
+      .rc-acts button { flex: 1; height: 42px; border-radius: 11px; font-weight: 600; font-size: 14px; justify-content: center; }
+      .rc-status { font-size: 11.5px; color: var(--pos-bright); min-height: 15px; margin-top: 6px; text-align: center; }
+      .rc-avph { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-elevated); flex: none; }
+      @media (max-width: 760px) {
+        .rc-bg { align-items: flex-end; padding: 0; }
+        .rc-dlg { grid-template-columns: 1fr; width: 100%; max-height: calc(100dvh - 40px); border-radius: 22px 22px 0 0; border-bottom: 0; transform: translateY(24px); }
+        .rc-l { border-right: 0; padding: 22px 18px 0; background: none; }
+        .rc-r { padding: 0 18px calc(16px + env(safe-area-inset-bottom)); }
+        .rc-big { font-size: 64px; margin: 10px 0 8px; }
+        .rc-note { display: none; }
+        .rc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 6px; }
+        .rc-tile { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 11px 12px; min-width: 0; }
+        .rc-tile .k { font-size: 11px; color: var(--text-tertiary); }
+        .rc-tile .v { font: 400 22px var(--num, inherit); font-variant-numeric: tabular-nums; margin: 4px 0 3px; color: var(--text-primary); }
+        .rc-tile .v i { font-style: normal; font-size: 14px; color: var(--text-tertiary); }
+        .rc-tile .s { font-size: 11.5px; color: var(--text-secondary); line-height: 1.35; }
+        .rc-r .rc-kick.hd, .rc-li.desk { display: none; }
+        .rc-list { margin-top: 6px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .rc-bg, .rc-dlg { transition: none; } }
+    `;
+    document.head.appendChild(st);
+  }
+
   function ensureOverlay() {
     if (overlay) return overlay;
     injectStyles();
@@ -348,8 +386,8 @@
     document.body.appendChild(overlay);
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay || e.target.closest("[data-rc-close]")) { close(); return; }
-      if (e.target.closest("[data-rc-dl]")) downloadPng();
-      if (e.target.closest("[data-rc-copy]")) shareOrCopyPng();
+      if (e.target.closest("[data-rc-share]")) shareOrCopyPng();
+      if (e.target.closest("[data-rc-plan]")) { close(); if (S() && S().setActiveNav) S().setActiveNav("tradelab"); }
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay && overlay.classList.contains("open")) close(); });
     return overlay;
@@ -360,101 +398,159 @@
     if (el) el.textContent = msg;
   }
 
+  function cardCanvas() {
+    if (!lastRecap) return null;
+    if (!lastCanvas) lastCanvas = document.createElement("canvas");
+    drawShareCard(lastCanvas, lastRecap);
+    return lastCanvas;
+  }
+
   function downloadPng() {
-    if (!lastCanvas || !lastRecap) return;
+    const cv = cardCanvas();
+    if (!cv) return;
     const a = document.createElement("a");
-    a.download = `schoops-round-${lastRecap.round}-recap.png`;
-    a.href = lastCanvas.toDataURL("image/png");
+    a.download = `sclab-round-${lastRecap.round}-recap.png`;
+    a.href = cv.toDataURL("image/png");
     a.click();
-    setStatus("Saved PNG image.");
+    setStatus("Saved the image.");
   }
 
   async function shareOrCopyPng() {
-    if (!lastCanvas || !lastRecap) return;
-    const blob = await new Promise((res) => lastCanvas.toBlob(res, "image/png"));
+    const cv = cardCanvas();
+    if (!cv) return;
+    const blob = await new Promise((res) => cv.toBlob(res, "image/png"));
     if (!blob) return downloadPng();
-    const file = new File([blob], `schoops-round-${lastRecap.round}-recap.png`, { type: "image/png" });
+    const file = new File([blob], `sclab-round-${lastRecap.round}-recap.png`, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ title: `SC Lab Round ${lastRecap.round} Recap`, files: [file] });
-        setStatus("Shared!");
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
+      try { await navigator.share({ title: `SC Lab Round ${lastRecap.round} recap`, files: [file] }); return; } catch (err) { if (err && err.name === "AbortError") return; }
     }
     if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        setStatus("Copied image to clipboard, paste straight into group chat!");
-        return;
-      } catch (err) {}
+      try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); setStatus("Image copied: paste it into your group chat."); return; } catch (err) {}
     }
     downloadPng();
+  }
+
+  // "Darius Acuff Jr." -> "Acuff" (suffixes skipped)
+  const lastName = (n) => { const w = String(n || "").split(" ").filter((x) => !/^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(x)); return w[w.length - 1] || String(n || ""); };
+
+  function matchLine(rec) {
+    const ms = rec.matchups || [];
+    if (!ms.length) return "";
+    if (ms.length === 1) {
+      const m = ms[0];
+      const res = m.mine > m.theirs ? ["WON", ""] : m.mine < m.theirs ? ["LOST", " l"] : ["TIED", " t"];
+      return `<div class="rc-res"><span class="rc-pill${res[1]}">${res[0]}</span><span>${m.mine} – ${m.theirs} against your matchup opponent</span></div>`;
+    }
+    const won = ms.filter((m) => m.mine > m.theirs).length;
+    return `<div class="rc-res"><span class="rc-pill${won ? "" : " l"}">${won} of ${ms.length}</span><span>You won ${won} of ${ms.length} matchups this round</span></div>`;
   }
 
   function openWithData(rec) {
     if (!rec) return;
     lastRecap = rec;
     const el = ensureOverlay();
-    const capSub = rec.captain
-      ? (rec.nailedCap
-        ? (rec.capBeatNextBy > 0 ? `Nailed it (+${rec.capBeatNextBy} pts ahead of next best)` : "Tied for best starter")
-        : `${rec.capDiff} pts vs ${rec.bestStarter.name} (${rec.bestStarter.pts})`)
-      : "";
-    el.innerHTML = `<div class="rc-dlg">
-      <div class="rc-head">
-        <div><h2>Round ${rec.round} recap<span class="rc-head-sub">Shareable portrait card</span></h2></div>
-        <button type="button" class="insp-close" data-rc-close aria-label="Close recap">✕</button>
+    const st = S().getState();
+    const av = (id, fallback) => {
+      const p = (st.computedById && st.computedById[id]) || fallback;
+      return p && S().renderAvatar ? S().renderAvatar(p, 34) : `<span class="rc-avph"></span>`;
+    };
+    const signed = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n)}`;
+    const cap = rec.captain, best = rec.bestStarter;
+    const capMore = cap && best && !rec.nailedCap ? best.pts - cap.pts : 0;
+    const capSub = !cap ? "" : rec.nailedCap ? (cap.vcStoodIn ? "Your vice-captain stood in, and was your best pick" : "The best pick on your team") : `${esc(lastName(best.name))} (${best.pts}) would have got you ${capMore} more`;
+    const heroSub = rec.hero ? (rec.heroProj !== null && rec.hero.pts - rec.heroProj >= 5 ? `${esc(lastName(rec.hero.name))}, <span class="pos-text">${rec.hero.pts - rec.heroProj} above</span> his projection` : `${esc(lastName(rec.hero.name))}, ${rec.hero.games} game${rec.hero.games === 1 ? "" : "s"}`) : "";
+    const prevNote = typeof rec.prevPts === "number" ? `${rec.totalPts >= rec.prevPts ? `${rec.totalPts - rec.prevPts} more` : `${rec.prevPts - rec.totalPts} fewer`} than Round ${rec.round - 1}. ` : "";
+    const tr = rec.trades;
+    const rows = [
+      cap ? `<div class="rc-li desk">${av(cap.id)}<div class="t"><div>Captain ${esc(lastName(cap.name))}, ${cap.pts} ×2</div><div>${rec.nailedCap ? "The best pick on your team" : `${esc(lastName(best.name))} (${best.pts}) would have been ${capMore} more`}</div></div><b>${cap.pts}</b></div>` : "",
+      rec.hero ? `<div class="rc-li desk">${av(rec.hero.id)}<div class="t"><div>Best: ${esc(rec.hero.name)}</div><div>${rec.heroProj !== null ? `${rec.hero.pts >= rec.heroProj ? `${rec.hero.pts - rec.heroProj} above` : `${rec.heroProj - rec.hero.pts} below`} his projection` : `${rec.hero.games} games`}</div></div><b class="pos-text">${rec.hero.pts}</b></div>` : "",
+      rec.belowPar ? `<div class="rc-li desk">${av(rec.belowPar.id)}<div class="t"><div>Below par: ${esc(rec.belowPar.name)}</div><div>${rec.belowPar.pts} in ${rec.belowPar.games} game${rec.belowPar.games === 1 ? "" : "s"}, projected ${rec.belowPar.proj}</div></div><b class="neg-text">${rec.belowPar.pts}</b></div>` : "",
+      tr && tr.ins.length ? `<div class="rc-li">${av(tr.ins[0].id)}<div class="t"><div>Your trade${tr.ins.length > 1 ? "s" : ""}: ${esc(tr.ins.map((x) => lastName(x.name)).join(", "))} in</div><div>${esc(tr.outs.map((x) => `${lastName(x.name)} out (${x.pts})`).join(", "))}</div></div><b class="${tr.netPts >= 0 ? "pos-text" : "neg-text"}">${signed(tr.netPts)}</b></div>` : "",
+      rec.benchBest ? `<div class="rc-li">${av(rec.benchBest.id)}<div class="t"><div>Left on the bench: ${esc(lastName(rec.benchBest.name))}</div><div>Scored ${rec.benchBest.pts}, ${esc(lastName(rec.benchBest.instead.name))}'s ${rec.benchBest.instead.pts} counted instead</div></div><b class="neg-text">−${rec.benchBest.pts - rec.benchBest.instead.pts}</b></div>` : "",
+    ].join("");
+    const next = Number(rec.round) + 1;
+    el.innerHTML = `<div class="rc-dlg" tabindex="-1">
+      <button type="button" class="rc-x" data-rc-close aria-label="Close recap">✕</button>
+      <div class="rc-l">
+        <div class="rc-kick">Round ${rec.round} · final</div>
+        <div class="rc-big">${rec.totalPts.toLocaleString()}</div>
+        ${matchLine(rec)}
+        <div class="rc-note">${prevNote}Cash made <span class="${rec.cashGen >= 0 ? "pos-text" : "neg-text"}">${signedM(rec.cashGen)}</span>, team value now <b>${M(rec.endVal)}</b>.</div>
       </div>
-      <div class="rc-body">
-        <div>
-          <div class="rc-stats">
-            <div class="rc-tile"><span class="l">Final score</span><span class="v">${rec.totalPts.toLocaleString()}</span><span class="s">${rec.isOfficialPts ? "Official SuperCoach score" : "Best 9 of 10 + captain ×2"}</span></div>
-            <div class="rc-tile"><span class="l">Cash generated</span><span class="v ${rec.cashGen >= 0 ? "pos-text" : "neg-text"}">${signedM(rec.cashGen)}</span><span class="s">Team Value ${M(rec.endVal)}</span></div>
-          </div>
-          <div class="rc-list">
-            ${rec.captain ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">${rec.captain.vcStoodIn ? "Captain (VC stood in)" : "Captain hindsight"}</span><span class="rc-row-name">${esc(rec.captain.name)}</span><span class="rc-row-note">${esc(capSub)}</span></div><span class="rc-row-val ${rec.nailedCap ? "pos-text" : "warn-text"}">${rec.captain.doubled}</span></div>` : ""}
-            ${rec.hero ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Weekly hero</span><span class="rc-row-name">${esc(rec.hero.name)}</span><span class="rc-row-note">${esc(rec.hero.team || "")} ${rec.hero.games}G played</span></div><span class="rc-row-val pos-text">${rec.hero.pts} pts</span></div>` : ""}
-            ${rec.flop ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Toughest starter</span><span class="rc-row-name">${esc(rec.flop.name)}</span><span class="rc-row-note">${esc(rec.flop.team || "")} ${rec.flop.games}G${rec.dropped ? ` dropped ${esc(rec.dropped.name)} (${rec.dropped.pts})` : ""}</span></div><span class="rc-row-val neg-text">${rec.flop.pts} pts</span></div>` : ""}
-            ${rec.topRiser ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Top cash cow</span><span class="rc-row-name">${esc(rec.topRiser.name)}</span><span class="rc-row-note">Biggest price rise on your roster</span></div><span class="rc-row-val pos-text">${signedM(rec.topRiser.chg)}</span></div>` : ""}
-            ${rec.trades ? `<div class="rc-row"><div class="rc-row-main"><span class="rc-row-k">Trades impact</span><span class="rc-row-name">In: ${esc(rec.trades.ins.map((x) => x.name).join(", ") || "–")}</span><span class="rc-row-note">Out: ${esc(rec.trades.outs.map((x) => x.name).join(", ") || "–")} Cash ${signedM(rec.trades.netCash)}</span></div><span class="rc-row-val ${rec.trades.netPts >= 0 ? "pos-text" : "neg-text"}">${rec.trades.netPts >= 0 ? "+" : "−"}${Math.abs(rec.trades.netPts)} pts</span></div>` : ""}
-          </div>
+      <div class="rc-r">
+        <div class="rc-tiles">
+          ${cap ? `<div class="rc-tile"><div class="k">Captain</div><div class="v">${cap.pts} <i>×2</i></div><div class="s">${esc(lastName(cap.name))}. ${capSub}</div></div>` : ""}
+          ${rec.hero ? `<div class="rc-tile"><div class="k">Best player</div><div class="v">${rec.hero.pts}</div><div class="s">${heroSub}</div></div>` : ""}
+          <div class="rc-tile"><div class="k">Cash made</div><div class="v ${rec.cashGen >= 0 ? "pos-text" : "neg-text"}">${signedM(rec.cashGen)}</div><div class="s">${rec.topRiser ? `${esc(lastName(rec.topRiser.name))} ${signedM(rec.topRiser.chg)} led it` : "Your squad's price change"}</div></div>
+          <div class="rc-tile"><div class="k">Team value</div><div class="v">${M(rec.endVal)}</div><div class="s">All ${rec.n || 15} players at new prices</div></div>
         </div>
-        <div class="rc-card-col">
-          <canvas class="rc-preview" id="rcCanvas" aria-label="Round ${rec.round} shareable recap card"></canvas>
-          <div class="rc-btns">
-            <button type="button" class="primary-btn" data-rc-copy>Copy / Share</button>
-            <button type="button" class="ghost-btn" data-rc-dl>Download PNG</button>
-          </div>
-          <div class="rc-status" id="rcStatus"></div>
-        </div>
+        <div class="rc-kick hd" style="margin-bottom:2px">How it went</div>
+        <div class="rc-list">${rows}</div>
+        <div class="rc-acts"><button type="button" class="ghost-btn" data-rc-share>Share image</button><button type="button" class="primary-btn" data-rc-plan>Plan Round ${next}</button></div>
+        <div class="rc-status" id="rcStatus" aria-live="polite"></div>
       </div>
     </div>`;
-    lastCanvas = el.querySelector("#rcCanvas");
-    if (lastCanvas) drawShareCard(lastCanvas, rec);
+    lastCanvas = null;
     requestAnimationFrame(() => el.classList.add("open"));
+    const dlg = el.querySelector(".rc-dlg");
+    if (dlg) dlg.focus({ preventScroll: true }); // into the dialog for keyboards, without a ring on the close button
+  }
+
+  // Everything the popup needs for round r, or null when Season doesn't have your squad for it
+  async function build(r) {
+    const SS = window.SchoopsSeason;
+    const d = SS && SS.data ? SS.data() : null;
+    const entry = d && d.rounds && d.rounds[r];
+    if (!entry || !entry.ids || !entry.ids.length) return null;
+    const res = await fetch(S().historyUrl(r)).catch(() => null);
+    if (!res || !res.ok) return null;
+    const snap = await res.json().catch(() => null);
+    if (!snap) return null;
+    const byId = {};
+    (snap.players || []).forEach((p) => { byId[String(p.id)] = p; });
+    const s = { byId, final: true };
+    const rec = computeRecap(r, entry, byId, d.rounds[r - 1] || null);
+    if (!rec) return null;
+    rec.n = entry.ids.length;
+    // Same scoring as the Season tab (emergencies, VC stands in, best 9 of 10 + captain x2)
+    if (typeof entry.pts !== "number" && SS.lineupScore && entry.slots && Object.keys(entry.slots).length) {
+      const v = SS.lineupScore(entry, s);
+      if (v !== null) rec.totalPts = v;
+    }
+    const prev = d.rounds[r - 1];
+    if (prev && typeof prev.pts === "number") rec.prevPts = prev.pts;
+    // Head-to-head: each league whose opponent was added for this round (and has a bench, so it can be scored)
+    const H = window.SchoopsH2H;
+    const leagues = H && H.leagues ? H.leagues() : [];
+    rec.matchups = leagues.filter((l) => l.opp && Number(l.opp.round) === r && l.opp.ids && l.opp.ids.length)
+      .map((l) => ({ name: l.name, theirs: SS.rivalPoints ? SS.rivalPoints(l.opp, s) : null, mine: rec.totalPts }))
+      .filter((m) => typeof m.theirs === "number");
+    return rec;
   }
 
   async function openRound(roundNum) {
-    const SS = window.SchoopsSeason;
-    const d = SS && SS.data ? SS.data() : null;
-    const r = Number(roundNum);
-    const entry = d && d.rounds && d.rounds[r];
-    if (!entry) return false;
-    const prev = d && d.rounds && d.rounds[r - 1];
-    try {
-      const res = await fetch(S().historyUrl(r));
-      if (!res.ok) return false;
-      const snap = await res.json();
-      const byId = {};
-      (snap.players || []).forEach((p) => { byId[String(p.id)] = p; });
-      const rec = computeRecap(r, entry, byId, prev);
-      if (rec) openWithData(rec);
-      return !!rec;
-    } catch (err) {
-      return false;
-    }
+    const rec = await build(Number(roundNum));
+    if (rec) { markSeen(rec.round); openWithData(rec); }
+    return !!rec;
+  }
+
+  function seen() { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch (e) { return 0; } }
+  function markSeen(r) { try { if (r > seen()) localStorage.setItem(SEEN_KEY, String(r)); } catch (e) {} }
+
+  // Once per round: the round before the live one, shortly after the live round started
+  function maybeAuto() {
+    if (shownThisLoad || !S()) return;
+    const st = S().getState();
+    if (st.isHistorical || !st.liveRound || !window.SchoopsSeason) return;
+    const live = Number(st.liveRound), r = live - 1;
+    if (r < 1 || seen() >= r) return;
+    const t = ((st.fixtures || {})[String(live)] || []).map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x));
+    const start = t.length ? Math.min(...t) : null;
+    if (!start || Date.now() > start + RECENT_MS) return;
+    const d = window.SchoopsSeason.data();
+    if (!d || !d.rounds || !d.rounds[r]) return;
+    shownThisLoad = true;
+    openRound(r);
   }
 
   function close() {
@@ -465,6 +561,12 @@
     const btn = e.target.closest("[data-se-recap]");
     if (btn) openRound(Number(btn.dataset.seRecap));
   });
+  function hook() {
+    if (!S() || !S().onRender) return;
+    S().onRender(() => setTimeout(maybeAuto, 600));
+    setTimeout(maybeAuto, 1200);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
 
-  window.SchoopsRecap = { open: openRound, openWithData, close, computeRecap };
+  window.SchoopsRecap = { open: openRound, openWithData, close, computeRecap, build, download: downloadPng };
 })(typeof globalThis !== "undefined" ? globalThis : window);

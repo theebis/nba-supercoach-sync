@@ -662,7 +662,7 @@
   // Bank during round r (rebuilt from trades): used by My Squad's "start of this round" restore point
   const bankFor = (r) => { try { const b = banks(r).bank[r]; return b === undefined ? null : b; } catch (e) { return null; } };
   const tradeCount = (r) => { try { const t = trades(r); return t ? t.out.length : null; } catch (e) { return null; } };
-  window.SchoopsSeason = { render, autosave, bankHistoryHtml, buildLink, bankFor, tradeCount, data: () => data };
+  window.SchoopsSeason = { render, autosave, bankHistoryHtml, buildLink, bankFor, tradeCount, data: () => data, lineupScore, rivalPoints };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
