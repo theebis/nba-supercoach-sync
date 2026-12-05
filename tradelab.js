@@ -981,7 +981,18 @@
   }
   // SuperCoach's rolling lockout (owner, 5 Dec 2026): once a team has tipped off this round, its players can't be
   // traded out OR in until the round ends. Before the round's first game nobody is locked, so this changes nothing then.
-  const lockedNow = (p) => { const S = window.SCHOOPS; return !S.getState().isHistorical && !!(S.roundLock && S.roundLock.isLocked(p)); };
+  // Once EVERY team has tipped off (no trades possible until the round ends), the advice is for the next round's
+  // window, as before, so the lock doesn't apply (5 Dec: Round 7, two weeks long, showed no advice at all).
+  const lockWin = { w: null, at: 0 };
+  const lockedNow = (p) => {
+    const S = window.SCHOOPS;
+    if (S.getState().isHistorical || !S.roundLock) return false;
+    const now = Date.now();
+    if (!lockWin.at || now - lockWin.at > 5000) { lockWin.w = S.tradeWindow ? S.tradeWindow() : null; lockWin.at = now; }
+    const w = lockWin.w;
+    if (w && !w.open && !w.openTeams) return false;
+    return !!S.roundLock.isLocked(p);
+  };
   function bestSingles(state, squad, bank, used, limit = 60) {
     const base = memoMetrics(squad, state);
     const pool = Object.values(state.computedById).filter((p) => !p.inSquad && !used.has(p.id) && !p.isInactive
