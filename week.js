@@ -86,7 +86,7 @@
       glance = `<section class="wk-card">
         <div class="wk-h">Your squad in Round ${R}</div>
         ${row("4 games", four, "wk-acc")}${row("2 or fewer", two)}${row("Out", out, "wk-bad")}${row("Injury list", listed, "wk-warn")}
-        <div class="wk-foot"><button type="button" class="bf-link wk-link" data-wk="schedule">Next 5 rounds on the Schedule →</button></div>
+        <div class="wk-foot"><button type="button" class="wk-link" data-wk="schedule">Next 5 rounds on the Schedule →</button></div>
       </section>`;
     }
     return `<div class="wk">
@@ -122,7 +122,7 @@
       .wk-pl { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
       .wk-pl:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
       .wk-foot { padding: 10px 16px; }
-      .wk-link { font-size: 12px; }
+      .wk-link { font-size: 12px; border: none; background: none; padding: 0; color: var(--text-secondary); cursor: pointer; text-decoration: underline; text-underline-position: from-font; }
       @media (max-width: 760px) {
         .wk { padding: 10px 10px 90px; }
         .wk-step { grid-template-columns: 26px minmax(0, 1fr); }
