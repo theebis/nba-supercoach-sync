@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T21:41:08.297836+00:00",
+  "lastUpdated": "2026-12-05T22:32:55.375425+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -11623,11 +11623,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.18,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Oblique",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Allen (oblique) is listed as questionable for Sunday's game versus Orlando.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-05T22:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png",
       "status": "watchlist",
       "trend": [
@@ -11668,13 +11668,13 @@
           15580000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 73,
+      "injury_note": "questionable",
+      "proj_v2": 63,
       "proj_lo": 53,
-      "proj_hi": 95,
-      "exp_games": 2.9,
+      "proj_hi": 74,
+      "exp_games": 2.4,
       "exp_ppg": 22.1,
-      "ppg_lo": 13,
+      "ppg_lo": 8,
       "ppg_hi": 31,
       "lock": {
         "proj": 68,
@@ -11693,7 +11693,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.892
+          0.446
         ]
       ],
       "progress": {
@@ -11706,8 +11706,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -35628,9 +35628,9 @@
       "owned": 6.49,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Head coach Chris Finch said Ball (ankle) won't play in Wednesday's game against the Clippers, Charlie Walton of ZoneCoverage.com reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-02T15:51Z",
+      "injury_detail": "Ball (ankle) has been ruled out for Sunday's game against the Clippers.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-05T22:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -35671,7 +35671,7 @@
           13380000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 29,
@@ -36484,11 +36484,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.37,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Gobert (foot) has been ruled out for Wednesday's game against the Clippers, Law Murray of The Athletic reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T06:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
       "status": "watchlist",
       "trend": [
@@ -36529,13 +36529,13 @@
           13270000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 24,
+      "injury_note": null,
+      "proj_v2": 34,
       "proj_lo": 18,
-      "proj_hi": 31,
-      "exp_games": 1.4,
+      "proj_hi": 53,
+      "exp_games": 2.0,
       "exp_ppg": 17.2,
-      "ppg_lo": 8,
+      "ppg_lo": 12,
       "ppg_hi": 22,
       "lock": {
         "proj": 49,
@@ -36554,7 +36554,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.361
+          0.951
         ]
       ],
       "progress": {
@@ -36567,8 +36567,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -39819,11 +39819,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 2.12,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Anunoby is questionable for Sunday's game against the Wizards due to right hamstring tightness.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-05T22:06Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
       "status": "watchlist",
       "trend": [
@@ -39864,11 +39864,11 @@
           12890000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 63,
+      "injury_note": "questionable",
+      "proj_v2": 58,
       "proj_lo": 52,
-      "proj_hi": 77,
-      "exp_games": 2.6,
+      "proj_hi": 64,
+      "exp_games": 2.3,
       "exp_ppg": 18.9,
       "ppg_lo": 9,
       "ppg_hi": 24,
@@ -39889,7 +39889,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.607
+          0.304
         ]
       ],
       "progress": {
@@ -39902,8 +39902,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -40143,11 +40143,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.93,
-      "injury": "Day-To-Day \u00b7 Foot",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Clarkson (foot) didn't participate in Saturday's practice, Jared Schwartz of the New York Post reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-05T18:38Z",
+      "injury": "Out \u00b7 Foot",
+      "injury_status": "Out",
+      "injury_detail": "Clarkson (foot) has been ruled out for Sunday's game against Washington.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-05T22:13Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
       "status": "watchlist",
       "trend": [
@@ -40188,11 +40188,11 @@
           4140000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 1,
+      "injury_note": "out",
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 2,
-      "exp_games": 0.2,
+      "proj_hi": 5,
+      "exp_games": 0.5,
       "exp_ppg": 4.6,
       "ppg_lo": 0,
       "ppg_hi": 11,
@@ -40213,7 +40213,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.195
+          0.513
         ]
       ],
       "progress": {
@@ -40465,11 +40465,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.13,
-      "injury": "Out \u00b7 Concussion",
-      "injury_status": "Out",
-      "injury_detail": "Drummond (concussion) practiced with the Knicks on Saturday, Jared Schwartz of the New York Post reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-05T18:36Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "trend": [
@@ -40516,8 +40516,8 @@
       "proj_hi": 16,
       "exp_games": 0.7,
       "exp_ppg": 10.3,
-      "ppg_lo": 2,
-      "ppg_hi": 17,
+      "ppg_lo": 3,
+      "ppg_hi": 16,
       "lock": {
         "proj": 20,
         "lo": 0,
@@ -40548,8 +40548,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 4
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "363",
@@ -41217,11 +41217,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 15.01,
-      "injury": "Day-To-Day \u00b7 Achilles",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Towns (Achilles) participated in Saturday's practice, Jared Schwartz of the New York Post reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-05T18:36Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
       "status": "watchlist",
       "trend": [
@@ -41263,13 +41263,13 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 46,
+      "proj_v2": 63,
       "proj_lo": 35,
-      "proj_hi": 58,
-      "exp_games": 1.3,
+      "proj_hi": 95,
+      "exp_games": 1.9,
       "exp_ppg": 31.5,
-      "ppg_lo": 18,
-      "ppg_hi": 38,
+      "ppg_lo": 24,
+      "ppg_hi": 39,
       "lock": {
         "proj": 89,
         "lo": 43,
@@ -41287,7 +41287,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.34
+          0.896
         ]
       ],
       "progress": {
@@ -41300,8 +41300,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "370",
@@ -57406,9 +57406,9 @@
       "owned": 2.29,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Green (ankle) has been ruled out for Thursday's game against the Trail Blazers.",
+      "injury_detail": "Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-05T21:26Z",
+      "injury_updated": "2026-12-05T21:34Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432811.png",
       "status": "watchlist",
       "trend": [
@@ -57449,7 +57449,7 @@
           4330000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 3,
       "proj_lo": 3,
       "proj_hi": 3,
@@ -58587,11 +58587,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.08,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Ayton (illness) is listed as questionable for Sunday's game against the Knicks.",
+      "injury_return": "2026-12-06",
+      "injury_updated": "2026-12-05T21:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278129.png",
       "status": "watchlist",
       "trend": [
@@ -58632,14 +58632,14 @@
           8060000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 14,
+      "injury_note": "questionable",
+      "proj_v2": 11,
       "proj_lo": 8,
-      "proj_hi": 21,
-      "exp_games": 2.9,
+      "proj_hi": 15,
+      "exp_games": 2.5,
       "exp_ppg": 6.6,
-      "ppg_lo": 3,
-      "ppg_hi": 12,
+      "ppg_lo": 1,
+      "ppg_hi": 11,
       "lock": {
         "proj": 18,
         "lo": 0,
@@ -58657,7 +58657,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.949
+          0.474
         ]
       ],
       "progress": {
@@ -58670,8 +58670,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_04_30PM.pdf",
-    "published": "2026-12-05T16:30",
-    "rows": 20,
-    "matched": 20,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_05_15PM.pdf",
+    "published": "2026-12-05T17:15",
+    "rows": 33,
+    "matched": 33,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-05T21:41:08.439439+00:00",
+    "at": "2026-12-05T22:32:55.519559+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
