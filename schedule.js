@@ -145,7 +145,7 @@
     const st = document.createElement("style");
     st.id = "schCss";
     st.textContent = `
-      .sch { padding: 14px 18px 28px; min-width: 0; max-width: 1180px; display: flex; flex-direction: column; gap: 12px; }
+      .sch { padding: 8px 0 28px; min-width: 0; max-width: 1180px; display: flex; flex-direction: column; gap: 12px; }
       .tsw { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg-input, #0B0C0F); border: 1px solid var(--border-subtle); }
       .tsw button { border: 0; background: none; color: var(--text-secondary); font: 500 13px var(--ui, inherit); padding: 6px 14px; border-radius: 7px; cursor: pointer; min-height: 32px; transition: background-color .15s ease, color .15s ease; }
       .tsw button:hover { color: var(--text-primary); }
