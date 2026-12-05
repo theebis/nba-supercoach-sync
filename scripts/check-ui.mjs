@@ -147,6 +147,12 @@ const VIEWS = {
   },
   // Trade Advisor settings opened (phones: the "Change" button)
   "tradelab-ctrls": async (page) => { await openNav(page, "tradelab"); await openAdvCtrls(page); },
+  // Track record (hidden, #track only)
+  track: async (page) => {
+    await page.evaluate(() => { location.hash = "#track"; });
+    await page.waitForSelector(".tr-card", { timeout: 10000 });
+    await page.waitForTimeout(800);
+  },
   // This week (side menu, #week)
   week: async (page) => {
     await page.evaluate(() => { location.hash = "#week"; });

@@ -4401,7 +4401,7 @@
       setActiveNav("market", "squad");
     });
 
-    const NAV_HASH_RE = /^#?(market|court|tradelab|live|versus|h2h|tracked|season|schedule|week)?$/;
+    const NAV_HASH_RE = /^#?(market|court|tradelab|live|versus|h2h|tracked|season|schedule|week|track)?$/;
     function syncUrlHash() {
       try {
         const cur = location.hash || "";
@@ -5498,7 +5498,7 @@
     // Deep-link hash routing (keeps active tab on refresh and supports #court / #live / #h2h / #tracked / #season)
     const applyHashNav = () => {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus" || h === "schedule" || h === "week") {
+      if (h === "court" || h === "tradelab" || h === "live" || h === "market" || h === "versus" || h === "schedule" || h === "week" || h === "track") {
         setActiveNav(h);
       } else if (h === "h2h" || h === "tracked" || h === "season") {
         const v = h === "tracked" ? "rivals" : h;
@@ -5524,6 +5524,7 @@
   <script src="schedule.js?v=1"></script>
   <script src="playerctx.js?v=1"></script>
   <script src="week.js?v=1"></script>
+  <script src="trackrecord.js?v=1"></script>
   <script src="notify.js?v=10"></script>
   <script src="importmatch.js?v=18"></script>
   <script src="importer.js?v=25"></script>
