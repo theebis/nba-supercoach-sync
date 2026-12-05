@@ -356,7 +356,10 @@
     const leagues = leagueId && leagueId !== "all" ? all.filter((l) => l.id === leagueId) : all;
     const squad = S().getSquadPlayers();
     return leagues.length ? bestCaptain(squad.map((p) => p.id), withSlots(squad, st.court || {}), leagues, DRAWS) : null;
-  }, cost3, MAX_COST, panelHtml, available: () => opponents().length > 0,
+  }, cost3, MAX_COST, panelHtml,
+  // Hidden on the live site until it wins more matchups overall on the exams (owner, 5 Dec: "keep working on it");
+  // ?edge=1 shows it for testing
+  available: () => /[?&]edge=1/.test(location.search) && opponents().length > 0,
   // Win chance of a given set of trades (ids) with its best captain: re-ranking the normal advice by this matchup
   rate(trades, opts = {}) {
     const st = S().getState();
