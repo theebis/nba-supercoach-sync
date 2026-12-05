@@ -355,5 +355,18 @@
     const leagues = leagueId && leagueId !== "all" ? all.filter((l) => l.id === leagueId) : all;
     const squad = S().getSquadPlayers();
     return leagues.length ? bestCaptain(squad.map((p) => p.id), withSlots(squad, st.court || {}), leagues, DRAWS) : null;
-  }, cost3, MAX_COST, panelHtml, available: () => opponents().length > 0 };
+  }, cost3, MAX_COST, panelHtml, available: () => opponents().length > 0,
+  // Win chance of a given set of trades (ids) with its best captain: re-ranking the normal advice by this matchup
+  rate(trades, opts = {}) {
+    const st = S().getState();
+    const leagues = opts.leagues || opponents();
+    const squad = S().getSquadPlayers();
+    if (!leagues.length || !squad.length) return null;
+    const cur = withSlots(squad, st.court || {});
+    const outs = new Set(trades.map((t) => t.o));
+    const ids = squad.map((p) => p.id).filter((id) => !outs.has(id)).concat(trades.map((t) => t.i));
+    const cap = bestCaptain(ids, cur, leagues, QUICK);
+    const ch = chance(statsFor(ids, cur, cap ? { c: cap.c, v: cap.v } : null), leagues, opts.n || DRAWS);
+    return ch ? { p: ch.p, captain: cap } : null;
+  } };
 })();

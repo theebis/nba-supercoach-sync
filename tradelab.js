@@ -417,6 +417,14 @@
         .ta-v { font-size: 15px; } .ta-v.sm { font-size: 13px; }
         .ta-meter { width: 80px; }
       }
+      /* Phones: the three settings rows fold into one line with "Change" (owner's list, 5 Dec 2026) */
+      .ta-ctl-sum { display: none; }
+      @media (max-width: 760px) {
+        .ta-ctl-sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 14px; border: 1px solid var(--border-subtle);
+          border-radius: 12px; background: var(--bg-input); font-size: 13px; font-weight: 600; color: var(--text-primary); }
+        .ta-ctl-sum .ghost-btn { height: 30px; padding: 0 12px; font-size: 12.5px; flex-shrink: 0; }
+        #taCtrls:not(.open) { display: none !important; }
+      }
       /* Phones and narrow screens: suggestion cards, plan below, tray along the bottom */
       @media (max-width: 1000px) {
         .ta { padding: 12px 12px 90px; gap: 12px; }
@@ -1985,7 +1993,11 @@
           </div>
           ${renderLockPill()}
         </div>
-        <div class="ta-ctrls">
+        <div class="ta-ctl-sum">
+          <span>${edgeOn ? "Beat my opponent" : { points: "Most points", balanced: "Balanced", cash: "Most cash" }[advisor.goal] || "Balanced"} · ${edgeOn ? Math.min(2, advisor.n) : advisor.n} trade${(edgeOn ? Math.min(2, advisor.n) : advisor.n) === 1 ? "" : "s"}${THREE_ON && !edgeOn ? ` · ${advisor.horizon === 3 ? "next 3 rounds" : "this round"}` : ""}</span>
+          <button type="button" class="ghost-btn" data-ta-ctrls aria-expanded="${!!advisor.ctrlOpen}" aria-controls="taCtrls">${advisor.ctrlOpen ? "Done" : "Change"}</button>
+        </div>
+        <div class="ta-ctrls${advisor.ctrlOpen ? " open" : ""}" id="taCtrls">
           <div class="ta-seg" role="group" aria-label="Goal">
             ${chip("data-adv-goal", "points", "Most points", !edgeOn && advisor.goal === "points")}
             ${chip("data-adv-goal", "balanced", "Balanced", !edgeOn && advisor.goal === "balanced")}
@@ -2132,6 +2144,7 @@
       const list = document.querySelector(".ta-list"); if (list && !already) list.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    if (e.target.closest("[data-ta-ctrls]")) { advisor.ctrlOpen = !advisor.ctrlOpen; renderTradeLab(); return; }
     if (e.target.closest("[data-ta-unfocus]")) { advisor.focusOut = null; advisor.focusIn = null; renderTradeLab(); return; }
     const moreBtn = e.target.closest("[data-adv-more]");
     if (moreBtn) { const k = Number(moreBtn.dataset.advMore); if (advisor.open.has(k)) advisor.open.delete(k); else advisor.open.add(k); renderTradeLab(); return; }

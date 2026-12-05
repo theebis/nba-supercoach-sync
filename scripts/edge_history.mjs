@@ -31,7 +31,7 @@ const TAG = opt("tag", "");
 const QUERY = opt("query", "");
 const OUT = resolve(process.env.SCHOOPS_EDGE_OUT || resolve(ROOT, ".private", "lab", "edge"));
 mkdirSync(OUT, { recursive: true });
-const STRATS = ["hold", "cap", "points", "advice", "edge"];
+const STRATS = ["hold", "cap", "points", "advice", "edge", "rerank"];
 const roundList = (R) => {
   const want = ROUNDS_ARG.includes("-") ? (([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k))(ROUNDS_ARG.split("-").map(Number)) : ROUNDS_ARG.split(",").map(Number);
   return want.filter((r) => R[r] && R[r + 1] && R[r + 2]);
@@ -152,9 +152,19 @@ async function match({ job, budget, act, later, day1, round }) {
   // The current Trade Advisor, its first idea that only uses tradeable players (it doesn't know about locks)
   for (const [k, goal, horizon] of [["points", "points", 1], ["advice", "balanced", 3]]) {
     const res = await window.SchoopsAdvisor.run({ n: 1, goal, horizon });
-    const r = res.find((x) => x.trades.every((t) => tradeable(t.outId) && tradeable(t.inId)));
+    const ok = res.filter((x) => x.trades.every((t) => tradeable(t.outId) && tradeable(t.inId)));
+    const r = ok[0];
     if (r) put(k, r.trades.map((t) => ({ o: t.outId, i: t.inId })), null, null);
     else row[k] = { ...row.hold, none: true };
+    // rerank: the normal advice's own top 4 (so its value ahead stays), re-ordered by win chance in this matchup,
+    // with the best captain for that matchup
+    if (k === "advice") {
+      const rated = ok.slice(0, 4).map((x) => { const tr = x.trades.map((t) => ({ o: t.outId, i: t.inId })); return { tr, r: E.rate(tr, { leagues }) }; }).filter((x) => x.r);
+      rated.sort((a, b) => b.r.p - a.r.p);
+      const best = rated[0];
+      if (best) put("rerank", best.tr, best.r.captain && best.r.captain.c, best.r.captain && best.r.captain.v, { p: best.r.p });
+      else row.rerank = { ...row.hold, none: true };
+    }
   }
   row.ms = ms;
   return row;
@@ -201,7 +211,7 @@ function report(rows) {
     out.push(`| ${k} | ${f(100 * mean(xs.map((x) => x.w)))}% | ${f(mean(xs.map((x) => x.s)))} | ${f(100 * made.length / Math.max(1, xs.length), 0)}% | ${xs.filter((x) => x.legal === false).length} | ${f(mean(made.map((x) => x.ah).filter((v) => typeof v === "number")))} |`);
   }
   out.push("", "Paired differences (A's result with strategy X minus with strategy Y, same matchup), 95% range clustered by round:", "", "| | wins (pts of 100) | ± | t | score | ± | next 2 rds | ± |", "|---|---|---|---|---|---|---|---|");
-  for (const [a, b] of [["edge", "hold"], ["edge", "points"], ["edge", "advice"], ["cap", "hold"], ["points", "hold"], ["advice", "hold"]]) {
+  for (const [a, b] of [["edge", "hold"], ["edge", "points"], ["edge", "advice"], ["rerank", "advice"], ["rerank", "edge"], ["cap", "hold"], ["points", "hold"], ["advice", "hold"]]) {
     const ok = rows.filter((r) => r[a] && r[b]);
     const w = clus(ok.map((r) => ({ c: r.c, d: 100 * (r[a].w - r[b].w) })));
     const s = clus(ok.map((r) => ({ c: r.c, d: r[a].s - r[b].s })));

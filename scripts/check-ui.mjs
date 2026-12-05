@@ -145,6 +145,8 @@ const VIEWS = {
     await page.waitForSelector(".lv-plays, .lv-feed .lv-pre:not(:empty)", { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(1500);
   },
+  // Trade Advisor settings opened (phones: the "Change" button)
+  "tradelab-ctrls": async (page) => { await openNav(page, "tradelab"); await openAdvCtrls(page); },
   // Schedule (side menu / masthead): squad rows, then All teams, then a cell tapped open
   schedule: async (page) => {
     await openNav(page, "schedule");
@@ -199,8 +201,15 @@ const VIEWS = {
   },
 };
 
+// Phones fold the Trade Advisor's settings behind "Change": open them first
+async function openAdvCtrls(page) {
+  const b = page.locator("[data-ta-ctrls]");
+  if (await b.isVisible().catch(() => false) && (await b.getAttribute("aria-expanded")) !== "true") { await b.click(); await page.waitForTimeout(200); }
+}
+
 async function chanceTip(page, goal) {
   await openNav(page, "tradelab");
+  await openAdvCtrls(page);
   await page.locator(`[data-adv-goal="${goal}"]`).first().click();
   await page.waitForSelector(".ta-chance", { timeout: 30000 });
   await page.waitForTimeout(400);
@@ -332,7 +341,15 @@ async function seedSquad(page) {
     localStorage.removeItem("schoops_check_seed");
     const rows = Object.values(state.computedById || {}).filter((p) => !p.isInactive && p.games > 0);
     rows.sort((a, b) => b.proj - a.proj);
-    const pick = [...rows.slice(0, 4), ...rows.slice(40, 48)];
+    // 4 stars + players from further down, filled to a squad that can field all 15 spots (a 12-player squad left every
+    // trade illegal after the Round 7 data, so the advisor views had nothing to show)
+    const pick = [...rows.slice(0, 4)];
+    const SOL = window.SCHOOPS_SOLVER;
+    for (const p of rows.slice(40).concat(rows.slice(4, 40))) {
+      if (pick.length >= 15) break;
+      pick.push(p);
+      if (SOL && !SOL.isLegalSquad(pick)) pick.pop(); // every step must still fit the 15 slots
+    }
     state.squadIds = {};
     pick.forEach((p) => { state.squadIds[p.id] = true; });
     if (typeof savePrefs === "function") savePrefs();

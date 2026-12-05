@@ -311,6 +311,9 @@ async function suite(label, ctxOpts) {
   await run("Trade Advisor: goal + trade count recalculate, + Add puts a trade in the plan and takes it out", page, async (p) => {
     await nav(p, "tradelab");
     await p.waitForSelector(".ta-sug", { timeout: 30000 });
+    // phones: settings fold behind "Change"
+    const chg = p.locator("[data-ta-ctrls]");
+    if (await chg.isVisible().catch(() => false)) await chg.click();
     await p.locator('[data-adv-goal="cash"]').click();
     await p.waitForFunction(() => document.querySelector(".ta-list")?.getAttribute("aria-busy") === "false" && !document.querySelector(".ta-list.is-stale"), null, { timeout: 30000 });
     const count = () => p.evaluate(() => { const s = window.SCHOOPS.getState(); const pl = s.tradeLab.plans.find((x) => x.id === s.tradeLab.activePlanId); return pl.trades.filter((t) => t.outId && t.inId).length; });
