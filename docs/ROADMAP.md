@@ -476,3 +476,34 @@ Owner's answers:
   first tip-off is wrong and gets fixed with this build.
 - Owner, 5 Dec: the matchup share steps (open matchup -> share/export button -> Copy -> paste) are the same on a PC
   as on a phone, so the H2H import help text can be one set of steps for both.
+
+## 5 Dec 2026 (owner away): built locally, NOT live, waiting for the owner's preview + yes
+- **Beat my opponent** (Trade Advisor chip, shows once an H2H opponent is loaded): trades ranked by your chance to win
+  this matchup, best captain for it, "next 2 rounds" cost. Past-season exam (2,268 matchups, 76 rounds, after each
+  round's first night), vs the normal advice (Balanced, 3 rounds): wins this week +1.1 in 100 (t 2.2) but -8.2 pts over
+  the next 2 rounds (~2 wins). Every variant tried lands ~1 win in 100 behind overall: no future weight -4.1, weights
+  0.0012 / 0.0024 / 0.0048 / 0.01 = -1.0 / -0.9 / -1.1 / -0.9, re-ordering the normal advice's top 4 by win chance -1.4.
+  Captain choice for the matchup changed nothing (0.0). **Decision for the owner** (below).
+- **Lock-aware Trade Advisor**: mid-round it only suggests players on teams that haven't played yet; once every team
+  has played it plans the next round as before. Advisor lab gate PASS (27,600 identical questions); past-season gate
+  running. "Trades open for N teams" in the lock pill and round banner.
+- **Matchup import**: one screenshot of a SuperCoach matchup (both teams) reads the opponent's side (fewer of your
+  players), C/VC and non-scoring group; "Paste" button; owner's 4 steps as help. check:import 15/15 on every real
+  screenshot + the matchup both ways; fixed on the way: VC badge after a comma (a real app screenshot lost its VC),
+  2-letter team codes ("vNY"), stuck initials, "Wembany..". Stress test unchanged (app board 2 wrong picks, same before).
+- **Schedule page** (masthead tab + side menu, #schedule): squad / All teams, next 5 rounds, 4-game rounds tinted,
+  back-to-back dot, tap a number for dates + opponents, phones 4 rounds + swipe.
+- **Player page**: past 4 seasons (NBA.com logs, `data/player_history.json`, built by hand) and with / without key
+  teammates this season (`data/player_splits.json`, fetch-games workflow), samples under 3 games greyed.
+- **This week page** (side menu, #week): lockout line, 4 steps with live status (team, captain, best trade,
+  head-to-head), your squad in the next round (4 games, 2 or fewer, out, injury list).
+- **Phones**: Trade Advisor's 3 settings rows fold into one line + "Change".
+- **Track record** (hidden, #track only; `data/track_record.json` git-ignored until the owner says publish): Round 6
+  tip-off projections, 126 players who played: SC Lab miss 10.8 vs SuperCoach 13.3, closer 66%, inside range 82%;
+  breakevens right 99.8% (1,307 cases, Rounds 2-6).
+- **Independence, score mismatch**: NBA.com box scores 98.6% exact; the rest are teammate pairs with opposite errors
+  (a stat credited to a different player: unfixable from box scores, all within 2) + players traded mid-round (fixed in
+  the scraper: their games for both teams now count).
+- **Questions for the owner**: (1) Beat my opponent: ship as is (honest label: wins more this week, costs a little
+  later), ship only the win chance on the normal cards, or hold? (2) Where should This week live: start page, side menu
+  only, or a masthead tab? (3) Schedule as a masthead tab (6 tabs) or side menu only? (4) Publish the track record?
