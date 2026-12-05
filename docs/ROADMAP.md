@@ -467,3 +467,10 @@ Owner's answers:
   3. Tap Copy. 4. Paste it into SC Lab's H2H import. So the H2H import must accept a pasted image (Ctrl+V on a
   computer, long-press Paste on a phone) as well as a file.
 - **Opponent-aware trades: building now.**
+- **How SuperCoach mid-round trading works (owner, 5 Dec: "yes" to all 4):** (1) after the round's first game you can
+  still trade, but NOT a locked player: anyone on a team that has already tipped off this round can't be traded out,
+  and nobody from those teams can be traded in (e.g. first game DEN v CHI: Jokic and every Bull are untradeable, and
+  no Nugget/Bull can come in); (2) a player brought in mid-round scores for you this round; (3) mid-round trades use
+  the normal trade allowance; (4) you only see your opponent's team after the round's first game. So the "edge
+  window" = after the first tip-off, trading among teams that haven't played yet. SC Lab's "Trades closed" after the
+  first tip-off is wrong and gets fixed with this build.
