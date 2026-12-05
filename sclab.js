@@ -96,7 +96,7 @@
     const nav = S.getState().activeNav;
     document.body.dataset.nav = nav;
     mast.querySelectorAll(".lab-tab").forEach((b) => {
-      const on = b.dataset.labNav === nav;
+      const on = b.dataset.labNav === nav || (nav === "schedule" && b.dataset.labNav === "tradelab"); // Schedule lives inside Trades
       b.classList.toggle("active", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });

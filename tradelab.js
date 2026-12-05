@@ -1951,6 +1951,7 @@
     if (view === "season") {
       root.innerHTML = `
       <div class="ta">
+        ${window.SchoopsSchedule ? window.SchoopsSchedule.switchHtml("tradelab") : ""}
         <div class="ta-top">
           <div>
             <h2 class="ta-title">Trade Advisor</h2>
@@ -1985,6 +1986,7 @@
 
     root.innerHTML = `
       <div class="ta">
+        ${window.SchoopsSchedule ? window.SchoopsSchedule.switchHtml("tradelab") : ""}
         <div class="ta-top">
           <div>
             <h2 class="ta-title">Trade Advisor</h2>

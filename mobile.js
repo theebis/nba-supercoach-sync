@@ -314,7 +314,7 @@
   function syncTabs(nav) {
     const S = window.SCHOOPS, st = S.getState();
     nav.querySelectorAll("[data-m-tab]").forEach((b) => {
-      const on = b.dataset.mTab === st.activeNav;
+      const on = b.dataset.mTab === st.activeNav || (st.activeNav === "schedule" && b.dataset.mTab === "tradelab"); // Schedule lives inside Trades
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     // Red dot on Live while any game is on

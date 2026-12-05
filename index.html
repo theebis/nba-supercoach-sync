@@ -2222,7 +2222,6 @@
         <button type="button" class="lab-tab" data-lab-nav="versus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 8-7 8"/><path d="M20 4l-7 8 7 8"/></svg><span>Versus</span><span class="cnt" id="labCntVersus"></span></button>
         <button type="button" class="lab-tab" data-lab-nav="tradelab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span>Trade advisor</span><span class="cnt" id="labCntTrade"></span></button>
         <button type="button" class="lab-tab" data-lab-nav="live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg><span>Live</span><span class="lab-live-dot" id="labLiveDot" hidden></span><span class="cnt" id="labCntLive"></span></button>
-        <button type="button" class="lab-tab" data-lab-nav="schedule"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg><span>Schedule</span></button>
         </nav>
         <div class="lab-mast-r">
           <button type="button" class="lab-lock" id="labLock" title="Switch round or look at a past round"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg><span id="labLockLabel">Round</span><b id="labLockTime"></b></button>
@@ -5515,13 +5514,13 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=50"></script>
-  <script src="tradelab.js?v=66"></script>
+  <script src="tradelab.js?v=67"></script>
   <script src="planner.js?v=10"></script>
   <script src="account.js?v=8"></script>
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
   <script src="live.js?v=46"></script>
-  <script src="schedule.js?v=1"></script>
+  <script src="schedule.js?v=2"></script>
   <script src="playerctx.js?v=1"></script>
   <script src="week.js?v=1"></script>
   <script src="trackrecord.js?v=1"></script>
@@ -5535,8 +5534,8 @@
   <script src="season.js?v=12"></script>
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=3"></script>
-  <script src="mobile.js?v=15"></script>
-  <script src="sclab.js?v=3"></script>
+  <script src="mobile.js?v=16"></script>
+  <script src="sclab.js?v=4"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {

@@ -161,11 +161,11 @@ const VIEWS = {
   },
   // Schedule (side menu / masthead): squad rows, then All teams, then a cell tapped open
   schedule: async (page) => {
-    await openNav(page, "schedule");
+    await openNav(page, "tradelab"); await page.click('[data-tsw="schedule"]'); await page.waitForTimeout(500);
     await page.waitForSelector(".sch-row", { timeout: 10000 });
   },
   "schedule-teams": async (page) => {
-    await openNav(page, "schedule");
+    await openNav(page, "tradelab"); await page.click('[data-tsw="schedule"]'); await page.waitForTimeout(500);
     await page.locator('[data-sch-mode="teams"]').click();
     await page.waitForTimeout(200);
     await page.locator(".sch-c.g4").first().click();

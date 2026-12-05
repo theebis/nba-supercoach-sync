@@ -118,6 +118,7 @@
     }
     const seg = `<div class="sch-seg" role="tablist">${[["squad", "My squad"], ["teams", "All teams"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${mode === k}" class="${mode === k ? "on" : ""}" data-sch-mode="${k}"${k === "squad" && !squad.length ? " disabled title=\"Add players to My Squad first\"" : ""}>${l}</button>`).join("")}</div>`;
     return `<div class="sch">
+      ${switchHtml("schedule")}
       <div class="sch-card">
         <div class="sch-top">
           <div class="sch-sub">Games each round, next ${rs.length} rounds. <span class="sch-key g4">4 games</span><span class="sch-key g2">2 or fewer</span><span class="sch-key b2b"><span class="sch-b2b"></span>back-to-back</span> <span class="sch-why">(two nights in a row: teams sometimes rest players)</span></div>
@@ -132,12 +133,25 @@
     </div>`;
   }
 
+  // Advisor | Schedule switch (owner, 5 Dec: Schedule lives inside Trades, not as its own top tab). Shown at the top
+  // of both pages; tradelab.js calls it too.
+  function switchHtml(active) {
+    return `<div class="tsw" role="tablist" aria-label="Trades">${[["tradelab", "Advisor"], ["schedule", "Schedule"]].map(([k, l]) =>
+      `<button type="button" role="tab" aria-selected="${active === k}" class="${active === k ? "on" : ""}" data-tsw="${k}">${l}</button>`).join("")}</div>`;
+  }
+
   function css() {
     if (document.getElementById("schCss")) return;
     const st = document.createElement("style");
     st.id = "schCss";
     st.textContent = `
-      .sch { padding: 14px 18px 28px; min-width: 0; max-width: 1180px; }
+      .sch { padding: 14px 18px 28px; min-width: 0; max-width: 1180px; display: flex; flex-direction: column; gap: 12px; }
+      .tsw { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg-input, #0B0C0F); border: 1px solid var(--border-subtle); }
+      .tsw button { border: 0; background: none; color: var(--text-secondary); font: 500 13px var(--ui, inherit); padding: 6px 14px; border-radius: 7px; cursor: pointer; min-height: 32px; transition: background-color .15s ease, color .15s ease; }
+      .tsw button:hover { color: var(--text-primary); }
+      .tsw button.on { background: var(--bg-elevated, #181A20); color: var(--text-primary); box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 1px 2px rgba(0,0,0,.3); }
+      .tsw button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      @media (max-width: 760px) { .tsw { align-self: stretch; } .tsw button { flex: 1; min-height: 36px; } }
       .sch-card { border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--th-panel, #0F0F12); overflow: hidden; }
       .sch-empty { padding: 28px; color: var(--text-tertiary); font-size: 13px; }
       .sch-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
@@ -247,6 +261,10 @@
     root.id = "scheduleViewRoot";
     root.className = "view-body";
     root.style.display = "none";
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tsw]");
+      if (b && S() && S().getState().activeNav !== b.dataset.tsw) S().setActiveNav(b.dataset.tsw);
+    });
     if (tl) tl.insertAdjacentElement("afterend", root);
     root.addEventListener("click", (e) => {
       const m = e.target.closest("[data-sch-mode]");
@@ -264,6 +282,6 @@
     render();
   }
 
-  window.SchoopsSchedule = { render, rounds: () => (S() ? rounds(S().getState()) : []) };
+  window.SchoopsSchedule = { render, switchHtml, rounds: () => (S() ? rounds(S().getState()) : []) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
