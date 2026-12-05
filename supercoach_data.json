@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T22:32:55.375425+00:00",
+  "lastUpdated": "2026-12-05T23:18:10.489367+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -28868,11 +28868,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.09,
-      "injury": "Day-To-Day \u00b7 Ribs",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one rebounds, two steals and one block over 11 minutes.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T05:42Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
       "status": "watchlist",
       "trend": [
@@ -28913,14 +28913,14 @@
           8090000
         ]
       ],
-      "injury_note": "left_game",
+      "injury_note": null,
       "proj_v2": 25,
       "proj_lo": 25,
       "proj_hi": 25,
       "exp_games": 2,
       "exp_ppg": 12.8,
-      "ppg_lo": 2,
-      "ppg_hi": 22,
+      "ppg_lo": 3,
+      "ppg_hi": 20,
       "lock": {
         "proj": 37,
         "lo": 0,
@@ -28946,8 +28946,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -42186,11 +42186,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.51,
-      "injury": "Day-To-Day \u00b7 Undisclosed",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Mitchell (undisclosed) did not return to Wednesday's 119-111 loss to the Nets. He finished with 13 points (5-11 FG, 1-4 3Pt, 2-2 FT), two rebounds and four assists over 31 minutes.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T04:05Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png",
       "status": "watchlist",
       "trend": [
@@ -42231,13 +42231,13 @@
           11910000
         ]
       ],
-      "injury_note": "left_game",
-      "proj_v2": 39,
+      "injury_note": null,
+      "proj_v2": 49,
       "proj_lo": 33,
-      "proj_hi": 46,
-      "exp_games": 2.3,
+      "proj_hi": 66,
+      "exp_games": 2.9,
       "exp_ppg": 17.4,
-      "ppg_lo": 7,
+      "ppg_lo": 12,
       "ppg_hi": 23,
       "lock": {
         "proj": 41,
@@ -42256,7 +42256,7 @@
       "game_odds": [
         [
           "2026-12-14T07:30:00+11:00",
-          0.339
+          0.891
         ]
       ],
       "progress": {
@@ -42269,8 +42269,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_05_15PM.pdf",
-    "published": "2026-12-05T17:15",
-    "rows": 33,
-    "matched": 33,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_06_00PM.pdf",
+    "published": "2026-12-05T18:00",
+    "rows": 45,
+    "matched": 45,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-05T22:32:55.519559+00:00",
+    "at": "2026-12-05T23:18:10.604137+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
