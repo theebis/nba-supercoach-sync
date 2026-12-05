@@ -513,5 +513,6 @@ Owner's answers:
 - **This week = end-of-round recap (owner, 5 Dec)**: not a getting-ready checklist (owner turned down the checklist,
   the reminder bar and the bell). Pops up once, first visit after a round finishes. Owner picked look **A (Scorecard)**:
   score, matchup result(s), 4 tiles (captain vs best captain, best player, cash made, team value), trade review, best
-  bench score left out, Share image + Plan next round; desktop = centred box. Several H2H leagues = a small list, one row
-  per league with "Won 2 of 3" on top; a league whose opponent wasn't added says so (never guesses). Built on recap.js.
+  bench score left out, Share image + Plan next round; desktop = centred box. Matchups: one league = the single line
+  ("WON 827 – 791 against your matchup opponent"); several = one line only, "You won 2 of 3 matchups this round"
+  (owner, 5 Dec: no per-league list). Leagues with no opponent added aren't counted. Built on recap.js.
