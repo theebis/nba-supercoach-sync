@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T03:49:20.176658+00:00",
+  "lastUpdated": "2026-12-05T08:29:46.092254+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2156,11 +2156,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.78,
-      "injury": "Out \u00b7 Shoulder",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Shoulder",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Dort (shoulder) won't return to Friday's game against the 76ers.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-05T01:32Z",
+      "injury_updated": "2026-12-05T07:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png",
       "status": "watchlist",
       "trend": [
@@ -2202,13 +2202,13 @@
         ]
       ],
       "injury_note": "left_game",
-      "proj_v2": 33,
+      "proj_v2": 27,
       "proj_lo": 23,
-      "proj_hi": 44,
-      "exp_games": 2.8,
+      "proj_hi": 32,
+      "exp_games": 2.4,
       "exp_ppg": 11.5,
-      "ppg_lo": 2,
-      "ppg_hi": 19,
+      "ppg_lo": 3,
+      "ppg_hi": 18,
       "lock": {
         "proj": 40,
         "lo": 0,
@@ -2226,7 +2226,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.849
+          0.359
         ]
       ],
       "progress": {
@@ -3209,7 +3209,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 7
+      "missed_streak": 8
     },
     {
       "id": "14",
@@ -3424,7 +3424,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 12
+      "missed_streak": 13
     },
     {
       "id": "16",
@@ -13942,7 +13942,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 17
+      "missed_streak": 18
     },
     {
       "id": "114",
@@ -14933,7 +14933,7 @@
           7180000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -14967,7 +14967,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2
+      "missed_streak": 3
     },
     {
       "id": "124",
@@ -15240,7 +15240,7 @@
           3790000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": -1,
       "proj_lo": -1,
       "proj_hi": -1,
@@ -15274,7 +15274,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1
+      "missed_streak": 2
     },
     {
       "id": "127",
@@ -43197,7 +43197,7 @@
           16250000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -45290,7 +45290,7 @@
           16950000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 28,
@@ -45329,7 +45329,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "407",
@@ -47011,7 +47011,7 @@
           7470000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 13,
@@ -47050,7 +47050,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "423",
@@ -54223,7 +54223,7 @@
           4300000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 0,
       "proj_hi": 2,
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_10_30PM.pdf",
-    "published": "2026-12-04T22:30",
-    "rows": 30,
-    "matched": 30,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_03_15AM.pdf",
+    "published": "2026-12-05T03:15",
+    "rows": 15,
+    "matched": 15,
     "used": 0
   },
   "scoresUpdated": "2026-12-04T08:44:45.471312+00:00",
   "propsInfo": {
-    "at": "2026-12-05T03:49:20.303615+00:00",
+    "at": "2026-12-05T08:29:46.242716+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
