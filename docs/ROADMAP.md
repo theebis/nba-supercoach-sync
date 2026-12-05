@@ -507,3 +507,6 @@ Owner's answers:
 - **Questions for the owner**: (1) Beat my opponent: ship as is (honest label: wins more this week, costs a little
   later), ship only the win chance on the normal cards, or hold? (2) Where should This week live: start page, side menu
   only, or a masthead tab? (3) Schedule as a masthead tab (6 tabs) or side menu only? (4) Publish the track record?
+- **Owner answers (5 Dec, evening)**: (1) Beat my opponent: **hold**, keep working on it until the exams say it wins
+  more overall, not just this week. (4) Track record: **wait** until more rounds with frozen projections exist.
+  (2) This week and (3) Schedule: owner asked for options; still open.
