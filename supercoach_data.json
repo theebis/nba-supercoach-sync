@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T01:56:56.136319+00:00",
+  "lastUpdated": "2026-12-05T02:35:30.365344+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -14890,9 +14890,9 @@
       "owned": 13.35,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Martin (ankle) is doubtful for Friday's game against the Spurs.",
+      "injury_detail": "Martin (ankle) has been ruled out for Friday's game against the Spurs.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-05T01:40Z",
+      "injury_updated": "2026-12-05T01:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png",
       "status": "watchlist",
       "trend": [
@@ -14933,7 +14933,7 @@
           7180000
         ]
       ],
-      "injury_note": "doubtful",
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -15197,9 +15197,9 @@
       "owned": 0.83,
       "injury": "Out \u00b7 Leg",
       "injury_status": "Out",
-      "injury_detail": "Sasser (leg) is listed as doubtful for Friday's game against the Spurs.",
+      "injury_detail": "Sasser (leg) won't play Friday against the Spurs.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-05T01:45Z",
+      "injury_updated": "2026-12-05T01:44Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432107.png",
       "status": "watchlist",
       "trend": [
@@ -15240,7 +15240,7 @@
           3790000
         ]
       ],
-      "injury_note": "doubtful",
+      "injury_note": "out",
       "proj_v2": -1,
       "proj_lo": -1,
       "proj_hi": -1,
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_45PM.pdf",
-    "published": "2026-12-04T20:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_09_30PM.pdf",
+    "published": "2026-12-04T21:30",
     "rows": 30,
     "matched": 30,
     "used": 0
   },
   "scoresUpdated": "2026-12-04T08:44:45.471312+00:00",
   "propsInfo": {
-    "at": "2026-12-05T01:56:56.278923+00:00",
+    "at": "2026-12-05T02:35:30.478505+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
