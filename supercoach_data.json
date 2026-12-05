@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T01:07:50.015491+00:00",
+  "lastUpdated": "2026-12-05T01:56:56.136319+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2156,11 +2156,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.78,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Shoulder",
+      "injury_status": "Out",
+      "injury_detail": "Dort (shoulder) won't return to Friday's game against the 76ers.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-05T01:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png",
       "status": "watchlist",
       "trend": [
@@ -2201,13 +2201,13 @@
           7070000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 34,
+      "injury_note": "left_game",
+      "proj_v2": 33,
       "proj_lo": 23,
-      "proj_hi": 46,
-      "exp_games": 2.9,
+      "proj_hi": 44,
+      "exp_games": 2.8,
       "exp_ppg": 11.5,
-      "ppg_lo": 6,
+      "ppg_lo": 2,
       "ppg_hi": 19,
       "lock": {
         "proj": 40,
@@ -2226,7 +2226,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.944
+          0.849
         ]
       ],
       "progress": {
@@ -2239,8 +2239,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -14581,11 +14581,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.6,
-      "injury": "Out \u00b7 Groin",
-      "injury_status": "Out",
-      "injury_detail": "Lawal (groin) is questionable for Friday's game against San Antonio.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-12-03T22:48Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5106040.png",
       "status": "watchlist",
       "trend": [
@@ -14626,7 +14626,7 @@
           3800000
         ]
       ],
-      "injury_note": "questionable",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -14659,8 +14659,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 7
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "121",
@@ -14888,11 +14888,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 13.35,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
       "injury_detail": "Martin (ankle) is doubtful for Friday's game against the Spurs.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-12-03T22:50Z",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-05T01:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png",
       "status": "watchlist",
       "trend": [
@@ -15195,11 +15195,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.83,
-      "injury": "Day-To-Day \u00b7 Leg",
-      "injury_status": "Day-To-Day",
+      "injury": "Out \u00b7 Leg",
+      "injury_status": "Out",
       "injury_detail": "Sasser (leg) is listed as doubtful for Friday's game against the Spurs.",
-      "injury_return": "2026-12-04",
-      "injury_updated": "2026-12-03T22:51Z",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-05T01:45Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432107.png",
       "status": "watchlist",
       "trend": [
@@ -49768,11 +49768,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.82,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Shoulder",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Holiday is questionable for Saturday's game against the Grizzlies due to left shoulder soreness.",
+      "injury_return": "2026-12-05",
+      "injury_updated": "2026-12-05T01:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png",
       "status": "watchlist",
       "trend": [
@@ -49813,13 +49813,13 @@
           12470000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 35,
+      "injury_note": "questionable",
+      "proj_v2": 27,
       "proj_lo": 18,
-      "proj_hi": 55,
-      "exp_games": 3.0,
+      "proj_hi": 36,
+      "exp_games": 2.5,
       "exp_ppg": 17.9,
-      "ppg_lo": 12,
+      "ppg_lo": 8,
       "ppg_hi": 23,
       "lock": {
         "proj": 50,
@@ -49838,7 +49838,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.958
+          0.479
         ]
       ],
       "progress": {
@@ -49851,8 +49851,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -50093,9 +50093,9 @@
       "owned": 0.67,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Lillard (calf) is listed as out for Thursday's game against Utah.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-03T01:11Z",
+      "injury_detail": "Lillard (calf) has been ruled out for Saturday's game against Memphis.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-05T01:06Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "trend": [
@@ -50136,10 +50136,10 @@
           13180000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 14,
+      "injury_note": "out",
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 29,
+      "proj_hi": 27,
       "exp_games": 0.7,
       "exp_ppg": 18.4,
       "ppg_lo": 5,
@@ -50161,7 +50161,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.747
+          0.673
         ]
       ],
       "progress": {
@@ -50737,9 +50737,9 @@
       "owned": 0.06,
       "injury": "Out \u00b7 Illness",
       "injury_status": "Out",
-      "injury_detail": "Williams (illness) has been ruled out for Thursday's game against the Jazz.",
+      "injury_detail": "Williams (illness) is listed as questionable for Saturday's game against the Grizzlies.",
       "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-03T21:05Z",
+      "injury_updated": "2026-12-05T01:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066211.png",
       "status": "watchlist",
       "trend": [
@@ -50780,14 +50780,14 @@
           10610000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 11,
+      "injury_note": "questionable",
+      "proj_v2": 7,
       "proj_lo": 0,
-      "proj_hi": 24,
-      "exp_games": 0.8,
+      "proj_hi": 15,
+      "exp_games": 0.5,
       "exp_ppg": 14.6,
-      "ppg_lo": 3,
-      "ppg_hi": 25,
+      "ppg_lo": 4,
+      "ppg_hi": 23,
       "lock": {
         "proj": 23,
         "lo": 0,
@@ -50805,7 +50805,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.78
+          0.492
         ]
       ],
       "progress": {
@@ -70850,11 +70850,17 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_00PM.pdf",
-    "published": "2026-12-04T20:00",
-    "rows": 25,
-    "matched": 25,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-04_08_45PM.pdf",
+    "published": "2026-12-04T20:45",
+    "rows": 30,
+    "matched": 30,
     "used": 0
   },
-  "scoresUpdated": "2026-12-04T08:44:45.471312+00:00"
+  "scoresUpdated": "2026-12-04T08:44:45.471312+00:00",
+  "propsInfo": {
+    "at": "2026-12-05T01:56:56.278923+00:00",
+    "games": 0,
+    "players": 0,
+    "w": 0.45
+  }
 }
