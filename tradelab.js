@@ -1232,6 +1232,18 @@
     // planner.js: "Add these to my plan"
     addSwaps(swaps) { addSwapsToPlan(swaps); window.SCHOOPS.getState().tradeLab.view = "trades"; save(); },
     toggleSwaps(swaps) { toggleSwaps(swaps); }, // edge.js "Beat my opponent" cards
+    focusOut(id) {
+      const state = window.SCHOOPS.getState();
+      ensureTradeState(state);
+      advisor.focusOut = id ? String(id) : null;
+      advisor.focusIn = null;
+      advisor.key = "";
+      advisor.results = null;
+      state.tradeLab.view = "trades";
+      save();
+      window.SCHOOPS.setActiveNav("tradelab");
+      renderTradeLab();
+    },
     async run({ n = 1, goal = "balanced", horizon = 3 } = {}) {
       const state = window.SCHOOPS.getState();
       ensureTradeState(state);

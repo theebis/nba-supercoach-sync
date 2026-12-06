@@ -88,13 +88,31 @@
       const swap = benchEntries
         .filter(([bSlot, b]) => (!RL || !RL.isLocked || !RL.isLocked(b)) && !lateOutSeverity(b) && canFill(b, slot) && canFill(p, bSlot))
         .sort(([, a], [, b]) => (Number(b.proj) || 0) - (Number(a.proj) || 0))[0];
+      // Late-Out Lifeline (6 Dec 2026): best still-unlocked 1-trade replacement when trading beats the bench swap by 5+ pts
+      const tl = state.tradeLab || {};
+      const noTrades = tl.tradesLeft !== undefined && tl.tradesLeft !== null && tl.tradesLeft !== "" && Number(tl.tradesLeft) === 0;
+      const bank = (Number(tl.bankM) || 0) * 1e6;
+      const budget = (Number(p.price) || 0) + bank;
+      const bestTrade = noTrades ? null : (Object.values(byId)
+        .filter((c) => c && !c.inSquad && !c.isInactive && !c.isLikelyDnp && !c.isFringeDnp && (Number(c.games) || 0) > 0
+          && !lateOutSeverity(c) && (!RL || !RL.isLocked || !RL.isLocked(c)) && (Number(c.price) || 0) <= budget && canFill(c, slot))
+        .sort((a, b) => (Number(b.proj) || 0) - (Number(a.proj) || 0))[0] || null);
+      const swapProj = swap ? (Number(swap[1].proj) || 0) : 0;
+      const h3 = (x) => {
+        if (typeof x.pts3 === "number") return x.pts3;
+        const h = S.horizon ? S.horizon(x) : null;
+        return h ? (Number(h.r0) || 0) + (Number(h.r1) || 0) + (Number(h.r2) || 0) : null;
+      };
+      const d3Val = bestTrade && h3(bestTrade) !== null && h3(p) !== null ? Math.round(h3(bestTrade) - h3(p)) : null;
+      const trade = bestTrade && (Number(bestTrade.proj) || 0) >= swapProj + 5 ? { player: bestTrade, d3: d3Val } : null;
       out.push({
         slot,
         player: p,
         severity: sev,
         isCap: state.court && String(state.court.captainId) === String(p.id),
         detail: effectiveDet(p),
-        swap: swap ? { slot: swap[0], player: swap[1] } : null
+        swap: swap ? { slot: swap[0], player: swap[1] } : null,
+        trade
       });
     });
     return out;
@@ -352,12 +370,16 @@
     const swapBtn = lo.swap
       ? `<button type="button" class="nt-swap-btn" data-nt-swap="${esc(lo.slot)}|${esc(lo.swap.slot)}">Swap in ${esc(lo.swap.player.name)} (${Math.round(lo.swap.player.proj || 0)} proj)</button>`
       : `<span class="nt-late-note">No eligible unlocked bench player available.</span>`;
+    const tradeRow = lo.trade
+      ? `<div class="nt-late-acts"><span class="nt-late-note">Or trade for <b>${esc(lo.trade.player.name)}</b> (${Math.round(lo.trade.player.proj || 0)} proj${lo.trade.d3 !== null ? `, ${lo.trade.d3 >= 0 ? "+" : "−"}${Math.abs(lo.trade.d3)} over 3 rds` : ""})</span><button type="button" class="nt-link" data-nt-trade-out="${esc(lo.player.id)}">Trade Advisor →</button></div>`
+      : "";
     return `<div class="nt-late">
       <div class="nt-late-top">
         <span class="nt-ico nt-k-injury">${S.renderAvatar(lo.player, 30)}<i></i></span>
         <div class="nt-late-txt"><b>${esc(lo.player.name)}</b><span class="nt-late-tag">${tag}</span> before tip-off${sub ? `<div class="nt-late-sub">${esc(sub)}</div>` : ""}</div>
       </div>
       <div class="nt-late-acts">${swapBtn}<button type="button" class="nt-link" data-nt-open-court>My Squad →</button></div>
+      ${tradeRow}
     </div>`;
   }
 
@@ -481,6 +503,13 @@
       if (e.target.closest("[data-nt-clear]")) { store.items = []; persist(); paint(); return; }
       if (e.target.closest("[data-nt-live]")) { store.live = !store.live; persist(); paint(); return; }
       if (e.target.closest("[data-nt-open-court]")) { toggle(document.querySelector(".nt-bell")); window.SCHOOPS.setActiveNav("court"); return; }
+      const trBtn = e.target.closest("[data-nt-trade-out]");
+      if (trBtn) {
+        toggle(document.querySelector(".nt-bell"));
+        if (window.SchoopsAdvisor && window.SchoopsAdvisor.focusOut) window.SchoopsAdvisor.focusOut(trBtn.dataset.ntTradeOut);
+        else window.SCHOOPS.setActiveNav("tradelab");
+        return;
+      }
       const sw = e.target.closest("[data-nt-swap]");
       if (sw) {
         const [slotA, slotB] = String(sw.dataset.ntSwap || "").split("|");

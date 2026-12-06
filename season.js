@@ -353,10 +353,30 @@
 
     const warn = conflicts.length ? `<div class="se-warn">Round ${conflicts.join(", ")}: the bank you entered doesn't match what your trades add up to (${conflicts.map((r) => `calculated ${M(B.conflict[r])}`).join(", ")}). One of the squads, a bank figure or the starting budget is probably off.</div>` : "";
 
+    // Private season trade scorecard (6 Dec 2026): net points & cash vs holding across finished rounds with trades
+    let trCount = 0, trRounds = 0, trPts = 0, trCash = 0, bestTr = null;
+    rows.forEach((x) => {
+      if (!x.final || !x.e) return;
+      const t = trades(x.r);
+      if (!t || !t.out.length) return;
+      const dp = t.inn.reduce((s, p) => s + (Number(p.actual_points) || 0), 0) - t.out.reduce((s, p) => s + (Number(p.actual_points) || 0), 0);
+      const dc = t.inn.reduce((s, p) => s + ((p.price_after ?? p.price) - p.price), 0) - t.out.reduce((s, p) => s + ((p.price_after ?? p.price) - p.price), 0);
+      trCount += t.out.length; trRounds += 1; trPts += dp; trCash += dc;
+      if (!bestTr || dp > bestTr.dp) bestTr = { r: x.r, dp };
+    });
+    const tradeCard = trCount ? `<div class="se-trcard">
+      <div class="se-trcard-h"><b>Your trades this season</b><span>${trCount} trade${trCount === 1 ? "" : "s"} across ${trRounds} finished round${trRounds === 1 ? "" : "s"} (vs holding)</span></div>
+      <div class="se-trcard-m">
+        <span>Points <b class="mono ${cls(trPts)}">${trPts > 0 ? "+" : trPts < 0 ? "−" : ""}${Math.abs(Math.round(trPts))}</b></span>
+        <span>Cash <b class="mono ${cls(trCash)}">${signedM(trCash)}</b></span>
+        ${bestTr ? `<span>Best round <b class="mono">R${bestTr.r} (${bestTr.dp >= 0 ? "+" : "−"}${Math.abs(Math.round(bestTr.dp))})</b></span>` : ""}
+      </div>
+    </div>` : "";
+
     root.innerHTML = `${RV ? RV.switchHtml() : ""}<div class="se-wrap">${whoSwitch()}
       <section class="se-card se-main">
         <div class="se-h"><h3>Your season</h3><span class="se-dim">Tap a round to see that week's squad. Prices and scores are SuperCoach's.</span></div>
-        ${summary}${warn}
+        ${summary}${tradeCard}${warn}
         ${table}
       </section>
       ${openRound ? detail(openRound, rows.find((x) => x.r === openRound), B) : ""}
@@ -612,6 +632,12 @@
       .se-add { color: var(--accent); font-size: 12.5px; font-weight: 600; }
       .se-now { font-style: normal; font-size: 10.5px; color: var(--accent); margin-left: 4px; }
       .se-warn { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; background: rgba(var(--th-red-rgb, 248, 113, 113), 0.08); border: 1px solid rgba(var(--th-red-rgb, 248, 113, 113), 0.25); color: var(--text-secondary); font-size: 12px; }
+      .se-trcard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: rgba(var(--th-ink, 255, 255, 255), 0.025); border: 1px solid var(--border-subtle); font-size: 12.5px; }
+      .se-trcard-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .se-trcard-h b { color: var(--text-primary); font-weight: 600; }
+      .se-trcard-h span { font-size: 11.5px; color: var(--text-tertiary); }
+      .se-trcard-m { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-secondary); }
+      .se-trcard-m b { font-weight: 600; margin-left: 4px; color: var(--text-primary); }
       .se-fixed { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text-primary); }
       .se-budget .se-in input { width: 74px; }
       .se-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

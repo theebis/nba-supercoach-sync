@@ -123,7 +123,19 @@ def game_logs(sc, nba, espn, now):
     team_days = {}  # team -> set of days
 
     def slot(pid, day):
-        return logs.setdefault(pid, {}).setdefault(day, {"day": day, "played": None, "min": None, "sc": None, "start": None, "fga": None})
+        return logs.setdefault(pid, {}).setdefault(day, {"day": day, "played": None, "min": None, "sc": None, "start": None, "fga": None, "margin": None})
+
+    # Final score margin per ESPN game (for "Bad Luck or Real?" blowout dip detection)
+    team_pts = {}
+    for r in espn_rows:
+        e = r.get("e")
+        if e and not r.get("dnp"):
+            k = (e, r.get("team"))
+            team_pts[k] = team_pts.get(k, 0) + int(r.get("pts") or 0)
+    by_e = {}
+    for (e, _), pts in team_pts.items():
+        by_e.setdefault(e, []).append(pts)
+    game_margin = {e: abs(ps[0] - ps[1]) for e, ps in by_e.items() if len(ps) == 2}
 
     # ESPN first (fallback values + the fields only ESPN has), then NBA.com overrides minutes / points / played
     for r in espn_rows:
@@ -137,6 +149,8 @@ def game_logs(sc, nba, espn, now):
         played = (not r.get("dnp")) and (r.get("min") or 0) > 0
         s["played"], s["min"], s["start"] = played, float(r.get("min") or 0), bool(r.get("start"))
         s["fga"] = int(r.get("fga") or 0) if played else 0
+        if r.get("e") in game_margin:
+            s["margin"] = game_margin[r["e"]]
         sc_pts = (r.get("pts", 0) + r.get("reb", 0) + r.get("ast", 0) + 2 * r.get("stl", 0) + 2 * r.get("blk", 0) - r.get("to", 0)
                   - (r.get("fga", 0) - r.get("fgm", 0)) - (r.get("fta", 0) - r.get("ftm", 0)))
         s["sc"] = sc_pts if played else 0
@@ -231,6 +245,16 @@ def build(sc, nba, espn, now_iso=None):
                 elif not any(sl) and sum(sp) >= len(sp) - 2:
                     n = {"last": 0, "prior": sum(sp), "games_prior": len(sp)}
                     add(pid, "starter_out", f"came off the bench in his last {LAST} games (started {sum(sp)} of the {len(sp)} before)", n, 3, -1)
+        # --- Bad Luck or Real?: low minutes in a 20+ pt blowout last game (tested 6 Dec: minutes bounce back 3x faster than close-game dips) ---
+        if len(played) >= 6:
+            cur_g, prev_g = played[-1], played[-7:-1]
+            am, asc = avg([g["min"] for g in prev_g]), avg([g["sc"] for g in prev_g])
+            if (cur_g.get("margin") or 0) >= 20 and am is not None and am >= 22 and asc is not None:
+                if cur_g["min"] <= am - 6 and cur_g["sc"] <= asc - 8:
+                    n = {"min": r1(cur_g["min"]), "avg_min": r1(am), "margin": int(cur_g["margin"])}
+                    add(pid, "blowout_dip",
+                        f"played only {n['min']} min in a {n['margin']}-pt blowout last game (averages {n['avg_min']} min)",
+                        n, 2, 1)
         # --- a $9M+ teammate is out ---
         for x in stars_out.get(p["team"], []):
             if x["id"] == pid or (x.get("price") or 0) <= (p.get("price") or 0) * 0.8:

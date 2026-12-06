@@ -197,6 +197,9 @@ def test_real_signals_match_the_raw_data():
                 if n["part"]:
                     assert n["part"] in str(p.get("injury") or "").lower() or n["part"] in str(p.get("injury_detail") or "").lower()
                 checked[k] = checked.get(k, 0) + 1
+            elif k == "blowout_dip":
+                assert n["margin"] >= 20 and n["avg_min"] >= 22 and n["min"] <= n["avg_min"] - 5
+                checked[k] = checked.get(k, 0) + 1
             else:
                 raise AssertionError(f"unknown signal kind {k}")
     # The checks above must actually have run on a good share of the kinds the data produced

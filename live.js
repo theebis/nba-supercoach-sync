@@ -884,8 +884,22 @@
       // Option 1 + live-OUT coral box: this game's score on top + on-court/bench dot & live clock underneath, freeing Line 2 for 100% full stats
       let gamePill = "";
       let liveTag = "";
+      let pulsePill = "";
       if (s.onCourt) liveTag = `<span class="lv-st-tag on">On court</span>`;
       else if (s.now && !outDuringGame) liveTag = `<span class="lv-st-tag bn">Bench</span>`;
+      if (s.now && s.nowLine && !s.nowLine.row.dnp && !outDuringGame) {
+        const det = String(s.now.detail || "");
+        const q = Number(s.now.period) || (/half/i.test(det) ? 2 : (Number((det.match(/(\d)(?:st|nd|rd|th)/i) || [])[1]) || (/OT/i.test(det) ? 5 : 0)));
+        const qLbl = q >= 5 ? "OT" : `Q${q}`;
+        const pf = Number(s.nowLine.row.pf) || 0;
+        if ((q > 0 && q <= 2 && pf >= 3) || (q === 3 && pf >= 4) || (q >= 4 && pf >= 5)) {
+          pulsePill += `<span class="lv-pill ${pf >= 5 ? "out" : "q"}" title="${pf} personal fouls in ${qLbl}: foul-trouble risk">${pf} PF</span>`;
+        }
+        const margin = Math.abs((Number(s.now.homeScore) || 0) - (Number(s.now.awayScore) || 0));
+        if (q >= 3 && margin >= 20) {
+          pulsePill += `<span class="lv-pill prob" title="${margin}-point margin in ${qLbl}: blowout / garbage-time risk">±${margin}</span>`;
+        }
+      }
       if (s.gameSc !== null && s.gameSc !== undefined) {
         const stLbl = s.onCourt ? "On court right now" : (s.onBench ? "On the bench right now" : (s.now && s.now.detail) || "Live");
         const dotHtml = (s.onCourt || s.onBench) ? `<i class="sc-dot" aria-hidden="true"></i>` : "";
@@ -907,7 +921,7 @@
       const isLiveOut = outDuringGame;
       return `<button type="button" class="lv-row ${isBench ? "bench" : ""} ${s.now && !outDuringGame ? "is-live" : ""} ${s.onCourt ? "is-oncourt" : ""} ${isOnBench ? "is-onbench" : ""} ${s.liveOut ? "is-out" : ""} ${isLiveOut ? "is-liveout" : ""} ${dropPill ? "dropped" : ""}" data-lv-player="${esc(p.id)}">
         <span class="lv-av">${window.SCHOOPS.renderAvatar(p, 36)}</span>
-        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${liveTag}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
+        <span class="lv-main"><span class="lv-name"><span>${esc(p.name)}</span>${pill}${liveTag}${pulsePill}${injPill}${dropPill}</span><span class="lv-line"><span class="lv-line-t">${line}</span></span></span>
         <span class="lv-pcol" data-tip="${gamesTip}"><span class="lv-pips" aria-hidden="true">${s.pips.map((c) => `<i class="lv-pip ${pipCls(c, s)}"></i>`).join("")}</span></span>
         <span class="lv-gcol">${gamePill}</span>
         <span class="lv-pts ${flash} ${isCapRow ? "cap" : ""}"><b>${isCapRow ? s.sc * 2 : s.sc}</b><small class="${window.SCHOOPS.vsCls(fproj, s.finish * mult, started)}" title="${esc(window.SCHOOPS.vsTitle(fproj, s.finish * mult, started))}"><i class="lv-arr">→ </i>${isCapRow ? s.finish * 2 : s.finish}</small>${vsProj(p, s.finish * mult, mult, started)}</span>

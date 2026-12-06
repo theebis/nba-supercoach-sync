@@ -224,3 +224,22 @@ test("cashSlopeMid: matches cashSlope when gp=0 and returns 0 when no active gam
   assert.equal(P.cashSlopeMid(jokic, { pts: 35, gp: 1, odds: [0, 0], ppg: 30 }), 0);
   assert.equal(P.cashSlopeMid(jokic, { pts: 90, gp: 3, odds: [], ppg: 30 }), 0);
 });
+
+test("priceWeather: identifies dropped round and forecasts next-round breakeven accurately", () => {
+  // Player with a low R5 (40 in 3G) and a huge R6 (110 in 3G) heading into R7 (3G) -> R8 (3G)
+  const p = {
+    price: 12000000,
+    games: 3,
+    gamesNext: 3,
+    formHistory: [[5, 40, 3, 11500000], [6, 110, 3, 12000000]]
+  };
+  // In R7 (3G), window uses R6 (110 in 3G) + R7 (3G) = 6G. In R8 (3G), window uses R7 (proj 80 in 3G) + R8 (3G) -> R6 drops out!
+  const w = P.priceWeather(p, { round: 7, proj: 80, games: 3, nextGames: 3 });
+  assert.ok(w);
+  assert.equal(w.dropped.length, 1);
+  assert.equal(w.dropped[0].round, 6);
+  assert.equal(w.dropped[0].pts, 110);
+  // Dropping a 110-pt round and replacing with 80 raises next round's breakeven
+  assert.ok(w.nextBe > w.curBe, `expected nextBe (${w.nextBe}) > curBe (${w.curBe})`);
+  assert.equal(w.delta, w.nextBe - w.curBe);
+});

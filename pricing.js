@@ -171,6 +171,58 @@
     return Math.round((p.price * (G / SMOOTHING_GAMES - (1 - 1 / scale))) / (BASE_MAGIC / SMOOTHING_GAMES) - w.pts);
   }
 
+  // Price Weather (6 Dec 2026): which completed round(s) drop out of the 6-game price window next round, and what the
+  // player's breakeven moves to if he hits his projection this round. Uses the exact window walk-back above.
+  function windowRounds(hist, currentGames) {
+    if (!Array.isArray(hist) || !hist.length) return [];
+    const gCur = Number(currentGames) || 0;
+    let games = 0;
+    const used = [];
+    for (let i = hist.length - 1; i >= 0 && games + gCur < MIN_WINDOW_GAMES; i--) {
+      const g = Number(hist[i][2]) || 0;
+      if (g <= 0) continue;
+      games += g;
+      used.push({ round: Number(hist[i][0]), pts: Number(hist[i][1]) || 0, games: g });
+    }
+    return used;
+  }
+
+  function priceWeather(p, { round = 0, proj = 0, games = p && p.games, expGames = null, nextGames = p && p.gamesNext, scale = BASE_SCALE } = {}) {
+    if (!p || !p.price) return null;
+    const gCur = Math.round(Number(games) || 0);
+    const gNext = Math.round(Number(nextGames) || 0);
+    if (gNext <= 0) return null;
+    const eg = expGames !== null && expGames !== undefined ? Math.min(gCur, Number(expGames) || 0) : gCur;
+    const curBe = gCur > 0 ? calcBreakeven(p, DEFAULT_MAGIC_NUMBER, gCur, scale) : null;
+    const hist = historyRows(p) || [];
+    const curIn = gCur > 0 ? windowRounds(hist, gCur) : [];
+    const nextPrice = gCur > 0 ? expectedPrice(p, proj, eg, gCur, DEFAULT_MAGIC_NUMBER, scale) : p.price;
+    const projGamesThis = gCur > 0 ? Math.max(0, Math.round(eg)) : 0;
+    const nextHist = projGamesThis > 0 ? hist.concat([[Number(round) || 0, Math.round(Number(proj) || 0), projGamesThis, nextPrice]]) : hist;
+    const sb = seasonGamesBefore(p);
+    const pNext = {
+      ...p,
+      price: nextPrice,
+      games: gNext,
+      formHistory: nextHist,
+      trend: nextHist,
+      seasonGames: sb !== null ? sb + projGamesThis : undefined
+    };
+    const nextBe = calcBreakeven(pNext, DEFAULT_MAGIC_NUMBER, gNext, scale);
+    if (nextBe === null) return null;
+    const nextIn = windowRounds(nextHist, gNext);
+    const nextSet = new Set(nextIn.map((x) => x.round));
+    const dropped = curIn.filter((x) => !nextSet.has(x.round));
+    return {
+      curBe,
+      nextBe,
+      delta: curBe !== null ? nextBe - curBe : null,
+      dropped,
+      nextPrice,
+      nextGames: gNext
+    };
+  }
+
   root.SchoopsPricing = { DEFAULT_MAGIC_NUMBER, PER_GAME_RATE, SMOOTHING_GAMES, BASE_MAGIC, BASE_SCALE, RAW_FLOOR, MIN_WINDOW_GAMES,
-    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, expectedPriceMid, cashSlope, cashSlopeMid, projectPriceLegacy, calcBreakeven };
+    MIN_SEASON_GAMES, prevRoundGames, seasonGamesBefore, priceFrozen, priorWindow, step1Price, estimateRoundScale, projectPrice, expectedPrice, expectedPriceMid, cashSlope, cashSlopeMid, projectPriceLegacy, calcBreakeven, priceWeather };
 })(typeof window !== "undefined" ? window : globalThis);

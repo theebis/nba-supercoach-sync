@@ -2199,6 +2199,38 @@
     .pace:not(.is-live) { opacity: 0.58; }
     @media (prefers-reduced-motion: no-preference) { .pace-now { animation: none; /* SC Lab: no looping motion */ } }
     @keyframes pacePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    /* Mid-round "Open Now" Radar (only visible while some teams haven't tipped off yet) */
+    .open-radar {
+      display: flex; align-items: center; gap: 10px; padding: 8px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.045);
+      font-size: 12px; min-width: 0;
+    }
+    .open-radar[hidden] { display: none; }
+    .or-toggle {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      height: 28px; padding: 0 11px; border-radius: 999px;
+      border: 1px solid rgba(var(--th-mint-rgb, 52, 211, 153), 0.35);
+      background: rgba(var(--th-mint-rgb, 52, 211, 153), 0.08);
+      color: var(--pos-bright); font: 600 12px var(--sans); cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .or-toggle.on { background: var(--pos); border-color: var(--pos); color: var(--th-on-signal, #051A11); }
+    .or-toggle i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .or-teams { display: flex; align-items: center; gap: 6px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+    .or-teams::-webkit-scrollbar { display: none; }
+    .or-grp {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      padding: 2px 7px; border-radius: 7px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      color: var(--text-tertiary); font-size: 11.5px; white-space: nowrap;
+    }
+    .or-tm { border: 0; background: none; padding: 1px 3px; border-radius: 4px; font: 600 11.5px var(--sans); color: var(--text-primary); cursor: pointer; }
+    .or-tm:hover { background: var(--bg-active); }
+    .or-tm.mine { color: var(--accent); }
+    .or-tm.on { background: var(--accent); color: #fff; }
+    .or-t { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); margin-left: 2px; }
+    @media (max-width: 760px) { .open-radar { padding: 8px 10px; gap: 8px; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
   <link rel="stylesheet" href="sclab.css?v=12" />
@@ -2548,6 +2580,7 @@
             <div class="lab-views" id="labViews"><button type="button" class="lab-view" data-lab-view="squad">My players<span class="cnt" data-lab-cnt="squad"></span></button><button type="button" class="lab-view" data-lab-view="topscorers">Top scorers<span class="cnt" data-lab-cnt="topscorers"></span></button><button type="button" class="lab-view" data-lab-view="cows">Cash cows<span class="cnt" data-lab-cnt="cows"></span></button><button type="button" class="lab-view" data-lab-view="bleeding">Bleeding<span class="cnt" data-lab-cnt="bleeding"></span></button><button type="button" class="lab-view" data-lab-view="fourgames">4-game round<span class="cnt" data-lab-cnt="fourgames"></span></button><button type="button" class="lab-view" data-lab-view="injured">Injured<span class="cnt" data-lab-cnt="injured"></span></button><button type="button" class="lab-view" data-lab-view="watchlist">Watchlist<span class="cnt" data-lab-cnt="watchlist"></span></button></div>
             <div class="lab-views-r" id="labViewsR"><div class="lab-seg lab-pos" id="labPos" role="group" aria-label="Position"><button type="button" data-lab-pos="ALL" class="on">All</button><button type="button" data-lab-pos="PG">PG</button><button type="button" data-lab-pos="SG">SG</button><button type="button" data-lab-pos="SF">SF</button><button type="button" data-lab-pos="PF">PF</button><button type="button" data-lab-pos="C">C</button></div></div>
           </div>
+          <div class="open-radar" id="openRadar" hidden></div>
           <div class="view-body" id="marketScrollBody">
             <table class="market-table" id="marketTable">
               <colgroup id="tableColGroup"></colgroup>
@@ -2653,7 +2686,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=7"></script>
+  <script src="pricing.js?v=8"></script>
   <script>
     // Read data from the same origin (works on localhost, public GitHub Pages, private GitHub Pages, and custom domains)
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2823,6 +2856,8 @@
       maxPriceM: null,
       fourGamesOnly: false,
       podsOnly: false,
+      unlockedOnly: false,
+      radarTeam: null,
       hideDnps: true,
       search: "",
       sortKey: "priceChange",
@@ -3693,6 +3728,8 @@
         if (maxPriceDollars !== null && p.price > maxPriceDollars) return false;
         if (state.fourGamesOnly && p.games < 4) return false;
         if (state.podsOnly && !(p.owned > 0 && p.owned < 5)) return false;
+        if (state.unlockedOnly && window.SCHOOPS && window.SCHOOPS.roundLock && window.SCHOOPS.roundLock.isLocked(p)) return false;
+        if (state.radarTeam && p.team !== state.radarTeam) return false;
         if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -4191,6 +4228,62 @@
       renderGuidePopover();
     }
 
+    function weatherOf(p) {
+      if (!p || !window.SchoopsPricing || !window.SchoopsPricing.priceWeather || state.isHistorical) return null;
+      const rf = p.roundFinish;
+      const proj = rf && typeof rf.finish === "number" ? rf.finish : p.proj;
+      if (proj === null || proj === undefined || Number.isNaN(Number(proj))) return null;
+      return window.SchoopsPricing.priceWeather(p, {
+        round: state.round,
+        proj,
+        games: p.games,
+        expGames: p.expGames !== null && p.expGames !== undefined ? p.expGames : p.games,
+        nextGames: p.gamesNext
+      });
+    }
+    function weatherDropText(w) {
+      if (!w || !w.dropped || !w.dropped.length) return "No earlier round drops out of his 6-game window next round.";
+      const parts = w.dropped.map((d) => `R${d.round}'s ${d.pts} (${d.games}G)`).join(" and ");
+      return `${parts} drop${w.dropped.length === 1 ? "s" : ""} out of his 6-game window.`;
+    }
+    function renderOpenRadar() {
+      const el = document.getElementById("openRadar");
+      if (!el) return;
+      const S = window.SCHOOPS;
+      const w = S && S.tradeWindow ? S.tradeWindow() : null;
+      if (state.activeNav !== "market" || state.isHistorical || !w || !(w.openTeams > 0)) {
+        if (state.unlockedOnly) state.unlockedOnly = false;
+        if (state.radarTeam) state.radarTeam = null;
+        el.hidden = true;
+        return;
+      }
+      const now = Date.now();
+      const tips = {};
+      ((state.fixtures || {})[String(w.liveRound)] || []).forEach((g) => {
+        const ms = new Date(g.t).getTime();
+        [g.home, g.away].forEach((t) => { if (t && !(tips[t] <= ms)) tips[t] = ms; });
+      });
+      const openList = Object.entries(tips).filter(([, ms]) => ms > now).sort((a, b) => a[1] - b[1]);
+      if (!openList.length) { el.hidden = true; return; }
+      const byTime = new Map();
+      openList.forEach(([tm, ms]) => {
+        const key = Math.round(ms / 60000);
+        if (!byTime.has(key)) byTime.set(key, { ms, teams: [] });
+        byTime.get(key).teams.push(tm);
+      });
+      const myTeams = new Set(getSquadPlayers().map((p) => p.team));
+      const openCount = state.computed.filter((p) => !S.roundLock.isLocked(p) && !p.isInactive && !p.isFringeDnp).length;
+      const groups = [...byTime.values()].slice(0, 6).map(({ ms, teams }) => {
+        const btns = teams.sort().map((tm) => {
+          const on = state.radarTeam === tm;
+          return `<button type="button" class="or-tm${myTeams.has(tm) ? " mine" : ""}${on ? " on" : ""}" data-or-team="${escapeHtml(tm)}" title="${myTeams.has(tm) ? "You own a player on " : "Filter Market to "}${escapeHtml(tm)}">${escapeHtml(tm)}</button>`;
+        }).join("");
+        return `<span class="or-grp">${btns}<span class="or-t" data-countdown="${ms}">${S.formatCountdown(ms)}</span></span>`;
+      }).join("");
+      el.hidden = false;
+      el.innerHTML = `<button type="button" class="or-toggle${state.unlockedOnly ? " on" : ""}" data-or-toggle aria-pressed="${!!state.unlockedOnly}"><i></i>Open to trade now (${openCount})</button><div class="or-teams" aria-label="Next teams to lock">${groups}</div>`;
+    }
+
     function renderInspector() {
       const panel = document.getElementById("playerInspector");
       const inner = document.getElementById("inspectorInner");
@@ -4283,6 +4376,17 @@
           <div class="insp-section-title">Properties</div>
           <div class="prop-list">
             <div class="prop-row"><span class="prop-key">Breakeven</span><span class="prop-val">${p.be === null ? `– <span class="dim-text" style="font-weight:400;margin-left:6px;font-size:11.5px;">${escapeHtml(beHoldReason(p, rf))}</span>` : p.be}</span></div>
+            ${(() => {
+              const pw = weatherOf(p);
+              if (!pw) return "";
+              const dropTxt = weatherDropText(pw);
+              const tip = `<div class="tip-h">Price Weather (Round ${state.round + 1})</div><div class="tip-row"><span>Next round BE (${pw.nextGames}G)</span><b>${pw.nextBe}</b></div><div class="tip-dim">If he hits his R${state.round} projection (${Math.round(rf && typeof rf.finish === "number" ? rf.finish : p.proj)}). ${dropTxt}</div>`;
+              const sameG = pw.nextGames === p.games;
+              const dHtml = sameG && pw.delta !== null && pw.delta !== 0
+                ? ` <span class="${pw.delta < 0 ? "pos-text" : "neg-text"}" style="font-weight:500;font-size:11.5px;">(${pw.delta > 0 ? "+" : "−"}${Math.abs(pw.delta)})</span>`
+                : ` <span class="dim-text" style="font-weight:400;font-size:11.5px;">(${pw.nextGames}G)</span>`;
+              return `<div class="prop-row" data-tip="${escapeHtml(tip)}"><span class="prop-key">Next round BE</span><span class="prop-val">${pw.nextBe}${dHtml}</span></div>`;
+            })()}
             ${projRows}
             ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">${p.expGames > 0 ? "Average this round" : "If he plays"}</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
             ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
@@ -4450,6 +4554,7 @@
       });
 
       if (state.activeNav === "market") {
+        renderOpenRadar();
         const cols = getActiveColumns();
         applyTableColumnWidths(cols);
 
@@ -4539,6 +4644,12 @@
                     rows.push(rf.beNeed <= 0
                       ? `<div class="tip-pos">Already beat breakeven (+${Math.round(Math.abs(rf.beNeed))} banked)</div>`
                       : `<div class="tip-row"><span>Needs (${remG} left)</span><b>${Math.round(rf.beNeed)}</b></div><div class="tip-dim">${Math.round(rf.soFar)} banked so far</div>`);
+                  }
+                  const pw = weatherOf(p);
+                  if (pw) {
+                    const sameG = pw.nextGames === p.games;
+                    const dStr = sameG && pw.delta !== null && pw.delta !== 0 ? ` (${pw.delta > 0 ? "+" : "−"}${Math.abs(pw.delta)})` : ` (${pw.nextGames}G)`;
+                    rows.push(`<div class="tip-row"><span>Next round BE (R${state.round + 1})</span><b>${pw.nextBe}${dStr}</b></div><div class="tip-dim">${weatherDropText(pw)}</div>`);
                   }
                   if (rows.length) beTip = ` data-tip="${escapeHtml(`<div class="tip-h">Breakeven</div>${rows.join("")}`)}"`;
                 }
@@ -5485,6 +5596,20 @@
       }
     });
 
+    document.getElementById("openRadar")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-or-toggle]")) {
+        state.unlockedOnly = !state.unlockedOnly;
+        render();
+        return;
+      }
+      const tmBtn = e.target.closest("[data-or-team]");
+      if (tmBtn) {
+        const tm = tmBtn.dataset.orTeam;
+        state.radarTeam = state.radarTeam === tm ? null : tm;
+        render();
+      }
+    });
+
     loadSavedPrefs();
     applyDensityAndSidebar();
     initResizers();
@@ -5508,24 +5633,24 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=51"></script>
-  <script src="tradelab.js?v=68"></script>
+  <script src="tradelab.js?v=69"></script>
   <script src="planner.js?v=10"></script>
   <script src="account.js?v=8"></script>
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
-  <script src="live.js?v=46"></script>
+  <script src="live.js?v=47"></script>
   <script src="schedule.js?v=4"></script>
   <script src="playerctx.js?v=2"></script>
   <script src="week.js?v=3"></script>
   <script src="trackrecord.js?v=1"></script>
-  <script src="notify.js?v=10"></script>
+  <script src="notify.js?v=11"></script>
   <script src="importmatch.js?v=18"></script>
   <script src="importer.js?v=25"></script>
   <script src="share.js?v=6"></script>
   <script src="rivals.js?v=20"></script>
   <script src="h2h.js?v=31"></script>
   <script src="edge.js?v=5"></script>
-  <script src="season.js?v=14"></script>
+  <script src="season.js?v=15"></script>
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=6"></script>
   <script src="mobile.js?v=16"></script>
