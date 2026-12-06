@@ -314,9 +314,9 @@
     ctx.fillStyle = "#787D89";
     ctx.font = `400 17px ${UI}`;
     ctx.textAlign = "left";
-    ctx.fillText("NBA SuperCoach 2026–27", 64, H - 62);
+    ctx.fillText("2026–27 Season", 64, H - 62);
     ctx.textAlign = "right";
-    ctx.fillText("theebis.github.io/nba-supercoach-sync", W - 64, H - 62);
+    ctx.fillText("SC Lab NBA", W - 64, H - 62);
   }
 
   // ---------- Round recap popup (owner, 5 Dec: look "A", the scorecard) ----------
