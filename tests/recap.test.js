@@ -54,4 +54,56 @@ test("computeRecap stands VC in when captain played 0 games and flags nailed cap
   assert.equal(rec.captain.vcStoodIn, true);
   assert.equal(rec.nailedCap, true);
   assert.equal(rec.capBeatNextBy, 35);
+  assert.equal(rec.totalPts, null); // no saved lineup and no official pts: never invent a final score
+  assert.equal(rec.benchBest, null);
+});
+
+test("computeRecap drops 0-game captain when VC also played 0 games", () => {
+  const byId = {};
+  for (let i = 1; i <= 10; i++) {
+    byId[String(i)] = {
+      id: String(i), name: `P${i}`, team: "DEN", price: 10000000, price_after: 10000000,
+      actual_points: i <= 2 ? 0 : i * 10, games_played: i <= 2 ? 0 : 3
+    };
+  }
+  const entry = {
+    ids: Object.keys(byId), c: "1", v: "2",
+    slots: { PG1: "1", PG2: "2", SG1: "3", SG2: "4", SF1: "5", SF2: "6", PF1: "7", PF2: "8", C1: "9", FLX: "10" }
+  };
+  const rec = computeRecap(6, entry, byId, null);
+  // P3..P10 sum to 30+40+50+60+70+80+90+100 = 520; one 0-pt starter is dropped, the other 0-pt counts as 0, no doubling
+  assert.equal(rec.totalPts, 520);
+});
+
+test("computeRecap applies bench emergencies when SCHOOPS_SOLVER is present", () => {
+  const byId = {};
+  for (let i = 1; i <= 11; i++) {
+    byId[String(i)] = {
+      id: String(i), name: `P${i}`, team: "DEN", pos: "PG", price: 10000000, price_after: 10000000,
+      actual_points: i === 2 ? 0 : i === 11 ? 95 : i * 10, games_played: i === 2 ? 0 : 3
+    };
+  }
+  // Minimal mock of SCHOOPS_SOLVER.applyEmergencies swapping B_PG ("11") into PG2 ("2")
+  const prevSolver = globalThis.SCHOOPS_SOLVER;
+  globalThis.SCHOOPS_SOLVER = {
+    applyEmergencies(slots, map, isOut) {
+      const out = { ...slots };
+      if (isOut(map[out.PG2]) && out.B_PG && !isOut(map[out.B_PG])) {
+        const tmp = out.PG2; out.PG2 = out.B_PG; out.B_PG = tmp;
+      }
+      return { slots: out };
+    }
+  };
+  try {
+    const entry = {
+      ids: Object.keys(byId), c: "10", v: "9",
+      slots: { PG1: "1", PG2: "2", SG1: "3", SG2: "4", SF1: "5", SF2: "6", PF1: "7", PF2: "8", C1: "9", FLX: "10", B_PG: "11" }
+    };
+    const rec = computeRecap(6, entry, byId, null);
+    // Starters after emergency: 1(10), 11(95), 3(30)..10(100). Drop 1(10). Sum = 95+30+40+50+60+70+80+90+100 = 615 + C(100) = 715
+    assert.equal(rec.totalPts, 715);
+    assert.equal(rec.benchBest, null); // emergency P11 actually played and counted, NOT left on the bench
+  } finally {
+    globalThis.SCHOOPS_SOLVER = prevSolver;
+  }
 });

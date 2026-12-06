@@ -775,7 +775,7 @@
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("keydown", onKey);
-    window.SchoopsH2H = { render, gridHtml, primarySummary, pinnedId: () => pinnedId, pin: pinLeague, cyclePin: cyclePinned, count: () => leagues.filter((l) => l.opp).length, leagues: () => leagues.slice() };
+    window.SchoopsH2H = { render, gridHtml, primarySummary, pinnedId: () => pinnedId, pin: pinLeague, cyclePin: cyclePinned, count: () => leagues.filter((l) => !isWatch(l) && l.opp).length, leagues: () => leagues.slice() };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -694,7 +694,7 @@
   function whyHtml(r, state) {
     const { escapeHtml } = window.SCHOOPS;
     const w = window.SCHOOPS.tradeWindow ? window.SCHOOPS.tradeWindow() : null;
-    const round = (w && w.round) || state.round;
+    const round = w ? (w.openTeams > 0 ? w.liveRound : w.round) : state.round;
     const lines = r.trades.slice(0, 2).map(({ o, i }) => {
       const so = topSignal(o, -1, round), si = topSignal(i, 1, round);
       // Timing cues: selling a cash cow at his peak, buying ahead of a 2G -> 4G jump (the jump only matters to the
@@ -889,7 +889,7 @@
     const left = Number.isFinite(Number(tl.tradesLeft)) && tl.tradesLeft !== "" && tl.tradesLeft !== null ? Number(tl.tradesLeft) : null;
     const boosts = Number.isFinite(Number(tl.boostsLeft)) && tl.boostsLeft !== "" && tl.boostsLeft !== null ? Number(tl.boostsLeft) : 0;
     const w = window.SCHOOPS.tradeWindow ? window.SCHOOPS.tradeWindow() : null;
-    const windows = Math.max(1, SEASON_ROUNDS - Number(state.round || 1) + (w && !w.open ? 0 : 1));
+    const windows = Math.max(1, SEASON_ROUNDS - Number(state.round || 1) + (w && !w.open && !(w.openTeams > 0) ? 0 : 1));
     const capacity = windows * TRADES_PER_ROUND + Math.min(boosts, windows);
     if (left === null) return { set: false, windows, capacity, hurdle: 0, scarcity: 0 };
     const scarcity = left >= capacity ? 0 : Math.max(0, 1 - left / capacity);
@@ -1335,9 +1335,10 @@
       </div>`;
     }
     if (w.openTeams > 0) {
+      const tm = w.openTeams === 1 ? "team" : "teams";
       return `<div class="tl-lock open" role="status">
-        <span class="tl-lock-pill">Trades open for ${w.openTeams} teams</span>
-        <span class="tl-lock-txt">Round ${w.liveRound} has started. Players on teams that have played are locked; the ${w.openTeams} teams still to play can be traded until their first tip-off (next in <strong class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</strong>).</span>
+        <span class="tl-lock-pill">Trades open for ${w.openTeams} ${tm}</span>
+        <span class="tl-lock-txt">Round ${w.liveRound} has started. Players on teams that have played are locked; ${w.openTeams === 1 ? "the 1 team" : `the ${w.openTeams} teams`} still to play can be traded until their first tip-off (next in <strong class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</strong>).</span>
       </div>`;
     }
     return `<div class="tl-lock" role="status">
@@ -1693,8 +1694,9 @@
     if (w.open) return `<span class="ta-lock open" data-tip="${S.escapeHtml(tip)}"><i></i>Trades open locks in <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>`;
     // Mid-round with teams still to play: trades are open for their players (owner, 5 Dec 2026)
     if (w.openTeams > 0) {
-      const tipMid = `<div class="tip-h">Round ${w.liveRound} has started</div><div>Players on teams that have played this round are locked: they can't be traded out or in. Players on the ${w.openTeams} teams that haven't played yet can still be traded, and they score for you this round. Each team locks at its first tip-off; the next is ${when(w.nextTipMs)}.</div>`;
-      return `<span class="ta-lock open" data-tip="${S.escapeHtml(tipMid)}"><i></i>Open for ${w.openTeams} teams<span class="ta-lock-x"> next lock in <b class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</b></span></span>`;
+      const tm = w.openTeams === 1 ? "team" : "teams";
+      const tipMid = `<div class="tip-h">Round ${w.liveRound} has started</div><div>Players on teams that have played this round are locked: they can't be traded out or in. Players on ${w.openTeams === 1 ? "the 1 team that hasn't" : `the ${w.openTeams} teams that haven't`} played yet can still be traded, and they score for you this round. Each team locks at its first tip-off; the next is ${when(w.nextTipMs)}.</div>`;
+      return `<span class="ta-lock open" data-tip="${S.escapeHtml(tipMid)}"><i></i>Open for ${w.openTeams} ${tm}<span class="ta-lock-x"> next lock in <b class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</b></span></span>`;
     }
     return `<span class="ta-lock locked" data-tip="${S.escapeHtml(tip)}"><i></i><span>Locked for Round ${w.round - 1}<span class="ta-lock-x"> plan now</span> next lockout <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span></span>`;
   }

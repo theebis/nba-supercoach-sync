@@ -4015,7 +4015,7 @@
       const out = squad.filter((p) => isOutNow(p));
       const dtd = squad.filter((p) => isInjuryListed(p) && !isOutNow(p));
       const w = S.tradeWindow ? S.tradeWindow() : null;
-      const lock = w && w.openTeams > 0 ? `<span class="yr-lock open">Trades open for ${w.openTeams} teams <b class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</b></span>`
+      const lock = w && w.openTeams > 0 ? `<span class="yr-lock open">Trades open for ${w.openTeams} team${w.openTeams === 1 ? "" : "s"} <b class="mono" data-countdown="${w.nextTipMs}">${S.formatCountdown(w.nextTipMs)}</b></span>`
         : w && w.lockMs ? `<span class="yr-lock ${w.open ? "open" : ""}">${w.open ? "Trades lock in" : "Next lockout in"} <b class="mono" data-countdown="${w.lockMs}">${S.formatCountdown(w.lockMs)}</b></span>` : "";
       const alerts = [];
       out.slice(0, 2).forEach((p) => alerts.push(`<button type="button" class="yr-alert bad" data-yr-player="${escapeHtml(p.id)}"><b>${escapeHtml(p.name)}</b> out${p.injuryReturn ? ` until ${escapeHtml(formatReturnDate(p.injuryReturn))}` : ""}</button>`));
@@ -5508,26 +5508,26 @@
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
   <script src="court.js?v=50"></script>
-  <script src="tradelab.js?v=67"></script>
+  <script src="tradelab.js?v=68"></script>
   <script src="planner.js?v=10"></script>
   <script src="account.js?v=8"></script>
   <script src="briefing.js?v=9"></script>
   <script src="captains.js?v=13"></script>
   <script src="live.js?v=46"></script>
-  <script src="schedule.js?v=3"></script>
-  <script src="playerctx.js?v=1"></script>
-  <script src="week.js?v=2"></script>
+  <script src="schedule.js?v=4"></script>
+  <script src="playerctx.js?v=2"></script>
+  <script src="week.js?v=3"></script>
   <script src="trackrecord.js?v=1"></script>
   <script src="notify.js?v=10"></script>
   <script src="importmatch.js?v=18"></script>
   <script src="importer.js?v=25"></script>
   <script src="share.js?v=6"></script>
   <script src="rivals.js?v=20"></script>
-  <script src="h2h.js?v=30"></script>
+  <script src="h2h.js?v=31"></script>
   <script src="edge.js?v=5"></script>
-  <script src="season.js?v=13"></script>
+  <script src="season.js?v=14"></script>
   <script src="compare.js?v=3"></script>
-  <script src="recap.js?v=5"></script>
+  <script src="recap.js?v=6"></script>
   <script src="mobile.js?v=16"></script>
   <script src="sclab.js?v=4"></script>
   <script>

@@ -40,7 +40,7 @@
     const out = { ids, c: c && ids.includes(c) ? c : null, v: v && ids.includes(v) ? v : null, src: e.src === "auto" ? "auto" : "you" };
     if (e.slots && typeof e.slots === "object" && !Array.isArray(e.slots)) {
       const sl = {};
-      Object.entries(e.slots).slice(0, 15).forEach(([k, id]) => { const i = idOf(id); if (/^[A-Z]{1,3}\d?$/.test(k) && i && ids.includes(i)) sl[k] = i; });
+      Object.entries(e.slots).slice(0, 15).forEach(([k, id]) => { const i = idOf(id); if (/^(?:B_)?[A-Z]{1,3}\d?$/.test(k) && i && ids.includes(i)) sl[k] = i; });
       out.slots = sl;
     }
     const pts = numOf(e.pts, 100000); if (pts !== undefined) out.pts = Math.round(pts);
@@ -102,7 +102,7 @@
     const tw = S().tradeWindow();
     const r = tw.open ? tw.round : st.liveRound;
     const old = data.rounds[r];
-    if (!tw.open && old) return; // locked: keep the squad as it was at lockout
+    if (!tw.open && !(tw.openTeams > 0) && old) return; // locked: keep the squad as it was at lockout (still updates while unlocked teams can trade mid-round)
     if (old && old.src === "you") return; // filled in by hand: never overwrite
     const cur = currentEntry();
     if (!cur) return;

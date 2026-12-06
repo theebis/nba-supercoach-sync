@@ -31,17 +31,24 @@
     const gamesOf = (p) => Number(p.games_played) || 0;
     const chgOf = (p) => (p.price_after !== undefined && p.price_after !== null ? (Number(p.price_after) - Number(p.price || 0)) : Number(p.actual_price_change || 0));
 
-    // Identify starters (from saved slots if 5+ starters saved, else top 10 by price/score)
+    const capId = entry.c ? String(entry.c) : null;
+    const vcId = entry.v ? String(entry.v) : null;
+
+    // Identify starters (from saved slots if 5+ starters saved, with emergency subs applied; else no known lineup)
     let starters = [];
+    let hasLineup = false;
     if (entry.slots && typeof entry.slots === "object") {
-      const stIds = Object.entries(entry.slots).filter(([k, id]) => id && !k.startsWith("B_")).map(([, id]) => String(id));
+      let slots = { ...entry.slots };
+      const SOL = root.SCHOOPS_SOLVER;
+      if (SOL && SOL.applyEmergencies) {
+        slots = SOL.applyEmergencies(slots, byId, (p) => gamesOf(p) <= 0, capId).slots;
+      }
+      const stIds = Object.entries(slots).filter(([k, id]) => id && !k.startsWith("B_")).map(([, id]) => String(id));
       const matched = stIds.map((id) => byId[id]).filter(Boolean);
-      if (matched.length >= 5) starters = matched;
+      if (matched.length >= 5) { starters = matched; hasLineup = true; }
     }
     if (!starters.length) starters = [...ps].sort((a, b) => scoreOf(b) - scoreOf(a)).slice(0, Math.min(10, ps.length));
 
-    const capId = entry.c ? String(entry.c) : null;
-    const vcId = entry.v ? String(entry.v) : null;
     let cap = starters.find((p) => String(p.id) === capId) || ps.find((p) => String(p.id) === capId) || null;
     const vc = starters.find((p) => String(p.id) === vcId) || ps.find((p) => String(p.id) === vcId) || null;
     let vcStoodIn = false;
@@ -51,13 +58,18 @@
     }
     if (!cap) cap = [...starters].sort((a, b) => scoreOf(b) - scoreOf(a))[0];
 
-    // Best 9 of 10 starters + captain x2
-    const nonCap = starters.filter((p) => !cap || String(p.id) !== String(cap.id));
-    const sortedNonCap = [...nonCap].sort((a, b) => scoreOf(a) - scoreOf(b));
-    const dropped = starters.length >= 10 && sortedNonCap.length ? sortedNonCap[0] : null;
-    const counting = starters.filter((p) => !dropped || String(p.id) !== String(dropped.id));
-    const calcPts = counting.reduce((s, p) => s + scoreOf(p), 0) + (cap ? scoreOf(cap) : 0);
-    const totalPts = typeof entry.pts === "number" ? entry.pts : Math.round(calcPts);
+    // Best 9 of 10 starters + captain x2 (if captain/VC actually played; matches season.js lineupScore)
+    const capPlayed = !!(cap && gamesOf(cap) > 0);
+    const sortedSt = [...starters].sort((a, b) => scoreOf(b) - scoreOf(a));
+    const counting = sortedSt.slice(0, Math.min(9, sortedSt.length));
+    if (capPlayed && !counting.some((p) => String(p.id) === String(cap.id)) && counting.length) {
+      counting.pop();
+      counting.push(cap);
+    }
+    const countSet = new Set(counting.map((p) => String(p.id)));
+    const dropped = starters.length >= 10 ? (starters.find((p) => !countSet.has(String(p.id))) || null) : null;
+    const calcPts = counting.reduce((s, p) => s + scoreOf(p), 0) + (capPlayed ? scoreOf(cap) : 0);
+    const totalPts = typeof entry.pts === "number" ? entry.pts : (hasLineup ? Math.round(calcPts) : null);
 
     // Captain hindsight vs best starter on your team
     const bestStarter = [...starters].sort((a, b) => scoreOf(b) - scoreOf(a))[0];
@@ -97,12 +109,12 @@
       }
     }
 
-    // Best bench score that didn't count (only when he outscored the lowest starter who did), and projections at tip-off
+    // Best bench score that didn't count (only when we know the real lineup and he outscored the lowest starter who did)
     const startSet = new Set(starters.map((p) => String(p.id)));
-    const benchPs = ps.filter((p) => !startSet.has(String(p.id)));
+    const benchPs = hasLineup ? ps.filter((p) => !startSet.has(String(p.id))) : [];
     const benchTop = [...benchPs].sort((a, b) => scoreOf(b) - scoreOf(a))[0] || null;
     const lowCounted = [...counting].sort((a, b) => scoreOf(a) - scoreOf(b))[0] || null;
-    const benchBest = benchTop && lowCounted && scoreOf(benchTop) > scoreOf(lowCounted)
+    const benchBest = hasLineup && benchTop && lowCounted && scoreOf(benchTop) > scoreOf(lowCounted)
       ? { id: String(benchTop.id), name: benchTop.name, pts: scoreOf(benchTop), instead: { id: String(lowCounted.id), name: lowCounted.name, pts: scoreOf(lowCounted) } } : null;
     const projOf = (p) => (p && p.lock && typeof p.lock.proj === "number" ? Math.round(p.lock.proj) : null);
     const under = counting.filter((p) => (!cap || String(p.id) !== String(cap.id)) && projOf(p) !== null && gamesOf(p) > 0).map((p) => ({ p, d: projOf(p) - scoreOf(p) })).sort((a, b) => b.d - a.d)[0];
@@ -221,7 +233,7 @@
 
     ctx.fillStyle = "#EEEDF0";
     ctx.font = `400 108px ${NUM}`;
-    ctx.fillText(rec.totalPts.toLocaleString(), 62, 280);
+    ctx.fillText(rec.totalPts !== null ? rec.totalPts.toLocaleString() : "–", 62, 280);
 
     // Cash gen + Team Value pills beside score
     const boxY = 324;
@@ -459,7 +471,8 @@
     const capMore = cap && best && !rec.nailedCap ? best.pts - cap.pts : 0;
     const capSub = !cap ? "" : rec.nailedCap ? (cap.vcStoodIn ? "Your vice-captain stood in, and was your best pick" : "The best pick on your team") : `${esc(lastName(best.name))} (${best.pts}) would have got you ${capMore} more`;
     const heroSub = rec.hero ? (rec.heroProj !== null && rec.hero.pts - rec.heroProj >= 5 ? `${esc(lastName(rec.hero.name))}, <span class="pos-text">${rec.hero.pts - rec.heroProj} above</span> his projection` : `${esc(lastName(rec.hero.name))}, ${rec.hero.games} game${rec.hero.games === 1 ? "" : "s"}`) : "";
-    const prevNote = typeof rec.prevPts === "number" ? `${rec.totalPts >= rec.prevPts ? `${rec.totalPts - rec.prevPts} more` : `${rec.prevPts - rec.totalPts} fewer`} than Round ${rec.round - 1}. ` : "";
+    const prevNote = rec.totalPts !== null && typeof rec.prevPts === "number" ? `${rec.totalPts >= rec.prevPts ? `${rec.totalPts - rec.prevPts} more` : `${rec.prevPts - rec.totalPts} fewer`} than Round ${rec.round - 1}. ` : "";
+    const noScoreNote = rec.totalPts === null ? "No lineup was saved for this round; type your official score in Season to show it here. " : "";
     const tr = rec.trades;
     const rows = [
       cap ? `<div class="rc-li desk">${av(cap.id)}<div class="t"><div>Captain ${esc(lastName(cap.name))}, ${cap.pts} ×2</div><div>${rec.nailedCap ? "The best pick on your team" : `${esc(lastName(best.name))} (${best.pts}) would have been ${capMore} more`}</div></div><b>${cap.pts}</b></div>` : "",
@@ -473,9 +486,9 @@
       <button type="button" class="rc-x" data-rc-close aria-label="Close recap">✕</button>
       <div class="rc-l">
         <div class="rc-kick">Round ${rec.round} · final</div>
-        <div class="rc-big">${rec.totalPts.toLocaleString()}</div>
+        <div class="rc-big">${rec.totalPts !== null ? rec.totalPts.toLocaleString() : "–"}</div>
         ${matchLine(rec)}
-        <div class="rc-note">${prevNote}Cash made <span class="${rec.cashGen >= 0 ? "pos-text" : "neg-text"}">${signedM(rec.cashGen)}</span>, team value now <b>${M(rec.endVal)}</b>.</div>
+        <div class="rc-note">${noScoreNote}${prevNote}Cash made <span class="${rec.cashGen >= 0 ? "pos-text" : "neg-text"}">${signedM(rec.cashGen)}</span>, team value now <b>${M(rec.endVal)}</b>.</div>
       </div>
       <div class="rc-r">
         <div class="rc-tiles">
@@ -506,8 +519,12 @@
     if (!res || !res.ok) return null;
     const snap = await res.json().catch(() => null);
     if (!snap) return null;
+    const pls = snap.players || [];
+    const withAfter = pls.filter((p) => p.price_after !== undefined && p.price_after !== null).length;
+    const isFinal = withAfter > pls.length / 2 && pls.some((p) => Number(p.actual_price_change));
+    if (!isFinal) return null; // snapshot hasn't finished rebuilding yet: don't show early numbers or markSeen
     const byId = {};
-    (snap.players || []).forEach((p) => { byId[String(p.id)] = p; });
+    pls.forEach((p) => { byId[String(p.id)] = p; });
     const s = { byId, final: true };
     const rec = computeRecap(r, entry, byId, d.rounds[r - 1] || null);
     if (!rec) return null;
@@ -519,10 +536,10 @@
     }
     const prev = d.rounds[r - 1];
     if (prev && typeof prev.pts === "number") rec.prevPts = prev.pts;
-    // Head-to-head: each league whose opponent was added for this round (and has a bench, so it can be scored)
+    // Head-to-head: each of YOUR leagues (not "Watch two friends") whose opponent was added for this round
     const H = window.SchoopsH2H;
     const leagues = H && H.leagues ? H.leagues() : [];
-    rec.matchups = leagues.filter((l) => l.opp && Number(l.opp.round) === r && l.opp.ids && l.opp.ids.length)
+    rec.matchups = rec.totalPts === null ? [] : leagues.filter((l) => l.kind !== "watch" && l.opp && Number(l.opp.round) === r && l.opp.ids && l.opp.ids.length)
       .map((l) => ({ name: l.name, theirs: SS.rivalPoints ? SS.rivalPoints(l.opp, s) : null, mine: rec.totalPts }))
       .filter((m) => typeof m.theirs === "number");
     return rec;

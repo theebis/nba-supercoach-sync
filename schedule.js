@@ -77,7 +77,7 @@
   function html() {
     const state = S().getState();
     const rs = rounds(state);
-    if (!rs.length) return `<div class="sch"><div class="sch-card sch-empty">No fixtures saved for the coming rounds yet. They arrive with the next data sync.</div></div>`;
+    if (!rs.length) return `<div class="sch">${switchHtml("schedule")}<div class="sch-card sch-empty">No fixtures saved for the coming rounds yet. They arrive with the next data sync.</div></div>`;
     const tg = teamGames(state, rs);
     const liveR = Number(state.liveRound || state.round);
     const squad = (S().getSquadPlayers ? S().getSquadPlayers() : []).filter(Boolean);

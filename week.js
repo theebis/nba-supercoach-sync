@@ -65,7 +65,7 @@
     } else s3 = step(3, true, "No trade needed", "No affordable trade improves your team on the Balanced goal right now.", `<button type="button" class="ghost-btn" data-wk="tradelab">Open</button>`);
     // 4. Head-to-head
     const leagues = window.SchoopsH2H ? window.SchoopsH2H.leagues() : [];
-    const withOpp = leagues.filter((l) => l.opp && l.opp.ids && l.opp.ids.length);
+    const withOpp = leagues.filter((l) => l.kind !== "watch" && l.opp && l.opp.ids && l.opp.ids.length);
     const edge = withOpp.length && window.SchoopsEdge && n >= 10 ? window.SchoopsEdge.bestCaptain(window.SchoopsH2H.pinnedId ? window.SchoopsH2H.pinnedId() : null) : null;
     const s4 = step(4, !!withOpp.length, withOpp.length ? `Head-to-head: ${esc(withOpp[0].oppName || "your opponent")}${edge && typeof edge.p === "number" ? `, ${Math.round(edge.p * 100)}% to win` : ""}` : "This week's opponent",
       withOpp.length ? "Your chance to win, the players who decide it, and trades that raise it (Trade Advisor → Beat my opponent)." : "In SuperCoach: open the matchup, tap the share button, Copy, then paste it here. It shows your chance to win and what decides it.",

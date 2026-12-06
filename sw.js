@@ -5,8 +5,8 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "sclab-v23";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "grain.js?v=1", "sclab.css?v=8", "sclab.js?v=1"];
+const VERSION = "sclab-v24";
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "grain.js?v=2", "sclab.css?v=12", "sclab.js?v=4"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

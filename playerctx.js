@@ -4,17 +4,19 @@
 (function () {
   "use strict";
   const S = () => window.SCHOOPS;
-  const store = { hist: null, splits: null, loading: false };
+  const store = { hist: null, splits: null, loading: false, failAt: 0 };
   const SMALL_SEASON = 20; // games: fewer and the season average is a guess
   const SMALL_SPLIT = 3;   // games without him
 
   function load() {
     if (store.loading || (store.hist && store.splits)) return;
+    if (store.failAt && Date.now() - store.failAt < 30000) return;
     store.loading = true;
     const get = (f) => fetch(`${new URL(f, location.href).href}?t=${Math.floor(Date.now() / 600000)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    Promise.all([get("data/player_history.json"), get("data/player_splits.json")]).then(([h, s]) => {
-      store.hist = (h && h.players) || {};
-      store.splits = (s && s.players) || {};
+    Promise.all([store.hist ? Promise.resolve({ players: store.hist }) : get("data/player_history.json"), store.splits ? Promise.resolve({ players: store.splits }) : get("data/player_splits.json")]).then(([h, s]) => {
+      if (h && h.players) store.hist = h.players;
+      if (s && s.players) store.splits = s.players;
+      store.failAt = (store.hist && store.splits) ? 0 : Date.now();
       store.loading = false;
       if (S() && S().getState().inspectorId) S().render();
     });
