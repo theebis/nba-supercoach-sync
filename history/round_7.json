@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-05T23:57:51.866792+00:00",
+  "lastUpdated": "2026-12-06T00:55:45.116768+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -34017,9 +34017,9 @@
       "owned": 0.4,
       "injury": "Out \u00b7 Coach's Decision",
       "injury_status": "Out",
-      "injury_detail": "Milwaukee recalled Jakucionis from the G League's Wisconsin Herd on Wednesday.",
+      "injury_detail": "Jakucionis (ankle) is listed as probable for Sunday's game against Utah.",
       "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T15:34Z",
+      "injury_updated": "2026-12-05T23:55Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png",
       "status": "watchlist",
       "trend": [
@@ -34060,14 +34060,14 @@
           7190000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 7,
+      "injury_note": "probable",
+      "proj_v2": 6,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 0.7,
+      "proj_hi": 14,
+      "exp_games": 0.6,
       "exp_ppg": 9.9,
       "ppg_lo": 1,
-      "ppg_hi": 21,
+      "ppg_hi": 19,
       "lock": {
         "proj": 18,
         "lo": 0,
@@ -34085,7 +34085,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.715
+          0.643
         ]
       ],
       "progress": {
@@ -35090,11 +35090,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.09,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Ryan contributed 14 points (4-9 FG, 3-7 3Pt, 3-5 FT), six rebounds and one steal in 26 minutes during Wednesday's 125-104 preseason defeat against the Bulls.",
-      "injury_return": "2026-12-05",
-      "injury_updated": "2026-12-02T16:01Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397114.png",
       "status": "watchlist",
       "trend": [
@@ -35135,11 +35135,11 @@
           7790000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 1,
+      "injury_note": null,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 2,
-      "exp_games": 0.1,
+      "proj_hi": 4,
+      "exp_games": 0.2,
       "exp_ppg": 10.9,
       "ppg_lo": 1,
       "ppg_hi": 23,
@@ -35160,7 +35160,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.066
+          0.172
         ]
       ],
       "progress": {
@@ -35173,8 +35173,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 23
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "313",
@@ -58050,9 +58050,9 @@
       "owned": 4.54,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Mykhailiuk (calf) has been ruled out for Thursday's game against Portland.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T01:05Z",
+      "injury_detail": "Mykhailiuk (calf) has been ruled out for Sunday's game against the Bucks.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-06T00:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
       "status": "watchlist",
       "trend": [
@@ -58093,7 +58093,7 @@
           6280000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 8,
       "proj_lo": 0,
       "proj_hi": 17,
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_06_45PM.pdf",
-    "published": "2026-12-05T18:45",
-    "rows": 51,
-    "matched": 51,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
+    "published": "2026-12-05T19:45",
+    "rows": 56,
+    "matched": 56,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-05T23:57:51.975624+00:00",
+    "at": "2026-12-06T00:55:45.216431+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
