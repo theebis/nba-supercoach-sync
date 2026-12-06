@@ -89,3 +89,18 @@ def test_attach_end_to_end_with_fake_espn(monkeypatch, tmp_path):
     data = {"fixtures": {"8": [{"t": "2026-12-08T00:30Z", "home": "BOS", "away": "NYK"}]}, "players": [_player()]}
     assert pl.attach(data, 8, now=now, get=fake, games_path=str(gp)) == 1
     assert data["propsInfo"]["games"] == 1 and data["players"][0]["props_adj"] > 0
+
+
+def test_line_moves_logged_silently_without_changing_projection():
+    items = [{"type": {"name": "Total Points"}, "athlete": {"$ref": "http://x/athletes/777?lang=en"},
+              "odds": {"total": {"open": "40", "current": "34"}, "american": {"open": "-110", "current": "-110"}}}]
+    assert pl.main_lines(items, "open") == {"777": {"pts": 40.0}}
+    assert pl.main_lines(items, "current") == {"777": {"pts": 34.0}}
+    games = {"e1": {"t": "2026-12-08T00:30Z", "lines": {"777": {"pts": 40}}, "cur": {"777": {"pts": 34}}}}
+    p = _player()
+    assert pl.blend([p], games, T, TIPS) == 1
+    # Projection still uses opening line (40), while props_cur/props_move silently log the -6.0 drop
+    delta = 0.45 * (40 - 30) * (2.7 / 3)
+    assert p["props_adj"] == round(delta, 1)
+    assert p["props_cur"] == [["2026-12-08T00:30Z", 34.0]]
+    assert p["props_move"] == -6.0

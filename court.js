@@ -1199,9 +1199,13 @@
     }
 
     const sortedStarters = [...result.starters].sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
+    const capId = sortedStarters[0] ? sortedStarters[0].id : null;
+    const byId = {};
+    squadPlayers.forEach((p) => { byId[p.id] = p; });
+    const slots = optimizeEmergencySlots(result.slots, byId, capId, null);
     return {
-      slots: result.slots,
-      captainId: sortedStarters[0] ? sortedStarters[0].id : null,
+      slots,
+      captainId: capId,
       viceCaptainId: sortedStarters[1] ? sortedStarters[1].id : null
     };
   }
@@ -1269,7 +1273,8 @@
     const open = starters.filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
     const captainId = capLocked || (open[0] ? open[0].id : cur.captainId);
     const viceCaptainId = vcLocked || (open.find((p) => p.id !== captainId) || {}).id || cur.viceCaptainId;
-    return { slots: best, captainId, viceCaptainId };
+    const slots = optimizeEmergencySlots(best, byId, captainId, locked);
+    return { slots, captainId, viceCaptainId };
   }
 
   // ---------- emergencies ----------
@@ -1294,6 +1299,109 @@
       }
     });
     return { slots: out, subs };
+  }
+
+  // Emergency-aware slot placement (6 Dec 2026): keeps the exact same 10 starters and 5 bench players (and never moves
+  // locked players), while arranging dual-position starters and bench players so Questionable / Doubtful starters have
+  // the strongest legal emergency ready at their position (or via FLX).
+  function zeroChance(p) {
+    if (!p) return 1;
+    const g = Number(p.games) || 0;
+    if (g <= 0 || (Number(p.proj) || 0) <= 0) return 1;
+    const eg = typeof p.expGames === "number" ? p.expGames : (typeof p.exp_games === "number" ? p.exp_games : g);
+    const avail = Math.max(0, Math.min(1, eg / g));
+    if (avail >= 0.999) return 0;
+    return Math.pow(1 - avail, Math.min(2, g));
+  }
+
+  function emergencyCoverageValue(slots, byId, capId) {
+    const usedBench = {};
+    let total = 0;
+    for (const s of STARTER_SLOTS) {
+      const id = slots[s.key], p = id && byId[id];
+      if (!p || id === capId) continue;
+      const pz = zeroChance(p);
+      if (pz <= 0.01) continue;
+      const poses = s.req === "ANY" ? getPositions(p) : [s.req];
+      let bestVal = 0, bestBk = null;
+      for (const pos of poses) {
+        const bk = `B_${pos}`, bid = slots[bk], b = bid && byId[bid];
+        if (!b) continue;
+        const availB = 1 - zeroChance(b);
+        if (availB <= 0) continue;
+        // Discount a bench slot already backing up another risky starter (one emergency can only cover one starter)
+        const share = 1 - (usedBench[bk] || 0);
+        bestVal = pz * Math.max(0, Number(b.proj) || 0) * availB * Math.max(0.1, share);
+        bestBk = bk;
+        break; // matches applyEmergencies: first available bench position in getPositions(p)
+      }
+      if (bestBk) {
+        total += bestVal;
+        usedBench[bestBk] = Math.min(0.9, (usedBench[bestBk] || 0) + pz);
+      }
+    }
+    return total;
+  }
+
+  function optimizeEmergencySlots(slots, byId, capId, lockedSet) {
+    if (!slots || !byId) return slots;
+    const locked = lockedSet || new Set();
+    const hasRisky = STARTER_SLOTS.some((s) => {
+      const id = slots[s.key], p = id && byId[id];
+      return p && id !== capId && zeroChance(p) > 0.01;
+    });
+    if (!hasRisky) return slots;
+
+    // 1. Best legal arrangement of unlocked bench players across unlocked bench slots (<= 5! = 120 permutations)
+    const freeBenchKeys = BENCH_SLOTS.filter((s) => !slots[s.key] || !locked.has(slots[s.key])).map((s) => s.key);
+    const freeBenchPs = freeBenchKeys.map((k) => slots[k]).filter(Boolean).map((id) => byId[id]).filter(Boolean);
+
+    function bestBenchFor(curSlots) {
+      if (freeBenchPs.length < 2) return { slots: curSlots, val: emergencyCoverageValue(curSlots, byId, capId) };
+      let bestSlots = curSlots;
+      let bestVal = emergencyCoverageValue(curSlots, byId, capId);
+      const cur = { ...curSlots };
+      freeBenchKeys.forEach((k) => { delete cur[k]; });
+      const used = new Set();
+      (function dfs(idx) {
+        if (idx === freeBenchPs.length) {
+          const v = emergencyCoverageValue(cur, byId, capId);
+          if (v > bestVal + 1e-6) { bestVal = v; bestSlots = { ...cur }; }
+          return;
+        }
+        const p = freeBenchPs[idx];
+        for (const k of freeBenchKeys) {
+          if (used.has(k) || !canFillSlot(p, k)) continue;
+          used.add(k); cur[k] = p.id;
+          dfs(idx + 1);
+          delete cur[k]; used.delete(k);
+        }
+      })(0);
+      return { slots: bestSlots, val: bestVal };
+    }
+
+    // 2. Local search over legal 2-way swaps of unlocked starter slots (e.g. moving a risky SF/PF to PF or FLX)
+    let best = bestBenchFor(slots);
+    const freeStarterKeys = STARTER_SLOTS.filter((s) => !slots[s.key] || !locked.has(slots[s.key])).map((s) => s.key);
+    for (let pass = 0; pass < 3; pass++) {
+      let improved = false;
+      for (let i = 0; i < freeStarterKeys.length; i++) {
+        for (let j = i + 1; j < freeStarterKeys.length; j++) {
+          const ka = freeStarterKeys[i], kb = freeStarterKeys[j];
+          const pa = best.slots[ka] && byId[best.slots[ka]], pb = best.slots[kb] && byId[best.slots[kb]];
+          if (!pa && !pb) continue;
+          if (pa && !canFillSlot(pa, kb)) continue;
+          if (pb && !canFillSlot(pb, ka)) continue;
+          const trial = { ...best.slots };
+          if (pb) trial[ka] = pb.id; else delete trial[ka];
+          if (pa) trial[kb] = pa.id; else delete trial[kb];
+          const res = bestBenchFor(trial);
+          if (res.val > best.val + 1e-6) { best = res; improved = true; }
+        }
+      }
+      if (!improved) break;
+    }
+    return best.slots;
   }
 
   // ---------- trade legality (SuperCoach's position rule) ----------
@@ -1437,6 +1545,9 @@
     matchPlayersToSlots,
     isLegalSquad,
     applyEmergencies,
+    optimizeEmergencySlots,
+    emergencyCoverageValue,
+    zeroChance,
     swingMoves,
     planSwings
   };
@@ -1943,6 +2054,7 @@
     // Live Optimality Check for Smart Optimise CTA (only players who haven't played can move)
     const optimal = solveForNow(frozenSquad, state);
     let optGain = 0;
+    let emGain = 0;
     let lockedOnStarter = false;
     STARTER_SLOTS.forEach((s) => {
       if (slots[s.key] && lockedBenchIds[slots[s.key]]) lockedOnStarter = true;
@@ -1950,6 +2062,7 @@
     if (optimal) {
       const optEval = evaluateLineup(optimal.slots, byId, optimal.captainId, optimal.viceCaptainId);
       optGain = optEval.totalProj - evalRes.totalProj;
+      emGain = emergencyCoverageValue(optimal.slots, byId, optimal.captainId) - emergencyCoverageValue(slots, byId, state.court.captainId);
     }
     const allLocked = lockedIds.size > 0 && frozenSquad.every((p) => lockedIds.has(p.id) || !p.games);
 
@@ -1972,6 +2085,8 @@
       optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="${lockedIds.size ? `Rearrange the ${frozenSquad.length - lockedIds.size} players who haven't played yet. Players whose first game has started are locked by SuperCoach and stay put.` : "Apply the best legal lineup: best 9 of 10 starters + 2× captain"}">${ICON_BOLT}<span>${lockedIds.size ? "✦ Optimise unlocked" : "✦ Optimise"}</span><span class="gain">+${optGain} pts</span></button>`;
     } else if (lockedOnStarter) {
       optBtnHtml = `<button type="button" class="lc-opt-big locks" id="courtOptimiseBtn" title="Move bench-locked players to the bench and re-optimise">${ICON_BOLT}<span>Apply bench locks</span></button>`;
+    } else if (emGain >= 1) {
+      optBtnHtml = `<button type="button" class="lc-opt-big needs" id="courtOptimiseBtn" title="Line up your bench emergencies to cover Questionable or Doubtful starters if they sit (+${Math.round(emGain)} expected pts)">${ICON_BOLT}<span>✦ Line up emergencies</span></button>`;
     } else {
       optBtnHtml = `<span class="lc-opt-big ok" role="status" title="No legal lineup scores more">${ICON_CHECK}<span>Lineup is optimal</span></span>`;
     }
@@ -2137,6 +2252,7 @@
     const frozenSquad = squadPlayers.map((p) => RL.frozen(p));
     frozenSquad.forEach((p) => { byId[p.id] = p; });
     const before = evaluateLineup(state.court.slots, byId, state.court.captainId, state.court.viceCaptainId);
+    const emBefore = emergencyCoverageValue(state.court.slots, byId, state.court.captainId);
     const solved = solveForNow(frozenSquad, state);
     if (!solved) {
       setBanner(squadPlayers.length ? "Everyone who could move has already played, so SuperCoach has locked your lineup." : "Add players to Squad first.", "neg");
@@ -2158,12 +2274,14 @@
 
     const after = evaluateLineup(state.court.slots, byId, state.court.captainId, state.court.viceCaptainId);
     const diff = after.totalProj - before.totalProj;
+    const emDiff = emergencyCoverageValue(state.court.slots, byId, state.court.captainId) - emBefore;
     const locks = Object.keys(state.court.lockedBenchIds).filter((k) => state.court.lockedBenchIds[k]).length;
     const suffix = locks ? ` ${locks} lock${locks > 1 ? "s" : ""}` : "";
 
     const nLocked = frozenSquad.filter((p) => gameLocked(p)).length;
     const lockNote = nLocked ? ` ${nLocked} locked player${nLocked > 1 ? "s" : ""} kept in place` : "";
     if (diff > 0) setBanner(`Optimised: +${diff} pts (${before.totalProj} → ${after.totalProj})${suffix}${lockNote}`, "pos", moved.length ? undo : null);
+    else if (diff === 0 && emDiff >= 1 && moved.length) setBanner(`Bench emergencies lined up for injured starters (+${Math.round(emDiff)} exp pts)${suffix}${lockNote}`, "pos", undo);
     else if (diff === 0) setBanner(`Lineup already optimal (${after.totalProj} pts)${suffix}`, "pos");
     else setBanner(`Applied locks: ${after.totalProj} pts (${diff} vs unlocked)${suffix}`, "warn", moved.length ? undo : null);
     renderCourt();

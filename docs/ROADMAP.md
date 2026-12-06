@@ -516,3 +516,26 @@ Owner's answers:
   bench score left out, Share image + Plan next round; desktop = centred box. Matchups: one league = the single line
   ("WON 827 – 791 against your matchup opponent"); several = one line only, "You won 2 of 3 matchups this round"
   (owner, 5 Dec: no per-league list). Leagues with no opponent added aren't counted. Built on recap.js.
+
+## 6 Dec 2026: audit fixes live + 8 fresh features approved
+- **Joint audit (Gemini 4 Neon + Claude Opus 5.5) fixes pushed live (`c6fb3ec`):** `season.js` keeps `B_*` bench slots
+  on reload and auto-saves mid-round trades while unlocked teams are open; `recap.js` applies emergencies, excludes
+  "Watch two friends" matchups, waits for rebuilt final snapshots, and never invents a final score when no lineup was
+  saved; `tradelab.js` uses the live round for "Why" signals and `tradeBudget` during rolling lockout; `h2h.js` count
+  excludes watch matchups; `playerctx.js` retries failed loads; `sw.js` precaches current shell versions.
+- **Score accuracy check (Rounds 1-6, 2,433 player-rounds):** NBA.com box scores + traded-player fix = **98.64% exact**,
+  **99.42% within 1 pt**, **100.00% within 2 pts** (0 unmatched, 1 game-count diff). 26 of 33 diffs are teammate
+  stat reassignments. ESPN `sc0` vs `sc` showed SuperCoach took **13 of 14** in-round stat corrections; only post-rollover
+  corrections diverge. `fetch_nba_box.py` already keeps timestamped `v[]` revisions, so Round 7+ will test freezing at
+  rollover vs 4-day re-check. 23-round price simulation confirms 1-2 pt diffs decay (not snowball): 96.2% within $20K,
+  99.5% within $50K, max $60K by Round 23.
+- **8 fresh features approved by owner (Rival Forecast turned down):**
+  - **Batch 1:** (1) **Line Moves silent logger** (`props_live.py`: log opening vs current prop lines for Round 8+ before
+    showing alerts); (2) **Emergency-Aware Optimise** (`court.js`: position-match bench emergencies for Questionable /
+    Doubtful starters, proven by simulation).
+  - **Batch 2:** (3) **Price Weather** (games dropping out of the 6-game window next round + next BE); (4) **Mid-Round
+    "Open Now" Radar** (one-tap Unlocked teams filter + next-to-lock team countdown).
+  - **Batch 3:** (5) **Live Foul-Trouble & Blowout Pulse** (compact play-by-play tags on Live); (6) **Bad Luck or Real?**
+    (blowout/foul-trouble vs real minutes drop, tested on 4 past seasons first).
+  - **Batch 4:** (7) **Late-Out Lifeline** (best unlocked trade alongside bench swap on late-out alerts, tested on past
+    seasons); (8) **Your Trades vs the Advisor** (private season scorecard in Season).

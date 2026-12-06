@@ -53,9 +53,9 @@ def _prob(a):
     return -a / (-a + 100) if a < 0 else 100 / (a + 100)
 
 
-def main_lines(items):
-    """{espn athlete id: {stat: opening main line}}; main line = the one priced closest to 50/50 (a bookmaker's
-    alternate-line ladder at long odds is ignored), ties -> the most listed"""
+def main_lines(items, field="open"):
+    """{espn athlete id: {stat: main line}} for `field` ('open' or 'current'); main line = the one priced closest
+    to 50/50 (a bookmaker's alternate-line ladder at long odds is ignored), ties -> the most listed"""
     raw = {}
     for it in items:
         stat = STATS.get((it.get("type") or {}).get("name"))
@@ -64,7 +64,7 @@ def main_lines(items):
             continue
         aid = ref.split("/athletes/")[1].split("?")[0].split("/")[0]
         od = it.get("odds") or {}
-        ln, pr = _num((od.get("total") or {}).get("open")), _prob((od.get("american") or {}).get("open"))
+        ln, pr = _num((od.get("total") or {}).get(field)), _prob((od.get("american") or {}).get(field))
         if ln is None:
             continue
         raw.setdefault(aid, {}).setdefault(stat, []).append((abs((pr if pr is not None else 0.0) - 0.5), ln))
@@ -94,7 +94,7 @@ def fetch_lines(us_dates, get=_get):
                 for page in range(2, (pb.get("pageCount") or 1) + 1):
                     items += (get(CORE.format(e=e) + f"/odds/{pv}/propBets?limit=1000&page={page}") or {}).get("items", [])
                 if items:
-                    games[e] = {"t": ev.get("date"), "lines": main_lines(items)}
+                    games[e] = {"t": ev.get("date"), "lines": main_lines(items, "open"), "cur": main_lines(items, "current")}
                     break
     return games
 
@@ -138,11 +138,16 @@ def espn_id(p):
 
 def blend(players, games, totals, round_tips, w=PROPS_W):
     """Adds props to every player with lines for one of his round games (round_tips: {team: [tip ISO, ...]} of this
-    round's games) who hasn't played yet this round. Sets p["props"] = [[tip, est], ...] and p["props_adj"]."""
+    round's games) who hasn't played yet this round. Sets p["props"] = [[tip, est], ...] and p["props_adj"].
+    Also silently logs current-line estimates (p["props_cur"], p["props_move"]) for Line Moves research (6 Dec 2026)
+    without changing projections (projections stay on opening lines, as tested on both exams)."""
     by_aid = {}
+    cur_by_aid = {}
     for e, g in games.items():
         for aid, ln in g["lines"].items():
             by_aid.setdefault(aid, []).append((g["t"], ln))
+        for aid, ln in (g.get("cur") or {}).items():
+            cur_by_aid.setdefault(aid, {})[g["t"]] = ln
     n = 0
     for p in players:
         aid = espn_id(p)
@@ -153,6 +158,7 @@ def blend(players, games, totals, round_tips, w=PROPS_W):
             continue
         tips = [_ts(t) for t in round_tips.get(p.get("team"), [])]
         ests = []
+        c_ests = []
         for t, ln in by_aid[aid]:
             tt = _ts(t)
             if tt is None or not any(x is not None and abs(x - tt) < 3 * 3600 for x in tips):
@@ -160,6 +166,11 @@ def blend(players, games, totals, round_tips, w=PROPS_W):
             est = estimate(ln, totals.get(aid))
             if est is not None:
                 ests.append([t, round(est, 1)])
+                cur_ln = (cur_by_aid.get(aid) or {}).get(t)
+                if cur_ln:
+                    c_est = estimate(cur_ln, totals.get(aid))
+                    if c_est is not None:
+                        c_ests.append([t, round(c_est, 1)])
         if not ests:
             continue
         chance = min(1.0, float(p.get("exp_games") or 0) / games_n)
@@ -169,6 +180,9 @@ def blend(players, games, totals, round_tips, w=PROPS_W):
                 p[k] = max(0, int(round(p[k] + delta)))
         p["props"] = ests
         p["props_adj"] = round(delta, 1)
+        if c_ests:
+            p["props_cur"] = c_ests
+            p["props_move"] = round(c_ests[0][1] - ests[0][1], 1)
         n += 1
     return n
 
@@ -183,7 +197,7 @@ def _ts(t):
 def attach(live_data, round_num, now=None, get=_get, games_path=None):
     """The whole step, never raising: returns how many players' projections moved."""
     for p in live_data.get("players", []):   # last sync's props never linger (the model's numbers are fresh each sync)
-        p.pop("props", None); p.pop("props_adj", None)
+        p.pop("props", None); p.pop("props_adj", None); p.pop("props_cur", None); p.pop("props_move", None)
     now = now or datetime.now(timezone.utc)
     # always written (a snapshot that had a top-level field must keep it: check_data.py)
     live_data["propsInfo"] = {"at": now.isoformat(), "games": 0, "players": 0, "w": PROPS_W}
