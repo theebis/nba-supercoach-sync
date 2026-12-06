@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-06T22:33:05.898431+00:00",
+  "lastUpdated": "2026-12-06T23:20:55.778125+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -9686,9 +9686,9 @@
       "owned": 1.97,
       "injury": "Day-To-Day \u00b7 Back",
       "injury_status": "Day-To-Day",
-      "injury_detail": "White closed with 25 points (8-18 FG, 4-10 3Pt, 5-5 FT), three rebounds, four assists and one steal across 30 minutes during Wednesday's 105-99 loss to Boston.",
+      "injury_detail": "White (back) is listed as questionable for Monday's game in Toronto.",
       "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-06T22:19Z",
+      "injury_updated": "2026-12-06T22:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395651.png",
       "status": "watchlist",
       "trend": [
@@ -9729,11 +9729,11 @@
           9320000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 51,
+      "injury_note": "questionable",
+      "proj_v2": 52,
       "proj_lo": 45,
-      "proj_hi": 57,
-      "exp_games": 2.3,
+      "proj_hi": 61,
+      "exp_games": 2.5,
       "exp_ppg": 16.5,
       "ppg_lo": 4,
       "ppg_hi": 26,
@@ -9754,7 +9754,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.342
+          0.45
         ]
       ],
       "progress": {
@@ -37025,9 +37025,9 @@
       "owned": 25.13,
       "injury": "Out \u00b7 Illness",
       "injury_status": "Out",
-      "injury_detail": "McDaniels (illness) has been downgraded to questionable for Sunday's game against the Clippers.",
+      "injury_detail": "McDaniels (illness) has been ruled out for Sunday's game against the Clippers.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T22:24Z",
+      "injury_updated": "2026-12-06T22:25Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png",
       "status": "watchlist",
       "trend": [
@@ -37068,14 +37068,14 @@
           15000000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 55,
+      "injury_note": "out",
+      "proj_v2": 67,
       "proj_lo": 43,
-      "proj_hi": 69,
-      "exp_games": 2.5,
+      "proj_hi": 95,
+      "exp_games": 3.0,
       "exp_ppg": 25.2,
-      "ppg_lo": 14,
-      "ppg_hi": 31,
+      "ppg_lo": 12,
+      "ppg_hi": 32,
       "lock": {
         "proj": 98,
         "lo": 47,
@@ -37093,7 +37093,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.479
+          0.957
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_05_30PM.pdf",
-    "published": "2026-12-06T17:30",
-    "rows": 59,
-    "matched": 59,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_06_15PM.pdf",
+    "published": "2026-12-06T18:15",
+    "rows": 64,
+    "matched": 64,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-06T22:33:06.109562+00:00",
+    "at": "2026-12-06T23:20:55.925281+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
