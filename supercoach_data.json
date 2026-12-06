@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-06T02:10:53.483166+00:00",
+  "lastUpdated": "2026-12-06T02:43:02.955367+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -18628,11 +18628,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.76,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Reed headed back to the locker room after twisting his right ankle during Saturday's game against the Celtics, Bobby Krivitsky of Forbes.com reports.",
+      "injury_return": "2026-12-05",
+      "injury_updated": "2026-12-06T02:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png",
       "status": "watchlist",
       "trend": [
@@ -18674,12 +18674,12 @@
         ]
       ],
       "injury_note": null,
-      "proj_v2": 41,
+      "proj_v2": 30,
       "proj_lo": 23,
-      "proj_hi": 63,
-      "exp_games": 2.0,
+      "proj_hi": 38,
+      "exp_games": 1.4,
       "exp_ppg": 19.4,
-      "ppg_lo": 14,
+      "ppg_lo": 9,
       "ppg_hi": 25,
       "lock": {
         "proj": 41,
@@ -18698,7 +18698,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.952
+          0.362
         ]
       ],
       "progress": {
@@ -18711,8 +18711,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_09_00PM.pdf",
-    "published": "2026-12-05T21:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_09_30PM.pdf",
+    "published": "2026-12-05T21:30",
     "rows": 56,
     "matched": 56,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-06T02:10:53.573936+00:00",
+    "at": "2026-12-06T02:43:03.105427+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
