@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-06T19:46:13.131387+00:00",
+  "lastUpdated": "2026-12-06T20:42:18.751869+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -21531,11 +21531,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.28,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Crawford (knee) is listed as questionable Sunday's game against Phoenix.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-05T23:18Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592857.png",
       "status": "watchlist",
       "trend": [
@@ -21576,11 +21576,11 @@
           3790000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 2,
+      "injury_note": null,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 4,
-      "exp_games": 0.4,
+      "proj_hi": 6,
+      "exp_games": 0.7,
       "exp_ppg": 4.3,
       "ppg_lo": 1,
       "ppg_hi": 8,
@@ -21601,7 +21601,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.439
+          0.697
         ]
       ],
       "progress": {
@@ -21614,8 +21614,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 2
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "186",
@@ -21745,11 +21745,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.38,
-      "injury": "Day-To-Day \u00b7 Illness",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Eason (illness) is questionable for Sunday's game against the Suns.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-05T23:21Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433192.png",
       "status": "watchlist",
       "trend": [
@@ -21790,14 +21790,14 @@
           9970000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 41,
+      "injury_note": null,
+      "proj_v2": 48,
       "proj_lo": 34,
-      "proj_hi": 49,
-      "exp_games": 2.5,
+      "proj_hi": 64,
+      "exp_games": 3.0,
       "exp_ppg": 14.8,
-      "ppg_lo": 4,
-      "ppg_hi": 23,
+      "ppg_lo": 8,
+      "ppg_hi": 24,
       "lock": {
         "proj": 47,
         "lo": 21,
@@ -21815,7 +21815,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.476
+          0.951
         ]
       ],
       "progress": {
@@ -21828,8 +21828,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "188",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_02_30PM.pdf",
-    "published": "2026-12-06T14:30",
-    "rows": 44,
-    "matched": 44,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_03_30PM.pdf",
+    "published": "2026-12-06T15:30",
+    "rows": 47,
+    "matched": 47,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-06T19:46:13.238144+00:00",
+    "at": "2026-12-06T20:42:18.840210+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
