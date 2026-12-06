@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-06T00:55:45.116768+00:00",
+  "lastUpdated": "2026-12-06T02:10:53.483166+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -17338,11 +17338,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.28,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Green (groin) won't return to Saturday's game versus the Celtics. He will finish with zero points (0-1 FG) and one rebound over three minutes.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-06T02:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2596112.png",
       "status": "watchlist",
       "trend": [
@@ -17383,13 +17383,13 @@
           6820000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 24,
+      "injury_note": "left_game",
+      "proj_v2": 23,
       "proj_lo": 14,
-      "proj_hi": 36,
-      "exp_games": 3.0,
+      "proj_hi": 34,
+      "exp_games": 2.9,
       "exp_ppg": 10.9,
-      "ppg_lo": 6,
+      "ppg_lo": 2,
       "ppg_hi": 18,
       "lock": {
         "proj": 34,
@@ -17408,7 +17408,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.952
+          0.857
         ]
       ],
       "progress": {
@@ -17421,8 +17421,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -24862,7 +24862,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",
-      "injury_return": "2026-12-06",
+      "injury_return": "2026-12-10",
       "injury_updated": "2026-10-15T01:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6580.png",
       "status": "watchlist",
@@ -25396,11 +25396,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.53,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Garland did not return to Wednesday's 124-122 loss to Minnesota due to right groin soreness, finishing with eight points, three rebounds and eight assists in 20 minutes.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T15:05Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
       "status": "watchlist",
       "trend": [
@@ -25441,13 +25441,13 @@
           12720000
         ]
       ],
-      "injury_note": "left_game",
-      "proj_v2": 46,
+      "injury_note": null,
+      "proj_v2": 56,
       "proj_lo": 39,
-      "proj_hi": 53,
-      "exp_games": 2.4,
+      "proj_hi": 76,
+      "exp_games": 3.0,
       "exp_ppg": 18.0,
-      "ppg_lo": 8,
+      "ppg_lo": 12,
       "ppg_hi": 24,
       "lock": {
         "proj": 49,
@@ -25466,7 +25466,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.363
+          0.955
         ]
       ],
       "progress": {
@@ -25479,8 +25479,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -25504,11 +25504,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 7.98,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Hachimura (hamstring) is out for Wednesday's game against the Timberwolves, NBA writer Justin Russo reports.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T06:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png",
       "status": "watchlist",
       "trend": [
@@ -25549,13 +25549,13 @@
           9740000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 25,
+      "injury_note": null,
+      "proj_v2": 36,
       "proj_lo": 19,
-      "proj_hi": 33,
-      "exp_games": 1.4,
+      "proj_hi": 55,
+      "exp_games": 1.9,
       "exp_ppg": 17.9,
-      "ppg_lo": 5,
+      "ppg_lo": 10,
       "ppg_hi": 28,
       "lock": {
         "proj": 48,
@@ -25574,7 +25574,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.355
+          0.934
         ]
       ],
       "progress": {
@@ -25587,8 +25587,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "223",
@@ -25611,11 +25611,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.16,
-      "injury": "Day-To-Day \u00b7 Achilles",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Ingram (Achilles) is out for Wednesday's game against Minnesota, per NBA writer Justin Russo.",
-      "injury_return": "2026-12-06",
-      "injury_updated": "2026-12-03T06:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png",
       "status": "watchlist",
       "trend": [
@@ -25656,14 +25656,14 @@
           13630000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 34,
+      "injury_note": null,
+      "proj_v2": 39,
       "proj_lo": 30,
-      "proj_hi": 38,
-      "exp_games": 1.2,
+      "proj_hi": 50,
+      "exp_games": 1.6,
       "exp_ppg": 14.9,
-      "ppg_lo": 1,
-      "ppg_hi": 31,
+      "ppg_lo": 2,
+      "ppg_hi": 28,
       "lock": {
         "proj": 13,
         "lo": 0,
@@ -25681,7 +25681,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.239
+          0.629
         ]
       ],
       "progress": {
@@ -25694,8 +25694,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "224",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_07_45PM.pdf",
-    "published": "2026-12-05T19:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-05_09_00PM.pdf",
+    "published": "2026-12-05T21:00",
     "rows": 56,
     "matched": 56,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-06T00:55:45.216431+00:00",
+    "at": "2026-12-06T02:10:53.573936+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
