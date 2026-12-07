@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-07T07:25:35.698003+00:00",
+  "lastUpdated": "2026-12-07T09:01:41.013397+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -12676,7 +12676,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 10
+      "missed_streak": 11
     },
     {
       "id": "102",
@@ -12999,7 +12999,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -16562,7 +16562,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2
+      "missed_streak": 3
     },
     {
       "id": "139",
@@ -26662,7 +26662,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 3
+      "missed_streak": 4
     },
     {
       "id": "233",
@@ -35495,7 +35495,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2
+      "missed_streak": 3
     },
     {
       "id": "316",
@@ -35710,7 +35710,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "318",
@@ -35925,7 +35925,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 10
+      "missed_streak": 11
     },
     {
       "id": "320",
@@ -36247,7 +36247,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "323",
@@ -37107,7 +37107,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -39903,7 +39903,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -40227,7 +40227,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2
+      "missed_streak": 3
     },
     {
       "id": "360",
@@ -41947,7 +41947,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "376",
@@ -42807,7 +42807,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "384",
@@ -42914,7 +42914,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "385",
@@ -43021,7 +43021,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 6
+      "missed_streak": 7
     },
     {
       "id": "386",
@@ -43239,7 +43239,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 18
+      "missed_streak": 19
     },
     {
       "id": "388",
@@ -44564,7 +44564,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 20
+      "missed_streak": 21
     },
     {
       "id": "400",
@@ -51895,7 +51895,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "468",
@@ -52756,7 +52756,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 21
+      "missed_streak": 22
     },
     {
       "id": "476",
@@ -57488,7 +57488,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "score_src": "nba"
     },
     {
@@ -57918,7 +57918,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "524",
@@ -58025,7 +58025,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 14
+      "missed_streak": 15
     },
     {
       "id": "525",
@@ -58132,7 +58132,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 3
+      "missed_streak": 4
     },
     {
       "id": "526",
@@ -58671,7 +58671,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -58886,7 +58886,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 18
+      "missed_streak": 19
     },
     {
       "id": "533",
@@ -59749,7 +59749,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 11
+      "missed_streak": 12
     },
     {
       "id": "541",
@@ -61143,7 +61143,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 18
+      "missed_streak": 19
     },
     {
       "id": "554",
@@ -66596,7 +66596,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "605",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_02_15AM.pdf",
-    "published": "2026-12-07T02:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_03_45AM.pdf",
+    "published": "2026-12-07T03:45",
     "rows": 22,
     "matched": 22,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-07T07:25:35.822805+00:00",
+    "at": "2026-12-07T09:01:41.126626+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
