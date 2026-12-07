@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-07T21:51:38.755140+00:00",
+  "lastUpdated": "2026-12-07T22:50:17.185630+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -31649,9 +31649,9 @@
       "owned": 33.77,
       "injury": "Day-To-Day \u00b7 Toe",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Antetokounmpo (toe) is listed as questionable for Monday's game against the Pacers.",
+      "injury_detail": "Antetokounmpo (toe) is listed as doubtful for Monday's game against the Pacers.",
       "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-06T20:51Z",
+      "injury_updated": "2026-12-07T22:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
       "status": "watchlist",
       "trend": [
@@ -31692,11 +31692,11 @@
           24640000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 83,
+      "injury_note": "doubtful",
+      "proj_v2": 67,
       "proj_lo": 66,
-      "proj_hi": 102,
-      "exp_games": 2.4,
+      "proj_hi": 67,
+      "exp_games": 2.0,
       "exp_ppg": 38.0,
       "ppg_lo": 21,
       "ppg_hi": 46,
@@ -31717,7 +31717,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.444
+          0.018
         ]
       ],
       "progress": {
@@ -32721,11 +32721,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Larsson (ankle) has been upgraded to probable for Monday's game against the Pacers.",
-      "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-07T16:23Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -32766,10 +32766,10 @@
           10060000
         ]
       ],
-      "injury_note": "probable",
+      "injury_note": null,
       "proj_v2": 23,
       "proj_lo": 12,
-      "proj_hi": 35,
+      "proj_hi": 37,
       "exp_games": 2.8,
       "exp_ppg": 13.9,
       "ppg_lo": 4,
@@ -32791,7 +32791,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.784
+          0.826
         ]
       ],
       "progress": {
@@ -32804,8 +32804,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -54823,11 +54823,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.42,
-      "injury": "Out \u00b7 Hamstring",
+      "injury": "Out \u00b7 Not Injury Related",
       "injury_status": "Out",
-      "injury_detail": "Barrett (hamstring) is listed as questionable for Monday's game against the Hornets, Blake Murphy of Sportsnet.ca reports.",
+      "injury_detail": "Barrett is listed as doubtful for Monday's game against the Hornets.",
       "injury_return": "2026-12-07",
-      "injury_updated": "2026-12-06T21:14Z",
+      "injury_updated": "2026-12-07T22:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
       "status": "watchlist",
       "trend": [
@@ -54868,11 +54868,11 @@
           13640000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 7,
+      "injury_note": "doubtful",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 0.3,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 20.3,
       "ppg_lo": 7,
       "ppg_hi": 28,
@@ -54893,7 +54893,7 @@
       "game_odds": [
         [
           "2026-12-14T07:30:00+11:00",
-          0.341
+          0.009
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_04_45PM.pdf",
-    "published": "2026-12-07T16:45",
-    "rows": 22,
-    "matched": 22,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_05_45PM.pdf",
+    "published": "2026-12-07T17:45",
+    "rows": 27,
+    "matched": 27,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-07T21:51:38.895762+00:00",
+    "at": "2026-12-07T22:50:17.334279+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
