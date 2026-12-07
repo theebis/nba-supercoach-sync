@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-07T03:53:18.495887+00:00",
+  "lastUpdated": "2026-12-07T05:13:37.416627+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -12960,11 +12960,11 @@
           6820000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 18,
+      "injury_note": "past",
+      "proj_v2": 23,
       "proj_lo": 18,
-      "proj_hi": 18,
-      "exp_games": 2.0,
+      "proj_hi": 28,
+      "exp_games": 2.4,
       "exp_ppg": 13.3,
       "ppg_lo": 4,
       "ppg_hi": 21,
@@ -12985,7 +12985,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.0
+          0.356
         ]
       ],
       "progress": {
@@ -26623,7 +26623,7 @@
           4910000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 4,
       "proj_lo": 0,
       "proj_hi": 8,
@@ -35671,7 +35671,7 @@
           13380000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 29,
@@ -37068,11 +37068,11 @@
           15000000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 43,
+      "injury_note": "past",
+      "proj_v2": 52,
       "proj_lo": 43,
-      "proj_hi": 43,
-      "exp_games": 2.0,
+      "proj_hi": 63,
+      "exp_games": 2.4,
       "exp_ppg": 25.2,
       "ppg_lo": 14,
       "ppg_hi": 31,
@@ -37093,7 +37093,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.0
+          0.364
         ]
       ],
       "progress": {
@@ -39110,7 +39110,7 @@
           14060000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 10,
@@ -39864,11 +39864,11 @@
           12890000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 52,
+      "injury_note": "past",
+      "proj_v2": 56,
       "proj_lo": 52,
-      "proj_hi": 52,
-      "exp_games": 2.0,
+      "proj_hi": 61,
+      "exp_games": 2.2,
       "exp_ppg": 18.9,
       "ppg_lo": 6,
       "ppg_hi": 26,
@@ -39889,7 +39889,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.0
+          0.231
         ]
       ],
       "progress": {
@@ -40188,7 +40188,7 @@
           4140000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -44192,7 +44192,7 @@
           4250000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -44412,7 +44412,7 @@
           3750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -44522,7 +44522,7 @@
           4530000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -53685,7 +53685,7 @@
           10970000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 6,
@@ -58093,7 +58093,7 @@
           6280000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 8,
       "proj_lo": 0,
       "proj_hi": 17,
@@ -58632,11 +58632,11 @@
           8060000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 8,
+      "injury_note": "past",
+      "proj_v2": 10,
       "proj_lo": 8,
-      "proj_hi": 8,
-      "exp_games": 2.0,
+      "proj_hi": 13,
+      "exp_games": 2.4,
       "exp_ppg": 6.6,
       "ppg_lo": 1,
       "ppg_hi": 11,
@@ -58657,7 +58657,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.0
+          0.36
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_10_45PM.pdf",
-    "published": "2026-12-06T22:45",
-    "rows": 64,
-    "matched": 64,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_12_00AM.pdf",
+    "published": "2026-12-07T00:00",
+    "rows": 22,
+    "matched": 22,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-07T03:53:18.636026+00:00",
+    "at": "2026-12-07T05:13:37.572818+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
