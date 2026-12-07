@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-07T02:49:20.151324+00:00",
+  "lastUpdated": "2026-12-07T03:53:18.495887+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -12915,11 +12915,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 6.49,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Thomas (illness) has been ruled out for Sunday's game against the Magic, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T22:12Z",
+      "injury_updated": "2026-12-07T03:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041951.png",
       "status": "watchlist",
       "trend": [
@@ -12961,13 +12961,13 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 30,
+      "proj_v2": 18,
       "proj_lo": 18,
-      "proj_hi": 45,
-      "exp_games": 2.9,
+      "proj_hi": 18,
+      "exp_games": 2.0,
       "exp_ppg": 13.3,
-      "ppg_lo": 2,
-      "ppg_hi": 22,
+      "ppg_lo": 4,
+      "ppg_hi": 21,
       "lock": {
         "proj": 41,
         "lo": 18,
@@ -12985,7 +12985,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.937
+          0.0
         ]
       ],
       "progress": {
@@ -37023,11 +37023,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 25.13,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
       "injury_detail": "McDaniels (illness) has been ruled out for Sunday's game against the Clippers.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T22:25Z",
+      "injury_updated": "2026-12-07T03:11Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png",
       "status": "watchlist",
       "trend": [
@@ -37069,13 +37069,13 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 67,
+      "proj_v2": 43,
       "proj_lo": 43,
-      "proj_hi": 95,
-      "exp_games": 3.0,
+      "proj_hi": 43,
+      "exp_games": 2.0,
       "exp_ppg": 25.2,
-      "ppg_lo": 12,
-      "ppg_hi": 32,
+      "ppg_lo": 14,
+      "ppg_hi": 31,
       "lock": {
         "proj": 98,
         "lo": 47,
@@ -37093,7 +37093,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.957
+          0.0
         ]
       ],
       "progress": {
@@ -39819,11 +39819,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 2.12,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Anunoby (hamstring) has been ruled out for Sunday's game against the Wizards, Stefan Bondy of The New York Post reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T21:31Z",
+      "injury_updated": "2026-12-07T03:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
       "status": "watchlist",
       "trend": [
@@ -39865,10 +39865,10 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 63,
+      "proj_v2": 52,
       "proj_lo": 52,
-      "proj_hi": 77,
-      "exp_games": 2.6,
+      "proj_hi": 52,
+      "exp_games": 2.0,
       "exp_ppg": 18.9,
       "ppg_lo": 6,
       "ppg_hi": 26,
@@ -39889,7 +39889,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.607
+          0.0
         ]
       ],
       "progress": {
@@ -58587,11 +58587,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.08,
-      "injury": "Out \u00b7 Illness",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Ayton (illness) has been ruled out for Sunday's game against the Knicks.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T17:18Z",
+      "injury_updated": "2026-12-07T03:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278129.png",
       "status": "watchlist",
       "trend": [
@@ -58633,13 +58633,13 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 14,
+      "proj_v2": 8,
       "proj_lo": 8,
-      "proj_hi": 21,
-      "exp_games": 2.9,
+      "proj_hi": 8,
+      "exp_games": 2.0,
       "exp_ppg": 6.6,
       "ppg_lo": 1,
-      "ppg_hi": 12,
+      "ppg_hi": 11,
       "lock": {
         "proj": 18,
         "lo": 0,
@@ -58657,7 +58657,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.949
+          0.0
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_09_45PM.pdf",
-    "published": "2026-12-06T21:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_10_45PM.pdf",
+    "published": "2026-12-06T22:45",
     "rows": 64,
     "matched": 64,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-07T02:49:20.320408+00:00",
+    "at": "2026-12-07T03:53:18.636026+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
