@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-08T02:25:43.533257+00:00",
+  "lastUpdated": "2026-12-08T02:47:22.847643+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -31647,11 +31647,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 33.77,
-      "injury": "Out \u00b7 Toe",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Toe",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Antetokounmpo (toe) has been ruled out for Monday's game against the Pacers.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T23:03Z",
+      "injury_updated": "2026-12-08T02:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
       "status": "watchlist",
       "trend": [
@@ -31693,13 +31693,13 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 100,
+      "proj_v2": 66,
       "proj_lo": 66,
-      "proj_hi": 138,
-      "exp_games": 2.9,
+      "proj_hi": 66,
+      "exp_games": 2.0,
       "exp_ppg": 38.0,
-      "ppg_lo": 18,
-      "ppg_hi": 48,
+      "ppg_lo": 21,
+      "ppg_hi": 46,
       "lock": {
         "proj": 139,
         "lo": 67,
@@ -31717,7 +31717,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.888
+          0.0
         ]
       ],
       "progress": {
@@ -33259,11 +33259,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 4.95,
-      "injury": "Out \u00b7 Ankle",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Thompson will not return to Monday's game against the Pacers after rolling his left ankle.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T01:58Z",
+      "injury_updated": "2026-12-08T02:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png",
       "status": "watchlist",
       "trend": [
@@ -33305,13 +33305,13 @@
         ]
       ],
       "injury_note": "left_game",
-      "proj_v2": 43,
+      "proj_v2": 36,
       "proj_lo": 31,
-      "proj_hi": 57,
-      "exp_games": 2.9,
+      "proj_hi": 41,
+      "exp_games": 2.3,
       "exp_ppg": 13.0,
-      "ppg_lo": 2,
-      "ppg_hi": 23,
+      "ppg_lo": 3,
+      "ppg_hi": 21,
       "lock": {
         "proj": 50,
         "lo": 22,
@@ -33329,7 +33329,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.919
+          0.349
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_09_15PM.pdf",
-    "published": "2026-12-07T21:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_09_30PM.pdf",
+    "published": "2026-12-07T21:30",
     "rows": 38,
     "matched": 38,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-08T02:25:43.662011+00:00",
+    "at": "2026-12-08T02:47:23.004654+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
