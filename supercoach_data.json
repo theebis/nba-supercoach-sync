@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-08T01:00:03.904251+00:00",
+  "lastUpdated": "2026-12-08T02:25:43.533257+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -33259,11 +33259,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 4.95,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Thompson will not return to Monday's game against the Pacers after rolling his left ankle.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-08T01:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png",
       "status": "watchlist",
       "trend": [
@@ -33304,14 +33304,14 @@
           8440000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "left_game",
       "proj_v2": 43,
       "proj_lo": 31,
       "proj_hi": 57,
       "exp_games": 2.9,
       "exp_ppg": 13.0,
-      "ppg_lo": 6,
-      "ppg_hi": 22,
+      "ppg_lo": 2,
+      "ppg_hi": 23,
       "lock": {
         "proj": 50,
         "lo": 22,
@@ -33342,8 +33342,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_07_45PM.pdf",
-    "published": "2026-12-07T19:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_09_15PM.pdf",
+    "published": "2026-12-07T21:15",
     "rows": 38,
     "matched": 38,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-08T01:00:04.035621+00:00",
+    "at": "2026-12-08T02:25:43.662011+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
