@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-08T19:59:08.486011+00:00",
+  "lastUpdated": "2026-12-08T20:47:52.273421+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -8827,9 +8827,9 @@
       "owned": 0.8,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Knueppel (hamstring) was diagnosed with a left hamstring strain Sunday and will be re-evaluated in four weeks.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-11-08T22:31Z",
+      "injury_detail": "Knueppel hamstring) has progressed to individual basketball activity, Brett Siegel of ClutchPoints.com reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-08T20:35Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
       "status": "watchlist",
       "trend": [
@@ -8870,11 +8870,11 @@
           12650000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 2,
+      "injury_note": null,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 0.2,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 11.8,
       "ppg_lo": 1,
       "ppg_hi": 25,
@@ -8895,7 +8895,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.208
+          0.0
         ]
       ],
       "progress": {
@@ -28559,11 +28559,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 3.62,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Reaves racked up 26 points (9-18 FG, 2-8 3Pt, 6-6 FT), five rebounds, six assists and two steals over 39 minutes during Sunday's 117-113 victory over the Thunder.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-08T20:42Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
       "status": "watchlist",
       "trend": [
@@ -28604,7 +28604,7 @@
           16320000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 21,
       "proj_lo": 21,
       "proj_hi": 21,
@@ -28637,8 +28637,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_02_45PM.pdf",
-    "published": "2026-12-08T14:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30PM.pdf",
+    "published": "2026-12-08T15:30",
     "rows": 15,
     "matched": 15,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-08T19:59:08.620477+00:00",
+    "at": "2026-12-08T20:47:52.397181+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
