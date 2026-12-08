@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-07T23:45:31.232451+00:00",
+  "lastUpdated": "2026-12-08T01:00:03.904251+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -9684,11 +9684,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.97,
-      "injury": "Day-To-Day",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "White (back) is listed as questionable for Monday's game in Toronto.",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
       "injury_return": null,
-      "injury_updated": "2026-12-06T22:22Z",
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395651.png",
       "status": "watchlist",
       "trend": [
@@ -9729,13 +9729,13 @@
           9320000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 52,
+      "injury_note": null,
+      "proj_v2": 60,
       "proj_lo": 45,
-      "proj_hi": 61,
-      "exp_games": 2.5,
+      "proj_hi": 77,
+      "exp_games": 2.9,
       "exp_ppg": 16.5,
-      "ppg_lo": 4,
+      "ppg_lo": 9,
       "ppg_hi": 26,
       "lock": {
         "proj": 29,
@@ -9754,7 +9754,7 @@
       "game_odds": [
         [
           "2026-12-13T11:00:00+11:00",
-          0.45
+          0.9
         ]
       ],
       "progress": {
@@ -9767,8 +9767,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -19274,11 +19274,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 2.92,
-      "injury": "Out",
-      "injury_status": "Out",
-      "injury_detail": "Head coach Steve Kerr said Saturday that Curry (abdomen) will be listed as questionable for Monday's game against the Pelicans, Luca Evans of the San Francisco Chronicle reports.",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
       "injury_return": null,
-      "injury_updated": "2026-12-05T21:07Z",
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
       "status": "watchlist",
       "trend": [
@@ -19319,11 +19319,11 @@
           18120000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 0,
+      "injury_note": null,
+      "proj_v2": 8,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 18,
+      "exp_games": 0.3,
       "exp_ppg": 26.2,
       "ppg_lo": 8,
       "ppg_hi": 38,
@@ -19344,7 +19344,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.0
+          0.322
         ]
       ],
       "progress": {
@@ -19357,8 +19357,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 9
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "165",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_06_30PM.pdf",
-    "published": "2026-12-07T18:30",
-    "rows": 37,
-    "matched": 37,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_07_45PM.pdf",
+    "published": "2026-12-07T19:45",
+    "rows": 38,
+    "matched": 38,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-07T23:45:31.359581+00:00",
+    "at": "2026-12-08T01:00:04.035621+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
