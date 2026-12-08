@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-08T03:50:08.090432+00:00",
+  "lastUpdated": "2026-12-08T08:42:36.879736+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -5574,7 +5574,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 6
+      "missed_streak": 7
     },
     {
       "id": "36",
@@ -5642,7 +5642,7 @@
           7090000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 8,
       "proj_lo": 0,
       "proj_hi": 17,
@@ -5681,7 +5681,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 4
+      "missed_streak": 5
     },
     {
       "id": "37",
@@ -8909,7 +8909,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 11
+      "missed_streak": 12
     },
     {
       "id": "67",
@@ -10546,11 +10546,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 3.47,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Giddey (hamstring) won't play in Monday's game against the Nets, Will Gottlieb reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T23:30Z",
+      "injury_updated": "2026-12-08T06:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
       "status": "watchlist",
       "trend": [
@@ -10591,14 +10591,14 @@
           15100000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 50,
+      "injury_note": "past",
+      "proj_v2": 40,
       "proj_lo": 34,
-      "proj_hi": 69,
-      "exp_games": 2.8,
+      "proj_hi": 47,
+      "exp_games": 2.3,
       "exp_ppg": 19.7,
-      "ppg_lo": 6,
-      "ppg_hi": 29,
+      "ppg_lo": 8,
+      "ppg_hi": 26,
       "lock": {
         "proj": 62,
         "lo": 27,
@@ -10616,7 +10616,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.834
+          0.317
         ]
       ],
       "progress": {
@@ -10630,7 +10630,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -11023,7 +11023,7 @@
           12340000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 9,
       "proj_lo": 0,
       "proj_hi": 18,
@@ -11062,7 +11062,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 6
+      "missed_streak": 7
     },
     {
       "id": "87",
@@ -11600,7 +11600,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 11
+      "missed_streak": 12
     },
     {
       "id": "92",
@@ -20287,7 +20287,7 @@
           5860000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 11,
       "proj_lo": 4,
       "proj_hi": 19,
@@ -20326,7 +20326,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -23181,7 +23181,7 @@
           5880000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 3,
@@ -23542,7 +23542,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -24189,7 +24189,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 21
+      "missed_streak": 22
     },
     {
       "id": "210",
@@ -31692,11 +31692,11 @@
           24640000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 66,
+      "injury_note": "past",
+      "proj_v2": 79,
       "proj_lo": 66,
-      "proj_hi": 66,
-      "exp_games": 2.0,
+      "proj_hi": 93,
+      "exp_games": 2.3,
       "exp_ppg": 38.0,
       "ppg_lo": 21,
       "ppg_hi": 46,
@@ -31717,7 +31717,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.0
+          0.337
         ]
       ],
       "progress": {
@@ -31731,7 +31731,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -35886,7 +35886,7 @@
           4460000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -35993,7 +35993,7 @@
           10050000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -38572,7 +38572,7 @@
           8230000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": -1,
       "proj_hi": 2,
@@ -38611,7 +38611,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1
+      "missed_streak": 2
     },
     {
       "id": "345",
@@ -38679,7 +38679,7 @@
           6080000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 7,
       "proj_lo": 1,
       "proj_hi": 13,
@@ -38718,7 +38718,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1
+      "missed_streak": 2
     },
     {
       "id": "346",
@@ -39149,7 +39149,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 11
+      "missed_streak": 12
     },
     {
       "id": "350",
@@ -45290,7 +45290,7 @@
           16950000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 28,
@@ -47011,7 +47011,7 @@
           7470000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 13,
@@ -54868,7 +54868,7 @@
           13640000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 9,
       "proj_lo": 0,
       "proj_hi": 20,
@@ -54907,7 +54907,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 7
+      "missed_streak": 8
     },
     {
       "id": "496",
@@ -55660,7 +55660,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -55875,7 +55875,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 19
+      "missed_streak": 20
     },
     {
       "id": "505",
@@ -67341,7 +67341,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 8
+      "missed_streak": 9
     },
     {
       "id": "612",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_10_45PM.pdf",
-    "published": "2026-12-07T22:45",
-    "rows": 38,
-    "matched": 38,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_03_30AM.pdf",
+    "published": "2026-12-08T03:30",
+    "rows": 14,
+    "matched": 14,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-08T03:50:08.199354+00:00",
+    "at": "2026-12-08T08:42:37.040652+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
