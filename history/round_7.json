@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T01:09:44.839604+00:00",
+  "lastUpdated": "2026-12-09T02:28:15.878601+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -29387,11 +29387,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 18.05,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Coward (calf) is listed as questionable for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-08",
-      "injury_updated": "2026-12-07T23:14Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
       "status": "watchlist",
       "trend": [
@@ -29432,13 +29432,13 @@
           13830000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 47,
+      "injury_note": null,
+      "proj_v2": 57,
       "proj_lo": 36,
-      "proj_hi": 59,
-      "exp_games": 2.5,
+      "proj_hi": 82,
+      "exp_games": 3.0,
       "exp_ppg": 22.3,
-      "ppg_lo": 10,
+      "ppg_lo": 16,
       "ppg_hi": 29,
       "lock": {
         "proj": 75,
@@ -29457,7 +29457,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.478
+          0.955
         ]
       ],
       "progress": {
@@ -29470,8 +29470,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -29605,9 +29605,9 @@
       "owned": 0.09,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Grant (calf) is listed as questionable for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-08",
-      "injury_updated": "2026-12-07T23:09Z",
+      "injury_detail": "Grant (calf) has been ruled out for Tuesday's game against the Spurs.",
+      "injury_return": "2026-12-11",
+      "injury_updated": "2026-12-09T01:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991070.png",
       "status": "watchlist",
       "trend": [
@@ -29648,11 +29648,11 @@
           9750000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 4,
+      "injury_note": "out",
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 0.3,
+      "proj_hi": 11,
+      "exp_games": 0.5,
       "exp_ppg": 11.3,
       "ppg_lo": 2,
       "ppg_hi": 20,
@@ -29673,7 +29673,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.345
+          0.467
         ]
       ],
       "progress": {
@@ -30572,11 +30572,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.18,
-      "injury": "Out \u00b7 Back",
-      "injury_status": "Out",
-      "injury_detail": "Pippen (back) is questionable for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-08",
-      "injury_updated": "2026-12-07T23:08Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431785.png",
       "status": "watchlist",
       "trend": [
@@ -30617,11 +30617,11 @@
           8880000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 1,
+      "injury_note": null,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 3,
-      "exp_games": 0.1,
+      "proj_hi": 4,
+      "exp_games": 0.2,
       "exp_ppg": 9.0,
       "ppg_lo": 1,
       "ppg_hi": 17,
@@ -30642,7 +30642,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.139
+          0.188
         ]
       ],
       "progress": {
@@ -30655,8 +30655,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 19
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "271",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_08_00PM.pdf",
-    "published": "2026-12-08T20:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_09_15PM.pdf",
+    "published": "2026-12-08T21:15",
     "rows": 16,
     "matched": 16,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T01:09:44.951141+00:00",
+    "at": "2026-12-09T02:28:16.011316+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
