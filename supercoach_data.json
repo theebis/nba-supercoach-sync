@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T12:58:48.105931+00:00",
+  "lastUpdated": "2026-12-09T20:08:51.058540+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -10548,9 +10548,9 @@
       "owned": 3.47,
       "injury": "Day-To-Day \u00b7 Hamstring",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Giddey (hamstring) won't play in Monday's game against the Nets, Will Gottlieb reports.",
+      "injury_detail": "Giddey (hamstring) is probable for Thursday's game against Orlando.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T06:48Z",
+      "injury_updated": "2026-12-09T19:35Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
       "status": "watchlist",
       "trend": [
@@ -10591,11 +10591,11 @@
           15100000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 40,
+      "injury_note": "probable",
+      "proj_v2": 50,
       "proj_lo": 34,
-      "proj_hi": 47,
-      "exp_games": 2.3,
+      "proj_hi": 67,
+      "exp_games": 2.8,
       "exp_ppg": 19.7,
       "ppg_lo": 8,
       "ppg_hi": 26,
@@ -10616,7 +10616,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.317
+          0.792
         ]
       ],
       "progress": {
@@ -10978,11 +10978,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
-      "injury_detail": "Powell (hamstring) has been ruled out for Monday's game against Brooklyn.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T17:36Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
       "status": "watchlist",
       "trend": [
@@ -11023,7 +11023,7 @@
           12340000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 9,
       "proj_lo": 0,
       "proj_hi": 18,
@@ -11061,8 +11061,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 7
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "87",
@@ -23461,7 +23461,7 @@
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
       "injury_detail": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
-      "injury_return": "2027-02-26",
+      "injury_return": "2027-03-02",
       "injury_updated": "2026-12-04T18:42Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592829.png",
       "status": "watchlist",
@@ -31649,9 +31649,9 @@
       "owned": 33.77,
       "injury": "Day-To-Day \u00b7 Toe",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Antetokounmpo (toe) has been ruled out for Monday's game against the Pacers.",
+      "injury_detail": "Antetokounmpo (toe) is questionable for Thursday's game against Cleveland, Anthony Chiang of the Miami Herald reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T02:33Z",
+      "injury_updated": "2026-12-09T18:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
       "status": "watchlist",
       "trend": [
@@ -31692,11 +31692,11 @@
           24640000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 79,
+      "injury_note": "questionable",
+      "proj_v2": 87,
       "proj_lo": 66,
-      "proj_hi": 93,
-      "exp_games": 2.3,
+      "proj_hi": 112,
+      "exp_games": 2.6,
       "exp_ppg": 38.0,
       "ppg_lo": 21,
       "ppg_hi": 46,
@@ -31717,7 +31717,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.337
+          0.559
         ]
       ],
       "progress": {
@@ -33261,9 +33261,9 @@
       "owned": 4.95,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Thompson will not return to Monday's game against the Pacers after rolling his left ankle.",
+      "injury_detail": "Thompson (ankle) is questionable for Thursday's game against Cleveland, Anthony Chiang of the Miami Herald reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T02:21Z",
+      "injury_updated": "2026-12-09T18:28Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png",
       "status": "watchlist",
       "trend": [
@@ -33304,11 +33304,11 @@
           8440000
         ]
       ],
-      "injury_note": "left_game",
-      "proj_v2": 36,
+      "injury_note": "questionable",
+      "proj_v2": 37,
       "proj_lo": 31,
-      "proj_hi": 41,
-      "exp_games": 2.3,
+      "proj_hi": 44,
+      "exp_games": 2.5,
       "exp_ppg": 13.0,
       "ppg_lo": 3,
       "ppg_hi": 21,
@@ -33329,7 +33329,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.349
+          0.46
         ]
       ],
       "progress": {
@@ -39821,9 +39821,9 @@
       "owned": 2.12,
       "injury": "Day-To-Day \u00b7 Hamstring",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Anunoby practiced Tuesday and is also expected to practice Wednesday, per Ian Begley of SportsNet New York.",
+      "injury_detail": "Anunoby (hamstring) was a full participant in Wednesday's practice, Steve Popper of Newsday reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T19:45Z",
+      "injury_updated": "2026-12-09T17:55Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
       "status": "watchlist",
       "trend": [
@@ -39864,7 +39864,7 @@
           12890000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 56,
       "proj_lo": 52,
       "proj_hi": 61,
@@ -40145,9 +40145,9 @@
       "owned": 0.93,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
-      "injury_detail": "Clarkson (foot) has been ruled out for Sunday's game against Washington.",
+      "injury_detail": "Clarkson did not participate in Wednesday's practice in full, per Steve Popper of Newsday.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-05T22:13Z",
+      "injury_updated": "2026-12-09T17:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
       "status": "watchlist",
       "trend": [
@@ -40188,7 +40188,7 @@
           4140000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -45247,9 +45247,9 @@
       "owned": 3.68,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Brown (hamstring) was a partial participant in Tuesday's practice, Ky Carlin of USA Today reports.",
+      "injury_detail": "Brown (hamstring) was a full participant in Wednesday's practice, Ky Carlin of USA Today reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T17:45Z",
+      "injury_updated": "2026-12-09T17:27Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -45290,7 +45290,7 @@
           16950000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 28,
@@ -46968,9 +46968,9 @@
       "owned": 0.46,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Wade (hamstring/illness) didn't practice Tuesday, Ky Carlin of USA Today reports.",
+      "injury_detail": "Wade (illness) missed Wednesday's practice, per Ky Carlin of USA Today",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T17:50Z",
+      "injury_updated": "2026-12-09T17:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -47011,7 +47011,7 @@
           7470000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 13,
@@ -54825,9 +54825,9 @@
       "owned": 0.42,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Barrett (hamstring) has been ruled out for Monday's game against the Hornets, Blake Murphy of Sportsnet.ca reports.",
+      "injury_detail": "Barrett (hamstring) was a full participant in Wednesday's practice, Ryan Wolstat of the Toronto Sun reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T22:57Z",
+      "injury_updated": "2026-12-09T17:53Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
       "status": "watchlist",
       "trend": [
@@ -54868,7 +54868,7 @@
           13640000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 9,
       "proj_lo": 0,
       "proj_hi": 20,
@@ -55793,9 +55793,9 @@
       "owned": 1.02,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Leonard (knee) is expected to return in the coming weeks, per Shams Charania of ESPN.",
+      "injury_detail": "Leonard (knee) was assigned to G League's Raptors 905 on Wednesday, Josh Lewenberg of TSN.ca reports.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-04T20:43Z",
+      "injury_updated": "2026-12-09T19:14Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
       "status": "watchlist",
       "trend": [
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_07_45AM.pdf",
-    "published": "2026-12-09T07:45",
-    "rows": 0,
-    "matched": 0,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_00PM.pdf",
+    "published": "2026-12-09T15:00",
+    "rows": 7,
+    "matched": 7,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T12:58:48.253557+00:00",
+    "at": "2026-12-09T20:08:51.195997+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
