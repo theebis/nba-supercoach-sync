@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T04:09:34.716126+00:00",
+  "lastUpdated": "2026-12-09T09:28:33.765233+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2240,7 +2240,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -3209,7 +3209,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 8
+      "missed_streak": 9
     },
     {
       "id": "14",
@@ -3424,7 +3424,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 13
+      "missed_streak": 14
     },
     {
       "id": "16",
@@ -16737,7 +16737,7 @@
           19660000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 47,
       "proj_lo": 37,
       "proj_hi": 59,
@@ -27370,7 +27370,7 @@
           24420000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 74,
       "proj_lo": 74,
       "proj_hi": 74,
@@ -27943,7 +27943,7 @@
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
       "injury_detail": "Knecht ended Wednesday's 135-105 win over the Bulls with 10 points (4-6 FG, 2-4 3Pt), seven rebounds, one assist and one block in 16 minutes.",
-      "injury_return": "2026-12-08",
+      "injury_return": "2026-12-11",
       "injury_updated": "2026-12-07T16:31Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897943.png",
       "status": "watchlist",
@@ -28604,7 +28604,7 @@
           16320000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 21,
       "proj_lo": 21,
       "proj_hi": 21,
@@ -29261,7 +29261,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 8
+      "missed_streak": 9
     },
     {
       "id": "258",
@@ -29606,7 +29606,7 @@
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
       "injury_detail": "Grant (calf) has been ruled out for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-11",
+      "injury_return": "2026-12-12",
       "injury_updated": "2026-12-09T01:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991070.png",
       "status": "watchlist",
@@ -29648,11 +29648,11 @@
           9750000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 11,
-      "exp_games": 0.5,
+      "proj_hi": 10,
+      "exp_games": 0.4,
       "exp_ppg": 11.3,
       "ppg_lo": 2,
       "ppg_hi": 20,
@@ -29673,7 +29673,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.467
+          0.42
         ]
       ],
       "progress": {
@@ -29687,7 +29687,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 8
+      "missed_streak": 9
     },
     {
       "id": "262",
@@ -30033,11 +30033,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 3.3,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Jerome (hamstring) has been ruled out for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-11",
-      "injury_updated": "2026-12-08T17:55Z",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-09T05:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065733.png",
       "status": "watchlist",
       "trend": [
@@ -30078,14 +30078,14 @@
           14760000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 48,
+      "injury_note": "past",
+      "proj_v2": 39,
       "proj_lo": 33,
-      "proj_hi": 64,
-      "exp_games": 2.8,
+      "proj_hi": 45,
+      "exp_games": 2.3,
       "exp_ppg": 19.0,
-      "ppg_lo": 4,
-      "ppg_hi": 31,
+      "ppg_lo": 6,
+      "ppg_hi": 28,
       "lock": {
         "proj": 53,
         "lo": 23,
@@ -30103,7 +30103,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.771
+          0.293
         ]
       ],
       "progress": {
@@ -30117,7 +30117,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -39864,7 +39864,7 @@
           12890000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 56,
       "proj_lo": 52,
       "proj_hi": 61,
@@ -45290,7 +45290,7 @@
           16950000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 28,
@@ -47011,7 +47011,7 @@
           7470000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 13,
@@ -53685,7 +53685,7 @@
           10970000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 6,
@@ -53747,11 +53747,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.65,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Johnson (hamstring) won't return to Tuesday's game against Memphis, Michael C. Wright of ESPN.com reports. He'll finish with six points (2-8 FG, 0-2 3Pt, 2-2 FT), two rebounds, one assist and one steal in 16 minutes.",
+      "injury_return": "2026-12-11",
+      "injury_updated": "2026-12-09T05:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395723.png",
       "status": "watchlist",
       "trend": [
@@ -53792,14 +53792,14 @@
           9180000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 32,
+      "injury_note": "left_game",
+      "proj_v2": 25,
       "proj_lo": 21,
-      "proj_hi": 45,
-      "exp_games": 3.0,
+      "proj_hi": 30,
+      "exp_games": 2.4,
       "exp_ppg": 11.5,
-      "ppg_lo": 6,
-      "ppg_hi": 19,
+      "ppg_lo": 3,
+      "ppg_hi": 18,
       "lock": {
         "proj": 28,
         "lo": 0,
@@ -53817,7 +53817,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.957
+          0.364
         ]
       ],
       "progress": {
@@ -53830,8 +53830,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -53962,11 +53962,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.13,
-      "injury": "Out \u00b7 Personal",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Personal",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Kornet (personal) is out for Tuesday's game against Memphis, Jared Weiss of The Athletic reports.",
       "injury_return": "2026-12-11",
-      "injury_updated": "2026-12-08T18:19Z",
+      "injury_updated": "2026-12-09T05:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
       "status": "watchlist",
       "trend": [
@@ -54007,14 +54007,14 @@
           7610000
         ]
       ],
-      "injury_note": "out",
-      "proj_v2": 26,
+      "injury_note": "past",
+      "proj_v2": 21,
       "proj_lo": 17,
-      "proj_hi": 37,
-      "exp_games": 3.0,
+      "proj_hi": 25,
+      "exp_games": 2.4,
       "exp_ppg": 9.8,
-      "ppg_lo": 2,
-      "ppg_hi": 17,
+      "ppg_lo": 3,
+      "ppg_hi": 15,
       "lock": {
         "proj": 33,
         "lo": 0,
@@ -54032,7 +54032,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.957
+          0.364
         ]
       ],
       "progress": {
@@ -54046,7 +54046,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_11_00PM.pdf",
-    "published": "2026-12-08T23:00",
-    "rows": 16,
-    "matched": 16,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_04_15AM.pdf",
+    "published": "2026-12-09T04:15",
+    "rows": 0,
+    "matched": 0,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T04:09:34.847057+00:00",
+    "at": "2026-12-09T09:28:33.970214+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
