@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T22:36:24.233727+00:00",
+  "lastUpdated": "2026-12-09T22:54:53.199008+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -54825,9 +54825,9 @@
       "owned": 0.42,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Barrett (hamstring) was a full participant in Wednesday's practice, Ryan Wolstat of the Toronto Sun reports.",
+      "injury_detail": "Barrett (hamstring) is questionable for Thursday's game in Milwaukee, Esfandiar Baraheni of The Athletic reports.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-09T17:53Z",
+      "injury_updated": "2026-12-09T22:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
       "status": "watchlist",
       "trend": [
@@ -54868,11 +54868,11 @@
           13640000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 9,
+      "injury_note": "questionable",
+      "proj_v2": 7,
       "proj_lo": 0,
-      "proj_hi": 20,
-      "exp_games": 0.5,
+      "proj_hi": 15,
+      "exp_games": 0.3,
       "exp_ppg": 20.3,
       "ppg_lo": 7,
       "ppg_hi": 28,
@@ -54893,7 +54893,7 @@
       "game_odds": [
         [
           "2026-12-14T07:30:00+11:00",
-          0.461
+          0.341
         ]
       ],
       "progress": {
@@ -60526,9 +60526,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren is expected to remain sidelined for at least one more week after suffering a left ankle sprain during his rehab for a right hamstring strain, Brett Siegel of ClutchPoints.com reports.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-02T20:03Z",
+      "injury_detail": "Duren (ankle, hamstring) is out for Thursday's matchup against the 76ers, Eric Vincent of ClutchPoints.com reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-09T22:35Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "trend": [
@@ -60569,11 +60569,11 @@
           18440000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 4,
+      "injury_note": "out",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.2,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 23.7,
       "ppg_lo": 5,
       "ppg_hi": 38,
@@ -60594,7 +60594,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.178
+          0.0
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_30PM.pdf",
-    "published": "2026-12-09T17:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_45PM.pdf",
+    "published": "2026-12-09T17:45",
     "rows": 48,
     "matched": 48,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T22:36:24.363803+00:00",
+    "at": "2026-12-09T22:54:53.314540+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
