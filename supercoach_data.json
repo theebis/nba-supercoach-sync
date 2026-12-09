@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T22:54:53.199008+00:00",
+  "lastUpdated": "2026-12-09T23:48:31.694508+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -49768,11 +49768,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.82,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Holiday (shoulder) has been ruled out for Saturday's game against the Grizzlies.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T15:16Z",
+      "injury": "Out \u00b7 Shoulder",
+      "injury_status": "Out",
+      "injury_detail": "Holiday (shoulder) is out for Thursday's game in Dallas.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-09T22:59Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png",
       "status": "watchlist",
       "trend": [
@@ -49813,14 +49813,14 @@
           12470000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 25,
+      "injury_note": "out",
+      "proj_v2": 33,
       "proj_lo": 18,
-      "proj_hi": 32,
-      "exp_games": 2.4,
+      "proj_hi": 51,
+      "exp_games": 2.9,
       "exp_ppg": 17.9,
-      "ppg_lo": 8,
-      "ppg_hi": 23,
+      "ppg_lo": 6,
+      "ppg_hi": 25,
       "lock": {
         "proj": 50,
         "lo": 22,
@@ -49838,7 +49838,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.364
+          0.862
         ]
       ],
       "progress": {
@@ -50093,9 +50093,9 @@
       "owned": 0.67,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Lillard (calf) has been ruled out for Saturday's game against Memphis.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-05T01:06Z",
+      "injury_detail": "Lillard (calf) is out for Thursday's game against Dallas.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-09T22:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "trend": [
@@ -50136,10 +50136,10 @@
           13180000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 14,
+      "injury_note": "out",
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 29,
+      "proj_hi": 27,
       "exp_games": 0.7,
       "exp_ppg": 18.4,
       "ppg_lo": 5,
@@ -50161,7 +50161,7 @@
       "game_odds": [
         [
           "2026-12-13T14:00:00+11:00",
-          0.747
+          0.673
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_05_45PM.pdf",
-    "published": "2026-12-09T17:45",
-    "rows": 48,
-    "matched": 48,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_45PM.pdf",
+    "published": "2026-12-09T18:45",
+    "rows": 52,
+    "matched": 52,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T22:54:53.314540+00:00",
+    "at": "2026-12-09T23:48:31.848346+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
