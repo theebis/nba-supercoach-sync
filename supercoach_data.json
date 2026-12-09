@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T02:55:08.498954+00:00",
+  "lastUpdated": "2026-12-09T04:09:34.716126+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -53532,11 +53532,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 18.81,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Harper (ankle) will not return to Tuesday's game against the Grizzlies, Vanessa Richardson of ESPN reports. He'll finish with five points (2-3 FG, 0-1 3Pt, 1-1 FT), one rebound and one steal in eight minutes.",
+      "injury_return": "2026-12-11",
+      "injury_updated": "2026-12-09T03:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png",
       "status": "watchlist",
       "trend": [
@@ -53577,11 +53577,11 @@
           13280000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 40,
+      "injury_note": "left_game",
+      "proj_v2": 32,
       "proj_lo": 27,
-      "proj_hi": 55,
-      "exp_games": 1.6,
+      "proj_hi": 38,
+      "exp_games": 1.2,
       "exp_ppg": 20.9,
       "ppg_lo": 10,
       "ppg_hi": 27,
@@ -53602,7 +53602,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.634
+          0.241
         ]
       ],
       "progress": {
@@ -53615,8 +53615,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -53643,7 +53643,7 @@
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
       "injury_detail": "Harris (calf) is out for Tuesday's game against Memphis, Paul Garcia of ProjectSpurs.com reports.",
-      "injury_return": "2026-12-13",
+      "injury_return": "2026-12-11",
       "injury_updated": "2026-12-07T22:59Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6440.png",
       "status": "watchlist",
@@ -53686,9 +53686,9 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 2,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 5,
+      "proj_hi": 6,
       "exp_games": 0.2,
       "exp_ppg": 15.4,
       "ppg_lo": 3,
@@ -53710,7 +53710,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.155
+          0.172
         ]
       ],
       "progress": {
@@ -53965,7 +53965,7 @@
       "injury": "Out \u00b7 Personal",
       "injury_status": "Out",
       "injury_detail": "Kornet (personal) is out for Tuesday's game against Memphis, Jared Weiss of The Athletic reports.",
-      "injury_return": "2026-12-13",
+      "injury_return": "2026-12-11",
       "injury_updated": "2026-12-08T18:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
       "status": "watchlist",
@@ -54008,10 +54008,10 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 25,
+      "proj_v2": 26,
       "proj_lo": 17,
-      "proj_hi": 35,
-      "exp_games": 2.9,
+      "proj_hi": 37,
+      "exp_games": 3.0,
       "exp_ppg": 9.8,
       "ppg_lo": 2,
       "ppg_hi": 17,
@@ -54032,7 +54032,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.861
+          0.957
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_09_45PM.pdf",
-    "published": "2026-12-08T21:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_11_00PM.pdf",
+    "published": "2026-12-08T23:00",
     "rows": 16,
     "matched": 16,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T02:55:08.653211+00:00",
+    "at": "2026-12-09T04:09:34.847057+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
