@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T20:08:51.058540+00:00",
+  "lastUpdated": "2026-12-09T21:00:46.289888+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -39065,11 +39065,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.28,
-      "injury": "Out \u00b7 Not Injury Related",
-      "injury_status": "Out",
-      "injury_detail": "Murray (reconditioning) is trending toward making his Suns debut in Thursday's game against Oklahoma City, Duane Rankin of The Arizona Republic reports",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T21:00Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907497.png",
       "status": "watchlist",
       "trend": [
@@ -39148,8 +39148,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 12
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "350",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_00PM.pdf",
-    "published": "2026-12-09T15:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_03_45PM.pdf",
+    "published": "2026-12-09T15:45",
     "rows": 7,
     "matched": 7,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T20:08:51.195997+00:00",
+    "at": "2026-12-09T21:00:46.405691+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
