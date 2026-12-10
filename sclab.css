@@ -531,10 +531,11 @@ html.sclab[data-theme="light"] .sc-chip.bn, html.sclab[data-theme="light"] .lv-s
 html.sclab[data-theme="light"] .hh-pill.out, html.sclab[data-theme="light"] .sc-tile.out, html.sclab[data-theme="light"] .sc-tile.out b { color: #b63620 !important; }
 html.sclab .lv { gap: 12px !important; }
 html.sclab .lv-strip-wrap { padding: 10px 12px !important; }
-html.sclab .lv-strip { gap: 8px !important; padding-bottom: 0 !important; padding-right: 20px !important; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-html.sclab .lv-strip::-webkit-scrollbar { display: none; }
+html.sclab .lv-strip { gap: 8px !important; padding-bottom: 8px !important; padding-right: 20px !important; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
+html.sclab .lv-strip::-webkit-scrollbar { height: 6px; }
+html.sclab .lv-strip::-webkit-scrollbar-thumb { background: var(--ink-3); border-radius: 3px; }
+html.sclab .lv-strip::-webkit-scrollbar-thumb:hover { background: var(--ink-2); }
+html.sclab .lv-strip::-webkit-scrollbar-track { background: transparent; }
 html.sclab .lv-day { border: 1px solid rgba(var(--day), 0.34) !important; background: rgba(var(--day), 0.055) !important; border-radius: 8px !important; padding: 6px 8px !important; gap: 5px !important; }
 html.sclab .lv-day-label { color: rgb(var(--day)) !important; font: 600 12px/1 var(--ui) !important; }
 html.sclab .lv-day + .lv-day { border-left: 1px solid rgba(var(--day), 0.34) !important; padding-left: 8px !important; margin-left: 0 !important; }
@@ -882,7 +883,8 @@ html.sclab .ta-alts { gap: 14px !important; }
   /* every island on the same 10px gutter as the masthead */
   html.sclab .lv { padding: 0 0 16px !important; gap: 8px !important; }
   html.sclab .lv-grid { gap: 8px !important; }
-  html.sclab .lv-strip { margin: 0 !important; gap: 8px !important; padding-bottom: 0 !important; }
+  html.sclab .lv-strip { margin: 0 !important; gap: 8px !important; padding-bottom: 0 !important; scrollbar-width: none; }
+  html.sclab .lv-strip::-webkit-scrollbar { display: none; }
   html.sclab .lv-day { gap: 3px !important; padding: 5px 6px !important; }
   html.sclab .lv-day + .lv-day { padding-left: 6px !important; margin-left: 0 !important; }
   html.sclab .lv-day-label { font-size: 10.5px !important; }
