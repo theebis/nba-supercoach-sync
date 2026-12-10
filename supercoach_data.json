@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-10T03:28:44.475774+00:00",
+  "lastUpdated": "2026-12-10T05:16:59.117198+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -27985,7 +27985,7 @@
           4250000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 1,
@@ -46969,7 +46969,7 @@
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Wade (hamstring/illness) won't play in Thursday's game against the Pistons.",
-      "injury_return": "2026-12-10",
+      "injury_return": "2026-12-12",
       "injury_updated": "2026-12-09T22:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
@@ -47014,7 +47014,7 @@
       "injury_note": "out",
       "proj_v2": 6,
       "proj_lo": 0,
-      "proj_hi": 13,
+      "proj_hi": 12,
       "exp_games": 0.6,
       "exp_ppg": 10.1,
       "ppg_lo": 1,
@@ -47036,7 +47036,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.618
+          0.556
         ]
       ],
       "progress": {
@@ -55836,7 +55836,7 @@
           19720000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_10_15PM.pdf",
-    "published": "2026-12-09T22:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_12_00AM.pdf",
+    "published": "2026-12-10T00:00",
     "rows": 77,
     "matched": 77,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-10T03:28:44.629633+00:00",
+    "at": "2026-12-10T05:16:59.245524+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
