@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-10T22:45:39.893185+00:00",
+  "lastUpdated": "2026-12-10T23:00:23.243243+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -8827,9 +8827,9 @@
       "owned": 0.8,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Knueppel hamstring) has progressed to individual basketball activity, Brett Siegel of ClutchPoints.com reports.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-08T20:35Z",
+      "injury_detail": "Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-10T22:44Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061575.png",
       "status": "watchlist",
       "trend": [
@@ -46968,9 +46968,9 @@
       "owned": 0.46,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Wade (hamstring/illness) won't play in Thursday's game against the Pistons.",
+      "injury_detail": "Wade (hamstring/illness) completed an on-court workout Thursday, Noah Levick of NBC Sports Philadelphia reports.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-09T22:22Z",
+      "injury_updated": "2026-12-10T22:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -47011,7 +47011,7 @@
           7470000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": null,
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 12,
@@ -48585,7 +48585,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is questionable for Thursday's game against the Thunder, according to Hayden Cilley of ClutchPoints.com.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-10T22:22Z",
+      "injury_updated": "2026-12-10T22:45Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -59125,10 +59125,10 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 56.18,
-      "injury": "Day-To-Day \u00b7 Illness",
+      "injury": "Day-To-Day",
       "injury_status": "Day-To-Day",
       "injury_detail": "Dybantsa (illness) has been downgraded to questionable for Thursday's game against Indiana.",
-      "injury_return": "2026-12-10",
+      "injury_return": null,
       "injury_updated": "2026-12-10T17:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png",
       "status": "watchlist",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_05_30PM.pdf",
-    "published": "2026-12-10T17:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_05_45PM.pdf",
+    "published": "2026-12-10T17:45",
     "rows": 88,
     "matched": 88,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-10T22:45:40.043579+00:00",
+    "at": "2026-12-10T23:00:23.413726+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
