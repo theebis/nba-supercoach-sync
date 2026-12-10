@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-10T01:24:56.499367+00:00",
+  "lastUpdated": "2026-12-10T03:17:15.789851+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -26580,9 +26580,9 @@
       "owned": 0.25,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Niederhauser (toe, illness) won't travel with the Clippers for Sunday's game in Minnesota, per Ohm Youngmisuk of ESPN.com.",
+      "injury_detail": "Niederhauser (toe) is questionable for Thursday's game against the Rockets.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-04T20:51Z",
+      "injury_updated": "2026-12-10T01:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -26623,14 +26623,14 @@
           4910000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 4,
+      "injury_note": "questionable",
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 0.6,
+      "proj_hi": 5,
+      "exp_games": 0.4,
       "exp_ppg": 5.7,
-      "ppg_lo": 0,
-      "ppg_hi": 13,
+      "ppg_lo": 1,
+      "ppg_hi": 11,
       "lock": {
         "proj": 5,
         "lo": 0,
@@ -26648,7 +26648,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.629
+          0.396
         ]
       ],
       "progress": {
@@ -27327,9 +27327,9 @@
       "owned": 43.24,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Doncic (calf) did not practice Tuesday, Dan Woike of The Athletic reports.",
+      "injury_detail": "Doncic (calf) has been ruled out for Thursday's game against the Jazz.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-10T01:14Z",
+      "injury_updated": "2026-12-10T01:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
       "status": "watchlist",
       "trend": [
@@ -27370,7 +27370,7 @@
           24420000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 74,
       "proj_lo": 74,
       "proj_hi": 74,
@@ -28559,11 +28559,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 3.62,
-      "injury": "Day-To-Day",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register.",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
       "injury_return": null,
-      "injury_updated": "2026-12-08T20:43Z",
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
       "status": "watchlist",
       "trend": [
@@ -28604,7 +28604,7 @@
           16320000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 21,
       "proj_lo": 21,
       "proj_hi": 21,
@@ -28637,8 +28637,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -28765,11 +28765,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.26,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Thiero (illness) is listed as questionable for Thursday's game against Utah.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-10T01:28Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5060631.png",
       "status": "watchlist",
       "trend": [
@@ -28810,7 +28810,7 @@
           3790000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "questionable",
       "proj_v2": 4,
       "proj_lo": 4,
       "proj_hi": 4,
@@ -28843,8 +28843,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -35628,9 +35628,9 @@
       "owned": 6.49,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Ball (ankle) has been ruled out for Sunday's game against the Clippers.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-05T22:10Z",
+      "injury_detail": "Ball (ankle) will remain on the inactive list for Thursday's game in Sacramento.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-10T01:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -35671,10 +35671,10 @@
           13380000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 13,
+      "injury_note": null,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 29,
+      "proj_hi": 26,
       "exp_games": 0.7,
       "exp_ppg": 17.9,
       "ppg_lo": 4,
@@ -35696,7 +35696,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.743
+          0.669
         ]
       ],
       "progress": {
@@ -35733,11 +35733,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.65,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Beringer (knee) is listed as questionable for Thursday's game against the Kings.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-10T01:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279133.png",
       "status": "watchlist",
       "trend": [
@@ -35778,14 +35778,14 @@
           6880000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 75,
+      "injury_note": "questionable",
+      "proj_v2": 69,
       "proj_lo": 63,
-      "proj_hi": 88,
-      "exp_games": 3.0,
+      "proj_hi": 75,
+      "exp_games": 2.5,
       "exp_ppg": 12.1,
-      "ppg_lo": 6,
-      "ppg_hi": 20,
+      "ppg_lo": 3,
+      "ppg_hi": 19,
       "lock": {
         "proj": 32,
         "lo": 0,
@@ -35803,7 +35803,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.957
+          0.479
         ]
       ],
       "progress": {
@@ -35816,8 +35816,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -35843,9 +35843,9 @@
       "owned": 0.23,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Clark (hamstring) was recalled from the G League's Iowa Wolves by Minnesota on Monday.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T19:55Z",
+      "injury_detail": "Clark (hamstring) is out for Thursday's game in Sacramento.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-10T01:23Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432247.png",
       "status": "watchlist",
       "trend": [
@@ -35886,10 +35886,10 @@
           4460000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 5,
+      "proj_hi": 4,
       "exp_games": 0.3,
       "exp_ppg": 6.9,
       "ppg_lo": 1,
@@ -35911,7 +35911,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.308
+          0.278
         ]
       ],
       "progress": {
@@ -37023,11 +37023,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 25.13,
-      "injury": "Day-To-Day \u00b7 Illness",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "McDaniels (illness) has been ruled out for Sunday's game against the Clippers.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-07T03:11Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png",
       "status": "watchlist",
       "trend": [
@@ -37068,13 +37068,13 @@
           15000000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 52,
+      "injury_note": null,
+      "proj_v2": 67,
       "proj_lo": 43,
-      "proj_hi": 63,
-      "exp_games": 2.4,
+      "proj_hi": 95,
+      "exp_games": 3.0,
       "exp_ppg": 25.2,
-      "ppg_lo": 14,
+      "ppg_lo": 19,
       "ppg_hi": 31,
       "lock": {
         "proj": 98,
@@ -37093,7 +37093,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.364
+          0.957
         ]
       ],
       "progress": {
@@ -37106,8 +37106,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -37239,11 +37239,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 2.91,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Shannon (knee) is listed as questionable for Thursday's game against the Kings.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-10T01:39Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png",
       "status": "watchlist",
       "trend": [
@@ -37284,14 +37284,14 @@
           7520000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 44,
+      "injury_note": "questionable",
+      "proj_v2": 37,
       "proj_lo": 31,
-      "proj_hi": 59,
-      "exp_games": 2.9,
+      "proj_hi": 45,
+      "exp_games": 2.5,
       "exp_ppg": 14.1,
-      "ppg_lo": 7,
-      "ppg_hi": 24,
+      "ppg_lo": 3,
+      "ppg_hi": 23,
       "lock": {
         "proj": 34,
         "lo": 0,
@@ -37309,7 +37309,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.917
+          0.459
         ]
       ],
       "progress": {
@@ -37322,8 +37322,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -57943,9 +57943,9 @@
       "owned": 0.21,
       "injury": "Out \u00b7 Hand",
       "injury_status": "Out",
-      "injury_detail": "Markkanen (hand) is participating in portions of practice as he continues to progress in his recovery, Ben Anderson of KSL News Salt Lake City reports.",
-      "injury_return": "2027-01-04",
-      "injury_updated": "2026-12-08T19:12Z",
+      "injury_detail": "Markkanen (hand) is listed as questionable for Thursday's game against the Lakers.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-10T01:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png",
       "status": "watchlist",
       "trend": [
@@ -57986,11 +57986,11 @@
           15710000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 0,
+      "injury_note": "questionable",
+      "proj_v2": 4,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 8,
+      "exp_games": 0.2,
       "exp_ppg": 19.8,
       "ppg_lo": 3,
       "ppg_hi": 35,
@@ -58011,7 +58011,7 @@
       "game_odds": [
         [
           "2026-12-13T13:30:00+11:00",
-          0.0
+          0.185
         ]
       ],
       "progress": {
@@ -58050,9 +58050,9 @@
       "owned": 4.54,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Mykhailiuk (calf) has been ruled out for Sunday's game against the Bucks.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-06T00:07Z",
+      "injury_detail": "Mykhailiuk (calf) has been ruled out for Thursday's game against the Lakers.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-10T01:34Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133602.png",
       "status": "watchlist",
       "trend": [
@@ -58093,10 +58093,10 @@
           6280000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 8,
+      "injury_note": "out",
+      "proj_v2": 7,
       "proj_lo": 0,
-      "proj_hi": 17,
+      "proj_hi": 15,
       "exp_games": 0.8,
       "exp_ppg": 9.2,
       "ppg_lo": 1,
@@ -58118,7 +58118,7 @@
       "game_odds": [
         [
           "2026-12-13T13:30:00+11:00",
-          0.841
+          0.757
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_08_15PM.pdf",
-    "published": "2026-12-09T20:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_10_00PM.pdf",
+    "published": "2026-12-09T22:00",
     "rows": 77,
     "matched": 77,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-10T01:24:56.663248+00:00",
+    "at": "2026-12-10T03:17:15.924999+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
