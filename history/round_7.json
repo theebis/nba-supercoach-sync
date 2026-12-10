@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-09T23:48:31.694508+00:00",
+  "lastUpdated": "2026-12-10T01:24:56.499367+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -16692,11 +16692,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 4.98,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Murray (ankle) did not participate in Tuesday's practice, per Bennett Durando of The Denver Post",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T19:45Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
       "status": "watchlist",
       "trend": [
@@ -16737,14 +16737,14 @@
           19660000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 47,
+      "injury_note": null,
+      "proj_v2": 64,
       "proj_lo": 37,
-      "proj_hi": 59,
-      "exp_games": 1.4,
+      "proj_hi": 95,
+      "exp_games": 2.0,
       "exp_ppg": 28.3,
-      "ppg_lo": 15,
-      "ppg_hi": 35,
+      "ppg_lo": 20,
+      "ppg_hi": 36,
       "lock": {
         "proj": 62,
         "lo": 27,
@@ -16762,7 +16762,7 @@
       "game_odds": [
         [
           "2026-12-13T13:30:00+11:00",
-          0.362
+          0.952
         ]
       ],
       "progress": {
@@ -16775,8 +16775,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -27325,11 +27325,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 43.24,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
+      "injury": "Out \u00b7 Calf",
+      "injury_status": "Out",
       "injury_detail": "Doncic (calf) did not practice Tuesday, Dan Woike of The Athletic reports.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-08T20:48Z",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-10T01:14Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
       "status": "watchlist",
       "trend": [
@@ -28559,10 +28559,10 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 3.62,
-      "injury": "Day-To-Day \u00b7 Heel",
+      "injury": "Day-To-Day",
       "injury_status": "Day-To-Day",
       "injury_detail": "Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register.",
-      "injury_return": "2026-12-10",
+      "injury_return": null,
       "injury_updated": "2026-12-08T20:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
       "status": "watchlist",
@@ -42939,9 +42939,9 @@
       "owned": 0.48,
       "injury": "Out \u00b7 Back",
       "injury_status": "Out",
-      "injury_detail": "Williams (back) is listed as out for Wednesday's game against Brooklyn.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-01T23:35Z",
+      "injury_detail": "Williams (back) has been ruled out for Thursday's game against the Suns.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-10T00:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432823.png",
       "status": "watchlist",
       "trend": [
@@ -42982,11 +42982,11 @@
           6540000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 4,
-      "exp_games": 0.4,
+      "proj_hi": 3,
+      "exp_games": 0.3,
       "exp_ppg": 4.6,
       "ppg_lo": 0,
       "ppg_hi": 9,
@@ -43007,7 +43007,7 @@
       "game_odds": [
         [
           "2026-12-14T07:30:00+11:00",
-          0.363
+          0.327
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_06_45PM.pdf",
-    "published": "2026-12-09T18:45",
-    "rows": 52,
-    "matched": 52,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-09_08_15PM.pdf",
+    "published": "2026-12-09T20:15",
+    "rows": 77,
+    "matched": 77,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-09T23:48:31.848346+00:00",
+    "at": "2026-12-10T01:24:56.663248+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
