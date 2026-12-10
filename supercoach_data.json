@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-10T21:04:41.431490+00:00",
+  "lastUpdated": "2026-12-10T22:45:39.893185+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -39819,11 +39819,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 2.12,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Anunoby (hamstring) is doubtful for Thursday's game against the Hornets.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-09T21:52Z",
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Anunoby (hamstring) is out for Thursday's game against Charlotte.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-10T21:45Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
       "status": "watchlist",
       "trend": [
@@ -39864,11 +39864,11 @@
           12890000
         ]
       ],
-      "injury_note": "doubtful",
-      "proj_v2": 52,
+      "injury_note": "out",
+      "proj_v2": 62,
       "proj_lo": 52,
-      "proj_hi": 52,
-      "exp_games": 2.0,
+      "proj_hi": 74,
+      "exp_games": 2.5,
       "exp_ppg": 18.9,
       "ppg_lo": 6,
       "ppg_hi": 26,
@@ -39889,7 +39889,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.012
+          0.546
         ]
       ],
       "progress": {
@@ -45137,11 +45137,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.87,
-      "injury": "Day-To-Day \u00b7 Back",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Bona (back) is probable for Thursday's game against the Pistons, Keith Pompey of The Philadelphia Inquirer reports.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-09T22:14Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105637.png",
       "status": "watchlist",
       "trend": [
@@ -45182,11 +45182,11 @@
           6010000
         ]
       ],
-      "injury_note": "probable",
+      "injury_note": null,
       "proj_v2": 43,
       "proj_lo": 38,
       "proj_hi": 49,
-      "exp_games": 2.6,
+      "exp_games": 2.7,
       "exp_ppg": 7.8,
       "ppg_lo": 2,
       "ppg_hi": 12,
@@ -45207,7 +45207,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.646
+          0.68
         ]
       ],
       "progress": {
@@ -45220,8 +45220,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -48585,7 +48585,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is questionable for Thursday's game against the Thunder, according to Hayden Cilley of ClutchPoints.com.",
       "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-10T20:48Z",
+      "injury_updated": "2026-12-10T22:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_04_00PM.pdf",
-    "published": "2026-12-10T16:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_05_30PM.pdf",
+    "published": "2026-12-10T17:30",
     "rows": 88,
     "matched": 88,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-10T21:04:41.566927+00:00",
+    "at": "2026-12-10T22:45:40.043579+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
