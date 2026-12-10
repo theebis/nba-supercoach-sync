@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-10T20:20:11.157471+00:00",
+  "lastUpdated": "2026-12-10T21:04:41.431490+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -17233,9 +17233,9 @@
       "owned": 6.46,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Cunningham (knee) is out for Thursday's matchup against the 76ers, Hunter Patterson of The Athletic reports.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-09T22:08Z",
+      "injury_detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
+      "injury_return": "2026-12-27",
+      "injury_updated": "2026-12-10T20:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
       "status": "watchlist",
       "trend": [
@@ -17277,10 +17277,10 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 13,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 29,
-      "exp_games": 0.5,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 27.8,
       "ppg_lo": 11,
       "ppg_hi": 37,
@@ -17301,7 +17301,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.482
+          0.0
         ]
       ],
       "progress": {
@@ -18524,7 +18524,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
-      "injury_return": "2026-12-26",
+      "injury_return": "2026-12-27",
       "injury_updated": "2026-11-24T18:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990962.png",
       "status": "watchlist",
@@ -35304,11 +35304,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.42,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Trent (adductor) is out for Thursday's game against Toronto.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-10T20:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277843.png",
       "status": "watchlist",
       "trend": [
@@ -35349,13 +35349,13 @@
           3790000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 4,
       "exp_games": 0.6,
       "exp_ppg": 3.2,
-      "ppg_lo": 1,
+      "ppg_lo": 0,
       "ppg_hi": 6,
       "lock": {
         "proj": 5,
@@ -35374,7 +35374,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.617
+          0.555
         ]
       ],
       "progress": {
@@ -35387,8 +35387,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_source": "espn",
+      "missed_streak": 3
     },
     {
       "id": "315",
@@ -48581,11 +48581,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.33,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Back",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Kennard (back) is questionable for Thursday's game against the Thunder, according to Hayden Cilley of ClutchPoints.com.",
+      "injury_return": "2026-12-10",
+      "injury_updated": "2026-12-10T20:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -48626,14 +48626,14 @@
           6360000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 24,
+      "injury_note": "questionable",
+      "proj_v2": 20,
       "proj_lo": 17,
-      "proj_hi": 32,
-      "exp_games": 3.0,
+      "proj_hi": 24,
+      "exp_games": 2.5,
       "exp_ppg": 7.1,
-      "ppg_lo": 4,
-      "ppg_hi": 12,
+      "ppg_lo": 2,
+      "ppg_hi": 11,
       "lock": {
         "proj": 24,
         "lo": 0,
@@ -48651,7 +48651,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.953
+          0.477
         ]
       ],
       "progress": {
@@ -48664,8 +48664,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_03_15PM.pdf",
-    "published": "2026-12-10T15:15",
-    "rows": 87,
-    "matched": 87,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_04_00PM.pdf",
+    "published": "2026-12-10T16:00",
+    "rows": 88,
+    "matched": 88,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-10T20:20:11.265446+00:00",
+    "at": "2026-12-10T21:04:41.566927+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
