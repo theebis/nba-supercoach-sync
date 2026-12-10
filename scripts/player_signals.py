@@ -110,11 +110,15 @@ def game_logs(sc, nba, espn, now):
     players = sc.get("players") or []
     by_espn = {}
     by_name = {}
+    name_hits = {}
     for p in players:
         m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")
         if m:
             by_espn[m.group(1)] = p["id"]
-        by_name[(norm(p["name"]), p["team"])] = p["id"]
+        nk = norm(p["name"])
+        by_name[(nk, p["team"])] = p["id"]
+        name_hits.setdefault(nk, []).append(p["id"])
+    by_unique_name = {nk: ids[0] for nk, ids in name_hits.items() if len(ids) == 1}
     nba_rows = [r for r in (nba.get("rows") or []) if r.get("t") and r["t"] <= now]
     season_start = min((r["t"] for r in nba_rows), default=None)
     espn_rows = [r for r in (espn.get("rows") or []) if r.get("t") and r["t"] <= now and (season_start is None or r["t"] >= season_start)]
@@ -156,7 +160,8 @@ def game_logs(sc, nba, espn, now):
         s["sc"] = sc_pts if played else 0
     for r in nba_rows:
         team = r.get("team")
-        pid = by_name.get((norm(r.get("name")), team))
+        nk = norm(r.get("name"))
+        pid = by_name.get((nk, team)) or by_unique_name.get(nk)
         day = game_day(r["t"])
         team_days.setdefault(team, set()).add(day)
         if not pid:
@@ -214,7 +219,7 @@ def build(sc, nba, espn, now_iso=None):
         pid = p["id"]
         days = team_days.get(p["team"], [])
         log = logs.get(pid, {})
-        played = [log[d] for d in days if d in log and log[d]["played"]]
+        played = [g for _, g in sorted(log.items()) if g["played"]]
         # --- minutes and shots: last 3 games he played vs the 7 before ---
         if len(played) >= LAST + 4:
             last, prior = played[-LAST:], played[-(LAST + PRIOR):-LAST]

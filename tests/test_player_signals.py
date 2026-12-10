@@ -107,8 +107,9 @@ def _allowed_numbers(sig):
     return ok
 
 
-def _nba_minutes(nba, name, team, now):
-    rows = sorted((r for r in nba["rows"] if ps.norm(r["name"]) == ps.norm(name) and r["team"] == team and r["t"] <= now), key=lambda r: r["t"])
+def _nba_minutes(nba, name, team, now, unique=False):
+    nk = ps.norm(name)
+    rows = sorted((r for r in nba["rows"] if ps.norm(r["name"]) == nk and (unique or r["team"] == team) and r["t"] <= now), key=lambda r: r["t"])
     return [ps.iso_min(r["min"]) for r in rows if r.get("played") and (ps.iso_min(r["min"]) or 0) > 0]
 
 
@@ -141,13 +142,17 @@ def test_real_signals_match_the_raw_data():
     season_start = min(r["t"] for r in nba["rows"])
     today = now[:10]
     by_id = {p["id"]: p for p in sc["players"]}
+    name_counts = {}
+    for p in sc["players"]:
+        nk = ps.norm(p["name"])
+        name_counts[nk] = name_counts.get(nk, 0) + 1
     checked = {}
     for pid, sigs in res["players"].items():
         p = by_id[pid]
         for s in sigs:
             k, n = s["k"], s["n"]
             if k in ("min_up", "min_down"):
-                mins = _nba_minutes(nba, p["name"], p["team"], now)
+                mins = _nba_minutes(nba, p["name"], p["team"], now, unique=name_counts.get(ps.norm(p["name"])) == 1)
                 if len(mins) >= ps.LAST + ps.PRIOR:   # NBA.com has every game he played: compare straight from it
                     last = sum(mins[-3:]) / 3
                     prior = sum(mins[-10:-3]) / 7
