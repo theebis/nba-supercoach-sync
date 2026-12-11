@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-11T22:07:02.364595+00:00",
+  "lastUpdated": "2026-12-11T22:53:13.439627+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -8870,7 +8870,7 @@
           12650000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -8905,10 +8905,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Left Hamstring Strain",
+      "injury_source": "nba",
       "missed_streak": 13
     },
     {
@@ -32723,9 +32723,9 @@
       "owned": 0.14,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Larsson supplied 14 points (4-9 FG, 0-3 3Pt, 6-6 FT), six rebounds, two assists and two steals over 29 minutes during Monday's 138-110 loss to the Pacers.",
+      "injury_detail": "Larsson (ankle) is doubtful for Saturday's game against the Knicks.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T21:50Z",
+      "injury_updated": "2026-12-11T21:52Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -40145,9 +40145,9 @@
       "owned": 0.93,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
-      "injury_detail": "Clarkson (foot) has been ruled out for Thursday's game against Charlotte.",
+      "injury_detail": "Clarkson (foot) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-09T22:10Z",
+      "injury_updated": "2026-12-11T21:56Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
       "status": "watchlist",
       "trend": [
@@ -40894,11 +40894,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.12,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "McBride (groin) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-11T21:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431823.png",
       "status": "watchlist",
       "trend": [
@@ -44257,11 +44257,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.2,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Thumb",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Morales is questionable for Saturday's game against the 76ers due to a sprained left thumb.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-11T22:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593034.png",
       "status": "watchlist",
       "trend": [
@@ -44302,11 +44302,11 @@
           3790000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 2,
+      "injury_note": "questionable",
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 4,
-      "exp_games": 0.6,
+      "proj_hi": 3,
+      "exp_games": 0.4,
       "exp_ppg": 3.1,
       "ppg_lo": 0,
       "ppg_hi": 7,
@@ -44314,7 +44314,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.61
+          0.385
         ]
       ],
       "progress": {
@@ -44340,11 +44340,11 @@
         "at": "2026-12-02T23:42:25.484373+00:00",
         "tip": "2026-12-03T01:00:00+00:00"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Left Thumb Sprain",
+      "injury_source": "nba",
+      "missed_streak": 4
     },
     {
       "id": "398",
@@ -45247,9 +45247,9 @@
       "owned": 3.68,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Brown (hamstring) has been ruled out for Thursday's game against the Pistons, Derek Bodner of AllPHLY.com reports.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-09T22:11Z",
+      "injury_detail": "Brown (hamstring) won't play Saturday against the Magic, Kyle Neubeck of AllPHLY.com reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-11T22:06Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -45291,10 +45291,10 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 12,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 26,
-      "exp_games": 0.6,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 21.5,
       "ppg_lo": 5,
       "ppg_hi": 33,
@@ -45315,7 +45315,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.556
+          0.0
         ]
       ],
       "progress": {
@@ -46968,9 +46968,9 @@
       "owned": 0.46,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Wade (hamstring/illness) completed an on-court workout Thursday, Noah Levick of NBC Sports Philadelphia reports.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-10T22:32Z",
+      "injury_detail": "Wade (hamstring/illness) won't play in Saturday's game against the Magic, Kyle Neubeck of AllPHLY.com reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-11T22:13Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -47012,10 +47012,10 @@
         ]
       ],
       "injury_note": "out",
-      "proj_v2": 6,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 12,
-      "exp_games": 0.6,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 10.1,
       "ppg_lo": 1,
       "ppg_hi": 21,
@@ -47036,7 +47036,7 @@
       "game_odds": [
         [
           "2026-12-13T11:30:00+11:00",
-          0.556
+          0.0
         ]
       ],
       "progress": {
@@ -48585,7 +48585,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is out for Thursday's game against the Thunder, Hayden Cilley of ClutchPoints.com reports.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T21:58Z",
+      "injury_updated": "2026-12-11T22:37Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -70850,16 +70850,16 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_00PM.pdf",
-    "published": "2026-12-11T17:00",
-    "rows": 34,
-    "matched": 34,
-    "used": 28
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_45PM.pdf",
+    "published": "2026-12-11T17:45",
+    "rows": 36,
+    "matched": 36,
+    "used": 30
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-11T22:07:02.514481+00:00",
-    "games": 0,
+    "at": "2026-12-11T22:53:13.569881+00:00",
+    "games": 1,
     "players": 0,
     "w": 0.45
   }
