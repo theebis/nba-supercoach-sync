@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-11T03:12:11.557810+00:00",
+  "lastUpdated": "2026-12-11T03:23:53.379107+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -19381,11 +19381,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.81,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Neck",
+      "injury_status": "Out",
+      "injury_detail": "Green notched five points (2-4 FG, 1-4 FT), 10 rebounds and nine assists in 26 minutes before fouling out of Monday's 120-119 victory over the Pelicans.",
+      "injury_return": "2026-12-12",
+      "injury_updated": "2026-12-11T03:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png",
       "status": "watchlist",
       "trend": [
@@ -19426,14 +19426,14 @@
           9540000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 22,
+      "injury_note": "past",
+      "proj_v2": 21,
       "proj_lo": 12,
-      "proj_hi": 34,
-      "exp_games": 1.9,
+      "proj_hi": 32,
+      "exp_games": 1.8,
       "exp_ppg": 11.8,
-      "ppg_lo": 3,
-      "ppg_hi": 18,
+      "ppg_lo": 2,
+      "ppg_hi": 20,
       "lock": {
         "proj": 37,
         "lo": 0,
@@ -19451,7 +19451,7 @@
       "game_odds": [
         [
           "2026-12-13T12:00:00+11:00",
-          0.883
+          0.794
         ]
       ],
       "progress": {
@@ -19464,8 +19464,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_00PM.pdf",
-    "published": "2026-12-10T22:00",
-    "rows": 89,
-    "matched": 89,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_15PM.pdf",
+    "published": "2026-12-10T22:15",
+    "rows": 90,
+    "matched": 90,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-11T03:12:11.711587+00:00",
+    "at": "2026-12-11T03:23:53.514342+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
