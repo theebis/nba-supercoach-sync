@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-11T22:53:13.439627+00:00",
+  "lastUpdated": "2026-12-11T23:52:37.085462+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -13105,7 +13105,7 @@
       },
       "injury_official": "Out",
       "injury_official_game": "2026-12-12",
-      "injury_official_reason": "Injury/Illness - Low Back Stress Reaction",
+      "injury_official_reason": "Injury/Illness - Low Back Stress",
       "injury_source": "nba",
       "missed_streak": null
     },
@@ -29222,7 +29222,7 @@
           10610000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -29257,10 +29257,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Right Medial Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 9
     },
     {
@@ -29603,11 +29603,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.09,
-      "injury": "Out \u00b7 Calf",
-      "injury_status": "Out",
-      "injury_detail": "Grant (calf) has been ruled out for Tuesday's game against the Spurs.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-09T01:36Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991070.png",
       "status": "watchlist",
       "trend": [
@@ -29648,11 +29648,11 @@
           9750000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 10,
-      "exp_games": 0.4,
+      "proj_hi": 11,
+      "exp_games": 0.5,
       "exp_ppg": 11.3,
       "ppg_lo": 2,
       "ppg_hi": 20,
@@ -29673,7 +29673,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.42
+          0.467
         ]
       ],
       "progress": {
@@ -29686,8 +29686,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 9
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "262",
@@ -29971,11 +29971,11 @@
           7270000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 2,
+      "injury_note": "out",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 0.3,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 7.3,
       "ppg_lo": 1,
       "ppg_hi": 14,
@@ -29996,7 +29996,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.324
+          0.0
         ]
       ],
       "progress": {
@@ -30006,11 +30006,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Left 5th Metatarsal Fracture",
+      "injury_source": "nba",
+      "missed_streak": 12
     },
     {
       "id": "265",
@@ -30113,10 +30113,10 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
+      "injury_source": "nba",
       "missed_streak": 1,
       "score_src": "nba"
     },
@@ -30186,11 +30186,11 @@
           3790000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 1,
+      "injury_note": "out",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 3,
-      "exp_games": 0.4,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 2.8,
       "ppg_lo": 1,
       "ppg_hi": 5,
@@ -30211,7 +30211,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.425
+          0.0
         ]
       ],
       "progress": {
@@ -30221,11 +30221,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
+      "injury_source": "nba",
+      "missed_streak": 6
     },
     {
       "id": "267",
@@ -31045,7 +31045,7 @@
           3750000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -31080,10 +31080,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "Injury/Illness - Right Knee Surgery",
+      "injury_source": "nba",
       "missed_streak": null
     },
     {
@@ -35628,9 +35628,9 @@
       "owned": 6.49,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Ball (ankle) will remain on the inactive list for Thursday's game in Sacramento.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-10T01:21Z",
+      "injury_detail": "Ball (ankle) has been cleared for full-contact, 5-on-5 work, but he will remain sidelined for Saturday's game in Phoenix, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-11T23:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png",
       "status": "watchlist",
       "trend": [
@@ -35671,11 +35671,11 @@
           13380000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 12,
+      "injury_note": null,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 26,
-      "exp_games": 0.7,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 17.9,
       "ppg_lo": 4,
       "ppg_hi": 27,
@@ -35696,7 +35696,7 @@
       "game_odds": [
         [
           "2026-12-13T13:00:00+11:00",
-          0.669
+          0.0
         ]
       ],
       "progress": {
@@ -44562,7 +44562,7 @@
       },
       "injury_official": "Out",
       "injury_official_game": "2026-12-12",
-      "injury_official_reason": "Injury/Illness - Right Partially torn hamstring",
+      "injury_official_reason": "Injury/Illness - Right Partially torn",
       "injury_source": "nba",
       "missed_streak": 22
     },
@@ -48585,7 +48585,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is out for Thursday's game against the Thunder, Hayden Cilley of ClutchPoints.com reports.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T22:37Z",
+      "injury_updated": "2026-12-11T23:41Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -70850,16 +70850,16 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_45PM.pdf",
-    "published": "2026-12-11T17:45",
-    "rows": 36,
-    "matched": 36,
-    "used": 30
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_06_45PM.pdf",
+    "published": "2026-12-11T18:45",
+    "rows": 41,
+    "matched": 41,
+    "used": 35
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-11T22:53:13.569881+00:00",
-    "games": 1,
+    "at": "2026-12-11T23:52:37.215750+00:00",
+    "games": 3,
     "players": 0,
     "w": 0.45
   }
