@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-11T20:18:58.341389+00:00",
+  "lastUpdated": "2026-12-11T20:59:27.187431+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2589,9 +2589,9 @@
       "owned": 0.08,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
-      "injury_detail": "Gueye (foot) is ready to begin on-court activities and will be re-evaluated in four weeks, Brad Rowland of the Locked On Podcast Network reports.",
+      "injury_detail": "Gueye (foot) is continuing to progress in his on-court activities and will be re-evaluated in approximately three-to-four weeks, Kevin Chouinard of the Hawks' official site reports.",
       "injury_return": "2027-01-07",
-      "injury_updated": "2026-11-13T00:06Z",
+      "injury_updated": "2026-12-11T20:12Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712863.png",
       "status": "watchlist",
       "trend": [
@@ -27940,11 +27940,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.46,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Knecht ended Wednesday's 135-105 win over the Bulls with 10 points (4-6 FG, 2-4 3Pt), seven rebounds, one assist and one block in 16 minutes.",
-      "injury_return": "2026-12-11",
-      "injury_updated": "2026-12-07T16:31Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4897943.png",
       "status": "watchlist",
       "trend": [
@@ -27985,11 +27985,11 @@
           4250000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 0,
+      "injury_note": null,
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 1,
-      "exp_games": 0.1,
+      "proj_hi": 3,
+      "exp_games": 0.3,
       "exp_ppg": 4.3,
       "ppg_lo": 0,
       "ppg_hi": 10,
@@ -28010,7 +28010,7 @@
       "game_odds": [
         [
           "2026-12-13T12:30:00+11:00",
-          0.114
+          0.3
         ]
       ],
       "progress": {
@@ -28023,8 +28023,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "246",
@@ -48585,7 +48585,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is out for Thursday's game against the Thunder, Hayden Cilley of ClutchPoints.com reports.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T20:01Z",
+      "injury_updated": "2026-12-11T20:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -60526,9 +60526,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren (ankle, hamstring) is out for Thursday's matchup against the 76ers, Eric Vincent of ClutchPoints.com reports.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-09T22:35Z",
+      "injury_detail": "Duren (ankle) has been cleared to resume on-court activity and is considered day-to-day, Hunter Patterson of The Athletic reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-11T20:19Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "trend": [
@@ -60569,11 +60569,11 @@
           18440000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 0,
+      "injury_note": null,
+      "proj_v2": 4,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 9,
+      "exp_games": 0.2,
       "exp_ppg": 23.7,
       "ppg_lo": 5,
       "ppg_hi": 38,
@@ -60594,7 +60594,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.0
+          0.178
         ]
       ],
       "progress": {
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_15PM.pdf",
-    "published": "2026-12-11T15:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_03_45PM.pdf",
+    "published": "2026-12-11T15:45",
     "rows": 19,
     "matched": 19,
     "used": 13
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-11T20:18:58.489464+00:00",
+    "at": "2026-12-11T20:59:27.300954+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
