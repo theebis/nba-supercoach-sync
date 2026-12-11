@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-11T01:20:06.102077+00:00",
+  "lastUpdated": "2026-12-11T03:12:11.557810+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -4844,11 +4844,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.32,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Nelson won't return to Thursday's game against New Orleans due to a right ankle sprain. He'll finish with two points (1-2 FG, three rebounds, five assists and one block in 16 minutes.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-11T02:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702670.png",
       "status": "watchlist",
       "trend": [
@@ -4889,11 +4889,11 @@
           4390000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 20,
+      "injury_note": "left_game",
+      "proj_v2": 17,
       "proj_lo": 15,
-      "proj_hi": 25,
-      "exp_games": 2.6,
+      "proj_hi": 19,
+      "exp_games": 2.2,
       "exp_ppg": 7.2,
       "ppg_lo": 1,
       "ppg_hi": 14,
@@ -4914,7 +4914,7 @@
       "game_odds": [
         [
           "2026-12-14T07:00:00+11:00",
-          0.638
+          0.242
         ]
       ],
       "progress": {
@@ -4927,8 +4927,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -19063,7 +19063,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.",
-      "injury_return": "2027-01-02",
+      "injury_return": "2027-01-15",
       "injury_updated": "2026-12-11T01:02Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6430.png",
       "status": "watchlist",
@@ -20030,7 +20030,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.",
-      "injury_return": "2027-01-14",
+      "injury_return": "2027-01-15",
       "injury_updated": "2026-12-11T01:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432171.png",
       "status": "watchlist",
@@ -26580,9 +26580,9 @@
       "owned": 0.25,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Niederhauser (toe) is questionable for Thursday's game against the Rockets.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-10T01:26Z",
+      "injury_detail": "Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-11T01:50Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "trend": [
@@ -26623,14 +26623,14 @@
           4910000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 2,
+      "injury_note": "out",
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 0.4,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.7,
-      "ppg_lo": 1,
-      "ppg_hi": 11,
+      "ppg_lo": 0,
+      "ppg_hi": 13,
       "lock": {
         "proj": 5,
         "lo": 0,
@@ -26648,7 +26648,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.396
+          0.566
         ]
       ],
       "progress": {
@@ -48585,7 +48585,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) is out for Thursday's game against the Thunder, Hayden Cilley of ClutchPoints.com reports.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T01:09Z",
+      "injury_updated": "2026-12-11T03:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -57941,11 +57941,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.21,
-      "injury": "Out \u00b7 Hand",
-      "injury_status": "Out",
-      "injury_detail": "Markkanen (hand) is listed as questionable for Thursday's game against the Lakers.",
-      "injury_return": "2026-12-10",
-      "injury_updated": "2026-12-10T01:57Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png",
       "status": "watchlist",
       "trend": [
@@ -57986,10 +57986,10 @@
           15710000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 4,
+      "injury_note": null,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 8,
+      "proj_hi": 11,
       "exp_games": 0.2,
       "exp_ppg": 19.8,
       "ppg_lo": 3,
@@ -58011,7 +58011,7 @@
       "game_odds": [
         [
           "2026-12-13T13:30:00+11:00",
-          0.185
+          0.25
         ]
       ],
       "progress": {
@@ -58024,8 +58024,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 15
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "525",
@@ -70850,15 +70850,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_08_15PM.pdf",
-    "published": "2026-12-10T20:15",
-    "rows": 88,
-    "matched": 88,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_00PM.pdf",
+    "published": "2026-12-10T22:00",
+    "rows": 89,
+    "matched": 89,
     "used": 0
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-11T01:20:06.218677+00:00",
+    "at": "2026-12-11T03:12:11.711587+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
