@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T04:54:36.379713+00:00",
+  "lastUpdated": "2026-12-12T08:58:44.065038+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -13119,7 +13119,7 @@
       },
       "injury_official": "Out",
       "injury_official_game": "2026-12-12",
-      "injury_official_reason": "Injury/Illness - Low Back Stress",
+      "injury_official_reason": "Injury/Illness - Low Back Stress Reaction",
       "injury_source": "nba",
       "missed_streak": null
     },
@@ -44583,7 +44583,7 @@
       },
       "injury_official": "Out",
       "injury_official_game": "2026-12-12",
-      "injury_official_reason": "Injury/Illness - Right Partially torn",
+      "injury_official_reason": "Injury/Illness - Right Partially torn hamstring",
       "injury_source": "nba",
       "missed_streak": 22
     },
@@ -47069,7 +47069,7 @@
       },
       "injury_official": "Out",
       "injury_official_game": "2026-12-12",
-      "injury_official_reason": "Injury/Illness - Left Hamstring Injury Management; Illness",
+      "injury_official_reason": "Injury/Illness - Left Hamstring Injury",
       "injury_source": "nba",
       "missed_streak": 6
     },
@@ -48606,7 +48606,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T04:00Z",
+      "injury_updated": "2026-12-12T08:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -53345,11 +53345,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.29,
-      "injury": "Out \u00b7 Hamstring",
-      "injury_status": "Out",
+      "injury": "Day-To-Day \u00b7 Hamstring",
+      "injury_status": "Day-To-Day",
       "injury_detail": "Fox won't return to Friday's NBA Cup game against the Celtics due to a right hamstring injury, NBA reporter Matthew Tynan reports.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-12T02:48Z",
+      "injury_updated": "2026-12-12T06:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png",
       "status": "watchlist",
       "trend": [
@@ -53391,13 +53391,13 @@
         ]
       ],
       "injury_note": "left_game",
-      "proj_v2": 42,
+      "proj_v2": 38,
       "proj_lo": 34,
-      "proj_hi": 52,
-      "exp_games": 2.6,
+      "proj_hi": 42,
+      "exp_games": 2.3,
       "exp_ppg": 13.1,
-      "ppg_lo": 1,
-      "ppg_hi": 27,
+      "ppg_lo": 2,
+      "ppg_hi": 24,
       "lock": {
         "proj": 31,
         "lo": 0,
@@ -53415,7 +53415,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.643
+          0.272
         ]
       ],
       "progress": {
@@ -53713,7 +53713,7 @@
           10970000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 2,
       "proj_lo": 0,
       "proj_hi": 5,
@@ -53859,7 +53859,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -54035,7 +54035,7 @@
           7610000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 25,
       "proj_lo": 17,
       "proj_hi": 35,
@@ -54074,7 +54074,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "score_src": "nba"
     },
     {
@@ -58057,7 +58057,7 @@
       "props": [
         [
           "2026-12-13T02:30Z",
-          18.6
+          18.4
         ]
       ],
       "props_adj": -0.1
@@ -70885,15 +70885,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_11_45PM.pdf",
-    "published": "2026-12-11T23:45",
-    "rows": 64,
-    "matched": 64,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45AM.pdf",
+    "published": "2026-12-12T03:45",
+    "rows": 58,
+    "matched": 58,
     "used": 58
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T04:54:36.504635+00:00",
+    "at": "2026-12-12T08:58:44.226474+00:00",
     "games": 8,
     "players": 5,
     "w": 0.45
