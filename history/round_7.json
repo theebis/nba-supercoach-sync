@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T20:54:42.397595+00:00",
+  "lastUpdated": "2026-12-12T21:59:37.100076+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -4844,11 +4844,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.32,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Nelson won't return to Thursday's game against New Orleans due to a right ankle sprain. He'll finish with two points (1-2 FG, three rebounds, five assists and one block in 16 minutes.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-11T02:40Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-12T21:49Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702670.png",
       "status": "watchlist",
       "trend": [
@@ -4889,14 +4889,14 @@
           4390000
         ]
       ],
-      "injury_note": "left_game",
-      "proj_v2": 17,
+      "injury_note": "out",
+      "proj_v2": 15,
       "proj_lo": 15,
-      "proj_hi": 19,
-      "exp_games": 2.2,
+      "proj_hi": 15,
+      "exp_games": 2.0,
       "exp_ppg": 7.2,
       "ppg_lo": 1,
-      "ppg_hi": 14,
+      "ppg_hi": 15,
       "lock": {
         "proj": 7,
         "lo": 0,
@@ -4914,7 +4914,7 @@
       "game_odds": [
         [
           "2026-12-14T07:00:00+11:00",
-          0.242
+          0.0
         ]
       ],
       "progress": {
@@ -4924,10 +4924,10 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 0,
       "score_src": "nba"
     },
@@ -5535,7 +5535,7 @@
           8480000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -5570,10 +5570,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
+      "injury_source": "nba",
       "missed_streak": 8
     },
     {
@@ -5642,7 +5642,7 @@
           7090000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -5677,10 +5677,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
+      "injury_source": "nba",
       "missed_streak": 6
     },
     {
@@ -6242,11 +6242,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 2.77,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Rest",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "George (rest) is listed as questionable for Sunday's game against the Nets, Jack Simone of BostonSportsJournal.com reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-12T21:20Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
       "status": "watchlist",
       "trend": [
@@ -6287,13 +6287,13 @@
           13990000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 34,
+      "injury_note": "questionable",
+      "proj_v2": 25,
       "proj_lo": 17,
-      "proj_hi": 53,
-      "exp_games": 1.9,
+      "proj_hi": 35,
+      "exp_games": 1.4,
       "exp_ppg": 19.5,
-      "ppg_lo": 13,
+      "ppg_lo": 9,
       "ppg_hi": 26,
       "lock": {
         "proj": 31,
@@ -6312,7 +6312,7 @@
       "game_odds": [
         [
           "2026-12-14T07:00:00+11:00",
-          0.851
+          0.426
         ]
       ],
       "progress": {
@@ -6322,11 +6322,11 @@
         "gp": 1,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Rest",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -6888,11 +6888,11 @@
       "next_round_games": 4,
       "round_after_games": 2,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Rest",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Queta (rest) is questionable for Sunday's game in Brooklyn, Jack Simone of BostonSportsJournal.com reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-12T21:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
       "status": "watchlist",
       "trend": [
@@ -6933,13 +6933,13 @@
           13010000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 40,
+      "injury_note": "questionable",
+      "proj_v2": 32,
       "proj_lo": 23,
-      "proj_hi": 60,
-      "exp_games": 2.9,
+      "proj_hi": 42,
+      "exp_games": 2.4,
       "exp_ppg": 19.4,
-      "ppg_lo": 13,
+      "ppg_lo": 9,
       "ppg_hi": 25,
       "lock": {
         "proj": 55,
@@ -6958,7 +6958,7 @@
       "game_odds": [
         [
           "2026-12-14T07:00:00+11:00",
-          0.895
+          0.447
         ]
       ],
       "progress": {
@@ -6968,11 +6968,11 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Rest",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -17325,10 +17325,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Knee Tendinopathy",
+      "injury_source": "nba",
       "missed_streak": 7
     },
     {
@@ -17352,11 +17352,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.28,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Green (groin) has been ruled out for Thursday's game against the 76ers.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-11T03:25Z",
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Green (groin) is out for Sunday's game in Indiana.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-12T21:42Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2596112.png",
       "status": "watchlist",
       "trend": [
@@ -17397,14 +17397,14 @@
           6820000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 18,
+      "injury_note": "out",
+      "proj_v2": 14,
       "proj_lo": 14,
-      "proj_hi": 22,
-      "exp_games": 2.4,
+      "proj_hi": 14,
+      "exp_games": 2.0,
       "exp_ppg": 10.9,
-      "ppg_lo": 3,
-      "ppg_hi": 17,
+      "ppg_lo": 2,
+      "ppg_hi": 18,
       "lock": {
         "proj": 34,
         "lo": 0,
@@ -17422,7 +17422,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.362
+          0.0
         ]
       ],
       "progress": {
@@ -17432,10 +17432,10 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Left Adductor Strain",
+      "injury_source": "nba",
       "missed_streak": 1,
       "score_src": "nba"
     },
@@ -18580,7 +18580,7 @@
           6610000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -18615,10 +18615,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Knee Arthroscopy",
+      "injury_source": "nba",
       "missed_streak": 11
     },
     {
@@ -18642,11 +18642,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.76,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Reed (ankle) has been ruled out for Thursday's game against the 76ers.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-11T03:25Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Reed (ankle) has been ruled out for Sunday's game against the Pacers.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-12T21:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png",
       "status": "watchlist",
       "trend": [
@@ -18687,14 +18687,14 @@
           11820000
         ]
       ],
-      "injury_note": "past",
-      "proj_v2": 30,
+      "injury_note": "out",
+      "proj_v2": 23,
       "proj_lo": 23,
-      "proj_hi": 38,
-      "exp_games": 1.4,
+      "proj_hi": 23,
+      "exp_games": 1.0,
       "exp_ppg": 19.4,
-      "ppg_lo": 9,
-      "ppg_hi": 25,
+      "ppg_lo": 7,
+      "ppg_hi": 27,
       "lock": {
         "proj": 41,
         "lo": 18,
@@ -18712,7 +18712,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.362
+          0.0
         ]
       ],
       "progress": {
@@ -18722,10 +18722,10 @@
         "gp": 1,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 1,
       "score_src": "nba"
     },
@@ -35325,11 +35325,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.42,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Trent (adductor) is listed as questionable for Saturday's game at Memphis.",
-      "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-11T21:38Z",
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Trent (groin) won't play Saturday against the Grizzlies.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-12T21:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277843.png",
       "status": "watchlist",
       "trend": [
@@ -35370,13 +35370,13 @@
           3790000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 1,
+      "injury_note": "out",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 3,
-      "exp_games": 0.4,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 3.2,
-      "ppg_lo": 1,
+      "ppg_lo": 0,
       "ppg_hi": 6,
       "lock": {
         "proj": 5,
@@ -35395,7 +35395,7 @@
       "game_odds": [
         [
           "2026-12-13T09:00:00+11:00",
-          0.389
+          0.0
         ]
       ],
       "progress": {
@@ -35405,7 +35405,7 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Questionable",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-12",
       "injury_official_reason": "Injury/Illness - Left Adductor soreness",
       "injury_source": "nba",
@@ -38978,11 +38978,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Undisclosed",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Murphy (trade pending) is being listed as questionable for Sunday's tilt with the Celtics, C.J. Holmes of the New York Daily News reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-12T21:53Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png",
       "status": "watchlist",
       "trend": [
@@ -39023,11 +39023,11 @@
           14920000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 29,
+      "injury_note": "questionable",
+      "proj_v2": 21,
       "proj_lo": 14,
-      "proj_hi": 46,
-      "exp_games": 1.7,
+      "proj_hi": 30,
+      "exp_games": 1.3,
       "exp_ppg": 22.5,
       "ppg_lo": 10,
       "ppg_hi": 30,
@@ -39048,7 +39048,7 @@
       "game_odds": [
         [
           "2026-12-14T13:00:00+11:00",
-          0.655
+          0.328
         ]
       ],
       "progress": {
@@ -39058,11 +39058,11 @@
         "gp": 1,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Trade Pending",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -39345,13 +39345,13 @@
           8380000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 25,
+      "injury_note": "questionable",
+      "proj_v2": 18,
       "proj_lo": 11,
-      "proj_hi": 41,
-      "exp_games": 2.9,
+      "proj_hi": 26,
+      "exp_games": 2.4,
       "exp_ppg": 15.6,
-      "ppg_lo": 8,
+      "ppg_lo": 4,
       "ppg_hi": 24,
       "lock": {
         "proj": 41,
@@ -39370,7 +39370,7 @@
       "game_odds": [
         [
           "2026-12-14T13:00:00+11:00",
-          0.883
+          0.442
         ]
       ],
       "progress": {
@@ -39380,11 +39380,11 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Trade Pending",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -48606,7 +48606,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T20:39Z",
+      "injury_updated": "2026-12-12T21:47Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -60561,9 +60561,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren (ankle) has been cleared to resume on-court activity and is considered day-to-day, Hunter Patterson of The Athletic reports.",
+      "injury_detail": "Duren (ankle) won't play Sunday against the Pacers.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-11T20:19Z",
+      "injury_updated": "2026-12-12T21:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "trend": [
@@ -60604,7 +60604,7 @@
           18440000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 4,
       "proj_lo": 0,
       "proj_hi": 9,
@@ -60639,10 +60639,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 21
     },
     {
@@ -70885,15 +70885,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45PM.pdf",
-    "published": "2026-12-12T15:45",
-    "rows": 63,
-    "matched": 63,
-    "used": 63
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_04_45PM.pdf",
+    "published": "2026-12-12T16:45",
+    "rows": 75,
+    "matched": 75,
+    "used": 75
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T20:54:42.505990+00:00",
+    "at": "2026-12-12T21:59:37.253324+00:00",
     "games": 8,
     "players": 5,
     "w": 0.45
