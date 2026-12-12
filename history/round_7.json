@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T03:14:05.012915+00:00",
+  "lastUpdated": "2026-12-12T04:54:36.379713+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -12683,7 +12683,14 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null
+      "missed_streak": null,
+      "props": [
+        [
+          "2026-12-13T01:00Z",
+          20.6
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "102",
@@ -19365,7 +19372,14 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null
+      "missed_streak": null,
+      "props": [
+        [
+          "2026-12-13T01:00Z",
+          25.8
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "165",
@@ -45620,7 +45634,7 @@
           3790000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "clear",
       "proj_v2": 14,
       "proj_lo": 12,
       "proj_hi": 16,
@@ -45655,11 +45669,11 @@
         "gp": 1,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Available",
+      "injury_official_game": "2026-12-12",
+      "injury_official_reason": "-",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -48592,7 +48606,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T03:01Z",
+      "injury_updated": "2026-12-12T04:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -50826,7 +50840,14 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null
+      "missed_streak": null,
+      "props": [
+        [
+          "2026-12-13T03:00Z",
+          15.4
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "458",
@@ -58032,7 +58053,14 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null
+      "missed_streak": null,
+      "props": [
+        [
+          "2026-12-13T02:30Z",
+          18.6
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "525",
@@ -70857,17 +70885,17 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_10_00PM.pdf",
-    "published": "2026-12-11T22:00",
-    "rows": 63,
-    "matched": 63,
-    "used": 57
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_11_45PM.pdf",
+    "published": "2026-12-11T23:45",
+    "rows": 64,
+    "matched": 64,
+    "used": 58
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T03:14:05.134401+00:00",
-    "games": 5,
-    "players": 1,
+    "at": "2026-12-12T04:54:36.504635+00:00",
+    "games": 8,
+    "players": 5,
     "w": 0.45
   }
 }
