@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T10:08:34.383807+00:00",
+  "lastUpdated": "2026-12-12T12:30:10.518901+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -48606,7 +48606,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T10:01Z",
+      "injury_updated": "2026-12-12T12:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -70885,15 +70885,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_05_00AM.pdf",
-    "published": "2026-12-12T05:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_07_15AM.pdf",
+    "published": "2026-12-12T07:15",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T10:08:34.507363+00:00",
+    "at": "2026-12-12T12:30:10.662069+00:00",
     "games": 8,
     "players": 5,
     "w": 0.45
