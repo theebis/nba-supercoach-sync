@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T01:18:49.169161+00:00",
+  "lastUpdated": "2026-12-12T03:04:32.797546+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -9554,7 +9554,14 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null
+      "missed_streak": null,
+      "props": [
+        [
+          "2026-12-13T00:00Z",
+          6.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "73",
@@ -48585,7 +48592,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T01:01Z",
+      "injury_updated": "2026-12-12T02:49Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -49768,11 +49775,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.82,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Holiday (shoulder) is out for Thursday's game in Dallas.",
+      "injury": "Out \u00b7 Shoulder",
+      "injury_status": "Out",
+      "injury_detail": "Holiday (shoulder) won't play in Saturday's game against the Hawks.",
       "injury_return": "2026-12-15",
-      "injury_updated": "2026-12-11T04:17Z",
+      "injury_updated": "2026-12-12T01:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png",
       "status": "watchlist",
       "trend": [
@@ -49819,8 +49826,8 @@
       "proj_hi": 18,
       "exp_games": 2.0,
       "exp_ppg": 17.9,
-      "ppg_lo": 8,
-      "ppg_hi": 23,
+      "ppg_lo": 6,
+      "ppg_hi": 25,
       "lock": {
         "proj": 50,
         "lo": 22,
@@ -50093,9 +50100,9 @@
       "owned": 0.67,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Lillard (calf) is out for Thursday's game against Dallas.",
+      "injury_detail": "Lillard (calf) is doubtful for Saturday's game against the Hawks.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-09T22:58Z",
+      "injury_updated": "2026-12-12T01:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "trend": [
@@ -53317,11 +53324,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.29,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Fox won't return to Friday's NBA Cup game against the Celtics due to a right hamstring injury, NBA reporter Matthew Tynan reports.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-12T02:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png",
       "status": "watchlist",
       "trend": [
@@ -53362,14 +53369,14 @@
           12260000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 43,
+      "injury_note": "left_game",
+      "proj_v2": 42,
       "proj_lo": 34,
-      "proj_hi": 54,
-      "exp_games": 2.7,
+      "proj_hi": 52,
+      "exp_games": 2.6,
       "exp_ppg": 13.1,
-      "ppg_lo": 2,
-      "ppg_hi": 24,
+      "ppg_lo": 1,
+      "ppg_hi": 27,
       "lock": {
         "proj": 31,
         "lo": 0,
@@ -53387,7 +53394,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.715
+          0.643
         ]
       ],
       "progress": {
@@ -53400,8 +53407,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -70850,17 +70857,17 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_15PM.pdf",
-    "published": "2026-12-11T20:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_10_00PM.pdf",
+    "published": "2026-12-11T22:00",
     "rows": 63,
     "matched": 63,
     "used": 57
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T01:18:49.317909+00:00",
-    "games": 4,
-    "players": 0,
+    "at": "2026-12-12T03:04:32.974533+00:00",
+    "games": 5,
+    "players": 1,
     "w": 0.45
   }
 }
