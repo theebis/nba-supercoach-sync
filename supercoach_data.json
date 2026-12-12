@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-12T20:16:12.403137+00:00",
+  "lastUpdated": "2026-12-12T20:54:42.397595+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -10769,11 +10769,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.14,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Miller is questionable for Sunday's game against the Rockets due to illness.",
+      "injury_return": "2026-12-13",
+      "injury_updated": "2026-12-12T20:40Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "trend": [
@@ -10814,11 +10814,11 @@
           6340000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 9,
+      "injury_note": "questionable",
+      "proj_v2": 8,
       "proj_lo": 6,
-      "proj_hi": 12,
-      "exp_games": 1.4,
+      "proj_hi": 10,
+      "exp_games": 1.3,
       "exp_ppg": 6.9,
       "ppg_lo": 1,
       "ppg_hi": 13,
@@ -10839,7 +10839,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.432
+          0.272
         ]
       ],
       "progress": {
@@ -10849,11 +10849,11 @@
         "gp": 1,
         "src": "nba"
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Illness",
+      "injury_source": "nba",
+      "missed_streak": 1,
       "score_src": "nba"
     },
     {
@@ -10985,11 +10985,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Powell (hamstring management) is out for Sunday's game against the Rockets.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-12T20:37Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
       "status": "watchlist",
       "trend": [
@@ -11030,11 +11030,11 @@
           12340000
         ]
       ],
-      "injury_note": null,
-      "proj_v2": 9,
+      "injury_note": "out",
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 18,
-      "exp_games": 0.5,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 17.5,
       "ppg_lo": 3,
       "ppg_hi": 29,
@@ -11055,7 +11055,7 @@
       "game_odds": [
         [
           "2026-12-14T10:00:00+11:00",
-          0.491
+          0.0
         ]
       ],
       "progress": {
@@ -11065,11 +11065,11 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Injury Management",
+      "injury_source": "nba",
+      "missed_streak": 0
     },
     {
       "id": "87",
@@ -11568,7 +11568,7 @@
           8670000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -11603,10 +11603,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-13",
+      "injury_official_reason": "Injury/Illness - Right Metacarpal Fracture",
+      "injury_source": "nba",
       "missed_streak": 13
     },
     {
@@ -48606,7 +48606,7 @@
       "injury_status": "Day-To-Day",
       "injury_detail": "Kennard (back) is listed as doubtful for Saturday's game against Minnesota.",
       "injury_return": "2026-12-12",
-      "injury_updated": "2026-12-12T20:00Z",
+      "injury_updated": "2026-12-12T20:39Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -70885,15 +70885,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00PM.pdf",
-    "published": "2026-12-12T15:00",
-    "rows": 60,
-    "matched": 60,
-    "used": 60
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_45PM.pdf",
+    "published": "2026-12-12T15:45",
+    "rows": 63,
+    "matched": 63,
+    "used": 63
   },
   "scoresUpdated": "2026-12-05T12:35:39.926452+00:00",
   "propsInfo": {
-    "at": "2026-12-12T20:16:12.542245+00:00",
+    "at": "2026-12-12T20:54:42.505990+00:00",
     "games": 8,
     "players": 5,
     "w": 0.45
