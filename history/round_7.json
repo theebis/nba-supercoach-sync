@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-13T20:15:08.649306+00:00",
+  "lastUpdated": "2026-12-13T20:47:47.597018+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -22798,11 +22798,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 15.43,
-      "injury": "Day-To-Day \u00b7 Calf",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Haliburton is questionable for Sunday's meeting with the Pistons due to tightness in his right calf.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-12T22:11Z",
+      "injury": "Out \u00b7 Calf",
+      "injury_status": "Out",
+      "injury_detail": "Haliburton (calf) has been ruled out for Sunday's game against the Pistons, Tony East of Forbes.com reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-13T20:27Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "trend": [
@@ -22843,11 +22843,11 @@
           14760000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 18,
+      "injury_note": "out",
+      "proj_v2": 15,
       "proj_lo": 15,
-      "proj_hi": 21,
-      "exp_games": 1.1,
+      "proj_hi": 15,
+      "exp_games": 1.0,
       "exp_ppg": 26.6,
       "ppg_lo": 12,
       "ppg_hi": 34,
@@ -22868,7 +22868,7 @@
       "game_odds": [
         [
           "2026-12-14T09:00:00+11:00",
-          0.107
+          0.0
         ]
       ],
       "progress": {
@@ -22878,7 +22878,7 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Questionable",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-13",
       "injury_official_reason": "Injury/Illness - Right Calf Tightness / Soreness",
       "injury_source": "nba",
@@ -37818,9 +37818,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Achilles",
       "injury_status": "Out",
-      "injury_detail": "Matkovic (Achilles) is listed as questionable for Sunday's game against the Kings.",
+      "injury_detail": "Matkovic (Achilles) is listed as probable for Sunday's game against Sacramento.",
       "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-13T00:37Z",
+      "injury_updated": "2026-12-13T20:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997538.png",
       "status": "watchlist",
       "trend": [
@@ -37861,11 +37861,11 @@
           6080000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 5,
+      "injury_note": "probable",
+      "proj_v2": 6,
       "proj_lo": 1,
-      "proj_hi": 9,
-      "exp_games": 1.5,
+      "proj_hi": 12,
+      "exp_games": 1.8,
       "exp_ppg": 6.7,
       "ppg_lo": 1,
       "ppg_hi": 14,
@@ -37886,7 +37886,7 @@
       "game_odds": [
         [
           "2026-12-14T13:00:00+11:00",
-          0.527
+          0.795
         ]
       ],
       "progress": {
@@ -37896,7 +37896,7 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Questionable",
+      "injury_official": "Probable",
       "injury_official_game": "2026-12-13",
       "injury_official_reason": "Injury/Illness - Left Achilles Tendinitis",
       "injury_source": "nba",
@@ -47452,7 +47452,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) won't play in Saturday's game against Minnesota.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T20:00Z",
+      "injury_updated": "2026-12-13T20:25Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -53667,14 +53667,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": null,
-      "missed_streak": null,
-      "props": [
-        [
-          "2026-12-13T20:30Z",
-          15.6
-        ]
-      ],
-      "props_adj": -1.0
+      "missed_streak": null
     },
     {
       "id": "496",
@@ -69183,17 +69176,17 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_00PM.pdf",
-    "published": "2026-12-13T15:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_45PM.pdf",
+    "published": "2026-12-13T15:45",
     "rows": 40,
     "matched": 40,
     "used": 40
   },
   "scoresUpdated": "2026-12-13T09:15:45.260670+00:00",
   "propsInfo": {
-    "at": "2026-12-13T20:15:08.838217+00:00",
-    "games": 5,
-    "players": 3,
+    "at": "2026-12-13T20:47:47.744444+00:00",
+    "games": 4,
+    "players": 2,
     "w": 0.45
   }
 }
