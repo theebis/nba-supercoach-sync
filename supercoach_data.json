@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-13T20:47:47.597018+00:00",
+  "lastUpdated": "2026-12-13T21:55:46.034432+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -43953,11 +43953,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 7.9,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Wagner won't return to Saturday's game against the 76ers due to a left ankle sprain. He will be re-evaluated when the team returns to Orlando.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T15:52Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports.",
+      "injury_return": "2026-12-28",
+      "injury_updated": "2026-12-13T21:38Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
       "status": "watchlist",
       "trend": [
@@ -43998,7 +43998,7 @@
           17420000
         ]
       ],
-      "injury_note": "left_game",
+      "injury_note": null,
       "proj_v2": 50,
       "proj_lo": 50,
       "proj_hi": 50,
@@ -47452,7 +47452,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) won't play in Saturday's game against Minnesota.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T20:25Z",
+      "injury_updated": "2026-12-13T21:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -50892,11 +50892,11 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 0.14,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Murray (ankle) is listed as questionable for Sunday's game against the Pelicans.",
-      "injury_return": "2026-12-13",
-      "injury_updated": "2026-12-13T01:11Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Murray (ankle) is listed as out for Sunday's game versus New Orleans.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-13T21:29Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594327.png",
       "status": "watchlist",
       "trend": [
@@ -50937,14 +50937,14 @@
           10390000
         ]
       ],
-      "injury_note": "questionable",
-      "proj_v2": 32,
+      "injury_note": "out",
+      "proj_v2": 27,
       "proj_lo": 27,
-      "proj_hi": 38,
-      "exp_games": 2.4,
+      "proj_hi": 27,
+      "exp_games": 2.0,
       "exp_ppg": 12.1,
-      "ppg_lo": 3,
-      "ppg_hi": 20,
+      "ppg_lo": 2,
+      "ppg_hi": 22,
       "lock": {
         "proj": 24,
         "lo": 0,
@@ -50962,7 +50962,7 @@
       "game_odds": [
         [
           "2026-12-14T13:00:00+11:00",
-          0.438
+          0.0
         ]
       ],
       "progress": {
@@ -50972,7 +50972,7 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": "Questionable",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-13",
       "injury_official_reason": "Injury/Illness - Left Ankle Injury Management",
       "injury_source": "nba",
@@ -69176,15 +69176,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_03_45PM.pdf",
-    "published": "2026-12-13T15:45",
-    "rows": 40,
-    "matched": 40,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_45PM.pdf",
+    "published": "2026-12-13T16:45",
+    "rows": 50,
+    "matched": 50,
     "used": 40
   },
   "scoresUpdated": "2026-12-13T09:15:45.260670+00:00",
   "propsInfo": {
-    "at": "2026-12-13T20:47:47.744444+00:00",
+    "at": "2026-12-13T21:55:46.191304+00:00",
     "games": 4,
     "players": 2,
     "w": 0.45
