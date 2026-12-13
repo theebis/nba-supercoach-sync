@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-13T21:55:46.034432+00:00",
+  "lastUpdated": "2026-12-13T22:52:36.313507+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -19011,11 +19011,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.81,
-      "injury": "Out \u00b7 Shoulder",
-      "injury_status": "Out",
-      "injury_detail": "Green (shoulder) is listed as out for Saturday's game in Cleveland.",
+      "injury": "Day-To-Day \u00b7 Shoulder",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Green (shoulder) is listed as questionable for Monday's game against the Grizzlies.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-12T17:43Z",
+      "injury_updated": "2026-12-13T22:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png",
       "status": "watchlist",
       "trend": [
@@ -19056,7 +19056,7 @@
           9540000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "questionable",
       "proj_v2": 12,
       "proj_lo": 12,
       "proj_hi": 12,
@@ -19832,11 +19832,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.28,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Payton is questionable for Monday's game against the Grizzlies due to left knee swelling.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-13T22:35Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134903.png",
       "status": "watchlist",
       "trend": [
@@ -19877,14 +19877,14 @@
           5860000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "questionable",
       "proj_v2": 11,
       "proj_lo": 11,
       "proj_hi": 11,
       "exp_games": 2,
       "exp_ppg": 7.6,
       "ppg_lo": 1,
-      "ppg_hi": 14,
+      "ppg_hi": 16,
       "lock": {
         "proj": 19,
         "lo": 0,
@@ -19910,8 +19910,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -32121,11 +32121,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.14,
-      "injury": "Out \u00b7 Ankle",
-      "injury_status": "Out",
-      "injury_detail": "Larsson (ankle) is listed as out for Saturday's game versus the Knicks.",
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Larsson (ankle) is questionable for Monday's game against the Bulls.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-12T17:58Z",
+      "injury_updated": "2026-12-13T22:14Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "trend": [
@@ -32166,14 +32166,14 @@
           10060000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "questionable",
       "proj_v2": 12,
       "proj_lo": 12,
       "proj_hi": 12,
       "exp_games": 2,
       "exp_ppg": 13.9,
-      "ppg_lo": 3,
-      "ppg_hi": 23,
+      "ppg_lo": 4,
+      "ppg_hi": 22,
       "lock": {
         "proj": 54,
         "lo": 23,
@@ -43320,11 +43320,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.2,
-      "injury": "Out \u00b7 Thumb",
-      "injury_status": "Out",
-      "injury_detail": "Morales (thumb) is out for Saturday's game against the 76ers.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-12T23:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593034.png",
       "status": "watchlist",
       "trend": [
@@ -43365,7 +43365,7 @@
           3790000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -43401,8 +43401,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 5
+      "injury_source": null,
+      "missed_streak": null
     },
     {
       "id": "398",
@@ -44059,11 +44059,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.2,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Knee",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Barlow (knee) is listed as probable for Monday's game against the Magic.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-13T22:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
       "status": "watchlist",
       "trend": [
@@ -44104,7 +44104,7 @@
           8770000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "probable",
       "proj_v2": 34,
       "proj_lo": 34,
       "proj_hi": 34,
@@ -44137,8 +44137,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -44267,9 +44267,9 @@
       "owned": 3.68,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Brown (hamstring) won't play Saturday against the Magic, Kyle Neubeck of AllPHLY.com reports.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-11T22:06Z",
+      "injury_detail": "Brown (hamstring) is listed as out for Monday's game versus Orlando.",
+      "injury_return": "2026-12-17",
+      "injury_updated": "2026-12-13T22:14Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png",
       "status": "watchlist",
       "trend": [
@@ -44310,7 +44310,7 @@
           16950000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -45910,9 +45910,9 @@
       "owned": 0.46,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Wade (hamstring/illness) won't play in Saturday's game against the Magic, Kyle Neubeck of AllPHLY.com reports.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-11T22:13Z",
+      "injury_detail": "Wade (hamstring) won't play in Monday's game against Orlando.",
+      "injury_return": "2026-12-17",
+      "injury_updated": "2026-12-13T22:13Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3912848.png",
       "status": "watchlist",
       "trend": [
@@ -45953,7 +45953,7 @@
           7470000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -47452,7 +47452,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) won't play in Saturday's game against Minnesota.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T21:33Z",
+      "injury_updated": "2026-12-13T22:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -57877,11 +57877,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.63,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Wrist",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "George (wrist) is listed as questionable for Monday's game against the Celtics.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-13T21:58Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png",
       "status": "watchlist",
       "trend": [
@@ -57922,13 +57922,13 @@
           13250000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "questionable",
       "proj_v2": 67,
       "proj_lo": 67,
       "proj_hi": 67,
       "exp_games": 3,
       "exp_ppg": 20.2,
-      "ppg_lo": 13,
+      "ppg_lo": 8,
       "ppg_hi": 27,
       "lock": {
         "proj": 60,
@@ -57955,8 +57955,8 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_source": "espn",
+      "missed_streak": 0,
       "score_src": "nba"
     },
     {
@@ -69176,16 +69176,16 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_04_45PM.pdf",
-    "published": "2026-12-13T16:45",
-    "rows": 50,
-    "matched": 50,
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_05_45PM.pdf",
+    "published": "2026-12-13T17:45",
+    "rows": 64,
+    "matched": 64,
     "used": 40
   },
   "scoresUpdated": "2026-12-13T09:15:45.260670+00:00",
   "propsInfo": {
-    "at": "2026-12-13T21:55:46.191304+00:00",
-    "games": 4,
+    "at": "2026-12-13T22:52:36.490800+00:00",
+    "games": 3,
     "players": 2,
     "w": 0.45
   }
