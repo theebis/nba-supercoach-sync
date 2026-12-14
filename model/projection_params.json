@@ -1,6 +1,6 @@
 {
   "params": {
-    "decay": 0.7,
+    "decay": 0.85,
     "k": 2.0,
     "avail_prior": 0.8,
     "avail_strength": 2.0,
@@ -10,48 +10,48 @@
       [
         0,
         0.0,
-        2.143
+        2.139
       ],
       [
         40,
-        0.394,
+        0.402,
         1.472
       ],
       [
         80,
-        0.53,
-        1.249
+        0.56,
+        1.244
       ]
     ],
     "ppg_sd": [
       [
         0,
-        0.1983,
-        0.7257
+        0.2163,
+        0.637
       ],
       [
         15,
         0.0,
-        0.3689
+        0.3476
       ],
       [
         25,
-        0.0357,
-        0.1282
+        0.029,
+        0.1264
       ]
     ],
     "ppg_z": {
       "lo": {
         "1": 2.5,
         "2": 2.5,
-        "3": 1.4368,
-        "4": 1.4957
+        "3": 1.4288,
+        "4": 1.5203
       },
       "hi": {
-        "1": 0.7699,
-        "2": 0.8365,
-        "3": 1.025,
-        "4": 1.1837
+        "1": 0.7013,
+        "2": 0.9025,
+        "3": 1.0779,
+        "4": 1.2052
       }
     }
   },
@@ -60,9 +60,10 @@
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
-  "rows": 2160,
+  "rows": 2589,
   "honest_test": [
     {
       "round": 2,
@@ -91,45 +92,53 @@
     {
       "round": 5,
       "n": 441,
-      "ours_mae": 14.08,
+      "ours_mae": 14.1,
       "sc_n": 441,
-      "ours_mae_sc_rows": 14.08,
+      "ours_mae_sc_rows": 14.1,
       "sc_mae": 16.55
     },
     {
       "round": 6,
       "n": 433,
-      "ours_mae": 12.79,
+      "ours_mae": 12.8,
       "sc_n": 433,
-      "ours_mae_sc_rows": 12.79,
+      "ours_mae_sc_rows": 12.8,
       "sc_mae": 16.11
+    },
+    {
+      "round": 7,
+      "n": 429,
+      "ours_mae": 12.09,
+      "sc_n": 429,
+      "ours_mae_sc_rows": 12.09,
+      "sc_mae": 18.24
     }
   ],
-  "in_sample_mae": 14.05,
-  "range_coverage": 0.839,
-  "range_coverage_cv": 0.837,
+  "in_sample_mae": 13.72,
+  "range_coverage": 0.842,
+  "range_coverage_cv": 0.841,
   "range_level": 0.8,
-  "ppg_range_coverage_cv": 0.76,
+  "ppg_range_coverage_cv": 0.767,
   "ppg_range_coverage_cv_by_games": {
     "1": {
-      "n": 246,
-      "coverage": 0.593
+      "n": 298,
+      "coverage": 0.604
     },
     "2": {
-      "n": 360,
-      "coverage": 0.736
+      "n": 472,
+      "coverage": 0.767
     },
     "3": {
-      "n": 831,
+      "n": 1029,
       "coverage": 0.804
     },
     "4": {
       "n": 494,
-      "coverage": 0.785
+      "coverage": 0.787
     }
   },
-  "ppg_range_coverage_cv_expected_games": 0.747,
-  "ppg_range_above_cv": 0.102,
-  "ppg_range_above_cv_expected_games": 0.107,
+  "ppg_range_coverage_cv_expected_games": 0.758,
+  "ppg_range_above_cv": 0.1,
+  "ppg_range_above_cv_expected_games": 0.104,
   "ppg_range_level": 0.8
 }
