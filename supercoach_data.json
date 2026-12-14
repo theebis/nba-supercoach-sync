@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T12:34:55.662622+00:00",
+  "lastUpdated": "2026-12-14T13:12:57.649020+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -34118,9 +34118,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 39,
-      "proj_lo": 1,
-      "proj_hi": 83,
+      "proj_v2": 38,
+      "proj_lo": 0,
+      "proj_hi": 82,
       "exp_games": 3.7,
       "exp_ppg": 10.3,
       "ppg_lo": 4,
@@ -34154,10 +34154,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          11.7
+          11.1
         ]
       ],
-      "props_adj": 0.6
+      "props_adj": 0.3
     },
     {
       "id": "264",
@@ -41818,10 +41818,10 @@
       "props": [
         [
           "2026-12-15T02:00Z",
-          17.7
+          18.6
         ]
       ],
-      "props_adj": -0.0
+      "props_adj": 0.3
     },
     {
       "id": "326",
@@ -49689,10 +49689,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          17.0
+          16.8
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": -0.3
     },
     {
       "id": "391",
@@ -51052,10 +51052,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          13.6
+          13.9
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": 0.1
     },
     {
       "id": "402",
@@ -51887,10 +51887,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          18.1
+          17.9
         ]
       ],
-      "props_adj": -1.2
+      "props_adj": -1.3
     },
     {
       "id": "409",
@@ -52706,10 +52706,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          23.4
+          23.8
         ]
       ],
-      "props_adj": -0.7
+      "props_adj": -0.6
     },
     {
       "id": "416",
@@ -80528,14 +80528,14 @@
   ],
   "scUpdated": "2026-12-14T07:30:14.537017+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_30AM.pdf",
-    "published": "2026-12-14T07:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00AM.pdf",
+    "published": "2026-12-14T08:00",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "propsInfo": {
-    "at": "2026-12-14T12:34:55.843272+00:00",
+    "at": "2026-12-14T13:12:57.803586+00:00",
     "games": 11,
     "players": 130,
     "w": 0.45
