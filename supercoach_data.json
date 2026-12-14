@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 644,
-  "lastUpdated": "2026-12-14T03:23:42.119935+00:00",
+  "lastUpdated": "2026-12-14T05:14:38.924230+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -4758,7 +4758,7 @@
           4390000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 15,
       "proj_lo": 15,
       "proj_hi": 15,
@@ -6091,7 +6091,7 @@
           13990000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 17,
       "proj_lo": 17,
       "proj_hi": 17,
@@ -6605,7 +6605,7 @@
           10660000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 32,
       "proj_lo": 32,
       "proj_hi": 32,
@@ -6708,7 +6708,7 @@
           13010000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 23,
       "proj_lo": 23,
       "proj_hi": 23,
@@ -10444,7 +10444,7 @@
           6340000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "proj_v2": 6,
       "proj_lo": 6,
       "proj_hi": 6,
@@ -10660,7 +10660,7 @@
           12340000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -16857,7 +16857,7 @@
           6820000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 14,
       "proj_lo": 14,
       "proj_hi": 14,
@@ -18147,7 +18147,7 @@
           11820000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 23,
       "proj_lo": 23,
       "proj_hi": 23,
@@ -22663,7 +22663,7 @@
           14760000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 15,
       "proj_lo": 15,
       "proj_hi": 15,
@@ -25995,10 +25995,10 @@
         ]
       ],
       "injury_note": "past",
-      "proj_v2": 3,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.6,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 5.7,
       "ppg_lo": 0,
       "ppg_hi": 13,
@@ -26019,7 +26019,7 @@
       "game_odds": [
         [
           "2026-12-14T11:00:00+11:00",
-          0.566
+          0.0
         ]
       ],
       "progress": {
@@ -37557,7 +37557,7 @@
           8230000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": -1,
       "proj_lo": -1,
       "proj_hi": -1,
@@ -37592,10 +37592,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Injury/Illness - Left Plantar Fasciitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -37664,7 +37664,7 @@
           6080000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 1,
       "proj_lo": 1,
       "proj_hi": 1,
@@ -37699,10 +37699,10 @@
         "gp": 1,
         "src": "sc"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Injury/Illness - Left Achilles Tendinitis",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 3
     },
     {
@@ -37987,7 +37987,7 @@
           14920000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 40,
       "proj_lo": 25,
       "proj_hi": 57,
@@ -38022,11 +38022,11 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Trade Pending",
-      "injury_source": "nba",
-      "missed_streak": 0,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -38310,7 +38310,7 @@
           8380000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "proj_v2": 15,
       "proj_lo": 15,
       "proj_hi": 15,
@@ -38340,11 +38340,11 @@
         "gp": 3,
         "src": "nba"
       },
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Trade Pending",
-      "injury_source": "nba",
-      "missed_streak": 0,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null,
       "score_src": "nba"
     },
     {
@@ -40689,7 +40689,7 @@
           14230000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 34,
       "proj_lo": 34,
       "proj_hi": 34,
@@ -47167,7 +47167,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T03:01Z",
+      "injury_updated": "2026-12-14T05:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "trend": [
@@ -50640,7 +50640,7 @@
           10390000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 27,
       "proj_lo": 27,
       "proj_hi": 27,
@@ -50675,10 +50675,10 @@
         "gp": 2,
         "src": "nba"
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Injury/Illness - Left Ankle Injury Management",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 0,
       "score_src": "nba"
     },
@@ -51180,7 +51180,7 @@
           6140000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -51215,10 +51215,10 @@
         "gp": 0,
         "src": ""
       },
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-13",
-      "injury_official_reason": "Injury/Illness - Right Achilles Tendon Repair / Surgery",
-      "injury_source": "nba",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": 23
     },
     {
@@ -51825,7 +51825,7 @@
           12260000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 34,
       "proj_lo": 34,
       "proj_hi": 34,
@@ -52040,7 +52040,7 @@
           13280000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 27,
       "proj_lo": 27,
       "proj_hi": 27,
@@ -54451,7 +54451,7 @@
           10390000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 15,
       "proj_lo": 15,
       "proj_hi": 15,
@@ -58764,7 +58764,7 @@
           18440000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -68717,15 +68717,15 @@
     "ppgRangeCoverage": 0.76
   },
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_10_15PM.pdf",
-    "published": "2026-12-13T22:15",
-    "rows": 98,
-    "matched": 98,
-    "used": 6
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_12_00AM.pdf",
+    "published": "2026-12-14T00:00",
+    "rows": 58,
+    "matched": 58,
+    "used": 0
   },
   "scoresUpdated": "2026-12-13T23:45:22.031773+00:00",
   "propsInfo": {
-    "at": "2026-12-14T03:23:42.290707+00:00",
+    "at": "2026-12-14T05:14:39.045794+00:00",
     "games": 0,
     "players": 0,
     "w": 0.45
