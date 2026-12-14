@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T08:04:48.105234+00:00",
+  "lastUpdated": "2026-12-14T09:53:53.440204+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -2110,10 +2110,10 @@
       "props": [
         [
           "2026-12-15T02:00Z",
-          25.2
+          24.4
         ]
       ],
-      "props_adj": 1.1
+      "props_adj": 0.8
     },
     {
       "id": "3",
@@ -4423,9 +4423,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 42,
-      "proj_lo": 17,
-      "proj_hi": 62,
+      "proj_v2": 43,
+      "proj_lo": 18,
+      "proj_hi": 63,
       "exp_games": 3.7,
       "exp_ppg": 11.3,
       "ppg_lo": 6,
@@ -4455,7 +4455,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          12.6
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "22",
@@ -5557,10 +5564,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          20.8
+          20.0
         ]
       ],
-      "props_adj": -0.1
+      "props_adj": -0.4
     },
     {
       "id": "31",
@@ -5772,9 +5779,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 86,
-      "proj_lo": 48,
-      "proj_hi": 107,
+      "proj_v2": 85,
+      "proj_lo": 47,
+      "proj_hi": 106,
       "exp_games": 3.8,
       "exp_ppg": 22.6,
       "ppg_lo": 16,
@@ -5804,7 +5811,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.9
+        ]
+      ],
+      "props_adj": -1.2
     },
     {
       "id": "33",
@@ -6048,7 +6062,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.2
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "35",
@@ -6382,9 +6403,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 42,
-      "proj_lo": 17,
-      "proj_hi": 62,
+      "proj_v2": 43,
+      "proj_lo": 18,
+      "proj_hi": 63,
       "exp_games": 3.7,
       "exp_ppg": 11.2,
       "ppg_lo": 6,
@@ -6414,7 +6435,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.6
+        ]
+      ],
+      "props_adj": 1.0
     },
     {
       "id": "38",
@@ -8882,7 +8910,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.5
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "58",
@@ -9370,7 +9405,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.4
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "62",
@@ -10192,9 +10234,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 57,
-      "proj_lo": 23,
-      "proj_hi": 83,
+      "proj_v2": 56,
+      "proj_lo": 22,
+      "proj_hi": 82,
       "exp_games": 3.7,
       "exp_ppg": 15.4,
       "ppg_lo": 9,
@@ -10224,7 +10266,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "69",
@@ -10436,9 +10485,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 63,
-      "proj_lo": 25,
-      "proj_hi": 93,
+      "proj_v2": 62,
+      "proj_lo": 24,
+      "proj_hi": 92,
       "exp_games": 3.8,
       "exp_ppg": 16.6,
       "ppg_lo": 12,
@@ -10468,7 +10517,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.2
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "71",
@@ -10680,9 +10736,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 16,
+      "proj_v2": 15,
       "proj_lo": 0,
-      "proj_hi": 33,
+      "proj_hi": 32,
       "exp_games": 1.5,
       "exp_ppg": 10.4,
       "ppg_lo": 2,
@@ -10712,7 +10768,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.2
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "73",
@@ -10956,7 +11019,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.5
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "75",
@@ -11046,9 +11116,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 27,
+      "proj_v2": 26,
       "proj_lo": 0,
-      "proj_hi": 58,
+      "proj_hi": 57,
       "exp_games": 3.2,
       "exp_ppg": 8.6,
       "ppg_lo": 4,
@@ -11078,7 +11148,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.6
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "76",
@@ -11326,7 +11403,7 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          17.2
+          17.1
         ]
       ],
       "props_adj": -0.3
@@ -11943,10 +12020,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          18.5
+          18.4
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": -0.0
     },
     {
       "id": "83",
@@ -12157,7 +12234,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 13,
       "proj_lo": 0,
       "proj_hi": 27,
@@ -12280,9 +12357,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 40,
-      "proj_lo": 15,
-      "proj_hi": 59,
+      "proj_v2": 41,
+      "proj_lo": 16,
+      "proj_hi": 60,
       "exp_games": 3.8,
       "exp_ppg": 10.8,
       "ppg_lo": 5,
@@ -12316,10 +12393,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          9.4
+          9.7
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -0.5
     },
     {
       "id": "86",
@@ -12408,7 +12485,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 24,
       "proj_lo": 0,
       "proj_hi": 51,
@@ -12696,10 +12773,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          17.8
+          17.7
         ]
       ],
-      "props_adj": -1.2
+      "props_adj": -1.3
     },
     {
       "id": "89",
@@ -13032,7 +13109,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 13,
+      "missed_streak": 14,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -19520,10 +19597,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          15.5
+          16.1
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": 0.0
     },
     {
       "id": "145",
@@ -19612,7 +19689,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 7,
+      "missed_streak": 8,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -19734,7 +19811,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 32,
       "proj_lo": 0,
       "proj_hi": 69,
@@ -20259,10 +20336,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          12.5
+          13.2
         ]
       ],
-      "props_adj": 0.1
+      "props_adj": 0.4
     },
     {
       "id": "151",
@@ -20388,10 +20465,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          16.5
+          16.8
         ]
       ],
-      "props_adj": 0.5
+      "props_adj": 0.6
     },
     {
       "id": "152",
@@ -20517,10 +20594,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          17.7
+          17.9
         ]
       ],
-      "props_adj": 0.8
+      "props_adj": 0.9
     },
     {
       "id": "153",
@@ -21097,7 +21174,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 11,
+      "missed_streak": 12,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -21219,7 +21296,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 54,
       "proj_lo": 22,
       "proj_hi": 80,
@@ -21378,10 +21455,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          13.8
+          14.8
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": 0.3
     },
     {
       "id": "160",
@@ -21507,10 +21584,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          24.6
+          25.5
         ]
       ],
-      "props_adj": 0.7
+      "props_adj": 1.1
     },
     {
       "id": "161",
@@ -23587,9 +23664,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 38,
-      "proj_lo": 0,
-      "proj_hi": 81,
+      "proj_v2": 39,
+      "proj_lo": 1,
+      "proj_hi": 82,
       "exp_games": 3.7,
       "exp_ppg": 10.2,
       "ppg_lo": 5,
@@ -23619,7 +23696,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.0
+        ]
+      ],
+      "props_adj": 0.7
     },
     {
       "id": "178",
@@ -24846,10 +24930,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          14.5
+          14.4
         ]
       ],
-      "props_adj": -0.1
+      "props_adj": -0.2
     },
     {
       "id": "188",
@@ -25215,10 +25299,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          27.1
+          26.9
         ]
       ],
-      "props_adj": -1.2
+      "props_adj": -1.3
     },
     {
       "id": "191",
@@ -25344,10 +25428,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          12.3
+          12.0
         ]
       ],
-      "props_adj": 1.2
+      "props_adj": 1.0
     },
     {
       "id": "192",
@@ -25473,7 +25557,7 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          9.9
+          10.0
         ]
       ],
       "props_adj": 0.7
@@ -25602,7 +25686,7 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          17.0
+          16.9
         ]
       ],
       "props_adj": -0.8
@@ -25853,7 +25937,7 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          21.3
+          21.5
         ]
       ],
       "props_adj": -0.7
@@ -26547,7 +26631,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 22,
       "proj_lo": 0,
       "proj_hi": 47,
@@ -26783,7 +26867,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2,
+      "missed_streak": 3,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -27491,7 +27575,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 23,
+      "missed_streak": 24,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -30205,7 +30289,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 5,
+      "missed_streak": 6,
       "proj_v2": 5,
       "proj_lo": 0,
       "proj_hi": 11,
@@ -31198,10 +31282,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          15.3
+          16.5
         ]
       ],
-      "props_adj": 0.9
+      "props_adj": 1.3
     },
     {
       "id": "241",
@@ -31657,9 +31741,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 92,
-      "proj_lo": 52,
-      "proj_hi": 115,
+      "proj_v2": 93,
+      "proj_lo": 53,
+      "proj_hi": 116,
       "exp_games": 3.6,
       "exp_ppg": 25.5,
       "ppg_lo": 19,
@@ -31693,10 +31777,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          26.5
+          27.3
         ]
       ],
-      "props_adj": 0.4
+      "props_adj": 0.7
     },
     {
       "id": "245",
@@ -31940,10 +32024,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          12.6
+          12.7
         ]
       ],
-      "props_adj": 0.3
+      "props_adj": 0.4
     },
     {
       "id": "247",
@@ -32528,9 +32612,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 64,
-      "proj_lo": 27,
-      "proj_hi": 93,
+      "proj_v2": 65,
+      "proj_lo": 28,
+      "proj_hi": 94,
       "exp_games": 2.9,
       "exp_ppg": 21.1,
       "ppg_lo": 13,
@@ -32564,10 +32648,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          26.4
+          29.0
         ]
       ],
-      "props_adj": 1.7
+      "props_adj": 2.6
     },
     {
       "id": "252",
@@ -32693,10 +32777,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          11.3
+          12.1
         ]
       ],
-      "props_adj": 0.9
+      "props_adj": 1.2
     },
     {
       "id": "253",
@@ -33195,7 +33279,7 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          11.3
+          11.2
         ]
       ],
       "props_adj": 0.1
@@ -35791,7 +35875,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.4
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "278",
@@ -40765,7 +40856,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "318",
@@ -41237,7 +41335,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.0
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "322",
@@ -41709,7 +41814,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.7
+        ]
+      ],
+      "props_adj": -0.0
     },
     {
       "id": "326",
@@ -42063,7 +42175,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.4
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "329",
@@ -42271,9 +42390,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 67,
-      "proj_lo": 27,
-      "proj_hi": 99,
+      "proj_v2": 66,
+      "proj_lo": 26,
+      "proj_hi": 98,
       "exp_games": 2.9,
       "exp_ppg": 23.4,
       "ppg_lo": 17,
@@ -42299,7 +42418,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          21.5
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "331",
@@ -43263,10 +43389,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          16.5
+          14.5
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -1.5
     },
     {
       "id": "339",
@@ -43965,7 +44091,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 3,
+      "missed_streak": 4,
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 14,
@@ -44087,7 +44213,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 3,
+      "missed_streak": 4,
       "proj_v2": 18,
       "proj_lo": 0,
       "proj_hi": 39,
@@ -44332,9 +44458,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 40,
+      "proj_v2": 39,
       "proj_lo": 0,
-      "proj_hi": 86,
+      "proj_hi": 85,
       "exp_games": 3.0,
       "exp_ppg": 13.4,
       "ppg_lo": 7,
@@ -44368,10 +44494,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          13.1
+          10.6
         ]
       ],
-      "props_adj": -0.1
+      "props_adj": -0.9
     },
     {
       "id": "348",
@@ -44461,9 +44587,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 53,
-      "proj_lo": 21,
-      "proj_hi": 78,
+      "proj_v2": 52,
+      "proj_lo": 20,
+      "proj_hi": 77,
       "exp_games": 2.7,
       "exp_ppg": 19.6,
       "ppg_lo": 13,
@@ -44493,7 +44619,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "349",
@@ -45236,7 +45369,7 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          26.3
+          26.2
         ]
       ],
       "props_adj": -0.1
@@ -45447,9 +45580,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 46,
-      "proj_lo": 19,
-      "proj_hi": 68,
+      "proj_v2": 45,
+      "proj_lo": 18,
+      "proj_hi": 67,
       "exp_games": 2.3,
       "exp_ppg": 20.0,
       "ppg_lo": 10,
@@ -45475,7 +45608,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          18.1
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "357",
@@ -45593,7 +45733,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          14.6
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "358",
@@ -45711,7 +45858,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          20.8
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "359",
@@ -46301,7 +46455,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          16.0
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "364",
@@ -46981,9 +47142,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 75,
-      "proj_lo": 30,
-      "proj_hi": 111,
+      "proj_v2": 74,
+      "proj_lo": 29,
+      "proj_hi": 110,
       "exp_games": 2.4,
       "exp_ppg": 31.3,
       "ppg_lo": 18,
@@ -47009,7 +47170,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          29.3
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "370",
@@ -49356,9 +49524,9 @@
       "injury_official_reason": "Injury/Illness - Face mask",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 46,
-      "proj_lo": 20,
-      "proj_hi": 66,
+      "proj_v2": 45,
+      "proj_lo": 19,
+      "proj_hi": 65,
       "exp_games": 3.7,
       "exp_ppg": 11.7,
       "ppg_lo": 6,
@@ -49392,10 +49560,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          15.7
+          15.0
         ]
       ],
-      "props_adj": 1.7
+      "props_adj": 1.4
     },
     {
       "id": "390",
@@ -51598,7 +51766,7 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          9.2
+          9.3
         ]
       ],
       "props_adj": -0.4
@@ -53115,10 +53283,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          8.3
+          8.0
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": -0.1
     },
     {
       "id": "421",
@@ -54719,10 +54887,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          12.9
+          12.2
         ]
       ],
-      "props_adj": 0.4
+      "props_adj": 0.1
     },
     {
       "id": "434",
@@ -55115,7 +55283,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T08:01Z",
+      "injury_updated": "2026-12-14T09:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -59098,7 +59266,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 28,
       "proj_lo": 0,
       "proj_hi": 61,
@@ -59688,7 +59856,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 23,
+      "missed_streak": 24,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -60416,7 +60584,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 42,
       "proj_lo": 17,
       "proj_hi": 61,
@@ -60660,7 +60828,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 46,
       "proj_lo": 19,
       "proj_hi": 68,
@@ -60904,7 +61072,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -62003,9 +62171,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 93,
-      "proj_lo": 52,
-      "proj_hi": 115,
+      "proj_v2": 92,
+      "proj_lo": 51,
+      "proj_hi": 114,
       "exp_games": 3.0,
       "exp_ppg": 31.2,
       "ppg_lo": 22,
@@ -62035,7 +62203,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          29.4
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "495",
@@ -63621,7 +63796,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          18.7
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "508",
@@ -63743,7 +63925,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "509",
@@ -64109,7 +64298,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          11.9
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "512",
@@ -64963,7 +65159,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "519",
@@ -65695,7 +65898,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": 0.0
     },
     {
       "id": "525",
@@ -65907,9 +66117,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 54,
-      "proj_lo": 22,
-      "proj_hi": 80,
+      "proj_v2": 53,
+      "proj_lo": 21,
+      "proj_hi": 79,
       "exp_games": 2.7,
       "exp_ppg": 20.3,
       "ppg_lo": 13,
@@ -65939,7 +66149,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.6
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "527",
@@ -66183,7 +66400,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.1
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "529",
@@ -68617,7 +68841,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 21,
+      "missed_streak": 22,
       "proj_v2": 18,
       "proj_lo": 0,
       "proj_hi": 39,
@@ -80297,16 +80521,16 @@
   ],
   "scUpdated": "2026-12-14T07:30:14.537017+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_03_00AM.pdf",
-    "published": "2026-12-14T03:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_04_45AM.pdf",
+    "published": "2026-12-14T04:45",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "propsInfo": {
-    "at": "2026-12-14T08:04:48.256389+00:00",
+    "at": "2026-12-14T09:53:53.572217+00:00",
     "games": 11,
-    "players": 97,
+    "players": 129,
     "w": 0.45
   },
   "projectionModel": {
