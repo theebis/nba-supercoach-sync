@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T22:43:59.623251+00:00",
+  "lastUpdated": "2026-12-14T23:00:59.709143+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -9394,9 +9394,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 78,
-      "proj_lo": 31,
-      "proj_hi": 115,
+      "proj_v2": 77,
+      "proj_lo": 30,
+      "proj_hi": 114,
       "exp_games": 3.4,
       "exp_ppg": 22.7,
       "ppg_lo": 16,
@@ -9430,10 +9430,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          21.4
+          20.6
         ]
       ],
-      "props_adj": -0.5
+      "props_adj": -0.8
     },
     {
       "id": "62",
@@ -11549,7 +11549,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.6
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "79",
@@ -55346,7 +55353,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T22:26Z",
+      "injury_updated": "2026-12-14T22:36Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -60827,9 +60834,9 @@
       "owned": 18.04,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Harper (ankle) has been ruled out for Sunday's game against the Clippers, Ohm Youngmisuk of ESPN.com reports.",
+      "injury_detail": "Harper (ankle) is questionable for Tuesday's game versus Cleveland, Jared Weiss of The Athletic reports.",
       "injury_return": "2026-12-15",
-      "injury_updated": "2026-12-14T15:17Z",
+      "injury_updated": "2026-12-14T22:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png",
       "status": "watchlist",
       "sc_stats": {
@@ -61315,9 +61322,9 @@
       "owned": 0.14,
       "injury": "Out \u00b7 Personal",
       "injury_status": "Out",
-      "injury_detail": "Kornet (personal) is not listed on the injury report for Sunday's game against the Clippers, Paul Garcia of ProjectSpurs.com reports.",
+      "injury_detail": "Kornet (personal) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T22:25Z",
+      "injury_updated": "2026-12-14T22:28Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064560.png",
       "status": "watchlist",
       "sc_stats": {
@@ -61559,9 +61566,9 @@
       "owned": 0.1,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Quaintance (knee) has been ruled out for Friday's game against the Mavericks.",
+      "injury_detail": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",
       "injury_return": "2027-01-01",
-      "injury_updated": "2026-12-03T23:20Z",
+      "injury_updated": "2026-12-14T22:27Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101845.png",
       "status": "watchlist",
       "sc_stats": {
@@ -63647,9 +63654,9 @@
       "owned": 1.71,
       "injury": "Out \u00b7 Lower Leg",
       "injury_status": "Out",
-      "injury_detail": "Murray-Boyles is questionable for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
+      "injury_detail": "Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T22:36Z",
+      "injury_updated": "2026-12-14T22:38Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
       "status": "watchlist",
       "sc_stats": {
@@ -63706,16 +63713,16 @@
           10480000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Shin / Tibia Contusion",
       "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 37,
+      "proj_v2": 29,
       "proj_lo": 0,
-      "proj_hi": 79,
-      "exp_games": 2.4,
+      "proj_hi": 63,
+      "exp_games": 1.9,
       "exp_ppg": 15.4,
       "ppg_lo": 6,
       "ppg_hi": 22,
@@ -63723,11 +63730,11 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.414
+          0.0
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.656
+          0.591
         ],
         [
           "2026-12-19T11:00:00+11:00",
@@ -63744,14 +63751,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.3
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "507",
@@ -68882,9 +68882,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren (hamstring, ankle) is doubtful for Monday's game against the Nets.",
+      "injury_detail": "Duren (hamstring/ankle) is listed as out for Monday's game versus Brooklyn.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T18:20Z",
+      "injury_updated": "2026-12-14T22:39Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "sc_stats": {
@@ -77155,9 +77155,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 14,
-      "proj_lo": 0,
-      "proj_hi": 31,
+      "proj_v2": 15,
+      "proj_lo": 1,
+      "proj_hi": 32,
       "exp_games": 2.3,
       "exp_ppg": 6.2,
       "ppg_lo": 1,
@@ -77191,10 +77191,10 @@
       "props": [
         [
           "2026-12-15T00:00Z",
-          7.4
+          10.8
         ]
       ],
-      "props_adj": 0.3
+      "props_adj": 1.2
     },
     {
       "id": "617",
@@ -80633,14 +80633,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_30PM.pdf",
-    "published": "2026-12-14T17:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45PM.pdf",
+    "published": "2026-12-14T17:45",
     "rows": 88,
     "matched": 88,
     "used": 88
   },
   "propsInfo": {
-    "at": "2026-12-14T22:43:59.759442+00:00",
+    "at": "2026-12-14T23:00:59.875013+00:00",
     "games": 11,
     "players": 145,
     "w": 0.45
