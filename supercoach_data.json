@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T16:27:39.853169+00:00",
+  "lastUpdated": "2026-12-14T20:11:44.348352+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -1953,13 +1953,6 @@
       "ppg_lo": 12,
       "ppg_hi": 23,
       "avail": 0.947,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.5
-        ]
-      ],
-      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -1984,7 +1977,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.5
+        ]
+      ],
+      "props_adj": 1.0
     },
     {
       "id": "2",
@@ -2082,13 +2082,6 @@
       "ppg_lo": 15,
       "ppg_hi": 32,
       "avail": 0.947,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          24.4
-        ]
-      ],
-      "props_adj": 0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2113,7 +2106,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          24.4
+        ]
+      ],
+      "props_adj": 0.8
     },
     {
       "id": "3",
@@ -2333,13 +2333,6 @@
       "ppg_lo": 6,
       "ppg_hi": 18,
       "avail": 0.8145,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": -0.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2364,7 +2357,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": -0.0
     },
     {
       "id": "5",
@@ -2584,13 +2584,6 @@
       "ppg_lo": 5,
       "ppg_hi": 20,
       "avail": 0.8559,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          14.6
-        ]
-      ],
-      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2615,7 +2608,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          14.6
+        ]
+      ],
+      "props_adj": 1.3
     },
     {
       "id": "7",
@@ -3807,13 +3807,6 @@
       "ppg_lo": 14,
       "ppg_hi": 28,
       "avail": 0.947,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          21.0
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -3838,7 +3831,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          21.0
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "17",
@@ -4058,13 +4058,6 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.947,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.2
-        ]
-      ],
-      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -4089,7 +4082,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.2
+        ]
+      ],
+      "props_adj": 1.3
     },
     {
       "id": "19",
@@ -4431,13 +4431,6 @@
       "ppg_lo": 6,
       "ppg_hi": 19,
       "avail": 0.9244,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.6
-        ]
-      ],
-      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -4462,7 +4455,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          12.6
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "22",
@@ -4584,7 +4584,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          11.9
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "23",
@@ -4706,7 +4713,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          9.4
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "24",
@@ -5339,11 +5353,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.34,
-      "injury": "Out \u00b7 Ankle",
-      "injury_status": "Out",
-      "injury_detail": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T15:08Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702670.png",
       "status": "watchlist",
       "sc_stats": {
@@ -5400,28 +5414,28 @@
           4530000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
-      "proj_v2": 14,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 20,
       "proj_lo": 0,
-      "proj_hi": 30,
-      "exp_games": 1.9,
+      "proj_hi": 42,
+      "exp_games": 2.7,
       "exp_ppg": 7.3,
-      "ppg_lo": 2,
-      "ppg_hi": 12,
+      "ppg_lo": 4,
+      "ppg_hi": 13,
       "avail": 0.6674,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.0
+          0.667
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.601
+          0.667
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -5536,13 +5550,6 @@
       "ppg_lo": 15,
       "ppg_hi": 27,
       "avail": 0.9374,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          20.0
-        ]
-      ],
-      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -5567,7 +5574,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          20.0
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "31",
@@ -5787,13 +5801,6 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9523,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.9
-        ]
-      ],
-      "props_adj": -1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -5818,7 +5825,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.9
+        ]
+      ],
+      "props_adj": -1.2
     },
     {
       "id": "33",
@@ -6038,13 +6052,6 @@
       "ppg_lo": 15,
       "ppg_hi": 29,
       "avail": 0.9523,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.7
-        ]
-      ],
-      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -6069,7 +6076,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.7
+        ]
+      ],
+      "props_adj": 0.0
     },
     {
       "id": "35",
@@ -6153,11 +6167,11 @@
           8480000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
+      "injury_source": "nba",
       "missed_streak": 9,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -6275,11 +6289,11 @@
           7090000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
+      "injury_source": "nba",
       "missed_streak": 7,
       "proj_v2": 10,
       "proj_lo": 0,
@@ -6411,13 +6425,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.9337,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.6
-        ]
-      ],
-      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -6442,7 +6449,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.6
+        ]
+      ],
+      "props_adj": 1.0
     },
     {
       "id": "38",
@@ -6953,11 +6967,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 2.44,
-      "injury": "Day-To-Day \u00b7 Rest",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "George (rest) is listed as out for Sunday's game versus the Nets.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:07Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
       "status": "watchlist",
       "sc_stats": {
@@ -7014,31 +7028,24 @@
           13730000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
-      "proj_v2": 45,
-      "proj_lo": 18,
-      "proj_hi": 66,
-      "exp_games": 2.2,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 54,
+      "proj_lo": 22,
+      "proj_hi": 79,
+      "exp_games": 2.6,
       "exp_ppg": 20.0,
-      "ppg_lo": 9,
+      "ppg_lo": 14,
       "ppg_hi": 26,
       "avail": 0.6574,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          21.9
-        ]
-      ],
-      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.25
+          0.657
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -7059,7 +7066,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          21.9
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "43",
@@ -7425,7 +7439,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          11.0
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "46",
@@ -7570,11 +7591,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.67,
-      "injury": "Day-To-Day \u00b7 Personal",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Pritchard (personal) is listed as out for Sunday's game versus Brooklyn.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:07Z",
+      "injury": "Out \u00b7 Personal",
+      "injury_status": "Out",
+      "injury_detail": "Pritchard (personal) has been ruled out for Monday's game against the Wizards, Jack Simone of CelticsBlog reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T17:38Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png",
       "status": "watchlist",
       "sc_stats": {
@@ -7631,35 +7652,28 @@
           10220000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Personal Reasons",
+      "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 38,
-      "proj_lo": 1,
-      "proj_hi": 81,
-      "exp_games": 2.8,
+      "proj_v2": 32,
+      "proj_lo": 0,
+      "proj_hi": 69,
+      "exp_games": 2.4,
       "exp_ppg": 13.3,
-      "ppg_lo": 7,
-      "ppg_hi": 22,
+      "ppg_lo": 4,
+      "ppg_hi": 21,
       "avail": 0.8309,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.3
-        ]
-      ],
-      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.316
+          0.0
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.831
+          0.748
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -7699,11 +7713,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.13,
-      "injury": "Day-To-Day \u00b7 Rest",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Queta (rest) is listed as out for Sunday's game versus the Nets.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:08Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
       "status": "watchlist",
       "sc_stats": {
@@ -7760,31 +7774,24 @@
           13040000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
-      "proj_v2": 47,
-      "proj_lo": 19,
-      "proj_hi": 70,
-      "exp_games": 2.7,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 56,
+      "proj_lo": 23,
+      "proj_hi": 82,
+      "exp_games": 3.2,
       "exp_ppg": 17.5,
       "ppg_lo": 12,
       "ppg_hi": 23,
       "avail": 0.8008,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          18.4
-        ]
-      ],
-      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.304
+          0.801
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -7805,7 +7812,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          18.4
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "49",
@@ -7828,11 +7842,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 0.2,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Rest",
+      "injury_status": "Out",
+      "injury_detail": "Robinson (rest) has been ruled out for Monday's game against the Wizards, per Jack Simone of CelticsBlog reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T17:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4351852.png",
       "status": "watchlist",
       "sc_stats": {
@@ -7889,28 +7903,28 @@
           9190000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 33,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Rest",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 70,
-      "exp_games": 2.8,
+      "proj_hi": 51,
+      "exp_games": 2.0,
       "exp_ppg": 11.6,
-      "ppg_lo": 6,
+      "ppg_lo": 3,
       "ppg_hi": 19,
       "avail": 0.7064,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.706
+          0.0
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.706
+          0.636
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -8072,11 +8086,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 19.13,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Rest",
+      "injury_status": "Out",
+      "injury_detail": "Tatum (rest) has been ruled out for Monday's game against the Wizards, Jack Simone of BostonSportsJournal.com reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T17:34Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
       "status": "watchlist",
       "sc_stats": {
@@ -8133,16 +8147,16 @@
           18460000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 98,
-      "proj_lo": 55,
-      "proj_hi": 122,
-      "exp_games": 3.7,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Rest",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 71,
+      "proj_lo": 29,
+      "proj_hi": 105,
+      "exp_games": 2.7,
       "exp_ppg": 26.9,
       "ppg_lo": 21,
       "ppg_hi": 33,
@@ -8150,11 +8164,11 @@
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.914
+          0.0
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.914
+          0.823
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -8513,13 +8527,6 @@
       "ppg_lo": 11,
       "ppg_hi": 21,
       "avail": 0.9215,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          19.0
-        ]
-      ],
-      "props_adj": 1.5,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -8544,7 +8551,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          19.0
+        ]
+      ],
+      "props_adj": 1.5
     },
     {
       "id": "55",
@@ -8886,13 +8900,6 @@
       "ppg_lo": 7,
       "ppg_hi": 24,
       "avail": 0.7543,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.5
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -8917,7 +8924,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.5
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "58",
@@ -9381,13 +9395,6 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.8594,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.4
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -9412,7 +9419,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.4
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "62",
@@ -10242,13 +10256,6 @@
       "ppg_lo": 9,
       "ppg_hi": 24,
       "avail": 0.916,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.1
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10273,7 +10280,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "69",
@@ -10493,13 +10507,6 @@
       "ppg_lo": 12,
       "ppg_hi": 22,
       "avail": 0.9483,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.2
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10524,7 +10531,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.2
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "71",
@@ -10744,13 +10758,6 @@
       "ppg_lo": 2,
       "ppg_hi": 17,
       "avail": 0.3745,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.2
-        ]
-      ],
-      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10775,7 +10782,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.2
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "73",
@@ -10995,13 +11009,6 @@
       "ppg_lo": 9,
       "ppg_hi": 25,
       "avail": 0.9261,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.5
-        ]
-      ],
-      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -11026,7 +11033,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.5
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "75",
@@ -11124,13 +11138,6 @@
       "ppg_lo": 4,
       "ppg_hi": 16,
       "avail": 0.7887,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.6
-        ]
-      ],
-      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -11155,7 +11162,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.6
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "76",
@@ -11375,13 +11389,6 @@
       "ppg_lo": 13,
       "ppg_hi": 24,
       "avail": 0.9512,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.3
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -11406,7 +11413,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.3
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "78",
@@ -11992,13 +12006,6 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.8903,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.4
-        ]
-      ],
-      "props_adj": -0.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12023,7 +12030,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.4
+        ]
+      ],
+      "props_adj": -0.0
     },
     {
       "id": "83",
@@ -12145,7 +12159,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          14.7
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "84",
@@ -12170,9 +12191,9 @@
       "owned": 0.13,
       "injury": "Day-To-Day \u00b7 Illness",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Miller (illness) is listed as out for Sunday's game versus Houston.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:14Z",
+      "injury_detail": "Miller (illness) is doubtful for Monday's game against the Heat.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T16:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "sc_stats": {
@@ -12229,16 +12250,16 @@
           6030000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "doubtful",
+      "injury_official": "Doubtful",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Illness",
+      "injury_source": "nba",
       "missed_streak": 2,
-      "proj_v2": 11,
+      "proj_v2": 10,
       "proj_lo": 0,
-      "proj_hi": 23,
-      "exp_games": 1.5,
+      "proj_hi": 21,
+      "exp_games": 1.3,
       "exp_ppg": 7.3,
       "ppg_lo": 1,
       "ppg_hi": 12,
@@ -12246,7 +12267,7 @@
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.168
+          0.009
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -12365,13 +12386,6 @@
       "ppg_lo": 5,
       "ppg_hi": 19,
       "avail": 0.9512,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.7
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12396,7 +12410,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.7
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "86",
@@ -12419,11 +12440,11 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 0.26,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Powell (hamstring management) is out for Sunday's game against the Rockets.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:13Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png",
       "status": "watchlist",
       "sc_stats": {
@@ -12480,31 +12501,24 @@
           12340000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 1,
-      "proj_v2": 21,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 44,
-      "exp_games": 1.2,
+      "proj_hi": 52,
+      "exp_games": 1.4,
       "exp_ppg": 17.4,
       "ppg_lo": 3,
       "ppg_hi": 27,
       "avail": 0.3493,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          15.1
-        ]
-      ],
-      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.133
+          0.349
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -12525,7 +12539,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          15.1
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "87",
@@ -12745,13 +12766,6 @@
       "ppg_lo": 15,
       "ppg_hi": 27,
       "avail": 0.8446,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.7
-        ]
-      ],
-      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12776,7 +12790,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.7
+        ]
+      ],
+      "props_adj": -1.3
     },
     {
       "id": "89",
@@ -13104,11 +13125,11 @@
           8670000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Metacarpal Fracture",
+      "injury_source": "nba",
       "missed_streak": 14,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -15364,7 +15385,7 @@
       "injury": "Out \u00b7 Heel",
       "injury_status": "Out",
       "injury_detail": "Biberovic (heel) will remain on the inactive list for Wednesday's game against the Magic.",
-      "injury_return": "2026-12-19",
+      "injury_return": "2026-12-22",
       "injury_updated": "2026-12-01T23:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5148538.png",
       "status": "watchlist",
@@ -15428,10 +15449,10 @@
       "injury_official_reason": "Injury/Illness - Right Heel Bursitis",
       "injury_source": "nba",
       "missed_streak": null,
-      "proj_v2": 1,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 3,
-      "exp_games": 0.2,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 6.0,
       "ppg_lo": 1,
       "ppg_hi": 11,
@@ -15451,7 +15472,7 @@
         ],
         [
           "2026-12-20T12:00:00+11:00",
-          0.217
+          0.0
         ]
       ],
       "progress": {
@@ -15666,16 +15687,16 @@
           3790000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "probable",
+      "injury_official": "Probable",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Right Shoulder Sprain",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 4,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 2.0,
+      "proj_hi": 9,
+      "exp_games": 2.3,
       "exp_ppg": 1.9,
       "ppg_lo": 0,
       "ppg_hi": 4,
@@ -15683,7 +15704,7 @@
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.291
+          0.553
         ],
         [
           "2026-12-17T11:30:00+11:00",
@@ -15730,7 +15751,7 @@
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "De Larrea (knee) has been ruled out for Monday's game against the Bucks.",
-      "injury_return": "2026-12-16",
+      "injury_return": "2026-12-22",
       "injury_updated": "2026-12-13T23:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279129.png",
       "status": "watchlist",
@@ -15794,10 +15815,10 @@
       "injury_official_reason": "Injury/Illness - Right Knee Sprain",
       "injury_source": "nba",
       "missed_streak": 19,
-      "proj_v2": 4,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 0.7,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
@@ -15809,15 +15830,15 @@
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.227
+          0.0
         ],
         [
           "2026-12-18T11:00:00+11:00",
-          0.253
+          0.0
         ],
         [
           "2026-12-20T12:00:00+11:00",
-          0.253
+          0.0
         ]
       ],
       "progress": {
@@ -15924,13 +15945,6 @@
       "ppg_lo": 23,
       "ppg_hi": 39,
       "avail": 0.9374,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          31.8
-        ]
-      ],
-      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -15955,7 +15969,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          31.8
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "115",
@@ -16053,13 +16074,6 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9398,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          22.6
-        ]
-      ],
-      "props_adj": 2.9,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16084,7 +16098,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          22.6
+        ]
+      ],
+      "props_adj": 2.9
     },
     {
       "id": "116",
@@ -16548,13 +16569,6 @@
       "ppg_lo": 4,
       "ppg_hi": 20,
       "avail": 0.9209,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.6
-        ]
-      ],
-      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16579,7 +16593,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.6
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "120",
@@ -16921,13 +16942,6 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9256,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.7
-        ]
-      ],
-      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16952,7 +16966,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.7
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "123",
@@ -17050,13 +17071,6 @@
       "ppg_lo": 5,
       "ppg_hi": 26,
       "avail": 0.6268,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.4
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17081,7 +17095,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.4
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "124",
@@ -17301,13 +17322,6 @@
       "ppg_lo": 6,
       "ppg_hi": 23,
       "avail": 0.9398,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.8
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17332,7 +17346,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.8
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "126",
@@ -17552,13 +17573,6 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.8645,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.1
-        ]
-      ],
-      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17583,7 +17597,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "128",
@@ -19569,13 +19590,6 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9512,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.1
-        ]
-      ],
-      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -19600,7 +19614,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.1
+        ]
+      ],
+      "props_adj": 0.0
     },
     {
       "id": "145",
@@ -19685,10 +19706,10 @@
         ]
       ],
       "injury_note": "out",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Knee Tendinopathy",
+      "injury_source": "nba",
       "missed_streak": 8,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -19745,11 +19766,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Green (groin) is out for Sunday's game in Indiana.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:09Z",
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Green (adductor) has been ruled out for Monday's game against the Nets.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:25Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2596112.png",
       "status": "watchlist",
       "sc_stats": {
@@ -19806,28 +19827,28 @@
           7090000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Adductor Strain",
+      "injury_source": "nba",
       "missed_streak": 2,
-      "proj_v2": 28,
+      "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 60,
-      "exp_games": 2.8,
+      "proj_hi": 51,
+      "exp_games": 2.4,
       "exp_ppg": 9.9,
-      "ppg_lo": 5,
+      "ppg_lo": 3,
       "ppg_hi": 16,
       "avail": 0.8293,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.315
+          0.0
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.829
+          0.746
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -20308,13 +20329,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8293,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.2
-        ]
-      ],
-      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20339,7 +20353,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.2
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "151",
@@ -20437,13 +20458,6 @@
       "ppg_lo": 11,
       "ppg_hi": 20,
       "avail": 0.9512,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20468,7 +20482,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.8
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "152",
@@ -20566,13 +20587,6 @@
       "ppg_lo": 9,
       "ppg_hi": 24,
       "avail": 0.8408,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20597,7 +20611,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": 0.9
     },
     {
       "id": "153",
@@ -21169,11 +21190,11 @@
           6610000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Knee Arthroscopy",
+      "injury_source": "nba",
       "missed_streak": 12,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -21230,11 +21251,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.62,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Reed (ankle) has been ruled out for Sunday's game against the Pacers.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:09Z",
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Reed (ankle) has been ruled out for Monday's game against the Nets.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:23Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png",
       "status": "watchlist",
       "sc_stats": {
@@ -21291,16 +21312,16 @@
           12360000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 2,
-      "proj_v2": 47,
-      "proj_lo": 19,
-      "proj_hi": 69,
-      "exp_games": 2.4,
+      "proj_v2": 40,
+      "proj_lo": 16,
+      "proj_hi": 59,
+      "exp_games": 2.1,
       "exp_ppg": 19.6,
       "ppg_lo": 9,
       "ppg_hi": 26,
@@ -21308,11 +21329,11 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.269
+          0.0
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.707
+          0.637
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -21427,13 +21448,6 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.6465,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.8
-        ]
-      ],
-      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -21458,7 +21472,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.8
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "160",
@@ -21556,13 +21577,6 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9493,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.6
-        ]
-      ],
-      "props_adj": 1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -21587,7 +21601,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          25.6
+        ]
+      ],
+      "props_adj": 1.2
     },
     {
       "id": "161",
@@ -21685,13 +21706,6 @@
       "ppg_lo": 10,
       "ppg_hi": 24,
       "avail": 0.9404,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.8
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -21716,7 +21730,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.8
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "162",
@@ -22058,13 +22079,6 @@
       "ppg_lo": 10,
       "ppg_hi": 36,
       "avail": 0.4371,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.2
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22089,7 +22103,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.2
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "165",
@@ -22187,13 +22208,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.7654,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.3
-        ]
-      ],
-      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22218,7 +22232,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.3
+        ]
+      ],
+      "props_adj": 0.0
     },
     {
       "id": "166",
@@ -22560,13 +22581,6 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9447,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          22.5
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22591,7 +22605,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          22.5
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "169",
@@ -23166,7 +23187,7 @@
       "injury_note": "questionable",
       "injury_official": "Questionable",
       "injury_official_game": "2026-12-14",
-      "injury_official_reason": "Injury/Illness - Left Knee Effusion / Swelling",
+      "injury_official_reason": "Injury/Illness - Left Knee Effusion /",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 22,
@@ -23299,13 +23320,6 @@
       "ppg_lo": 13,
       "ppg_hi": 26,
       "avail": 0.9404,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.0
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -23330,7 +23344,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.0
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "175",
@@ -23672,13 +23693,6 @@
       "ppg_lo": 5,
       "ppg_hi": 19,
       "avail": 0.9231,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.0
-        ]
-      ],
-      "props_adj": 0.7,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -23703,7 +23717,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.0
+        ]
+      ],
+      "props_adj": 0.7
     },
     {
       "id": "178",
@@ -24773,13 +24794,6 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9507,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          21.0
-        ]
-      ],
-      "props_adj": -1.0,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -24804,7 +24818,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          21.0
+        ]
+      ],
+      "props_adj": -1.0
     },
     {
       "id": "187",
@@ -24902,13 +24923,6 @@
       "ppg_lo": 8,
       "ppg_hi": 25,
       "avail": 0.9507,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          15.6
-        ]
-      ],
-      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -24933,7 +24947,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          15.6
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "188",
@@ -25196,11 +25217,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 5.3,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Sengun (illness) is listed as questionable for Monday's game against New York.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-14T19:09Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
       "status": "watchlist",
       "sc_stats": {
@@ -25257,31 +25278,24 @@
           20070000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 112,
-      "proj_lo": 62,
-      "proj_hi": 140,
-      "exp_games": 3.8,
+      "injury_note": "questionable",
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Illness",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 98,
+      "proj_lo": 54,
+      "proj_hi": 122,
+      "exp_games": 3.3,
       "exp_ppg": 30.0,
       "ppg_lo": 23,
       "ppg_hi": 37,
       "avail": 0.943,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          26.9
-        ]
-      ],
-      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
-          0.943
+          0.471
         ],
         [
           "2026-12-17T12:30:00+11:00",
@@ -25302,7 +25316,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          26.9
+        ]
+      ],
+      "props_adj": -1.2
     },
     {
       "id": "191",
@@ -25400,13 +25421,6 @@
       "ppg_lo": 5,
       "ppg_hi": 16,
       "avail": 0.941,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          12.0
-        ]
-      ],
-      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25431,7 +25445,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          12.0
+        ]
+      ],
+      "props_adj": 1.0
     },
     {
       "id": "192",
@@ -25529,13 +25550,6 @@
       "ppg_lo": 4,
       "ppg_hi": 15,
       "avail": 0.8794,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          10.0
-        ]
-      ],
-      "props_adj": 0.7,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25560,7 +25574,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          10.0
+        ]
+      ],
+      "props_adj": 0.7
     },
     {
       "id": "193",
@@ -25658,13 +25679,6 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.9507,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          16.9
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25689,7 +25703,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          16.9
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "194",
@@ -25909,13 +25930,6 @@
       "ppg_lo": 16,
       "ppg_hi": 30,
       "avail": 0.9198,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          22.6
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25940,7 +25954,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          22.6
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "196",
@@ -26207,11 +26228,11 @@
       "next_round_games": 2,
       "round_after_games": 4,
       "owned": 1.18,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Knee",
+      "injury_status": "Out",
+      "injury_detail": "VanVleet (knee) has been ruled out for Monday's game against the Knicks.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T19:12Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png",
       "status": "watchlist",
       "sc_stats": {
@@ -26268,28 +26289,28 @@
           10910000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 54,
-      "proj_lo": 22,
-      "proj_hi": 80,
-      "exp_games": 3.2,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Knee Injury Management",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 39,
+      "proj_lo": 0,
+      "proj_hi": 84,
+      "exp_games": 2.3,
       "exp_ppg": 16.8,
-      "ppg_lo": 12,
+      "ppg_lo": 8,
       "ppg_hi": 22,
       "avail": 0.8062,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
-          0.806
+          0.0
         ],
         [
           "2026-12-17T12:30:00+11:00",
-          0.806
+          0.726
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -31254,13 +31275,6 @@
       "ppg_lo": 6,
       "ppg_hi": 25,
       "avail": 0.9078,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          16.5
-        ]
-      ],
-      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -31285,7 +31299,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          16.5
+        ]
+      ],
+      "props_adj": 1.3
     },
     {
       "id": "241",
@@ -31749,13 +31770,6 @@
       "ppg_lo": 19,
       "ppg_hi": 32,
       "avail": 0.9078,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          26.4
-        ]
-      ],
-      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -31780,7 +31794,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          26.4
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "245",
@@ -31996,13 +32017,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.941,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          13.1
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32027,7 +32041,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          13.1
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "247",
@@ -32247,13 +32268,6 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9432,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.9
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32278,7 +32292,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.9
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "249",
@@ -32620,13 +32641,6 @@
       "ppg_lo": 13,
       "ppg_hi": 31,
       "avail": 0.7304,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          29.0
-        ]
-      ],
-      "props_adj": 2.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32651,7 +32665,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          29.0
+        ]
+      ],
+      "props_adj": 2.6
     },
     {
       "id": "252",
@@ -32749,13 +32770,6 @@
       "ppg_lo": 5,
       "ppg_hi": 16,
       "avail": 0.941,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          12.1
-        ]
-      ],
-      "props_adj": 1.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32780,7 +32794,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          12.1
+        ]
+      ],
+      "props_adj": 1.2
     },
     {
       "id": "253",
@@ -33000,13 +33021,6 @@
       "ppg_lo": 7,
       "ppg_hi": 21,
       "avail": 0.9432,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.4
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -33031,7 +33045,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.4
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "255",
@@ -33251,13 +33272,6 @@
       "ppg_lo": 4,
       "ppg_hi": 23,
       "avail": 0.9299,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          10.2
-        ]
-      ],
-      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -33282,7 +33296,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          10.2
+        ]
+      ],
+      "props_adj": -0.3
     },
     {
       "id": "257",
@@ -33624,13 +33645,6 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9529,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.7
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -33655,7 +33669,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.7
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "260",
@@ -33753,13 +33774,6 @@
       "ppg_lo": 11,
       "ppg_hi": 22,
       "avail": 0.7264,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          15.1
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -33784,7 +33798,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          15.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "261",
@@ -34126,13 +34147,6 @@
       "ppg_lo": 4,
       "ppg_hi": 21,
       "avail": 0.9335,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -34157,7 +34171,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "264",
@@ -34743,13 +34764,6 @@
       "ppg_lo": 4,
       "ppg_hi": 22,
       "avail": 0.9335,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.8
-        ]
-      ],
-      "props_adj": 0.8,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -34774,7 +34788,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.8
+        ]
+      ],
+      "props_adj": 0.8
     },
     {
       "id": "269",
@@ -35722,13 +35743,6 @@
       "ppg_lo": 12,
       "ppg_hi": 27,
       "avail": 0.9547,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.3
-        ]
-      ],
-      "props_adj": 2.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -35753,7 +35767,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.3
+        ]
+      ],
+      "props_adj": 2.0
     },
     {
       "id": "277",
@@ -35851,13 +35872,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8184,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.4
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -35882,7 +35896,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.4
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "278",
@@ -35980,13 +36001,6 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9547,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.2
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36011,7 +36025,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.2
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "279",
@@ -36109,13 +36130,6 @@
       "ppg_lo": 19,
       "ppg_hi": 34,
       "avail": 0.9501,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          26.3
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36140,7 +36154,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          26.3
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "280",
@@ -36238,13 +36259,6 @@
       "ppg_lo": 28,
       "ppg_hi": 45,
       "avail": 0.9189,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          36.7
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36269,7 +36283,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          36.7
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "281",
@@ -37390,11 +37411,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.13,
-      "injury": "Day-To-Day \u00b7 Ankle",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Larsson (ankle) is questionable for Monday's game against the Bulls.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T22:14Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601025.png",
       "status": "watchlist",
       "sc_stats": {
@@ -37451,31 +37472,24 @@
           9710000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
       "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 36,
+      "proj_v2": 39,
       "proj_lo": 0,
-      "proj_hi": 76,
-      "exp_games": 2.8,
+      "proj_hi": 84,
+      "exp_games": 3.1,
       "exp_ppg": 12.9,
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.763,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.5
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.481
+          0.763
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -37496,7 +37510,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.5
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "291",
@@ -37594,13 +37615,6 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9501,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.3
-        ]
-      ],
-      "props_adj": -1.7,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -37625,7 +37639,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.3
+        ]
+      ],
+      "props_adj": -1.7
     },
     {
       "id": "292",
@@ -37723,13 +37744,6 @@
       "ppg_lo": 6,
       "ppg_hi": 19,
       "avail": 0.9501,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.4
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -37754,7 +37768,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.4
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "293",
@@ -38096,13 +38117,6 @@
       "ppg_lo": 6,
       "ppg_hi": 23,
       "avail": 0.9345,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.3
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38127,7 +38141,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.7
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "296",
@@ -38469,13 +38490,6 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9537,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          14.7
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38500,7 +38514,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          14.7
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "299",
@@ -38622,7 +38643,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.2
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "300",
@@ -38842,13 +38870,6 @@
       "ppg_lo": 14,
       "ppg_hi": 29,
       "avail": 0.8814,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          21.0
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38873,7 +38894,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          21.0
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "302",
@@ -38896,11 +38924,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.37,
-      "injury": "Out \u00b7 Not Injury Related",
-      "injury_status": "Out",
-      "injury_detail": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T14:59Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png",
       "status": "watchlist",
       "sc_stats": {
@@ -38957,28 +38985,28 @@
           7190000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 2,
-      "proj_v2": 14,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 19,
       "proj_lo": 0,
-      "proj_hi": 30,
-      "exp_games": 1.4,
+      "proj_hi": 41,
+      "exp_games": 1.9,
       "exp_ppg": 10.1,
-      "ppg_lo": 1,
+      "ppg_lo": 2,
       "ppg_hi": 20,
       "avail": 0.4763,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.0
+          0.476
         ],
         [
           "2026-12-17T12:30:00+11:00",
-          0.429
+          0.476
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -39018,11 +39046,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.31,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Ankle",
+      "injury_status": "Out",
+      "injury_detail": "Jaquez (ankle) has been ruled out for Monday's game against the Mavericks.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T19:12Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432848.png",
       "status": "watchlist",
       "sc_stats": {
@@ -39079,35 +39107,28 @@
           10590000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 45,
-      "proj_lo": 18,
-      "proj_hi": 67,
-      "exp_games": 3.1,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Ankle Inflammation",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 33,
+      "proj_lo": 0,
+      "proj_hi": 70,
+      "exp_games": 2.3,
       "exp_ppg": 14.5,
-      "ppg_lo": 7,
-      "ppg_hi": 24,
+      "ppg_lo": 4,
+      "ppg_hi": 23,
       "avail": 0.7801,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.5
-        ]
-      ],
-      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.78
+          0.0
         ],
         [
           "2026-12-17T12:30:00+11:00",
-          0.78
+          0.702
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -39269,11 +39290,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.8,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Kuzma (groin) is listed as questionable for Monday's game against the Mavericks.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T23:30Z",
+      "injury": "Out \u00b7 Groin",
+      "injury_status": "Out",
+      "injury_detail": "Kuzma (adductor) has been ruled out for Monday's game at Dallas.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T19:15Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134907.png",
       "status": "watchlist",
       "sc_stats": {
@@ -39330,35 +39351,28 @@
           9610000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-14",
-      "injury_official_reason": "Injury/Illness - Right Adductor soreness",
+      "injury_official_reason": "Injury/Illness - Right Adductor",
       "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 39,
-      "proj_lo": 15,
-      "proj_hi": 59,
-      "exp_games": 2.7,
+      "proj_v2": 32,
+      "proj_lo": 0,
+      "proj_hi": 69,
+      "exp_games": 2.2,
       "exp_ppg": 14.9,
-      "ppg_lo": 8,
+      "ppg_lo": 4,
       "ppg_hi": 24,
       "avail": 0.7512,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.9
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.473
+          0.0
         ],
         [
           "2026-12-17T12:30:00+11:00",
-          0.751
+          0.676
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -39961,13 +39975,6 @@
       "ppg_lo": 5,
       "ppg_hi": 22,
       "avail": 0.4712,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.8
-        ]
-      ],
-      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -39992,7 +39999,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.5
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "311",
@@ -40090,13 +40104,6 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.9103,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.3
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -40121,7 +40128,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.3
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "312",
@@ -40388,11 +40402,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.42,
-      "injury": "Day-To-Day \u00b7 Groin",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Trent (groin) is listed as probable for Monday's game against the Mavericks.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T23:33Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277843.png",
       "status": "watchlist",
       "sc_stats": {
@@ -40449,8 +40463,8 @@
           3790000
         ]
       ],
-      "injury_note": "probable",
-      "injury_official": "Probable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Adductor injury management",
       "injury_source": "nba",
@@ -40466,7 +40480,7 @@
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.403
+          0.424
         ],
         [
           "2026-12-17T12:30:00+11:00",
@@ -40707,13 +40721,6 @@
       "ppg_lo": 11,
       "ppg_hi": 30,
       "avail": 0.9537,
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          21.6
-        ]
-      ],
-      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -40738,7 +40745,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          21.6
+        ]
+      ],
+      "props_adj": 0.9
     },
     {
       "id": "317",
@@ -40836,13 +40850,6 @@
       "ppg_lo": 5,
       "ppg_hi": 27,
       "avail": 0.4926,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.9
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -40863,7 +40870,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.9
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "318",
@@ -41006,9 +41020,9 @@
       "owned": 0.22,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
-      "injury_detail": "Clark (hamstring) is listed as questionable for Monday's game against the Jazz.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T23:54Z",
+      "injury_detail": "Clark (hamstring) has been ruled out for Monday's game against Utah.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:48Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432247.png",
       "status": "watchlist",
       "sc_stats": {
@@ -41065,16 +41079,16 @@
           4460000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Right Hamstring Strain",
       "injury_source": "nba",
       "missed_streak": 13,
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 10,
-      "exp_games": 0.7,
+      "proj_hi": 7,
+      "exp_games": 0.5,
       "exp_ppg": 6.7,
       "ppg_lo": 1,
       "ppg_hi": 13,
@@ -41082,11 +41096,11 @@
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
-          0.191
+          0.0
         ],
         [
           "2026-12-17T13:30:00+11:00",
-          0.258
+          0.233
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -41315,13 +41329,6 @@
       "ppg_lo": 12,
       "ppg_hi": 29,
       "avail": 0.9539,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.5
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -41342,7 +41349,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.5
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "322",
@@ -41794,13 +41808,6 @@
       "ppg_lo": 13,
       "ppg_hi": 23,
       "avail": 0.835,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.6
-        ]
-      ],
-      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -41821,7 +41828,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.6
+        ]
+      ],
+      "props_adj": 0.3
     },
     {
       "id": "326",
@@ -42155,13 +42169,6 @@
       "ppg_lo": 12,
       "ppg_hi": 22,
       "avail": 0.925,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.4
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -42182,7 +42189,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.4
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "329",
@@ -42398,13 +42412,6 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9539,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          21.5
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -42425,7 +42432,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          21.5
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "331",
@@ -42566,11 +42580,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.99,
-      "injury": "Day-To-Day \u00b7 Wrist",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Shannon (wrist) is listed as questionable for Monday's game against the Jazz.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T23:58Z",
+      "injury": "Out \u00b7 Wrist",
+      "injury_status": "Out",
+      "injury_detail": "Shannon (wrist) has been ruled out for Monday's game against Utah.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:46Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png",
       "status": "watchlist",
       "sc_stats": {
@@ -42627,16 +42641,16 @@
           7880000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Wrist Contusion",
       "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 30,
+      "proj_v2": 22,
       "proj_lo": 0,
-      "proj_hi": 64,
-      "exp_games": 2.1,
+      "proj_hi": 46,
+      "exp_games": 1.6,
       "exp_ppg": 13.9,
       "ppg_lo": 3,
       "ppg_hi": 23,
@@ -42644,11 +42658,11 @@
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
-          0.515
+          0.0
         ],
         [
           "2026-12-17T13:30:00+11:00",
-          0.817
+          0.735
         ],
         [
           "2026-12-19T12:00:00+11:00",
@@ -43361,13 +43375,6 @@
       "ppg_lo": 10,
       "ppg_hi": 28,
       "avail": 0.9523,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          14.9
-        ]
-      ],
-      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -43392,7 +43399,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          14.9
+        ]
+      ],
+      "props_adj": -1.3
     },
     {
       "id": "339",
@@ -44466,13 +44480,6 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.7456,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -44497,7 +44504,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "348",
@@ -44520,11 +44534,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Knee",
+      "injury_status": "Out",
+      "injury_detail": "Murphy (knees) has been ruled out for Monday's game against the Pistons.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:06Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png",
       "status": "watchlist",
       "sc_stats": {
@@ -44581,35 +44595,28 @@
           14870000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 52,
-      "proj_lo": 20,
-      "proj_hi": 77,
-      "exp_games": 2.7,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Bilateral Patellar Tendinopathy Injury Management",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 39,
+      "proj_lo": 0,
+      "proj_hi": 82,
+      "exp_games": 2.0,
       "exp_ppg": 19.6,
-      "ppg_lo": 13,
+      "ppg_lo": 8,
       "ppg_hi": 27,
       "avail": 0.6767,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.677
+          0.0
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.677
+          0.609
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -44724,13 +44731,6 @@
       "ppg_lo": 3,
       "ppg_hi": 25,
       "avail": 0.3713,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          15.4
-        ]
-      ],
-      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -44755,7 +44755,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          15.4
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "350",
@@ -45341,13 +45348,6 @@
       "ppg_lo": 20,
       "ppg_hi": 32,
       "avail": 0.848,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          25.9
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -45372,7 +45372,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          25.9
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "355",
@@ -45588,13 +45595,6 @@
       "ppg_lo": 10,
       "ppg_hi": 26,
       "avail": 0.7719,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          18.4
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45615,7 +45615,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          18.4
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "357",
@@ -45713,13 +45720,6 @@
       "ppg_lo": 6,
       "ppg_hi": 27,
       "avail": 0.952,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          14.6
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45740,7 +45740,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          14.6
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "358",
@@ -45838,13 +45845,6 @@
       "ppg_lo": 9,
       "ppg_hi": 28,
       "avail": 0.952,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          20.8
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45865,7 +45865,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          20.8
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "359",
@@ -46242,11 +46249,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.12,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Drummond (illness) has been downgraded to questionable for Monday's game against the Rockets.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-14T16:32Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "sc_stats": {
@@ -46303,24 +46310,24 @@
           8010000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 18,
+      "injury_note": "questionable",
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Illness",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 15,
       "proj_lo": 0,
-      "proj_hi": 39,
-      "exp_games": 1.8,
+      "proj_hi": 32,
+      "exp_games": 1.5,
       "exp_ppg": 10.2,
-      "ppg_lo": 3,
+      "ppg_lo": 2,
       "ppg_hi": 16,
       "avail": 0.5917,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
-          0.592
+          0.296
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -46435,13 +46442,6 @@
       "ppg_lo": 4,
       "ppg_hi": 25,
       "avail": 0.7418,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          16.3
-        ]
-      ],
-      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -46462,7 +46462,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          16.3
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "364",
@@ -46723,9 +46730,9 @@
       "owned": 0.12,
       "injury": "Out \u00b7 Groin",
       "injury_status": "Out",
-      "injury_detail": "McBride (groin) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports.",
+      "injury_detail": "McBride (groin) has been ruled out for Monday's game against the Rockets.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-11T21:58Z",
+      "injury_updated": "2026-12-14T18:39Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431823.png",
       "status": "watchlist",
       "sc_stats": {
@@ -47150,13 +47157,6 @@
       "ppg_lo": 18,
       "ppg_hi": 38,
       "avail": 0.8019,
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          29.3
-        ]
-      ],
-      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -47177,7 +47177,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          29.3
+        ]
+      ],
+      "props_adj": -0.7
     },
     {
       "id": "370",
@@ -49403,13 +49410,6 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.9358,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.2
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49434,7 +49434,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.2
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "389",
@@ -49532,13 +49539,6 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9336,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.0
-        ]
-      ],
-      "props_adj": 1.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49563,7 +49563,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.0
+        ]
+      ],
+      "props_adj": 1.4
     },
     {
       "id": "390",
@@ -49661,13 +49668,6 @@
       "ppg_lo": 10,
       "ppg_hi": 27,
       "avail": 0.862,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49692,7 +49692,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.8
+        ]
+      ],
+      "props_adj": -0.3
     },
     {
       "id": "391",
@@ -50034,13 +50041,6 @@
       "ppg_lo": 14,
       "ppg_hi": 26,
       "avail": 0.9445,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          20.1
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -50065,7 +50065,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          20.1
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "394",
@@ -50285,13 +50292,6 @@
       "ppg_lo": 10,
       "ppg_hi": 21,
       "avail": 0.9098,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -50316,7 +50316,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.9
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "396",
@@ -51024,13 +51031,6 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.8707,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51055,7 +51055,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.9
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "402",
@@ -51397,13 +51404,6 @@
       "ppg_lo": 6,
       "ppg_hi": 22,
       "avail": 0.6271,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.3
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51420,7 +51420,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.3
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "405",
@@ -51746,13 +51753,6 @@
       "ppg_lo": 3,
       "ppg_hi": 16,
       "avail": 0.9531,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          9.3
-        ]
-      ],
-      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51769,7 +51769,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          9.3
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "408",
@@ -51867,13 +51874,6 @@
       "ppg_lo": 10,
       "ppg_hi": 27,
       "avail": 0.9513,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51890,7 +51890,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": -1.3
     },
     {
       "id": "409",
@@ -52027,11 +52034,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.19,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Hip",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Embiid (hip) has been downgraded to probable for Monday's game against the Magic, Austin Krell of Vertical 76 reports.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-14T17:18Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
       "status": "watchlist",
       "sc_stats": {
@@ -52088,31 +52095,24 @@
           17880000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_note": "probable",
+      "injury_official": "Probable",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Hip Soreness / Tightness",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "proj_v2": 31,
       "proj_lo": 0,
-      "proj_hi": 67,
-      "exp_games": 1.3,
+      "proj_hi": 65,
+      "exp_games": 1.2,
       "exp_ppg": 24.5,
       "ppg_lo": 7,
       "ppg_hi": 35,
       "avail": 0.6399,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.3
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.64
+          0.608
         ],
         [
           "2026-12-18T11:00:00+11:00",
@@ -52125,7 +52125,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          25.3
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "411",
@@ -52451,13 +52458,6 @@
       "ppg_lo": 9,
       "ppg_hi": 33,
       "avail": 0.7278,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.2
-        ]
-      ],
-      "props_adj": -1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -52474,7 +52474,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.2
+        ]
+      ],
+      "props_adj": -1.2
     },
     {
       "id": "414",
@@ -52686,13 +52693,6 @@
       "ppg_lo": 13,
       "ppg_hi": 32,
       "avail": 0.9238,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          23.8
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -52709,7 +52709,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          23.8
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "416",
@@ -53263,13 +53270,6 @@
       "ppg_lo": 1,
       "ppg_hi": 18,
       "avail": 0.9531,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          8.0
-        ]
-      ],
-      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -53286,7 +53286,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          8.0
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "421",
@@ -53726,13 +53733,6 @@
       "ppg_lo": 14,
       "ppg_hi": 31,
       "avail": 0.9535,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          22.6
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -53757,7 +53757,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          22.6
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "425",
@@ -54099,13 +54106,6 @@
       "ppg_lo": 13,
       "ppg_hi": 30,
       "avail": 0.9535,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.9
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54130,7 +54130,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.9
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "428",
@@ -54228,13 +54235,6 @@
       "ppg_lo": 6,
       "ppg_hi": 30,
       "avail": 0.9535,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          14.4
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54259,7 +54259,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          14.4
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "429",
@@ -54601,13 +54608,6 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.9535,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          13.4
-        ]
-      ],
-      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54632,7 +54632,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          13.4
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "432",
@@ -54730,13 +54737,6 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9171,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          11.0
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54761,7 +54761,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          11.0
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "433",
@@ -54859,13 +54866,6 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8371,
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.3
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -54890,7 +54890,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.3
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "434",
@@ -55283,7 +55290,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T16:08Z",
+      "injury_updated": "2026-12-14T19:20Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -55476,13 +55483,6 @@
       "ppg_lo": 7,
       "ppg_hi": 21,
       "avail": 0.9535,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          15.4
-        ]
-      ],
-      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -55507,7 +55507,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          15.4
+        ]
+      ],
+      "props_adj": 0.9
     },
     {
       "id": "439",
@@ -60518,11 +60525,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 0.28,
-      "injury": "Day-To-Day \u00b7 Hamstring",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Fox (hamstring) is out for Sunday's game against the Clippers, Paul Garcia of ProjectSpurs.com reports.",
-      "injury_return": "2026-12-15",
-      "injury_updated": "2026-12-14T15:17Z",
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
+      "injury_return": "2027-01-06",
+      "injury_updated": "2026-12-14T17:28Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png",
       "status": "watchlist",
       "sc_stats": {
@@ -60579,36 +60586,36 @@
           11430000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
       "missed_streak": 1,
-      "proj_v2": 36,
+      "proj_v2": 0,
       "proj_lo": 0,
-      "proj_hi": 77,
-      "exp_games": 2.4,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 15.1,
-      "ppg_lo": 4,
-      "ppg_hi": 24,
+      "ppg_lo": 2,
+      "ppg_hi": 25,
       "avail": 0.7078,
       "game_odds": [
         [
           "2026-12-16T12:00:00+11:00",
-          0.269
+          0.0
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.708
+          0.0
         ],
         [
           "2026-12-19T12:00:00+11:00",
-          0.708
+          0.0
         ],
         [
           "2026-12-21T11:00:00+11:00",
-          0.708
+          0.0
         ]
       ],
       "progress": {
@@ -62179,13 +62186,6 @@
       "ppg_lo": 22,
       "ppg_hi": 41,
       "avail": 0.7416,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          29.8
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -62210,7 +62210,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          29.8
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "495",
@@ -62233,11 +62240,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.4,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Out \u00b7 Hamstring",
+      "injury_status": "Out",
+      "injury_detail": "Barrett (hamstring injury management) has been ruled out for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T17:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png",
       "status": "watchlist",
       "sc_stats": {
@@ -62294,28 +62301,28 @@
           13610000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 35,
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Injury Management",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 26,
       "proj_lo": 0,
-      "proj_hi": 76,
-      "exp_games": 1.8,
+      "proj_hi": 55,
+      "exp_games": 1.3,
       "exp_ppg": 19.4,
-      "ppg_lo": 9,
-      "ppg_hi": 25,
+      "ppg_lo": 7,
+      "ppg_hi": 26,
       "avail": 0.4553,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.455
+          0.0
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.455
+          0.41
         ],
         [
           "2026-12-19T11:00:00+11:00",
@@ -63149,10 +63156,10 @@
         ]
       ],
       "injury_note": "out",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 3,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -63577,9 +63584,9 @@
       "owned": 1.71,
       "injury": "Day-To-Day \u00b7 Lower Leg",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Murray-Boyles (leg) won't play in Sunday's game against Oklahoma City, Clemente Almanza of USA Today reports.",
+      "injury_detail": "Murray-Boyles is questionable for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
       "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T15:11Z",
+      "injury_updated": "2026-12-14T17:56Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
       "status": "watchlist",
       "sc_stats": {
@@ -63636,16 +63643,16 @@
           10480000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "questionable",
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Shin / Tibia Contusion",
+      "injury_source": "nba",
       "missed_streak": 1,
-      "proj_v2": 34,
+      "proj_v2": 37,
       "proj_lo": 0,
-      "proj_hi": 73,
-      "exp_games": 2.2,
+      "proj_hi": 79,
+      "exp_games": 2.4,
       "exp_ppg": 15.4,
       "ppg_lo": 6,
       "ppg_hi": 22,
@@ -63653,7 +63660,7 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.249
+          0.414
         ],
         [
           "2026-12-17T11:30:00+11:00",
@@ -63772,13 +63779,6 @@
       "ppg_lo": 12,
       "ppg_hi": 27,
       "avail": 0.9389,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          18.7
-        ]
-      ],
-      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -63803,7 +63803,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          18.7
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "508",
@@ -63901,13 +63908,6 @@
       "ppg_lo": 14,
       "ppg_hi": 26,
       "avail": 0.8035,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.1
-        ]
-      ],
-      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -63932,7 +63932,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "509",
@@ -64274,13 +64281,6 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.9505,
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.7
-        ]
-      ],
-      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -64305,7 +64305,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          12.7
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "512",
@@ -65135,13 +65142,6 @@
       "ppg_lo": 15,
       "ppg_hi": 26,
       "avail": 0.9374,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.1
-        ]
-      ],
-      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65166,7 +65166,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.5
     },
     {
       "id": "519",
@@ -65752,13 +65759,6 @@
       "ppg_lo": 3,
       "ppg_hi": 28,
       "avail": 0.2,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.1
-        ]
-      ],
-      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65783,7 +65783,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.1
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "524",
@@ -65881,13 +65888,6 @@
       "ppg_lo": 3,
       "ppg_hi": 28,
       "avail": 0.3453,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          17.1
-        ]
-      ],
-      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65912,7 +65912,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": 0.0
     },
     {
       "id": "525",
@@ -66132,13 +66139,6 @@
       "ppg_lo": 13,
       "ppg_hi": 28,
       "avail": 0.6674,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          17.6
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -66163,7 +66163,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.6
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "527",
@@ -66383,13 +66390,6 @@
       "ppg_lo": 12,
       "ppg_hi": 24,
       "avail": 0.9523,
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.7
-        ]
-      ],
-      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -66414,7 +66414,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.7
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "529",
@@ -67000,13 +67007,6 @@
       "ppg_lo": 4,
       "ppg_hi": 20,
       "avail": 0.9335,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          10.5
-        ]
-      ],
-      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67031,7 +67031,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          10.5
+        ]
+      ],
+      "props_adj": 0.2
     },
     {
       "id": "534",
@@ -67129,13 +67136,6 @@
       "ppg_lo": 23,
       "ppg_hi": 40,
       "avail": 0.8701,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          29.0
-        ]
-      ],
-      "props_adj": -0.9,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67160,7 +67160,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          29.0
+        ]
+      ],
+      "props_adj": -0.9
     },
     {
       "id": "535",
@@ -67258,13 +67265,6 @@
       "ppg_lo": 12,
       "ppg_hi": 26,
       "avail": 0.9394,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          16.8
-        ]
-      ],
-      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67289,7 +67289,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          16.8
+        ]
+      ],
+      "props_adj": -0.6
     },
     {
       "id": "536",
@@ -67387,13 +67394,6 @@
       "ppg_lo": 14,
       "ppg_hi": 28,
       "avail": 0.9493,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.8
-        ]
-      ],
-      "props_adj": -1.0,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67418,7 +67418,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          17.8
+        ]
+      ],
+      "props_adj": -1.0
     },
     {
       "id": "537",
@@ -68126,13 +68133,6 @@
       "ppg_lo": 10,
       "ppg_hi": 24,
       "avail": 0.9414,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          14.6
-        ]
-      ],
-      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -68157,7 +68157,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          14.6
+        ]
+      ],
+      "props_adj": -0.8
     },
     {
       "id": "543",
@@ -68499,13 +68506,6 @@
       "ppg_lo": 14,
       "ppg_hi": 25,
       "avail": 0.9493,
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.7
-        ]
-      ],
-      "props_adj": -0.9,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -68530,7 +68530,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          17.7
+        ]
+      ],
+      "props_adj": -0.9
     },
     {
       "id": "546",
@@ -68791,9 +68798,9 @@
       "owned": 0.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Duren (ankle) won't play Sunday against the Pacers.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-12T21:40Z",
+      "injury_detail": "Duren (hamstring, ankle) is doubtful for Monday's game against the Nets.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T18:20Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
       "status": "watchlist",
       "sc_stats": {
@@ -68850,16 +68857,16 @@
           18440000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "doubtful",
+      "injury_official": "Doubtful",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 22,
-      "proj_v2": 18,
+      "proj_v2": 14,
       "proj_lo": 0,
-      "proj_hi": 39,
-      "exp_games": 0.8,
+      "proj_hi": 30,
+      "exp_games": 0.6,
       "exp_ppg": 23.7,
       "ppg_lo": 5,
       "ppg_hi": 36,
@@ -68867,7 +68874,7 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.179
+          0.004
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -75541,11 +75548,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 0.4,
-      "injury": "Out \u00b7 Foot",
-      "injury_status": "Out",
-      "injury_detail": "Omier has agreed to a two-way contract with the Timberwolves, Michael Scotto of HoopsHype.com reports.",
-      "injury_return": "2027-01-13",
-      "injury_updated": "2026-12-01T19:07Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702134.png",
       "status": "watchlist",
       "sc_stats": {
@@ -75606,32 +75613,32 @@
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": "espn",
-      "missed_streak": 0,
-      "proj_v2": 0,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 18,
       "proj_lo": 0,
-      "proj_hi": 0,
-      "exp_games": 0.0,
+      "proj_hi": 39,
+      "exp_games": 2.0,
       "exp_ppg": 8.9,
-      "ppg_lo": 1,
+      "ppg_lo": 2,
       "ppg_hi": 15,
       "avail": 0.5103,
       "game_odds": [
         [
           "2026-12-16T12:00:00+11:00",
-          0.0
+          0.51
         ],
         [
           "2026-12-17T11:00:00+11:00",
-          0.0
+          0.51
         ],
         [
           "2026-12-19T11:30:00+11:00",
-          0.0
+          0.51
         ],
         [
           "2026-12-21T10:00:00+11:00",
-          0.0
+          0.51
         ]
       ],
       "progress": {
@@ -80535,16 +80542,16 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_11_15AM.pdf",
-    "published": "2026-12-14T11:15",
-    "rows": 58,
-    "matched": 58,
-    "used": 58
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_03_00PM.pdf",
+    "published": "2026-12-14T15:00",
+    "rows": 79,
+    "matched": 79,
+    "used": 79
   },
   "propsInfo": {
-    "at": "2026-12-14T16:27:43.057050+00:00",
+    "at": "2026-12-14T20:11:44.522248+00:00",
     "games": 11,
-    "players": 131,
+    "players": 132,
     "w": 0.45
   },
   "projectionModel": {
