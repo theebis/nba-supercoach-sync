@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T16:13:12.386957+00:00",
+  "lastUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -1877,7 +1877,7 @@
       "price_after": 12810000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.63,
+      "owned": 0.66,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -1953,6 +1953,13 @@
       "ppg_lo": 12,
       "ppg_hi": 23,
       "avail": 0.947,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.5
+        ]
+      ],
+      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -1977,14 +1984,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.5
-        ]
-      ],
-      "props_adj": 1.0
+      }
     },
     {
       "id": "2",
@@ -2006,7 +2006,7 @@
       "price_after": 15840000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 4.06,
+      "owned": 4.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -2082,6 +2082,13 @@
       "ppg_lo": 15,
       "ppg_hi": 32,
       "avail": 0.947,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          24.4
+        ]
+      ],
+      "props_adj": 0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2106,14 +2113,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          24.4
-        ]
-      ],
-      "props_adj": 0.8
+      }
     },
     {
       "id": "3",
@@ -2135,7 +2135,7 @@
       "price_after": 4510000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.11,
+      "owned": 0.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -2257,7 +2257,7 @@
       "price_after": 7400000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.76,
+      "owned": 0.75,
       "injury": "Out \u00b7 Shoulder",
       "injury_status": "Out",
       "injury_detail": "Dort (shoulder) is listed as questionable for Monday's game against the Suns.",
@@ -2333,6 +2333,13 @@
       "ppg_lo": 6,
       "ppg_hi": 18,
       "avail": 0.8145,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": -0.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2357,14 +2364,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": -0.0
+      }
     },
     {
       "id": "5",
@@ -2386,7 +2386,7 @@
       "price_after": 5290000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.34,
+      "owned": 0.43,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -2508,7 +2508,7 @@
       "price_after": 7010000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 3.93,
+      "owned": 3.95,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -2584,6 +2584,13 @@
       "ppg_lo": 5,
       "ppg_hi": 20,
       "avail": 0.8559,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          14.6
+        ]
+      ],
+      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -2608,14 +2615,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          14.6
-        ]
-      ],
-      "props_adj": 1.3
+      }
     },
     {
       "id": "7",
@@ -2881,7 +2881,7 @@
       "price_after": 7950000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.4,
+      "owned": 1.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -3003,7 +3003,7 @@
       "price_after": 18470000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 4.05,
+      "owned": 3.84,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Johnson (ankle) won't play in Monday's game against the Suns.",
@@ -3125,7 +3125,7 @@
       "price_after": 6630000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.15,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -3807,6 +3807,13 @@
       "ppg_lo": 14,
       "ppg_hi": 28,
       "avail": 0.947,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          21.0
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -3831,14 +3838,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          21.0
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "17",
@@ -3860,7 +3860,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.27,
+      "owned": 1.3,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",
@@ -3982,7 +3982,7 @@
       "price_after": 8500000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.03,
+      "owned": 1.01,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -4058,6 +4058,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.947,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.2
+        ]
+      ],
+      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -4082,14 +4089,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.2
-        ]
-      ],
-      "props_adj": 1.3
+      }
     },
     {
       "id": "19",
@@ -4233,7 +4233,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.92,
+      "owned": 1.94,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -4355,7 +4355,7 @@
       "price_after": 6630000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 18.1,
+      "owned": 18.5,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -4431,6 +4431,13 @@
       "ppg_lo": 6,
       "ppg_hi": 19,
       "avail": 0.9244,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          12.6
+        ]
+      ],
+      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -4455,14 +4462,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.6
-        ]
-      ],
-      "props_adj": 0.5
+      }
     },
     {
       "id": "22",
@@ -4972,7 +4972,7 @@
       "price_after": 5460000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.03,
+      "owned": 0.02,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -5216,7 +5216,7 @@
       "price_after": 4020000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.06,
+      "owned": 0.07,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -5338,7 +5338,7 @@
       "price_after": 4530000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.32,
+      "owned": 0.34,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Nelson (ankle) has been ruled out for Sunday's game against Boston, C.J. Holmes of the New York Daily News reports.",
@@ -5460,7 +5460,7 @@
       "price_after": 14760000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.79,
+      "owned": 1.08,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -5536,6 +5536,13 @@
       "ppg_lo": 15,
       "ppg_hi": 27,
       "avail": 0.9374,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          20.0
+        ]
+      ],
+      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -5560,14 +5567,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          20.0
-        ]
-      ],
-      "props_adj": -0.4
+      }
     },
     {
       "id": "31",
@@ -5711,7 +5711,7 @@
       "price_after": 15600000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.89,
+      "owned": 1.86,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -5787,6 +5787,13 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9523,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.9
+        ]
+      ],
+      "props_adj": -1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -5811,14 +5818,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.9
-        ]
-      ],
-      "props_adj": -1.2
+      }
     },
     {
       "id": "33",
@@ -5962,7 +5962,7 @@
       "price_after": 13500000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.89,
+      "owned": 2.99,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -6038,6 +6038,13 @@
       "ppg_lo": 15,
       "ppg_hi": 29,
       "avail": 0.9523,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.7
+        ]
+      ],
+      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -6062,14 +6069,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.7
-        ]
-      ],
-      "props_adj": 0.0
+      }
     },
     {
       "id": "35",
@@ -6213,7 +6213,7 @@
       "price_after": 7090000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 13.55,
+      "owned": 12.97,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Wagner (knee) has been ruled out for Thursday's game against the Pelicans.",
@@ -6335,7 +6335,7 @@
       "price_after": 7750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.17,
+      "owned": 0.21,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -6411,6 +6411,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.9337,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.6
+        ]
+      ],
+      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -6435,14 +6442,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.6
-        ]
-      ],
-      "props_adj": 1.0
+      }
     },
     {
       "id": "38",
@@ -6464,13 +6464,13 @@
       "price_after": 3790000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.39,
+      "owned": 0.4,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142621.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -6708,7 +6708,7 @@
       "price_after": 3750000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 2.11,
+      "owned": 2.15,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -6830,7 +6830,7 @@
       "price_after": 5810000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.19,
+      "owned": 0.18,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -6952,7 +6952,7 @@
       "price_after": 13730000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 2.61,
+      "owned": 2.44,
       "injury": "Day-To-Day \u00b7 Rest",
       "injury_status": "Day-To-Day",
       "injury_detail": "George (rest) is listed as out for Sunday's game versus the Nets.",
@@ -7028,6 +7028,13 @@
       "ppg_lo": 9,
       "ppg_hi": 26,
       "avail": 0.6574,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          21.9
+        ]
+      ],
+      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -7052,14 +7059,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          21.9
-        ]
-      ],
-      "props_adj": 0.5
+      }
     },
     {
       "id": "43",
@@ -7081,7 +7081,7 @@
       "price_after": 4550000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.62,
+      "owned": 0.67,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -7203,7 +7203,7 @@
       "price_after": 3790000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.52,
+      "owned": 0.6,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -7325,7 +7325,7 @@
       "price_after": 7370000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.4,
+      "owned": 0.44,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -7447,7 +7447,7 @@
       "price_after": 3750000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.47,
+      "owned": 0.46,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -7645,6 +7645,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.8309,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          17.3
+        ]
+      ],
+      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -7669,14 +7676,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.3
-        ]
-      ],
-      "props_adj": 1.3
+      }
     },
     {
       "id": "48",
@@ -7774,6 +7774,13 @@
       "ppg_lo": 12,
       "ppg_hi": 23,
       "avail": 0.8008,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          18.4
+        ]
+      ],
+      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -7798,14 +7805,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          18.4
-        ]
-      ],
-      "props_adj": 0.3
+      }
     },
     {
       "id": "49",
@@ -7827,7 +7827,7 @@
       "price_after": 9190000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.19,
+      "owned": 0.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -7949,7 +7949,7 @@
       "price_after": 6100000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.2,
+      "owned": 0.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -8071,7 +8071,7 @@
       "price_after": 18460000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 18.66,
+      "owned": 19.13,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -8315,7 +8315,7 @@
       "price_after": 4910000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.4,
+      "owned": 0.46,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -8513,6 +8513,13 @@
       "ppg_lo": 11,
       "ppg_hi": 21,
       "avail": 0.9215,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          19.0
+        ]
+      ],
+      "props_adj": 1.5,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -8537,14 +8544,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          19.0
-        ]
-      ],
-      "props_adj": 1.5
+      }
     },
     {
       "id": "55",
@@ -8688,7 +8688,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.36,
+      "owned": 0.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -8886,6 +8886,13 @@
       "ppg_lo": 7,
       "ppg_hi": 24,
       "avail": 0.7543,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.5
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -8910,14 +8917,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.5
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "58",
@@ -8939,7 +8939,7 @@
       "price_after": 5930000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 8.16,
+      "owned": 7.87,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -9305,7 +9305,7 @@
       "price_after": 14690000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.16,
+      "owned": 0.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -9381,6 +9381,13 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.8594,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.4
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -9405,14 +9412,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.4
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "62",
@@ -9434,7 +9434,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.9,
+      "owned": 0.89,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -9800,7 +9800,7 @@
       "price_after": 8980000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.06,
+      "owned": 0.07,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -9922,7 +9922,7 @@
       "price_after": 12650000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.79,
+      "owned": 0.78,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
@@ -10044,7 +10044,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.17,
+      "owned": 0.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -10166,7 +10166,7 @@
       "price_after": 11360000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 4.91,
+      "owned": 4.94,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -10242,6 +10242,13 @@
       "ppg_lo": 9,
       "ppg_hi": 24,
       "avail": 0.916,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.1
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10266,14 +10273,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.1
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "69",
@@ -10493,6 +10493,13 @@
       "ppg_lo": 12,
       "ppg_hi": 22,
       "avail": 0.9483,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.2
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10517,14 +10524,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.2
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "71",
@@ -10744,6 +10744,13 @@
       "ppg_lo": 2,
       "ppg_hi": 17,
       "avail": 0.3745,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.2
+        ]
+      ],
+      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -10768,14 +10775,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.2
-        ]
-      ],
-      "props_adj": -0.7
+      }
     },
     {
       "id": "73",
@@ -10797,7 +10797,7 @@
       "price_after": 4810000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 5.61,
+      "owned": 5.59,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -10919,7 +10919,7 @@
       "price_after": 10190000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 2.09,
+      "owned": 2.23,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -10995,6 +10995,13 @@
       "ppg_lo": 9,
       "ppg_hi": 25,
       "avail": 0.9261,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.5
+        ]
+      ],
+      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -11019,14 +11026,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.5
-        ]
-      ],
-      "props_adj": 0.5
+      }
     },
     {
       "id": "75",
@@ -11124,6 +11124,13 @@
       "ppg_lo": 4,
       "ppg_hi": 16,
       "avail": 0.7887,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          6.6
+        ]
+      ],
+      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -11148,14 +11155,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.6
-        ]
-      ],
-      "props_adj": -0.7
+      }
     },
     {
       "id": "76",
@@ -11177,7 +11177,7 @@
       "price_after": 4200000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.3,
+      "owned": 0.29,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -11299,7 +11299,7 @@
       "price_after": 12400000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.68,
+      "owned": 1.7,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -11375,6 +11375,13 @@
       "ppg_lo": 13,
       "ppg_hi": 24,
       "avail": 0.9512,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.3
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -11399,14 +11406,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.3
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "78",
@@ -11672,7 +11672,7 @@
       "price_after": 4310000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.84,
+      "owned": 0.83,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -11794,7 +11794,7 @@
       "price_after": 4680000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 3.82,
+      "owned": 3.98,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -11916,7 +11916,7 @@
       "price_after": 14770000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 3.41,
+      "owned": 3.43,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -11992,6 +11992,13 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.8903,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.4
+        ]
+      ],
+      "props_adj": -0.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12016,14 +12023,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.4
-        ]
-      ],
-      "props_adj": -0.0
+      }
     },
     {
       "id": "83",
@@ -12167,7 +12167,7 @@
       "price_after": 6030000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.14,
+      "owned": 0.13,
       "injury": "Day-To-Day \u00b7 Illness",
       "injury_status": "Day-To-Day",
       "injury_detail": "Miller (illness) is listed as out for Sunday's game versus Houston.",
@@ -12289,7 +12289,7 @@
       "price_after": 7380000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.16,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -12365,6 +12365,13 @@
       "ppg_lo": 5,
       "ppg_hi": 19,
       "avail": 0.9512,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.7
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12389,14 +12396,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.7
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "86",
@@ -12418,7 +12418,7 @@
       "price_after": 12340000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.27,
+      "owned": 0.26,
       "injury": "Day-To-Day \u00b7 Hamstring",
       "injury_status": "Day-To-Day",
       "injury_detail": "Powell (hamstring management) is out for Sunday's game against the Rockets.",
@@ -12494,6 +12494,13 @@
       "ppg_lo": 3,
       "ppg_hi": 27,
       "avail": 0.3493,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          15.1
+        ]
+      ],
+      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12518,14 +12525,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          15.1
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "87",
@@ -12547,7 +12547,7 @@
       "price_after": 3890000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.87,
+      "owned": 1.84,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -12745,6 +12745,13 @@
       "ppg_lo": 15,
       "ppg_hi": 27,
       "avail": 0.8446,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.7
+        ]
+      ],
+      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -12769,14 +12776,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.7
-        ]
-      ],
-      "props_adj": -1.3
+      }
     },
     {
       "id": "89",
@@ -12920,7 +12920,7 @@
       "price_after": 5620000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.11,
+      "owned": 1.03,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -13042,7 +13042,7 @@
       "price_after": 8670000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 23.19,
+      "owned": 22.93,
       "injury": "Out \u00b7 Hand",
       "injury_status": "Out",
       "injury_detail": "Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports.",
@@ -13286,7 +13286,7 @@
       "price_after": 6640000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.25,
+      "owned": 0.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -13774,7 +13774,7 @@
       "price_after": 6900000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 3.49,
+      "owned": 3.28,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -13896,7 +13896,7 @@
       "price_after": 8030000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.13,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14018,7 +14018,7 @@
       "price_after": 3800000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.12,
+      "owned": 0.11,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14140,7 +14140,7 @@
       "price_after": 18200000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 5.74,
+      "owned": 6.76,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14262,7 +14262,7 @@
       "price_after": 16560000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.54,
+      "owned": 0.55,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14506,7 +14506,7 @@
       "price_after": 5800000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 2.76,
+      "owned": 2.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14628,7 +14628,7 @@
       "price_after": 6990000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 6.07,
+      "owned": 5.69,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -14994,7 +14994,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.55,
+      "owned": 0.56,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -15604,7 +15604,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.04,
+      "owned": 0.05,
       "injury": "Day-To-Day \u00b7 Shoulder",
       "injury_status": "Day-To-Day",
       "injury_detail": "Cisse (shoulder) is questionable to play in Monday's game against the Bucks.",
@@ -15848,7 +15848,7 @@
       "price_after": 19170000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 26.16,
+      "owned": 30.69,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -15924,6 +15924,13 @@
       "ppg_lo": 23,
       "ppg_hi": 39,
       "avail": 0.9374,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          31.8
+        ]
+      ],
+      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -15948,14 +15955,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          31.8
-        ]
-      ],
-      "props_adj": 0.4
+      }
     },
     {
       "id": "115",
@@ -15977,7 +15977,7 @@
       "price_after": 11410000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.12,
+      "owned": 0.13,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -16053,6 +16053,13 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9398,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          22.6
+        ]
+      ],
+      "props_adj": 2.9,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16077,14 +16084,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          22.6
-        ]
-      ],
-      "props_adj": 2.9
+      }
     },
     {
       "id": "116",
@@ -16228,7 +16228,7 @@
       "price_after": 14250000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 3.19,
+      "owned": 3.16,
       "injury": "Day-To-Day \u00b7 Thumb",
       "injury_status": "Day-To-Day",
       "injury_detail": "Irving (thumb) is doubtful for Monday's game against the Bucks.",
@@ -16350,7 +16350,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.47,
+      "owned": 0.48,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -16548,6 +16548,13 @@
       "ppg_lo": 4,
       "ppg_hi": 20,
       "avail": 0.9209,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.6
+        ]
+      ],
+      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16572,14 +16579,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.6
-        ]
-      ],
-      "props_adj": -0.1
+      }
     },
     {
       "id": "120",
@@ -16921,6 +16921,13 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9256,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.7
+        ]
+      ],
+      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -16945,14 +16952,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.7
-        ]
-      ],
-      "props_adj": 0.5
+      }
     },
     {
       "id": "123",
@@ -16974,7 +16974,7 @@
       "price_after": 7180000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 12.52,
+      "owned": 11.46,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -17050,6 +17050,13 @@
       "ppg_lo": 5,
       "ppg_hi": 26,
       "avail": 0.6268,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.4
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17074,14 +17081,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.4
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "124",
@@ -17225,7 +17225,7 @@
       "price_after": 8700000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.94,
+      "owned": 0.93,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -17301,6 +17301,13 @@
       "ppg_lo": 6,
       "ppg_hi": 23,
       "avail": 0.9398,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.8
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17325,14 +17332,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.8
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "126",
@@ -17354,7 +17354,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.8,
+      "owned": 0.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -17476,7 +17476,7 @@
       "price_after": 11130000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.25,
+      "owned": 0.26,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -17552,6 +17552,13 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.8645,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -17576,14 +17583,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.1
-        ]
-      ],
-      "props_adj": 0.4
+      }
     },
     {
       "id": "128",
@@ -17723,7 +17723,7 @@
       "price_after": 12710000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.61,
+      "owned": 0.54,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -17841,7 +17841,7 @@
       "price_after": 5220000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 7.94,
+      "owned": 8.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -18195,7 +18195,7 @@
       "price_after": 10560000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.65,
+      "owned": 0.64,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -18431,7 +18431,7 @@
       "price_after": 3970000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.42,
+      "owned": 0.41,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -18549,7 +18549,7 @@
       "price_after": 10030000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.3,
+      "owned": 0.32,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -18667,7 +18667,7 @@
       "price_after": 26770000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 35.2,
+      "owned": 34.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -18785,7 +18785,7 @@
       "price_after": 5150000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.08,
+      "owned": 0.07,
       "injury": "Out \u00b7 Thumb",
       "injury_status": "Out",
       "injury_detail": "Jones (thumb) is scheduled to visit a specialist next week, per Vic Lombardi of Altitude Sports.",
@@ -18903,7 +18903,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.65,
+      "owned": 0.66,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -19021,7 +19021,7 @@
       "price_after": 19850000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 4.82,
+      "owned": 4.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -19139,7 +19139,7 @@
       "price_after": 3820000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.46,
+      "owned": 0.47,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -19375,7 +19375,7 @@
       "price_after": 5180000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.39,
+      "owned": 0.6,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -19493,7 +19493,7 @@
       "price_after": 10930000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.25,
+      "owned": 0.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -19569,6 +19569,13 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9512,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.1
+        ]
+      ],
+      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -19593,14 +19600,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.1
-        ]
-      ],
-      "props_adj": 0.0
+      }
     },
     {
       "id": "145",
@@ -19622,7 +19622,7 @@
       "price_after": 19960000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 6.06,
+      "owned": 5.65,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
@@ -19866,13 +19866,13 @@
       "price_after": 5540000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.04,
+      "owned": 0.05,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397449.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -20110,7 +20110,7 @@
       "price_after": 6460000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.1,
+      "owned": 0.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20232,7 +20232,7 @@
       "price_after": 8350000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.16,
+      "owned": 0.15,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20308,6 +20308,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8293,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.2
+        ]
+      ],
+      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20332,14 +20339,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.2
-        ]
-      ],
-      "props_adj": 0.4
+      }
     },
     {
       "id": "151",
@@ -20361,7 +20361,7 @@
       "price_after": 9670000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.63,
+      "owned": 0.64,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20437,6 +20437,13 @@
       "ppg_lo": 11,
       "ppg_hi": 20,
       "avail": 0.9512,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.8
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20461,14 +20468,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "152",
@@ -20490,7 +20490,7 @@
       "price_after": 8680000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.54,
+      "owned": 0.58,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20566,6 +20566,13 @@
       "ppg_lo": 9,
       "ppg_hi": 24,
       "avail": 0.8408,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -20590,14 +20597,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": 0.9
+      }
     },
     {
       "id": "153",
@@ -20741,7 +20741,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.17,
+      "owned": 0.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20863,7 +20863,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.1,
+      "owned": 0.12,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -20985,7 +20985,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.18,
+      "owned": 0.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -21229,7 +21229,7 @@
       "price_after": 12360000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.69,
+      "owned": 0.62,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
       "injury_detail": "Reed (ankle) has been ruled out for Sunday's game against the Pacers.",
@@ -21427,6 +21427,13 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.6465,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          14.8
+        ]
+      ],
+      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -21451,14 +21458,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.8
-        ]
-      ],
-      "props_adj": 0.3
+      }
     },
     {
       "id": "160",
@@ -21480,7 +21480,7 @@
       "price_after": 14820000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 4.69,
+      "owned": 4.88,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -21556,6 +21556,13 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9493,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          25.6
+        ]
+      ],
+      "props_adj": 1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -21580,14 +21587,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.6
-        ]
-      ],
-      "props_adj": 1.2
+      }
     },
     {
       "id": "161",
@@ -21609,7 +21609,7 @@
       "price_after": 10070000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.85,
+      "owned": 0.81,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -21685,6 +21685,13 @@
       "ppg_lo": 10,
       "ppg_hi": 24,
       "avail": 0.9404,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.8
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -21709,14 +21716,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.8
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "162",
@@ -21860,7 +21860,7 @@
       "price_after": 4200000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.96,
+      "owned": 0.86,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -21982,7 +21982,7 @@
       "price_after": 18070000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 3.28,
+      "owned": 3.87,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -22058,6 +22058,13 @@
       "ppg_lo": 10,
       "ppg_hi": 36,
       "avail": 0.4371,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.2
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22082,14 +22089,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.2
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "165",
@@ -22111,7 +22111,7 @@
       "price_after": 9240000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.76,
+      "owned": 1.74,
       "injury": "Day-To-Day \u00b7 Shoulder",
       "injury_status": "Day-To-Day",
       "injury_detail": "Green (shoulder) is listed as questionable for Monday's game against the Grizzlies.",
@@ -22187,6 +22187,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.7654,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.3
+        ]
+      ],
+      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22211,14 +22218,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.3
-        ]
-      ],
-      "props_adj": 0.0
+      }
     },
     {
       "id": "166",
@@ -22484,7 +22484,7 @@
       "price_after": 11750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 60.65,
+      "owned": 60.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -22560,6 +22560,13 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9447,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          22.5
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -22584,14 +22591,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          22.5
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "169",
@@ -22613,7 +22613,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.53,
+      "owned": 0.54,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -22979,7 +22979,7 @@
       "price_after": 4450000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.33,
+      "owned": 0.36,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -23101,7 +23101,7 @@
       "price_after": 5820000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.28,
+      "owned": 0.27,
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
       "injury_detail": "Payton is questionable for Monday's game against the Grizzlies due to left knee swelling.",
@@ -23223,7 +23223,7 @@
       "price_after": 11910000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.25,
+      "owned": 1.35,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -23299,6 +23299,13 @@
       "ppg_lo": 13,
       "ppg_hi": 26,
       "avail": 0.9404,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          17.0
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -23323,14 +23330,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          17.0
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "175",
@@ -23596,7 +23596,7 @@
       "price_after": 7600000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.13,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -23672,6 +23672,13 @@
       "ppg_lo": 5,
       "ppg_hi": 19,
       "avail": 0.9231,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.0
+        ]
+      ],
+      "props_adj": 0.7,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -23696,14 +23703,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.0
-        ]
-      ],
-      "props_adj": 0.7
+      }
     },
     {
       "id": "178",
@@ -24087,7 +24087,7 @@
       "price_after": 3870000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.58,
+      "owned": 0.59,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -24209,7 +24209,7 @@
       "price_after": 6760000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.48,
+      "owned": 0.47,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -24331,7 +24331,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.2,
+      "owned": 0.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -24697,7 +24697,7 @@
       "price_after": 16910000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 3.87,
+      "owned": 3.95,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -24773,6 +24773,13 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9507,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          21.0
+        ]
+      ],
+      "props_adj": -1.0,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -24797,14 +24804,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          21.0
-        ]
-      ],
-      "props_adj": -1.0
+      }
     },
     {
       "id": "187",
@@ -24826,7 +24826,7 @@
       "price_after": 10090000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.36,
+      "owned": 0.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -24902,6 +24902,13 @@
       "ppg_lo": 8,
       "ppg_hi": 25,
       "avail": 0.9507,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          15.6
+        ]
+      ],
+      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -24926,14 +24933,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          15.6
-        ]
-      ],
-      "props_adj": 0.3
+      }
     },
     {
       "id": "188",
@@ -25195,7 +25195,7 @@
       "price_after": 20070000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 4.9,
+      "owned": 5.3,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -25271,6 +25271,13 @@
       "ppg_lo": 23,
       "ppg_hi": 37,
       "avail": 0.943,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          26.9
+        ]
+      ],
+      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25295,14 +25302,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          26.9
-        ]
-      ],
-      "props_adj": -1.3
+      }
     },
     {
       "id": "191",
@@ -25400,6 +25400,13 @@
       "ppg_lo": 5,
       "ppg_hi": 16,
       "avail": 0.941,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          12.0
+        ]
+      ],
+      "props_adj": 1.0,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25424,14 +25431,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          12.0
-        ]
-      ],
-      "props_adj": 1.0
+      }
     },
     {
       "id": "192",
@@ -25453,7 +25453,7 @@
       "price_after": 6790000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.46,
+      "owned": 0.45,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -25529,6 +25529,13 @@
       "ppg_lo": 4,
       "ppg_hi": 15,
       "avail": 0.8794,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          10.0
+        ]
+      ],
+      "props_adj": 0.7,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25553,14 +25560,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          10.0
-        ]
-      ],
-      "props_adj": 0.7
+      }
     },
     {
       "id": "193",
@@ -25582,7 +25582,7 @@
       "price_after": 12880000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.57,
+      "owned": 0.56,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -25658,6 +25658,13 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.9507,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          16.9
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25682,14 +25689,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          16.9
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "194",
@@ -25833,7 +25833,7 @@
       "price_after": 16580000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 2.9,
+      "owned": 3.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -25909,6 +25909,13 @@
       "ppg_lo": 16,
       "ppg_hi": 30,
       "avail": 0.9198,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          22.6
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -25933,14 +25940,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          22.6
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "196",
@@ -25962,7 +25962,7 @@
       "price_after": 3790000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 0.19,
+      "owned": 0.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -26206,7 +26206,7 @@
       "price_after": 10910000,
       "next_round_games": 2,
       "round_after_games": 4,
-      "owned": 1.2,
+      "owned": 1.18,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -26564,7 +26564,7 @@
       "price_after": 15230000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 15.08,
+      "owned": 14.95,
       "injury": "Day-To-Day \u00b7 Calf",
       "injury_status": "Day-To-Day",
       "injury_detail": "Haliburton (calf) has been ruled out for Sunday's game against the Pistons, Tony East of Forbes.com reports.",
@@ -26800,7 +26800,7 @@
       "price_after": 8420000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.11,
+      "owned": 0.1,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
       "injury_detail": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",
@@ -27036,7 +27036,7 @@
       "price_after": 4450000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.25,
+      "owned": 1.35,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -27272,7 +27272,7 @@
       "price_after": 8580000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.2,
+      "owned": 0.21,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -27390,7 +27390,7 @@
       "price_after": 10710000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.38,
+      "owned": 0.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -27626,7 +27626,7 @@
       "price_after": 15700000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.77,
+      "owned": 0.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -27744,7 +27744,7 @@
       "price_after": 7790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.19,
+      "owned": 0.18,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -27862,7 +27862,7 @@
       "price_after": 5200000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.18,
+      "owned": 1.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -28452,7 +28452,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.16,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -28688,7 +28688,7 @@
       "price_after": 5080000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 5.36,
+      "owned": 5.27,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -28806,7 +28806,7 @@
       "price_after": 9360000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.25,
+      "owned": 1.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -28924,7 +28924,7 @@
       "price_after": 12660000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.47,
+      "owned": 1.46,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -29042,7 +29042,7 @@
       "price_after": 10420000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 7.55,
+      "owned": 7.21,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -29278,7 +29278,7 @@
       "price_after": 9190000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.3,
+      "owned": 0.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -29396,7 +29396,7 @@
       "price_after": 9770000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.31,
+      "owned": 0.32,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -29632,7 +29632,7 @@
       "price_after": 10460000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.7,
+      "owned": 0.68,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -29868,7 +29868,7 @@
       "price_after": 3920000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.67,
+      "owned": 0.69,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -30222,7 +30222,7 @@
       "price_after": 4910000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.24,
+      "owned": 0.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -30816,7 +30816,7 @@
       "price_after": 6270000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 4.52,
+      "owned": 4.44,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -30934,7 +30934,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.53,
+      "owned": 0.54,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -31056,7 +31056,7 @@
       "price_after": 23630000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 43.46,
+      "owned": 43.01,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
       "injury_detail": "Doncic (calf) is out for Monday's game against the Pelicans.",
@@ -31178,7 +31178,7 @@
       "price_after": 9690000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.78,
+      "owned": 0.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -31254,6 +31254,13 @@
       "ppg_lo": 6,
       "ppg_hi": 25,
       "avail": 0.9078,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          16.5
+        ]
+      ],
+      "props_adj": 1.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -31278,14 +31285,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          16.5
-        ]
-      ],
-      "props_adj": 1.3
+      }
     },
     {
       "id": "241",
@@ -31429,7 +31429,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.65,
+      "owned": 0.64,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -31673,7 +31673,7 @@
       "price_after": 17520000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 3.22,
+      "owned": 3.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -31749,6 +31749,13 @@
       "ppg_lo": 19,
       "ppg_hi": 32,
       "avail": 0.9078,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          26.4
+        ]
+      ],
+      "props_adj": 0.4,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -31773,14 +31780,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          26.4
-        ]
-      ],
-      "props_adj": 0.4
+      }
     },
     {
       "id": "245",
@@ -31802,7 +31802,7 @@
       "price_after": 4250000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.47,
+      "owned": 0.46,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -31996,6 +31996,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.941,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          13.1
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32020,14 +32027,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          13.1
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "247",
@@ -32049,7 +32049,7 @@
       "price_after": 4610000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.42,
+      "owned": 0.41,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -32171,7 +32171,7 @@
       "price_after": 8480000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.23,
+      "owned": 1.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -32247,6 +32247,13 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9432,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.9
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32271,14 +32278,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.9
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "249",
@@ -32544,7 +32544,7 @@
       "price_after": 16050000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 3.69,
+      "owned": 3.98,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -32620,6 +32620,13 @@
       "ppg_lo": 13,
       "ppg_hi": 31,
       "avail": 0.7304,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          29.0
+        ]
+      ],
+      "props_adj": 2.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32644,14 +32651,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          29.0
-        ]
-      ],
-      "props_adj": 2.6
+      }
     },
     {
       "id": "252",
@@ -32749,6 +32749,13 @@
       "ppg_lo": 5,
       "ppg_hi": 16,
       "avail": 0.941,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          12.1
+        ]
+      ],
+      "props_adj": 1.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -32773,14 +32780,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          12.1
-        ]
-      ],
-      "props_adj": 1.2
+      }
     },
     {
       "id": "253",
@@ -33000,6 +33000,13 @@
       "ppg_lo": 7,
       "ppg_hi": 21,
       "avail": 0.9432,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.4
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -33024,14 +33031,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.4
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "255",
@@ -33175,7 +33175,7 @@
       "price_after": 7230000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.15,
+      "owned": 0.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -33251,6 +33251,13 @@
       "ppg_lo": 4,
       "ppg_hi": 23,
       "avail": 0.9299,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          10.2
+        ]
+      ],
+      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -33275,14 +33282,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          10.2
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "257",
@@ -33304,7 +33304,7 @@
       "price_after": 10610000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 33.37,
+      "owned": 32.27,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports.",
@@ -33548,7 +33548,7 @@
       "price_after": 14050000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 17.78,
+      "owned": 17.76,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -33624,6 +33624,13 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9529,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.7
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -33648,14 +33655,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.7
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "260",
@@ -33753,6 +33753,13 @@
       "ppg_lo": 11,
       "ppg_hi": 22,
       "avail": 0.7264,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          15.1
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -33777,14 +33784,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          15.1
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "261",
@@ -33928,7 +33928,7 @@
       "price_after": 4680000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.69,
+      "owned": 0.76,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -34050,7 +34050,7 @@
       "price_after": 6910000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.28,
+      "owned": 0.26,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -34126,6 +34126,13 @@
       "ppg_lo": 4,
       "ppg_hi": 21,
       "avail": 0.9335,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -34150,14 +34157,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": 0.3
+      }
     },
     {
       "id": "264",
@@ -34185,7 +34185,7 @@
       "injury_detail": "Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.",
       "injury_return": "2027-01-18",
       "injury_updated": "2026-11-17T23:18Z",
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105550.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -34301,7 +34301,7 @@
       "price_after": 14340000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 3.07,
+      "owned": 2.79,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",
@@ -34667,7 +34667,7 @@
       "price_after": 6390000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 7.77,
+      "owned": 7.89,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -34743,6 +34743,13 @@
       "ppg_lo": 4,
       "ppg_hi": 22,
       "avail": 0.9335,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.8
+        ]
+      ],
+      "props_adj": 0.8,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -34767,14 +34774,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.8
-        ]
-      ],
-      "props_adj": 0.8
+      }
     },
     {
       "id": "269",
@@ -34796,7 +34796,7 @@
       "price_after": 4620000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.29,
+      "owned": 0.28,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -34914,7 +34914,7 @@
       "price_after": 8430000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.17,
+      "owned": 0.18,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -35036,7 +35036,7 @@
       "price_after": 4430000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.31,
+      "owned": 0.32,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -35280,7 +35280,7 @@
       "price_after": 6360000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.25,
+      "owned": 0.26,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -35646,7 +35646,7 @@
       "price_after": 11910000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 1.38,
+      "owned": 2.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -35722,6 +35722,13 @@
       "ppg_lo": 12,
       "ppg_hi": 27,
       "avail": 0.9547,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          23.3
+        ]
+      ],
+      "props_adj": 2.0,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -35746,14 +35753,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          23.3
-        ]
-      ],
-      "props_adj": 2.0
+      }
     },
     {
       "id": "277",
@@ -35851,6 +35851,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8184,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.4
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -35875,14 +35882,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.4
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "278",
@@ -35904,7 +35904,7 @@
       "price_after": 8590000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 2.09,
+      "owned": 2.04,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -35980,6 +35980,13 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9547,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          11.2
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36004,14 +36011,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          11.2
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "279",
@@ -36033,7 +36033,7 @@
       "price_after": 18100000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.24,
+      "owned": 2.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -36109,6 +36109,13 @@
       "ppg_lo": 19,
       "ppg_hi": 34,
       "avail": 0.9501,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          26.3
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36133,14 +36140,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          26.3
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "280",
@@ -36162,7 +36162,7 @@
       "price_after": 24650000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 34.92,
+      "owned": 37.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -36238,6 +36238,13 @@
       "ppg_lo": 28,
       "ppg_hi": 45,
       "avail": 0.9189,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          36.7
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -36262,14 +36269,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          36.7
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "281",
@@ -36291,7 +36291,7 @@
       "price_after": 5360000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.12,
+      "owned": 1.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -36413,7 +36413,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.17,
+      "owned": 0.18,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -37465,6 +37465,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.763,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.5
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -37489,14 +37496,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.5
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "291",
@@ -37518,7 +37518,7 @@
       "price_after": 13580000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 4.76,
+      "owned": 7.23,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -37594,6 +37594,13 @@
       "ppg_lo": 16,
       "ppg_hi": 29,
       "avail": 0.9501,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          18.3
+        ]
+      ],
+      "props_adj": -1.7,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -37618,14 +37625,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          18.3
-        ]
-      ],
-      "props_adj": -1.7
+      }
     },
     {
       "id": "292",
@@ -37723,6 +37723,13 @@
       "ppg_lo": 6,
       "ppg_hi": 19,
       "avail": 0.9501,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          9.4
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -37747,14 +37754,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          9.4
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "293",
@@ -38020,7 +38020,7 @@
       "price_after": 8430000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 4.82,
+      "owned": 4.75,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38096,6 +38096,13 @@
       "ppg_lo": 6,
       "ppg_hi": 23,
       "avail": 0.9345,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.3
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38120,14 +38127,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.3
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "296",
@@ -38149,7 +38149,7 @@
       "price_after": 9480000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.52,
+      "owned": 0.51,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38393,7 +38393,7 @@
       "price_after": 9080000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 16.61,
+      "owned": 15.86,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38469,6 +38469,13 @@
       "ppg_lo": 10,
       "ppg_hi": 23,
       "avail": 0.9537,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          14.7
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38493,14 +38500,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          14.7
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "299",
@@ -38522,7 +38522,7 @@
       "price_after": 5540000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.52,
+      "owned": 0.59,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38644,7 +38644,7 @@
       "price_after": 4770000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.61,
+      "owned": 0.66,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38766,7 +38766,7 @@
       "price_after": 14750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 3.18,
+      "owned": 3.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -38842,6 +38842,13 @@
       "ppg_lo": 14,
       "ppg_hi": 29,
       "avail": 0.8814,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          21.0
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -38866,14 +38873,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          21.0
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "302",
@@ -38895,7 +38895,7 @@
       "price_after": 7190000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.39,
+      "owned": 0.37,
       "injury": "Out \u00b7 Not Injury Related",
       "injury_status": "Out",
       "injury_detail": "Jakucionis was assigned to the G League's Wisconsin Herd on Friday.",
@@ -39017,7 +39017,7 @@
       "price_after": 10590000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.32,
+      "owned": 0.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -39093,6 +39093,13 @@
       "ppg_lo": 7,
       "ppg_hi": 24,
       "avail": 0.7801,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.5
+        ]
+      ],
+      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -39117,14 +39124,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.5
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "304",
@@ -39268,7 +39268,7 @@
       "price_after": 9610000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.79,
+      "owned": 0.8,
       "injury": "Day-To-Day \u00b7 Groin",
       "injury_status": "Day-To-Day",
       "injury_detail": "Kuzma (groin) is listed as questionable for Monday's game against the Mavericks.",
@@ -39344,6 +39344,13 @@
       "ppg_lo": 8,
       "ppg_hi": 24,
       "avail": 0.7512,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          12.9
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -39368,14 +39375,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.9
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "306",
@@ -39397,7 +39397,7 @@
       "price_after": 5030000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.16,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -39763,7 +39763,7 @@
       "price_after": 5470000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.21,
+      "owned": 0.34,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -39961,6 +39961,13 @@
       "ppg_lo": 5,
       "ppg_hi": 22,
       "avail": 0.4712,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.8
+        ]
+      ],
+      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -39985,14 +39992,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.8
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "311",
@@ -40090,6 +40090,13 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.9103,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          13.3
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -40114,14 +40121,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          13.3
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "312",
@@ -40509,7 +40509,7 @@
       "price_after": 11140000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.25,
+      "owned": 0.22,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks.",
@@ -40631,7 +40631,7 @@
       "price_after": 12750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 2.79,
+      "owned": 4.93,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -40707,6 +40707,13 @@
       "ppg_lo": 11,
       "ppg_hi": 30,
       "avail": 0.9537,
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          21.6
+        ]
+      ],
+      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
@@ -40731,14 +40738,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          21.6
-        ]
-      ],
-      "props_adj": 0.9
+      }
     },
     {
       "id": "317",
@@ -40760,7 +40760,7 @@
       "price_after": 13380000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 6.29,
+      "owned": 6.17,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Ball (ankle) is trending toward playing in Monday's game against the Jazz, Jace Frederick of St. Paul Pioneer Press reports.",
@@ -40836,6 +40836,13 @@
       "ppg_lo": 5,
       "ppg_hi": 27,
       "avail": 0.4926,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.9
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -40856,14 +40863,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.9
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "318",
@@ -40885,7 +40885,7 @@
       "price_after": 7800000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.67,
+      "owned": 1.76,
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
       "injury_detail": "Beringer (knee) is questionable for Monday's game against the Jazz.",
@@ -41239,7 +41239,7 @@
       "price_after": 13650000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 10.01,
+      "owned": 6.76,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -41315,6 +41315,13 @@
       "ppg_lo": 12,
       "ppg_hi": 29,
       "avail": 0.9539,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.5
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -41335,14 +41342,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.5
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "322",
@@ -41364,7 +41364,7 @@
       "price_after": 18060000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 7.67,
+      "owned": 7.65,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
       "injury_detail": "Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced.",
@@ -41482,7 +41482,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 11.91,
+      "owned": 11.88,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -41794,6 +41794,13 @@
       "ppg_lo": 13,
       "ppg_hi": 23,
       "avail": 0.835,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.6
+        ]
+      ],
+      "props_adj": 0.3,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -41814,14 +41821,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.6
-        ]
-      ],
-      "props_adj": 0.3
+      }
     },
     {
       "id": "326",
@@ -41843,7 +41843,7 @@
       "price_after": 8380000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.64,
+      "owned": 2.48,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -42079,7 +42079,7 @@
       "price_after": 10720000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 4.29,
+      "owned": 4.25,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -42155,6 +42155,13 @@
       "ppg_lo": 12,
       "ppg_hi": 22,
       "avail": 0.925,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.4
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -42175,14 +42182,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.4
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "329",
@@ -42204,7 +42204,7 @@
       "price_after": 6300000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.33,
+      "owned": 1.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -42322,7 +42322,7 @@
       "price_after": 15340000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 21.36,
+      "owned": 16.73,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -42398,6 +42398,13 @@
       "ppg_lo": 17,
       "ppg_hi": 30,
       "avail": 0.9539,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          21.5
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -42418,14 +42425,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          21.5
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "331",
@@ -42447,7 +42447,7 @@
       "price_after": 4220000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.72,
+      "owned": 0.96,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -42565,7 +42565,7 @@
       "price_after": 7880000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 2.47,
+      "owned": 1.99,
       "injury": "Day-To-Day \u00b7 Wrist",
       "injury_status": "Day-To-Day",
       "injury_detail": "Shannon (wrist) is listed as questionable for Monday's game against the Jazz.",
@@ -42919,7 +42919,7 @@
       "price_after": 11270000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.24,
+      "owned": 0.25,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -43163,7 +43163,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.2,
+      "owned": 0.21,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -43285,7 +43285,7 @@
       "price_after": 11640000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 2.37,
+      "owned": 2.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -43361,6 +43361,13 @@
       "ppg_lo": 10,
       "ppg_hi": 28,
       "avail": 0.9523,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          14.9
+        ]
+      ],
+      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -43385,14 +43392,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          14.9
-        ]
-      ],
-      "props_adj": -1.3
+      }
     },
     {
       "id": "339",
@@ -43536,7 +43536,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 3.48,
+      "owned": 3.44,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -44268,7 +44268,7 @@
       "price_after": 5890000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.94,
+      "owned": 5.68,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -44390,7 +44390,7 @@
       "price_after": 9210000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.27,
+      "owned": 0.25,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -44466,6 +44466,13 @@
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.7456,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.1
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -44490,14 +44497,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.1
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "348",
@@ -44595,6 +44595,13 @@
       "ppg_lo": 13,
       "ppg_hi": 27,
       "avail": 0.6767,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -44619,14 +44626,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "349",
@@ -44648,7 +44648,7 @@
       "price_after": 13310000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.28,
+      "owned": 0.29,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -44724,6 +44724,13 @@
       "ppg_lo": 3,
       "ppg_hi": 25,
       "avail": 0.3713,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          15.4
+        ]
+      ],
+      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -44748,14 +44755,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          15.4
-        ]
-      ],
-      "props_adj": -0.1
+      }
     },
     {
       "id": "350",
@@ -44899,7 +44899,7 @@
       "price_after": 8490000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.2,
+      "owned": 1.11,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45143,7 +45143,7 @@
       "price_after": 6880000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.26,
+      "owned": 0.27,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45265,7 +45265,7 @@
       "price_after": 17180000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.02,
+      "owned": 1.3,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45341,6 +45341,13 @@
       "ppg_lo": 20,
       "ppg_hi": 32,
       "avail": 0.848,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          25.9
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -45365,14 +45372,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          25.9
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "355",
@@ -45394,7 +45394,7 @@
       "price_after": 5700000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.22,
+      "owned": 0.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45512,7 +45512,7 @@
       "price_after": 13370000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.12,
+      "owned": 2.13,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45588,6 +45588,13 @@
       "ppg_lo": 10,
       "ppg_hi": 26,
       "avail": 0.7719,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          18.4
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45608,14 +45615,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          18.4
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "357",
@@ -45637,7 +45637,7 @@
       "price_after": 10610000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.58,
+      "owned": 0.6,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -45713,6 +45713,13 @@
       "ppg_lo": 6,
       "ppg_hi": 27,
       "avail": 0.952,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          14.6
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45733,14 +45740,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          14.6
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "358",
@@ -45762,7 +45762,7 @@
       "price_after": 15140000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 8.36,
+      "owned": 7.67,
       "injury": "Day-To-Day \u00b7 Wrist",
       "injury_status": "Day-To-Day",
       "injury_detail": "Brunson is questionable for Monday's game against the Rockets due to left wrist soreness.",
@@ -45838,6 +45838,13 @@
       "ppg_lo": 9,
       "ppg_hi": 28,
       "avail": 0.952,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          20.8
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -45858,14 +45865,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          20.8
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "359",
@@ -45887,7 +45887,7 @@
       "price_after": 4140000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.91,
+      "owned": 0.9,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
       "injury_detail": "Clarkson (foot) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports.",
@@ -46005,7 +46005,7 @@
       "price_after": 3850000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.19,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -46123,7 +46123,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.19,
+      "owned": 0.3,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -46435,6 +46435,13 @@
       "ppg_lo": 4,
       "ppg_hi": 25,
       "avail": 0.7418,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          16.3
+        ]
+      ],
+      "props_adj": 0.5,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -46455,14 +46462,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          16.3
-        ]
-      ],
-      "props_adj": 0.5
+      }
     },
     {
       "id": "364",
@@ -46602,7 +46602,7 @@
       "price_after": 4650000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.23,
+      "owned": 2.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47074,7 +47074,7 @@
       "price_after": 21040000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 12.61,
+      "owned": 9.73,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47150,6 +47150,13 @@
       "ppg_lo": 18,
       "ppg_hi": 38,
       "avail": 0.8019,
+      "props": [
+        [
+          "2026-12-15T01:30Z",
+          29.3
+        ]
+      ],
+      "props_adj": -0.7,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
@@ -47170,14 +47177,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:30Z",
-          29.3
-        ]
-      ],
-      "props_adj": -0.7
+      }
     },
     {
       "id": "370",
@@ -47199,7 +47199,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.15,
+      "owned": 0.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47317,7 +47317,7 @@
       "price_after": 8650000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.61,
+      "owned": 1.66,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47435,7 +47435,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.18,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47553,7 +47553,7 @@
       "price_after": 20950000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 23.16,
+      "owned": 23.45,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -47671,7 +47671,7 @@
       "price_after": 14070000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.24,
+      "owned": 0.23,
       "injury": "Day-To-Day \u00b7 Back",
       "injury_status": "Day-To-Day",
       "injury_detail": "Hartenstein (back) has been ruled out for Sunday's game against the Raptors.",
@@ -47907,7 +47907,7 @@
       "price_after": 10050000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 11.55,
+      "owned": 11.82,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -48025,7 +48025,7 @@
       "price_after": 7070000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 8.15,
+      "owned": 8.01,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -48143,7 +48143,7 @@
       "price_after": 12010000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.43,
+      "owned": 1.37,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -48497,7 +48497,7 @@
       "price_after": 6240000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 3.15,
+      "owned": 2.99,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -48615,7 +48615,7 @@
       "price_after": 4160000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.23,
+      "owned": 0.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -48851,7 +48851,7 @@
       "price_after": 13200000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.17,
+      "owned": 1.16,
       "injury": "Out \u00b7 Leg",
       "injury_status": "Out",
       "injury_detail": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",
@@ -49087,7 +49087,7 @@
       "price_after": 7890000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.81,
+      "owned": 0.71,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -49327,7 +49327,7 @@
       "price_after": 13460000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.52,
+      "owned": 0.56,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -49403,6 +49403,13 @@
       "ppg_lo": 13,
       "ppg_hi": 25,
       "avail": 0.9358,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.2
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49427,14 +49434,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.2
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "389",
@@ -49532,6 +49532,13 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9336,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.0
+        ]
+      ],
+      "props_adj": 1.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49556,14 +49563,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.0
-        ]
-      ],
-      "props_adj": 1.4
+      }
     },
     {
       "id": "390",
@@ -49585,7 +49585,7 @@
       "price_after": 12100000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.39,
+      "owned": 0.48,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -49661,6 +49661,13 @@
       "ppg_lo": 10,
       "ppg_hi": 27,
       "avail": 0.862,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          16.8
+        ]
+      ],
+      "props_adj": -0.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -49685,14 +49692,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": -0.3
+      }
     },
     {
       "id": "391",
@@ -49714,7 +49714,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.22,
+      "owned": 0.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -49836,7 +49836,7 @@
       "price_after": 4890000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.68,
+      "owned": 0.65,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -49958,7 +49958,7 @@
       "price_after": 12980000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.83,
+      "owned": 0.78,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -50034,6 +50034,13 @@
       "ppg_lo": 14,
       "ppg_hi": 26,
       "avail": 0.9445,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          20.1
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -50058,14 +50065,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          20.1
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "394",
@@ -50209,7 +50209,7 @@
       "price_after": 9480000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.24,
+      "owned": 0.28,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -50285,6 +50285,13 @@
       "ppg_lo": 10,
       "ppg_hi": 21,
       "avail": 0.9098,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.9
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -50309,14 +50316,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "396",
@@ -51024,6 +51024,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.8707,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          13.9
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51048,14 +51055,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "402",
@@ -51199,7 +51199,7 @@
       "price_after": 17690000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 6.76,
+      "owned": 5.39,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports.",
@@ -51321,7 +51321,7 @@
       "price_after": 9190000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.2,
+      "owned": 0.19,
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
       "injury_detail": "Barlow (knee) is listed as probable for Monday's game against the Magic.",
@@ -51397,6 +51397,13 @@
       "ppg_lo": 6,
       "ppg_hi": 22,
       "avail": 0.6271,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          15.3
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51413,14 +51420,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.3
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "405",
@@ -51556,7 +51556,7 @@
       "price_after": 16950000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 3.54,
+      "owned": 3.4,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Brown (hamstring) is listed as out for Monday's game versus Orlando.",
@@ -51670,7 +51670,7 @@
       "price_after": 6930000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.68,
+      "owned": 0.67,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -51746,6 +51746,13 @@
       "ppg_lo": 3,
       "ppg_hi": 16,
       "avail": 0.9531,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          9.3
+        ]
+      ],
+      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51762,14 +51769,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          9.3
-        ]
-      ],
-      "props_adj": -0.4
+      }
     },
     {
       "id": "408",
@@ -51791,7 +51791,7 @@
       "price_after": 14100000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.42,
+      "owned": 2.36,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -51867,6 +51867,13 @@
       "ppg_lo": 10,
       "ppg_hi": 27,
       "avail": 0.9513,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          17.9
+        ]
+      ],
+      "props_adj": -1.3,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -51883,14 +51890,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": -1.3
+      }
     },
     {
       "id": "409",
@@ -51912,7 +51912,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.16,
+      "owned": 0.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -52026,7 +52026,7 @@
       "price_after": 17880000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.25,
+      "owned": 1.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -52102,6 +52102,13 @@
       "ppg_lo": 7,
       "ppg_hi": 35,
       "avail": 0.6399,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          25.3
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -52118,14 +52125,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.3
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "411",
@@ -52147,7 +52147,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.55,
+      "owned": 0.66,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -52375,7 +52375,7 @@
       "price_after": 17240000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.48,
+      "owned": 2.43,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -52451,6 +52451,13 @@
       "ppg_lo": 9,
       "ppg_hi": 33,
       "avail": 0.7278,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          21.2
+        ]
+      ],
+      "props_adj": -1.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -52467,14 +52474,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.2
-        ]
-      ],
-      "props_adj": -1.2
+      }
     },
     {
       "id": "414",
@@ -52610,7 +52610,7 @@
       "price_after": 17840000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 14.7,
+      "owned": 12.62,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -52686,6 +52686,13 @@
       "ppg_lo": 13,
       "ppg_hi": 32,
       "avail": 0.9238,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          23.8
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -52702,14 +52709,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          23.8
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "416",
@@ -52959,7 +52959,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.07,
+      "owned": 2.08,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -53187,7 +53187,7 @@
       "price_after": 6920000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.27,
+      "owned": 1.26,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -53263,6 +53263,13 @@
       "ppg_lo": 1,
       "ppg_hi": 18,
       "avail": 0.9531,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          8.0
+        ]
+      ],
+      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -53279,14 +53286,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          8.0
-        ]
-      ],
-      "props_adj": -0.1
+      }
     },
     {
       "id": "421",
@@ -53422,7 +53422,7 @@
       "price_after": 7470000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.44,
+      "owned": 0.42,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Wade (hamstring) won't play in Monday's game against Orlando.",
@@ -53536,7 +53536,7 @@
       "price_after": 5730000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.84,
+      "owned": 0.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -53650,7 +53650,7 @@
       "price_after": 15350000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 6.01,
+      "owned": 5.58,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -53726,6 +53726,13 @@
       "ppg_lo": 14,
       "ppg_hi": 31,
       "avail": 0.9535,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          22.6
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -53750,14 +53757,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          22.6
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "425",
@@ -54023,7 +54023,7 @@
       "price_after": 13540000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.63,
+      "owned": 1.68,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -54099,6 +54099,13 @@
       "ppg_lo": 13,
       "ppg_hi": 30,
       "avail": 0.9535,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.9
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54123,14 +54130,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.9
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "428",
@@ -54152,7 +54152,7 @@
       "price_after": 10180000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.79,
+      "owned": 0.82,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -54228,6 +54228,13 @@
       "ppg_lo": 6,
       "ppg_hi": 30,
       "avail": 0.9535,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          14.4
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54252,14 +54259,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          14.4
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "429",
@@ -54281,7 +54281,7 @@
       "price_after": 6010000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.25,
+      "owned": 0.27,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -54601,6 +54601,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.9535,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          13.4
+        ]
+      ],
+      "props_adj": 0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54625,14 +54632,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          13.4
-        ]
-      ],
-      "props_adj": 0.1
+      }
     },
     {
       "id": "432",
@@ -54730,6 +54730,13 @@
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9171,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          11.0
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -54754,14 +54761,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          11.0
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "433",
@@ -54859,6 +54859,13 @@
       "ppg_lo": 6,
       "ppg_hi": 20,
       "avail": 0.8371,
+      "props": [
+        [
+          "2026-12-15T03:00Z",
+          11.3
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T14:00:00+11:00",
@@ -54883,14 +54890,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T03:00Z",
-          11.3
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "434",
@@ -55156,7 +55156,7 @@
       "price_after": 9010000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.33,
+      "owned": 0.32,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -55278,12 +55278,12 @@
       "price_after": 6090000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.33,
+      "owned": 0.32,
       "injury": "Out \u00b7 Back",
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T15:35Z",
+      "injury_updated": "2026-12-14T16:08Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -55400,7 +55400,7 @@
       "price_after": 7300000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 30.05,
+      "owned": 28.12,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
       "injury_detail": "Maluach (ankle) is listed as questionable for Monday's game against Atlanta, Duane Rankin of The Arizona Republic reports.",
@@ -55476,6 +55476,13 @@
       "ppg_lo": 7,
       "ppg_hi": 21,
       "avail": 0.9535,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          15.4
+        ]
+      ],
+      "props_adj": 0.9,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -55500,14 +55507,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          15.4
-        ]
-      ],
-      "props_adj": 0.9
+      }
     },
     {
       "id": "439",
@@ -55529,7 +55529,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.69,
+      "owned": 1.74,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -55895,7 +55895,7 @@
       "price_after": 18120000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 5.54,
+      "owned": 6.05,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56013,7 +56013,7 @@
       "price_after": 9990000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.54,
+      "owned": 0.6,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56131,7 +56131,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.1,
+      "owned": 0.11,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56249,7 +56249,7 @@
       "price_after": 6860000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 2.05,
+      "owned": 1.91,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56367,7 +56367,7 @@
       "price_after": 16980000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 1.61,
+      "owned": 1.21,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56603,7 +56603,7 @@
       "price_after": 12190000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.69,
+      "owned": 0.56,
       "injury": "Out \u00b7 Shoulder",
       "injury_status": "Out",
       "injury_detail": "Holiday (shoulder) won't play in Saturday's game against the Hawks.",
@@ -56721,7 +56721,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.11,
+      "owned": 0.13,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -56839,7 +56839,7 @@
       "price_after": 5360000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.04,
+      "owned": 0.03,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",
@@ -56957,7 +56957,7 @@
       "price_after": 13180000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.63,
+      "owned": 0.61,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
       "injury_detail": "Lillard (calf) has been ruled out for Saturday's game against the Hawks.",
@@ -57075,7 +57075,7 @@
       "price_after": 12970000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 0.76,
+      "owned": 0.71,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -57783,13 +57783,13 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 2,
-      "owned": 1.48,
+      "owned": 1.47,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5217746.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -58137,7 +58137,7 @@
       "price_after": 10810000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 54.2,
+      "owned": 54.17,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -58609,7 +58609,7 @@
       "price_after": 9350000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.28,
+      "owned": 0.27,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -58845,7 +58845,7 @@
       "price_after": 12840000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.6,
+      "owned": 1.59,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -59199,7 +59199,7 @@
       "price_after": 10110000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.14,
+      "owned": 0.13,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
       "injury_detail": "Murray (ankle) is listed as out for Sunday's game versus New Orleans.",
@@ -59435,7 +59435,7 @@
       "price_after": 11680000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.03,
+      "owned": 0.04,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -59553,7 +59553,7 @@
       "price_after": 17720000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 4.12,
+      "owned": 3.75,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -59671,7 +59671,7 @@
       "price_after": 4080000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.0,
+      "owned": 1.25,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -59789,7 +59789,7 @@
       "price_after": 6140000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 2.07,
+      "owned": 2.06,
       "injury": "Out \u00b7 Achilles",
       "injury_status": "Out",
       "injury_detail": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",
@@ -59907,7 +59907,7 @@
       "price_after": 4530000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.49,
+      "owned": 0.5,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -60151,7 +60151,7 @@
       "price_after": 4470000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 2.74,
+      "owned": 3.11,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -60273,7 +60273,7 @@
       "price_after": 14900000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 13.56,
+      "owned": 13.6,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -60395,7 +60395,7 @@
       "price_after": 9770000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.63,
+      "owned": 0.62,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -60639,7 +60639,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.54,
+      "owned": 0.78,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -60761,7 +60761,7 @@
       "price_after": 13740000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 18.27,
+      "owned": 18.04,
       "injury": "Day-To-Day \u00b7 Ankle",
       "injury_status": "Day-To-Day",
       "injury_detail": "Harper (ankle) has been ruled out for Sunday's game against the Clippers, Ohm Youngmisuk of ESPN.com reports.",
@@ -61005,7 +61005,7 @@
       "price_after": 8850000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.64,
+      "owned": 0.62,
       "injury": "Out \u00b7 Hamstring",
       "injury_status": "Out",
       "injury_detail": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.",
@@ -61249,7 +61249,7 @@
       "price_after": 7510000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.13,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -61615,7 +61615,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.69,
+      "owned": 0.7,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -61737,7 +61737,7 @@
       "price_after": 10770000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.18,
+      "owned": 1.42,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -61859,7 +61859,7 @@
       "price_after": 29120000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 60.64,
+      "owned": 61.68,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -62103,7 +62103,7 @@
       "price_after": 20040000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 10.0,
+      "owned": 11.05,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -62179,6 +62179,13 @@
       "ppg_lo": 22,
       "ppg_hi": 41,
       "avail": 0.7416,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          29.8
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -62203,14 +62210,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          29.8
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "495",
@@ -62232,7 +62232,7 @@
       "price_after": 13610000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.41,
+      "owned": 0.4,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -62476,7 +62476,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.17,
+      "owned": 0.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -62720,7 +62720,7 @@
       "price_after": 6160000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.56,
+      "owned": 1.62,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -63086,7 +63086,7 @@
       "price_after": 5340000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.04,
+      "owned": 1.02,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports.",
@@ -63452,7 +63452,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.85,
+      "owned": 0.96,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -63574,7 +63574,7 @@
       "price_after": 10480000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 1.73,
+      "owned": 1.71,
       "injury": "Day-To-Day \u00b7 Lower Leg",
       "injury_status": "Day-To-Day",
       "injury_detail": "Murray-Boyles (leg) won't play in Sunday's game against Oklahoma City, Clemente Almanza of USA Today reports.",
@@ -63772,6 +63772,13 @@
       "ppg_lo": 12,
       "ppg_hi": 27,
       "avail": 0.9389,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          18.7
+        ]
+      ],
+      "props_adj": -0.2,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -63796,14 +63803,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          18.7
-        ]
-      ],
-      "props_adj": -0.2
+      }
     },
     {
       "id": "508",
@@ -63825,7 +63825,7 @@
       "price_after": 13750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.33,
+      "owned": 0.32,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -63901,6 +63901,13 @@
       "ppg_lo": 14,
       "ppg_hi": 26,
       "avail": 0.8035,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.4,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -63925,14 +63932,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.1
-        ]
-      ],
-      "props_adj": -0.4
+      }
     },
     {
       "id": "509",
@@ -63954,7 +63954,7 @@
       "price_after": 7710000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.25,
+      "owned": 0.26,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -64274,6 +64274,13 @@
       "ppg_lo": 7,
       "ppg_hi": 22,
       "avail": 0.9505,
+      "props": [
+        [
+          "2026-12-15T00:00Z",
+          12.7
+        ]
+      ],
+      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
@@ -64298,14 +64305,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.7
-        ]
-      ],
-      "props_adj": -0.1
+      }
     },
     {
       "id": "512",
@@ -64571,7 +64571,7 @@
       "price_after": 8460000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.98,
+      "owned": 1.82,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -64937,7 +64937,7 @@
       "price_after": 7280000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.24,
+      "owned": 0.23,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -65059,7 +65059,7 @@
       "price_after": 14680000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 1.08,
+      "owned": 1.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -65135,6 +65135,13 @@
       "ppg_lo": 15,
       "ppg_hi": 26,
       "avail": 0.9374,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          19.1
+        ]
+      ],
+      "props_adj": -0.5,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65159,14 +65166,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          19.1
-        ]
-      ],
-      "props_adj": -0.5
+      }
     },
     {
       "id": "519",
@@ -65188,7 +65188,7 @@
       "price_after": 4500000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 2.17,
+      "owned": 1.97,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
       "injury_detail": "Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports.",
@@ -65310,7 +65310,7 @@
       "price_after": 10320000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.64,
+      "owned": 0.68,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -65752,6 +65752,13 @@
       "ppg_lo": 3,
       "ppg_hi": 28,
       "avail": 0.2,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          16.1
+        ]
+      ],
+      "props_adj": -0.1,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65776,14 +65783,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          16.1
-        ]
-      ],
-      "props_adj": -0.1
+      }
     },
     {
       "id": "524",
@@ -65881,6 +65881,13 @@
       "ppg_lo": 3,
       "ppg_hi": 28,
       "avail": 0.3453,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.1
+        ]
+      ],
+      "props_adj": 0.0,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -65905,14 +65912,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          17.1
-        ]
-      ],
-      "props_adj": 0.0
+      }
     },
     {
       "id": "525",
@@ -65934,7 +65934,7 @@
       "price_after": 6890000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 3.96,
+      "owned": 3.23,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66056,7 +66056,7 @@
       "price_after": 14020000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.2,
+      "owned": 0.16,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66132,6 +66132,13 @@
       "ppg_lo": 13,
       "ppg_hi": 28,
       "avail": 0.6674,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          17.6
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -66156,14 +66163,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          17.6
-        ]
-      ],
-      "props_adj": -0.8
+      }
     },
     {
       "id": "527",
@@ -66185,7 +66185,7 @@
       "price_after": 4250000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.83,
+      "owned": 0.81,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66307,7 +66307,7 @@
       "price_after": 9820000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 43.46,
+      "owned": 43.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66383,6 +66383,13 @@
       "ppg_lo": 12,
       "ppg_hi": 24,
       "avail": 0.9523,
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          18.7
+        ]
+      ],
+      "props_adj": 0.6,
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
@@ -66407,14 +66414,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T02:00Z",
-          18.7
-        ]
-      ],
-      "props_adj": 0.6
+      }
     },
     {
       "id": "529",
@@ -66436,7 +66436,7 @@
       "price_after": 9190000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.3,
+      "owned": 0.38,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66680,7 +66680,7 @@
       "price_after": 5020000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.25,
+      "owned": 0.23,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -66924,7 +66924,7 @@
       "price_after": 8440000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.12,
+      "owned": 0.13,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67000,6 +67000,13 @@
       "ppg_lo": 4,
       "ppg_hi": 20,
       "avail": 0.9335,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          10.5
+        ]
+      ],
+      "props_adj": 0.2,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67024,14 +67031,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          10.5
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "534",
@@ -67053,7 +67053,7 @@
       "price_after": 20750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 2.7,
+      "owned": 3.53,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67129,6 +67129,13 @@
       "ppg_lo": 23,
       "ppg_hi": 40,
       "avail": 0.8701,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          29.0
+        ]
+      ],
+      "props_adj": -0.9,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67153,14 +67160,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          29.0
-        ]
-      ],
-      "props_adj": -0.9
+      }
     },
     {
       "id": "535",
@@ -67182,7 +67182,7 @@
       "price_after": 10360000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 55.05,
+      "owned": 54.59,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67258,6 +67258,13 @@
       "ppg_lo": 12,
       "ppg_hi": 26,
       "avail": 0.9394,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          16.8
+        ]
+      ],
+      "props_adj": -0.6,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67282,14 +67289,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          16.8
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "536",
@@ -67311,7 +67311,7 @@
       "price_after": 13540000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.59,
+      "owned": 0.55,
       "injury": "Day-To-Day \u00b7 Wrist",
       "injury_status": "Day-To-Day",
       "injury_detail": "George (wrist) is listed as questionable for Monday's game against the Celtics.",
@@ -67387,6 +67387,13 @@
       "ppg_lo": 14,
       "ppg_hi": 28,
       "avail": 0.9493,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          17.8
+        ]
+      ],
+      "props_adj": -1.0,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -67411,14 +67418,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.8
-        ]
-      ],
-      "props_adj": -1.0
+      }
     },
     {
       "id": "537",
@@ -67562,7 +67562,7 @@
       "price_after": 3790000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.78,
+      "owned": 0.79,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67684,7 +67684,7 @@
       "price_after": 5320000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.37,
+      "owned": 0.36,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67806,7 +67806,7 @@
       "price_after": 3800000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 3.98,
+      "owned": 3.94,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -67928,7 +67928,7 @@
       "price_after": 3920000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.06,
+      "owned": 0.07,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -68056,7 +68056,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -68118,14 +68118,21 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 62,
-      "proj_lo": 25,
-      "proj_hi": 91,
+      "proj_v2": 61,
+      "proj_lo": 24,
+      "proj_hi": 90,
       "exp_games": 3.8,
       "exp_ppg": 16.5,
       "ppg_lo": 10,
       "ppg_hi": 24,
       "avail": 0.9414,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          14.6
+        ]
+      ],
+      "props_adj": -0.8,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -68416,7 +68423,7 @@
       "price_after": 13410000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 4.31,
+      "owned": 4.36,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -68492,6 +68499,13 @@
       "ppg_lo": 14,
       "ppg_hi": 25,
       "avail": 0.9493,
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          17.7
+        ]
+      ],
+      "props_adj": -0.9,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
@@ -68516,14 +68530,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T00:30Z",
-          17.7
-        ]
-      ],
-      "props_adj": -0.9
+      }
     },
     {
       "id": "546",
@@ -69261,7 +69268,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.08,
+      "owned": 0.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -69383,7 +69390,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.13,
+      "owned": 0.12,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -69501,7 +69508,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.1,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -69985,7 +69992,7 @@
       "price_after": 3810000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.24,
+      "owned": 0.22,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -72649,7 +72656,7 @@
       "price_after": 4330000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.01,
+      "owned": 0.98,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -73247,7 +73254,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.03,
+      "owned": 0.04,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -73609,7 +73616,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.59,
+      "owned": 0.61,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -73731,7 +73738,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.3,
+      "owned": 0.29,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -74097,7 +74104,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.1,
+      "owned": 0.11,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -74573,7 +74580,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.3,
+      "owned": 0.31,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -74813,7 +74820,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.1,
+      "owned": 0.09,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -75533,7 +75540,7 @@
       "price_after": 5300000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.43,
+      "owned": 0.4,
       "injury": "Out \u00b7 Foot",
       "injury_status": "Out",
       "injury_detail": "Omier has agreed to a two-way contract with the Timberwolves, Michael Scotto of HoopsHype.com reports.",
@@ -76505,7 +76512,7 @@
       "price_after": 3900000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.2,
+      "owned": 0.19,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -76867,7 +76874,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.19,
+      "owned": 0.2,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -76989,7 +76996,7 @@
       "price_after": 3960000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.21,
+      "owned": 3.24,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -77713,7 +77720,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 0.09,
+      "owned": 0.1,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -78075,7 +78082,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 1.4,
+      "owned": 1.42,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -78197,7 +78204,7 @@
       "price_after": 4540000,
       "next_round_games": 4,
       "round_after_games": 3,
-      "owned": 1.23,
+      "owned": 1.3,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -79283,7 +79290,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.13,
+      "owned": 0.14,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -79405,7 +79412,7 @@
       "price_after": 3750000,
       "next_round_games": 4,
       "round_after_games": 4,
-      "owned": 0.46,
+      "owned": 0.47,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -79767,7 +79774,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.47,
+      "owned": 0.49,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -79889,7 +79896,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.38,
+      "owned": 0.39,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -80011,7 +80018,7 @@
       "price_after": 3750000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.54,
+      "owned": 0.55,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -80361,7 +80368,7 @@
       "price_after": 3790000,
       "next_round_games": 3,
       "round_after_games": 4,
-      "owned": 0.25,
+      "owned": 0.27,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -80449,7 +80456,7 @@
       "price_after": 6160000,
       "next_round_games": 3,
       "round_after_games": 3,
-      "owned": 0.02,
+      "owned": 0.03,
       "injury": null,
       "injury_status": null,
       "injury_detail": null,
@@ -80526,18 +80533,18 @@
     7,
     8
   ],
-  "scUpdated": "2026-12-14T07:30:14.537017+00:00",
+  "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_11_00AM.pdf",
-    "published": "2026-12-14T11:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_11_15AM.pdf",
+    "published": "2026-12-14T11:15",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "propsInfo": {
-    "at": "2026-12-14T16:13:12.616703+00:00",
+    "at": "2026-12-14T16:27:43.057050+00:00",
     "games": 11,
-    "players": 130,
+    "players": 131,
     "w": 0.45
   },
   "projectionModel": {

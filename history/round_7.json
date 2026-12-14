@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T07:30:16.483481+00:00",
+  "lastUpdated": "2026-12-14T16:27:42.171882+00:00",
   "injurySource": null,
   "team_schedule": {
     "ATL": {
@@ -6085,7 +6085,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142621.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -18677,7 +18677,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397449.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 9,
@@ -32424,7 +32424,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105550.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -54809,7 +54809,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5217746.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 0,
@@ -64602,7 +64602,7 @@
       "injury_detail": null,
       "injury_return": null,
       "injury_updated": null,
-      "photo": null,
+      "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png",
       "status": "watchlist",
       "sc_stats": {
         "pts": 26,
