@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T10:48:27.023512+00:00",
+  "lastUpdated": "2026-12-14T12:34:55.662622+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -32275,10 +32275,10 @@
       "props": [
         [
           "2026-12-15T03:00Z",
-          11.6
+          11.9
         ]
       ],
-      "props_adj": -0.0
+      "props_adj": 0.1
     },
     {
       "id": "249",
@@ -33781,10 +33781,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          15.4
+          16.0
         ]
       ],
-      "props_adj": -0.4
+      "props_adj": -0.2
     },
     {
       "id": "261",
@@ -34118,9 +34118,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 38,
-      "proj_lo": 0,
-      "proj_hi": 82,
+      "proj_v2": 39,
+      "proj_lo": 1,
+      "proj_hi": 83,
       "exp_games": 3.7,
       "exp_ppg": 10.3,
       "ppg_lo": 4,
@@ -34154,10 +34154,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          11.1
+          11.7
         ]
       ],
-      "props_adj": 0.3
+      "props_adj": 0.6
     },
     {
       "id": "264",
@@ -34735,9 +34735,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 38,
-      "proj_lo": 1,
-      "proj_hi": 79,
+      "proj_v2": 37,
+      "proj_lo": 0,
+      "proj_hi": 78,
       "exp_games": 3.7,
       "exp_ppg": 9.8,
       "ppg_lo": 4,
@@ -34771,10 +34771,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          12.2
+          10.9
         ]
       ],
-      "props_adj": 1.0
+      "props_adj": 0.5
     },
     {
       "id": "269",
@@ -55283,7 +55283,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T10:00Z",
+      "injury_updated": "2026-12-14T12:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -65776,7 +65776,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T02:00Z",
+          15.6
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "524",
@@ -80521,16 +80528,16 @@
   ],
   "scUpdated": "2026-12-14T07:30:14.537017+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45AM.pdf",
-    "published": "2026-12-14T05:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_30AM.pdf",
+    "published": "2026-12-14T07:30",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "propsInfo": {
-    "at": "2026-12-14T10:48:27.204986+00:00",
+    "at": "2026-12-14T12:34:55.843272+00:00",
     "games": 11,
-    "players": 129,
+    "players": 130,
     "w": 0.45
   },
   "projectionModel": {
