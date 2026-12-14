@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T09:53:53.440204+00:00",
+  "lastUpdated": "2026-12-14T10:44:28.730551+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -55283,7 +55283,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T09:01Z",
+      "injury_updated": "2026-12-14T10:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -80521,14 +80521,14 @@
   ],
   "scUpdated": "2026-12-14T07:30:14.537017+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_04_45AM.pdf",
-    "published": "2026-12-14T04:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_30AM.pdf",
+    "published": "2026-12-14T05:30",
     "rows": 58,
     "matched": 58,
     "used": 58
   },
   "propsInfo": {
-    "at": "2026-12-14T09:53:53.572217+00:00",
+    "at": "2026-12-14T10:44:28.880257+00:00",
     "games": 11,
     "players": 129,
     "w": 0.45
