@@ -174,7 +174,7 @@ test("Private-repo readiness and URL hash persistence on tab switch", () => {
   assert.match(html, /const DATA_URL = new URL\("supercoach_data\.json", location\.href\)\.href;/);
   assert.match(tl, /const url = new URL\("data\/player_signals\.json", location\.href\)\.href;/);
   assert.match(html, /function syncUrlHash\(\)/);
-  assert.match(html, /NAV_HASH_RE = \/\^#\?\(market\|court\|tradelab\|live\|versus\|h2h\|tracked\|season\)\?\$\//);
+  assert.match(html, /NAV_HASH_RE = \/\^#\?\(market\|court\|tradelab\|live\|versus\|h2h\|tracked\|season\|schedule\|week\|track\)\?\$\//);
   assert.match(read(".github/workflows/checks.yml"), /paths-ignore:[\s\S]*supercoach_data\.json/);
   assert.match(read(".github/workflows/live-check.yml"), /paths-ignore:[\s\S]*supercoach_data\.json/);
   assert.doesNotMatch(read(".github/workflows/ui-preview.yml"), /branches-ignore:/);

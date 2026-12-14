@@ -131,7 +131,7 @@
       if (!live) return null;
       let c = ev.captain;
       const lc = c && live[c.id];
-      if (lc && lc.played === 0 && lc.left === 0 && !lc.now && ev.viceCaptain) c = ev.viceCaptain;
+      if (lc && lc.played === 0 && !lc.now && (lc.left === 0 || (lc.finish ?? 0) <= 0) && ev.viceCaptain) c = ev.viceCaptain;
       const vals = ev.starters.map((p) => ({ id: p.id, v: live[p.id] ? live[p.id][key] : (key === "finish" ? p.proj : 0) }));
       let drop = null;
       if (vals.length === 10) drop = vals.filter((x) => !c || x.id !== c.id).sort((a, b) => a.v - b.v)[0];
@@ -370,7 +370,7 @@
       // mid-round underconfidence from 6.2 to 2.6 pts ECE (pre-round stays untouched at 1.4 pts ECE).
       const rf = lp.roundFinish;
       const remExp = rf ? Math.max(0, (rf.remExp || 0) + (rf.ppg > 0 ? (rf.inGameRem || 0) / rf.ppg : (lp.inGame ? 0.5 : 0))) : left;
-      return { has: lp.sc, mean, sd: mean > 0 ? sigmaOf(f) * Math.min(1, remExp / exp) : 0, left, out: lp.played === 0 && lp.left === 0 && !lp.now };
+      return { has: lp.sc, mean, sd: mean > 0 ? sigmaOf(f) * Math.min(1, remExp / exp) : 0, left, out: lp.played === 0 && !lp.now && (lp.left === 0 || (lp.finish ?? 0) <= 0) };
     }
     const g = Number(f.games) || 0;
     return { has: 0, mean: Math.max(0, f.proj || 0), sd: (f.proj || 0) > 0 ? sigmaOf(f) : 0, left: g, out: (f.proj || 0) <= 0 };

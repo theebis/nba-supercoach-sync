@@ -71,7 +71,10 @@ jobs:
           # A scraper change pushed to main refreshes ESPN-only (2 Dec: pushes were reading SuperCoach mid-week)
           if [ "${{ github.event_name }}" = "push" ]; then echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only refresh (code change)"; exit 0; fi
           case "${{ github.event.schedule }}" in
-            "0 15 * * 1"|"") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (reads SuperCoach)";;
+            "") echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync (manual, reads SuperCoach)";;
+            "0 15 * * 1")
+              if python scripts/rollover_due.py --not-in-progress; then echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync: Tue 2 AM AEDT (reads SuperCoach)";
+              else echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only: 2-week round still in progress (SuperCoach not contacted)"; fi;;
             "0 4-12 * * 1"|"10 20 * * 1")
               if python scripts/rollover_due.py; then echo "args=" >> "$GITHUB_OUTPUT"; echo "Full sync: rollover due (reads SuperCoach)";
               else echo "args=--espn-only" >> "$GITHUB_OUTPUT"; echo "ESPN-only: no rollover due (SuperCoach not contacted)"; fi;;

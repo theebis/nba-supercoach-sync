@@ -1097,15 +1097,18 @@
       vc = [...starters].filter((p) => !cap || p.id !== cap.id).sort((a, b) => (b.proj - a.proj) || (b.games - a.games))[0];
     }
 
+    const isZeroCap = !!(cap && ((Number(cap.games) || 0) === 0 || (typeof cap.expGames === "number" && cap.expGames <= 0)));
+    const activeCap = (isZeroCap && vc) ? vc : cap;
+
     let droppedPlayer = null;
     let totalProj = starters.reduce((sum, p) => sum + (p.proj || 0), 0);
     if (starters.length === 10) {
-      const nonCap = starters.filter((p) => !cap || p.id !== cap.id);
+      const nonCap = starters.filter((p) => !activeCap || p.id !== activeCap.id);
       nonCap.sort((a, b) => (a.proj - b.proj) || (a.games - b.games) || (a.price - b.price));
       droppedPlayer = nonCap[0] || null;
       if (droppedPlayer) totalProj -= (droppedPlayer.proj || 0);
     }
-    if (cap) totalProj += (cap.proj || 0);
+    if (activeCap) totalProj += (activeCap.proj || 0);
 
     return {
       starters,
@@ -1125,7 +1128,15 @@
     const unlocked = squadPlayers.filter((p) => !lockedSet.has(p.id));
     unlocked.sort((a, b) => (b.proj - a.proj) || (b.games - a.games) || (b.avg3 - a.avg3));
 
-    const pool = unlocked.length > 18 ? unlocked.slice(0, 18) : unlocked;
+    let pool = unlocked;
+    if (unlocked.length > 18) {
+      const keep = new Set();
+      ["PG", "SG", "SF", "PF", "C"].forEach((pos) => {
+        unlocked.filter((p) => getPositions(p).includes(pos)).slice(0, 2).forEach((p) => keep.add(p.id));
+      });
+      unlocked.forEach((p) => { if (keep.size < 18) keep.add(p.id); });
+      pool = unlocked.filter((p) => keep.has(p.id));
+    }
     const pLen = pool.length;
     const k = Math.min(10, pLen);
 
@@ -1221,6 +1232,11 @@
     const fixedSlots = {};
     ALL_SLOTS.forEach((s) => { const pid = cur.slots[s.key]; if (pid && locked.has(pid) && byId[pid]) fixedSlots[s.key] = pid; });
     const placed = new Set(Object.values(fixedSlots));
+    // Guard corrupted slot state: place any locked player absent from cur.slots into an open legal slot
+    squadPlayers.filter((p) => locked.has(p.id) && !placed.has(p.id)).forEach((p) => {
+      const openSlot = ALL_SLOTS.find((s) => !fixedSlots[s.key] && (s.req === "ANY" || getPositions(p).includes(s.req)));
+      if (openSlot) { fixedSlots[openSlot.key] = p.id; placed.add(p.id); }
+    });
     const free = squadPlayers.filter((p) => !placed.has(p.id) && !locked.has(p.id));
     if (!free.length) return null;
     const freeStarterSlots = STARTER_SLOTS.filter((s) => !fixedSlots[s.key]);
@@ -1230,17 +1246,32 @@
     const capLocked = cur.captainId && locked.has(cur.captainId) && fixedStarters.some((p) => p.id === cur.captainId) ? cur.captainId : null;
     const vcLocked = cur.viceCaptainId && locked.has(cur.viceCaptainId) && fixedStarters.some((p) => p.id === cur.viceCaptainId) ? cur.viceCaptainId : null;
 
+    const isZeroPlayer = (p) => !!p && ((Number(p.games) || 0) === 0 || (typeof p.expGames === "number" && p.expGames <= 0));
+    const pickActiveCap = (starters) => {
+      if (capLocked) {
+        const c = starters.find((p) => p.id === capLocked);
+        if (isZeroPlayer(c) && vcLocked) return { cap: c, active: starters.find((p) => p.id === vcLocked) || c };
+        return { cap: c, active: c };
+      }
+      const openSt = starters.filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
+      const straight = openSt[0] || null;
+      const vcObj = vcLocked ? starters.find((p) => p.id === vcLocked) : null;
+      const zeroC = vcObj ? openSt.find((p) => isZeroPlayer(p)) : null;
+      if (zeroC && vcObj && (!straight || (vcObj.proj || 0) > (straight.proj || 0))) {
+        return { cap: zeroC, active: vcObj };
+      }
+      return { cap: straight, active: straight };
+    };
     const score = (starters) => {
-      const cap = capLocked ? starters.find((p) => p.id === capLocked)
-        : [...starters].filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj))[0];
+      const { active } = pickActiveCap(starters);
       let total = starters.reduce((t, p) => t + (p.proj || 0), 0);
       let drop = 0;
       if (starters.length === 10) {
-        const nonCap = starters.filter((p) => !cap || p.id !== cap.id).sort((a, b) => a.proj - b.proj);
+        const nonCap = starters.filter((p) => !active || p.id !== active.id).sort((a, b) => a.proj - b.proj);
         drop = nonCap[0] ? nonCap[0].proj : 0;
         total -= drop;
       }
-      if (cap) total += cap.proj || 0;
+      if (active) total += active.proj || 0;
       return [Math.round(total), drop, starters.reduce((t, p) => t + (p.games || 0), 0)];
     };
     const better = (a, b) => { if (!b) return true; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
@@ -1270,9 +1301,13 @@
     if (!best) search(false);
     if (!best) return null;
     const starters = STARTER_SLOTS.map((s) => byId[best[s.key]]).filter(Boolean);
+    const starterIds = new Set(starters.map((p) => p.id));
     const open = starters.filter((p) => !locked.has(p.id)).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
-    const captainId = capLocked || (open[0] ? open[0].id : cur.captainId);
-    const viceCaptainId = vcLocked || (open.find((p) => p.id !== captainId) || {}).id || cur.viceCaptainId;
+    const picked = pickActiveCap(starters);
+    const captainId = capLocked || (picked.cap ? picked.cap.id : (starterIds.has(cur.captainId) ? cur.captainId : (starters[0] && starters[0].id) || null));
+    const allByProj = [...starters].filter((p) => p.id !== captainId).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
+    const fallbackVc = (cur.viceCaptainId && cur.viceCaptainId !== captainId && starterIds.has(cur.viceCaptainId)) ? cur.viceCaptainId : (allByProj[0] && allByProj[0].id) || null;
+    const viceCaptainId = (vcLocked && vcLocked !== captainId) ? vcLocked : ((open.find((p) => p.id !== captainId) || {}).id || fallbackVc);
     const slots = optimizeEmergencySlots(best, byId, captainId, locked);
     return { slots, captainId, viceCaptainId };
   }
@@ -1289,13 +1324,17 @@
     STARTER_SLOTS.forEach((s) => {
       const id = out[s.key], p = id && byId[id];
       if (!p || id === capId || !zero(p)) return;
+      let bestSub = null;
       for (const pos of (s.req === "ANY" ? getPositions(p) : [s.req])) {
         const bk = `B_${pos}`, bid = out[bk], b = bid && byId[bid];
         if (b && !zero(b) && !subs.some((x) => x.bench === bk)) {
-          out[s.key] = bid; out[bk] = id;
-          subs.push({ out: p, in: b, slot: s.key, bench: bk });
-          break;
+          const val = typeof b.sc === "number" ? b.sc : (Number(b.proj) || 0);
+          if (!bestSub || val > bestSub.val) bestSub = { bk, bid, b, val };
         }
+      }
+      if (bestSub) {
+        out[s.key] = bestSub.bid; out[bestSub.bk] = id;
+        subs.push({ out: p, in: bestSub.b, slot: s.key, bench: bestSub.bk });
       }
     });
     return { slots: out, subs };
@@ -1331,9 +1370,8 @@
         if (availB <= 0) continue;
         // Discount a bench slot already backing up another risky starter (one emergency can only cover one starter)
         const share = 1 - (usedBench[bk] || 0);
-        bestVal = pz * Math.max(0, Number(b.proj) || 0) * availB * Math.max(0.1, share);
-        bestBk = bk;
-        break; // matches applyEmergencies: first available bench position in getPositions(p)
+        const val = pz * Math.max(0, Number(b.proj) || 0) * availB * Math.max(0.1, share);
+        if (val > bestVal) { bestVal = val; bestBk = bk; }
       }
       if (bestBk) {
         total += bestVal;

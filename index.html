@@ -2118,13 +2118,23 @@
       z-index: 88;
     }
 
-    @media (max-width: 1220px) {
+    @media (min-width: 761px) and (max-width: 1680px) {
       .inspector.open {
-        position: absolute;
+        position: fixed;
+        top: 70px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 70;
+        box-shadow: -16px 0 40px rgba(0, 0, 0, calc(0.68 * var(--th-shadow, 1)));
+      }
+    }
+    @media (max-width: 760px) {
+      .inspector.open {
+        position: fixed;
         top: 0;
         right: 0;
         bottom: 0;
-        z-index: 60;
+        z-index: 70;
         box-shadow: -16px 0 40px rgba(0, 0, 0, calc(0.68 * var(--th-shadow, 1)));
       }
     }
@@ -2233,7 +2243,7 @@
     @media (max-width: 760px) { .open-radar { padding: 8px 10px; gap: 8px; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
-  <link rel="stylesheet" href="sclab.css?v=13" />
+  <link rel="stylesheet" href="sclab.css?v=14" />
   <script src="grain.js?v=2"></script>
 </head>
 <body>
@@ -2686,7 +2696,7 @@
     </div>
   </div>
 
-  <script src="pricing.js?v=8"></script>
+  <script src="pricing.js?v=9"></script>
   <script>
     // Read data from the same origin (works on localhost, public GitHub Pages, private GitHub Pages, and custom domains)
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -2901,7 +2911,12 @@
     }
 
     // A round's first and last game day (Sydney), from the saved fixture list when we have it
-    const sydDay = (ms) => new Date(ms + 11 * 3600e3).toISOString().slice(0, 10);
+    const sydFmt = typeof Intl !== "undefined" ? new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit" }) : null;
+    const sydDay = (ms) => {
+      if (!Number.isFinite(ms)) return "";
+      if (sydFmt) return sydFmt.format(new Date(ms));
+      return new Date(ms + 11 * 3600e3).toISOString().slice(0, 10);
+    };
     function roundFixtureSpan(r) {
       const t = ((state.fixtures || {})[String(r)] || []).map((g) => Date.parse(g.t)).filter((x) => !Number.isNaN(x));
       return t.length ? { start: Math.min(...t), end: Math.max(...t) } : null;
@@ -2927,6 +2942,7 @@
     }
 
     function formatMoney(val) {
+      if (!Number.isFinite(val)) return "–";
       const abs = Math.abs(val);
       const sign = val > 0 ? "+" : val < 0 ? "-" : "";
       if (abs >= 1000000) return `${sign}$${(abs / 1000000).toFixed(2)}M`;
@@ -2935,6 +2951,7 @@
     }
 
     function formatPriceM(val) {
+      if (!Number.isFinite(val)) return "–";
       return `$${(val / 1000000).toFixed(2)}M`;
     }
 
@@ -3091,15 +3108,16 @@
       const r1 = Number(p.r_minus_1 ?? p.wk_minus_1 ?? p.last_score ?? 0) || 0;
       const proj = Number(p.proj ?? p.projected_score ?? p.projection ?? 0) || 0;
 
+      const finiteOr = (v, fb) => { const n = Number(v); return (v !== null && v !== undefined && v !== "" && Number.isFinite(n)) ? n : fb; };
       const rawGames = p.games ?? p.upcoming_games ?? p.next_games;
-      const games = (rawGames !== null && rawGames !== undefined && rawGames !== "") ? Number(rawGames) : 3;
-      const owned = Number(p.owned ?? p.ownership ?? p.owned_pct ?? 0) || 0;
+      const games = finiteOr(rawGames, 3);
+      const owned = finiteOr(p.owned ?? p.ownership ?? p.owned_pct, 0);
 
       const avg5Raw = p.avg5 ?? p.avg_5 ?? p.five_week_avg ?? p.avg5_points ?? null;
-      const avg5 = (avg5Raw !== null && avg5Raw !== undefined && avg5Raw !== "") ? Number(avg5Raw) : null;
+      const avg5 = finiteOr(avg5Raw, null);
 
       const officialBeRaw = p.be ?? p.breakeven ?? p.break_even ?? null;
-      const officialBe = (officialBeRaw !== null && officialBeRaw !== undefined && officialBeRaw !== "") ? Number(officialBeRaw) : null;
+      const officialBe = finiteOr(officialBeRaw, null);
 
       const futureGms = extractFutureGames(p, roundNum, teamScheduleMap);
       let photo = p.photo || p.headshot || p.avatar || p.image_url || null;
@@ -3128,6 +3146,9 @@
         // SuperCoach's official score so far this round and how many games it covers (lags real time)
         scRoundGames: Number(p.games_played) || 0,
         scRoundPoints: Number(p.actual_points) || 0,
+        scoreSrc: p.score_src || null,
+        scoreUpdatedAt: p.score_updated_at || null,
+        propsAdj: Number.isFinite(Number(p.props_adj)) ? Number(p.props_adj) : 0,
         gamesNext: futureGms.gamesNext,
         gamesAfter: futureGms.gamesAfter,
         owned, avg5, officialBe,
@@ -3276,7 +3297,8 @@
           ptsBase = soFar;
           gpBase = gp;
         }
-        proj = Math.round(ptsBase + remExp * ppg);
+        const preTipProps = (done === 0 && gp === 0 && !inProgress && useOurs && Number.isFinite(base.propsAdj)) ? base.propsAdj : 0;
+        proj = Math.round(ptsBase + remExp * ppg + preTipProps);
         expGames = Math.round((gpBase + remExp) * 10) / 10;
         allDone = !inProgress && left === 0;
         newPrice = isInactive ? base.price : P.expectedPriceMid(base, { pts: ptsBase, gp: gpBase, odds, ppg }, magic);
@@ -3331,10 +3353,11 @@
           be = calcBreakeven(base, magic);
         }
       }
-      // Hide meaningless BE gap when Out all round (activeGames === 0); when using likelyGames, compare on the same game count.
+      // Hide meaningless BE gap when Out all round (activeGames === 0); compare on the same game count as beGames.
+      const distGamesLeft = likelyGames > 0 ? likelyLeft : activeLeft;
       const dist = (be === null || (source !== "legacy" && activeGames === 0))
         ? null
-        : (source !== "legacy" && likelyGames > 0 ? Math.round((ptsBase + likelyLeft * ppg) - be) : Math.round(proj - be));
+        : (source !== "legacy" ? Math.round((ptsBase + distGamesLeft * ppg) - be) : Math.round(proj - be));
       const needRem = likelyLeft > 0 ? likelyLeft : activeLeft;
       const beNeed = (be !== null && (done > 0 || inProgress) && gpBase > 0 && (needRem > 0 || inProgress)) ? (be - soFar) : null;
       return { soFar, gp, gpBase, ptsBase, done, left, inProgress, inGameRem, odds, remExp, ppg, proj, expGames,
@@ -3408,7 +3431,7 @@
     }
 
     // ---------- Shared coaching cues (display only: Market, Mobile & Trade Advisor) ----------
-    const CASH_COW_LOW = 5000000, CASH_COW_GAIN = 700000;
+    const CASH_COW_LOW = 5250000, CASH_COW_GAIN = 700000;
     function nextRoundRise(p, st = state) {
       const P = window.SchoopsPricing;
       if (!P || !P.expectedPrice || !p || p.isInactive || p.isLikelyDnp || p.isFringeDnp) return null;
@@ -3420,12 +3443,13 @@
       const next = p.newPrice ?? (p.price + (p.priceChange || 0));
       let season = P.seasonGamesBefore ? P.seasonGamesBefore(p) : null;
       if (season !== null) season += played0Int;
-      const hist = (Array.isArray(p.formHistory) ? p.formHistory.map((h) => h.slice()) : []).concat([[Number((st && st.round) || state.round), pts0, played0Int, next]]);
+      const ppg = p.expPpg || (played0 > 0 ? pts0 / played0 : (g0 ? pts0 / g0 : 0));
+      const histPts0 = Math.round(ppg * played0Int);
+      const hist = (Array.isArray(p.formHistory) ? p.formHistory.map((h) => h.slice()) : []).concat([[Number((st && st.round) || state.round), histPts0, played0Int, next]]);
       const a = availIn(p, 1);
-      const ppg = p.expPpg || (g0 ? pts0 / Math.max(1, p.expGames || g0) : 0);
       const implied = p.price / magic;
       const played = g * a, pts = Math.max(0, implied + (ppg - implied) * 0.75) * played;
-      const after = P.expectedPrice({ price: next, r_minus_1: pts0, prevGames: played0Int, seasonGames: season, formHistory: hist }, pts, played, g, magic);
+      const after = P.expectedPrice({ price: next, r_minus_1: histPts0, prevGames: played0Int, seasonGames: season, formHistory: hist }, pts, played, g, magic);
       return after - next;
     }
     // A cash cow at his peak: lowest price this season <= $5M, up $700K+ since, still rising slightly ($0 to +$150K)
@@ -3474,7 +3498,7 @@
         const days = ((state.fixtures || {})[String(Number(state.round) + k)] || []).filter((g) => g.home === p.team || g.away === p.team).map((g) => usDay(Date.parse(g.t)));
         if (days.length) return days.filter((d) => d >= p.injuryReturn).length / days.length;
         if (ret > w.end) return 0;
-        if (ret > w.start) return Math.max(0, (w.end - ret) / (w.end - w.start));
+        if (ret > w.start) return w.end > w.start ? Math.max(0, (w.end - ret) / (w.end - w.start)) : 0;
         return 1;
       }
       // Healthy (or day-to-day after this round): his usual share of games played (clean pre-round avail, never
@@ -3495,7 +3519,10 @@
       const r1 = ppg * g1 * a1, r2 = ppg * g2 * a2;
       // Price moves keep going while he plays; frozen while he's out. cashAheadExact uses the exact formula for display.
       const cashAhead = (p.priceChangeAdv ?? p.priceChange ?? 0) * (a1 + a2) * 0.6;
-      const cashAheadExact = (p.priceChange ?? 0) * (a1 + a2) * 0.6;
+      const baseCashExact = ((p.priceChange ?? 0) === 0 && (p.expGames ?? p.games ?? 0) <= 0.05 && (a1 + a2) > 0)
+        ? (nextRoundRise(p) || 0)
+        : (p.priceChange ?? 0);
+      const cashAheadExact = baseCashExact * (a1 + a2) * 0.6;
       const ret = p.injuryReturn ? Date.parse(`${p.injuryReturn}T12:00:00-05:00`) : null;
       const roundsOut = /^(out|susp)/i.test(String(p.injuryStatus || ""))
         ? [0, 1, 2, 3].filter((k) => availIn(p, k) === 0).length : 0;
@@ -3507,10 +3534,15 @@
     // Round 7 spans two weeks (Dec 1-14) around the NBA Cup knockout window (Dec 5-12).
     // None of the NBA Cup knockout games count in SuperCoach; the fixture counts shown already reflect that.
     const NBA_CUP = { rounds: [7], endsMs: Date.parse("2026-12-15T00:00:00Z") };
+    const ALL_STAR = { rounds: [17], endsMs: Date.parse("2027-02-24T00:00:00Z") };
     function cupNote(p, r) {
-      if (Date.now() > NBA_CUP.endsMs) return "";
-      if (!NBA_CUP.rounds.some((x) => x >= r && x <= r + 2)) return "";
-      return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>Round 7 runs two weeks (Dec 1–14) around the NBA Cup knockouts (Dec 5–12). Knockout games don't count for SuperCoach, the game counts shown are exact.</div>`;
+      if (Date.now() <= NBA_CUP.endsMs && NBA_CUP.rounds.some((x) => x >= r && x <= r + 2)) {
+        return `<div class="tip-cup"><span class="tip-cup-tag">NBA Cup</span>Round 7 runs two weeks (Dec 1–14) around the NBA Cup knockouts (Dec 5–12). Knockout games don't count for SuperCoach, the game counts shown are exact.</div>`;
+      }
+      if (Date.now() <= ALL_STAR.endsMs && ALL_STAR.rounds.some((x) => x >= r && x <= r + 2)) {
+        return `<div class="tip-cup"><span class="tip-cup-tag">All-Star</span>Round 17 spans two weeks around the NBA All-Star break as one trade window. The game counts shown cover both weeks.</div>`;
+      }
+      return "";
     }
 
     function renderSchedStrip(p, roundNum) {
@@ -4231,7 +4263,7 @@
     function weatherOf(p) {
       if (!p || !window.SchoopsPricing || !window.SchoopsPricing.priceWeather || state.isHistorical) return null;
       const rf = p.roundFinish;
-      const proj = rf && typeof rf.finish === "number" ? rf.finish : p.proj;
+      const proj = rf && typeof rf.proj === "number" ? rf.proj : p.proj;
       if (proj === null || proj === undefined || Number.isNaN(Number(proj))) return null;
       return window.SchoopsPricing.priceWeather(p, {
         round: state.round,
@@ -4380,7 +4412,7 @@
               const pw = weatherOf(p);
               if (!pw) return "";
               const dropTxt = weatherDropText(pw);
-              const tip = `<div class="tip-h">Price Weather (Round ${state.round + 1})</div><div class="tip-row"><span>Next round BE (${pw.nextGames}G)</span><b>${pw.nextBe}</b></div><div class="tip-dim">If he hits his R${state.round} projection (${Math.round(rf && typeof rf.finish === "number" ? rf.finish : p.proj)}). ${dropTxt}</div>`;
+              const tip = `<div class="tip-h">Price Weather (Round ${state.round + 1})</div><div class="tip-row"><span>Next round BE (${pw.nextGames}G)</span><b>${pw.nextBe}</b></div><div class="tip-dim">If he hits his R${state.round} projection (${Math.round(rf && typeof rf.proj === "number" ? rf.proj : p.proj)}). ${dropTxt}</div>`;
               const sameG = pw.nextGames === p.games;
               const dHtml = sameG && pw.delta !== null && pw.delta !== 0
                 ? ` <span class="${pw.delta < 0 ? "pos-text" : "neg-text"}" style="font-weight:500;font-size:11.5px;">(${pw.delta > 0 ? "+" : "−"}${Math.abs(pw.delta)})</span>`
@@ -4390,8 +4422,8 @@
             ${projRows}
             ${p.projIsOurs && p.ppgLo !== null ? `<div class="prop-row"><span class="prop-key">${p.expGames > 0 ? "Average this round" : "If he plays"}</span><span class="prop-val">${p.ppgLo}–${p.ppgHi} <span class="dim-text" style="font-weight:400">a game</span></span></div>` : ""}
             ${p.projIsOurs ? `<div class="prop-row"><span class="prop-key">Games</span><span class="prop-val ${p.expGames !== null && p.expGames < p.games - 0.05 ? "warn-text" : ""}">${availText(p)}${p.injuryStatus ? ` ${escapeHtml(String(p.injuryStatus).toLowerCase())}` : ""}</span></div>` : ""}
-            <div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
-            <div class="prop-row"><span class="prop-key">Est. New Price</span><span class="prop-val">${formatPriceM(p.newPrice)}</span></div>
+            ${!isLiveRound ? `<div class="prop-row"><span class="prop-key">Proj Change</span><span class="prop-val ${p.priceChange > 0 ? "pos-text" : p.priceChange < 0 ? "neg-text" : "muted-text"}">${formatMoney(p.priceChange)}</span></div>
+            <div class="prop-row"><span class="prop-key">Est. New Price</span><span class="prop-val">${formatPriceM(p.newPrice)}</span></div>` : ""}
             <div class="prop-row"><span class="prop-key">Schedule (R${r}–R${r + 2})</span>${renderSchedStrip(p, r)}</div>
             <div class="prop-row"><span class="prop-key">Recent (W${Math.max(1, r - 2)} / W${Math.max(1, r - 1)})</span><span class="prop-val">${p.r_minus_2} / ${p.r_minus_1}</span></div>
             <div class="prop-row"><span class="prop-key">3-Wk / 5-Wk Avg</span><span class="prop-val">${p.avg3.toFixed(1)} / ${p.avg5 !== null ? p.avg5.toFixed(1) : "–"}</span></div>
@@ -4505,7 +4537,9 @@
         if (!NAV_HASH_RE.test(cur)) return; // never overwrite #squad=, #season=, or auth tokens
         let want = "";
         if (state.activeNav === "versus") {
-          const rv = (window.SchoopsRivals && window.SchoopsRivals.view && window.SchoopsRivals.view()) || localStorage.getItem("schoops_court_view") || "h2h";
+          let storedView = null;
+          try { storedView = localStorage.getItem("schoops_court_view"); } catch (e) {}
+          const rv = (window.SchoopsRivals && window.SchoopsRivals.view && window.SchoopsRivals.view()) || storedView || "h2h";
           want = rv === "rivals" ? "#tracked" : rv === "season" ? "#season" : "#h2h";
         } else if (state.activeNav && state.activeNav !== "market") {
           want = `#${state.activeNav}`;
@@ -4517,6 +4551,7 @@
     }
 
     function setActiveNav(navName, optionalView) {
+      if (state.activeNav !== navName && state.inspectorId) closeInspector();
       state.activeNav = navName;
       if (optionalView) state.activeView = optionalView;
       document.getElementById("guideAnchor").classList.remove("open");
@@ -4540,6 +4575,7 @@
       const allComputed = state.players.map((b) => computeRow(b, liveMap ? liveMap[b.id] : null));
       state.computedById = {};
       allComputed.forEach((p) => { state.computedById[p.id] = p; });
+      state.computeGen = (state.computeGen || 0) + 1;
       // Top Scorers view: the 50 players expected to score the most over the next 3 rounds
       state.topScorerIds = new Set(allComputed.filter((p) => !p.isInactive && p.pts3 > 0)
         .sort((a, b) => b.pts3 - a.pts3).slice(0, TOP_SCORERS_N).map((p) => p.id));
@@ -4923,7 +4959,7 @@
     function firstTipByTeam() {
       const r = state.round;
       const fx = (state.fixtures || {})[String(r)] || [];
-      const key = `${r}|${fx.length}`;
+      const key = `${r}|${fx.map((g) => g.t || "").join(",")}`;
       if (firstTipByTeam.key === key) return firstTipByTeam.map;
       const map = {};
       fx.forEach((g) => {
@@ -5021,6 +5057,7 @@
           liveRound: r, openTeams: waiting.length, nextTipMs: waiting[0] || null };
       },
       formatCountdown(ms) {
+        if (!Number.isFinite(ms)) return "–";
         const d = Math.max(0, ms - Date.now());
         const mins = Math.floor(d / 60000), h = Math.floor(mins / 60), days = Math.floor(h / 24);
         if (days) return `${days}d ${h % 24}h`;
@@ -5344,7 +5381,7 @@
       const gameBtn = e.target.closest("[data-open-game]");
       if (gameBtn && window.SchoopsLive) { closeInspector(); window.SchoopsLive.openGame(gameBtn.dataset.openGame); return; }
       const trBtn = e.target.closest("[data-insp-trade]");
-      if (trBtn) window.SCHOOPS.sendToTradeLab(trBtn.dataset.tradeDir, trBtn.dataset.inspTrade);
+      if (trBtn) { closeInspector(); window.SCHOOPS.sendToTradeLab(trBtn.dataset.tradeDir, trBtn.dataset.inspTrade); }
     });
 
     // Countdowns ([data-countdown] = epoch ms) tick without re-rendering the page
@@ -5632,25 +5669,25 @@
     syncFromGitHub();
   </script>
   <!-- Modular Phase 2 (Court + Shared Exact Solver) & Phase 3 (Trade Lab) -->
-  <script src="court.js?v=51"></script>
-  <script src="tradelab.js?v=69"></script>
+  <script src="court.js?v=52"></script>
+  <script src="tradelab.js?v=70"></script>
   <script src="planner.js?v=10"></script>
-  <script src="account.js?v=8"></script>
+  <script src="account.js?v=9"></script>
   <script src="briefing.js?v=9"></script>
-  <script src="captains.js?v=13"></script>
-  <script src="live.js?v=47"></script>
+  <script src="captains.js?v=14"></script>
+  <script src="live.js?v=48"></script>
   <script src="schedule.js?v=4"></script>
   <script src="playerctx.js?v=2"></script>
-  <script src="week.js?v=3"></script>
+  <script src="week.js?v=4"></script>
   <script src="trackrecord.js?v=1"></script>
-  <script src="notify.js?v=11"></script>
+  <script src="notify.js?v=12"></script>
   <script src="importmatch.js?v=18"></script>
   <script src="importer.js?v=25"></script>
   <script src="share.js?v=6"></script>
-  <script src="rivals.js?v=20"></script>
+  <script src="rivals.js?v=21"></script>
   <script src="h2h.js?v=31"></script>
-  <script src="edge.js?v=5"></script>
-  <script src="season.js?v=15"></script>
+  <script src="edge.js?v=6"></script>
+  <script src="season.js?v=16"></script>
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=7"></script>
   <script src="mobile.js?v=16"></script>

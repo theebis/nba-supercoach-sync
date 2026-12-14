@@ -142,7 +142,7 @@
     const squad = S().getSquadPlayers();
     if (squad.length < 10) return { leagues, results: [], reason: "no-squad" };
     const cur = withSlots(squad, st.court || {});
-    const bank = Number.isFinite(opts.bank) ? opts.bank : Math.round((Number(st.tradeLab && st.tradeLab.bankM) || 0) * 1000) * 1000;
+    const bank = Number.isFinite(opts.bank) ? opts.bank : Math.round((Number(st.tradeLab && st.tradeLab.bankM) || 0) * 1e6);
     const ids0 = squad.map((p) => p.id);
     const now = bestCaptain(ids0, cur, leagues, DRAWS) || { p: (chance(statsFor(ids0, cur), leagues, DRAWS) || { p: null }).p };
     const holdCap = chance(statsFor(ids0, cur), leagues, DRAWS);

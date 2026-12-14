@@ -60,14 +60,16 @@
     else if (idea) {
       const t = idea.trades[0];
       s3 = step(3, false, `Best trade: ${esc(t.out)} → ${esc(t.in)}`,
-        `${idea.dPts3 >= 0 ? "+" : ""}${Math.round(idea.dPts3)} pts over the next 3 rounds, ${S().formatMoney(idea.dCash3)} in price. Balanced goal: the Trade Advisor has more ideas and other goals.`,
+        `${idea.dPts3 >= 0 ? "+" : ""}${Math.round(idea.dPts3)} pts over the next 3 rounds, ${S().formatMoney(idea.dCash3Disp ?? idea.dCash3)} in price. Balanced goal: the Trade Advisor has more ideas and other goals.`,
         `<button type="button" class="ghost-btn" data-wk="tradelab">See all</button>`);
     } else s3 = step(3, true, "No trade needed", "No affordable trade improves your team on the Balanced goal right now.", `<button type="button" class="ghost-btn" data-wk="tradelab">Open</button>`);
     // 4. Head-to-head
     const leagues = window.SchoopsH2H ? window.SchoopsH2H.leagues() : [];
     const withOpp = leagues.filter((l) => l.kind !== "watch" && l.opp && l.opp.ids && l.opp.ids.length);
-    const edge = withOpp.length && window.SchoopsEdge && n >= 10 ? window.SchoopsEdge.bestCaptain(window.SchoopsH2H.pinnedId ? window.SchoopsH2H.pinnedId() : null) : null;
-    const s4 = step(4, !!withOpp.length, withOpp.length ? `Head-to-head: ${esc(withOpp[0].oppName || "your opponent")}${edge && typeof edge.p === "number" ? `, ${Math.round(edge.p * 100)}% to win` : ""}` : "This week's opponent",
+    const pinnedId = window.SchoopsH2H && window.SchoopsH2H.pinnedId ? window.SchoopsH2H.pinnedId() : null;
+    const leadLeague = (pinnedId && withOpp.find((l) => l.id === pinnedId)) || withOpp[0] || null;
+    const edge = leadLeague && window.SchoopsEdge && n >= 10 ? window.SchoopsEdge.bestCaptain(leadLeague.id) : null;
+    const s4 = step(4, !!leadLeague, leadLeague ? `Head-to-head: ${esc(leadLeague.oppName || "your opponent")}${edge && typeof edge.p === "number" ? `, ${Math.round(edge.p * 100)}% to win` : ""}` : "This week's opponent",
       withOpp.length ? "Your chance to win, the players who decide it, and trades that raise it (Trade Advisor → Beat my opponent)." : "In SuperCoach: open the matchup, tap the share button, Copy, then paste it here. It shows your chance to win and what decides it.",
       `<button type="button" class="ghost-btn" data-wk="h2h">${withOpp.length ? "Open" : "Add opponent"}</button>`);
     // Squad week

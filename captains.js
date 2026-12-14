@@ -239,12 +239,12 @@
     if (!pool.players.length) return { pool, top: [] };
     const ranked = [...pool.players].filter((p) => (p.proj || 0) > 0).sort((a, b) => (b.proj - a.proj) || (b.games - a.games));
     const simPool = ranked.slice(0, mode === "team" ? 15 : 25);
-    const key = `${state.round}|${state.projSource}|${mode}|${simPool.map((p) => `${p.id}:${p.proj}`).join(",")}`;
+    const key = `${state.round}|${state.projSource}|${state.rangeLevel}|${mode}|${simPool.map((p) => `${p.id}:${p.proj}:${p.projLo ?? ""}:${p.projHi ?? ""}`).join(",")}`;
     const chances = topScorerChances(simPool, key);
     const top = ranked.slice(0, 3);
-    // Captain: highest projection. Vice-captain: next best who isn't on the injury report (he's the cover)
+    // Captain: highest projection. Vice-captain: next best who isn't on the injury report (Available is healthy)
     const cap = top[0];
-    const vc = ranked.slice(1).find((p) => !p.injuryStatus) || top[1];
+    const vc = ranked.slice(1).find((p) => !p.injuryStatus && !(p.injuryOfficial && p.injuryOfficial !== "Available")) || top[1];
     return { pool, top, cap, vc, chances };
   }
 

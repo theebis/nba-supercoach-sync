@@ -819,13 +819,19 @@
           return;
         }
         let v = m <= 0 ? 0 : Math.max(-5, m + sigmaOf(p) * z);
-        // On the injury report: he misses his next game with chance q. His projection already averages that in, so
-        // shift by one game's points either way around the same average: wider, not lower (honest "chance it helps")
+        // On the injury report: he misses his next game with chance q. Pair the miss draw antithetically, and for a
+        // 1-game week a missed game scores 0 cleanly (no Gaussian noise clipped at -5).
         const q = injuryRisk(p);
         if (q && m > 0) {
-          const g = p.expPpg || m / Math.max(1, p.expGames || p.games || 1);
-          v += rnd() < q ? -(1 - q) * g : q * g;
-          v = Math.max(-5, v); // a score can't go below what a bad game gives
+          if (!mirror) us.set(id, rnd());
+          const missed = (mirror ? 1 - us.get(id) : us.get(id)) < q;
+          if ((Number(p.games) || 0) <= 1) {
+            const playMean = q < 0.999 ? m / (1 - q) : (p.expPpg || m);
+            v = missed ? 0 : Math.max(-5, playMean + sigmaOf(p) * z);
+          } else {
+            const g = p.expPpg || m / Math.max(1, p.expGames || p.games || 1);
+            v = Math.max(-5, v + (missed ? -(1 - q) * g : q * g));
+          }
         }
         draw[id] = v;
       });
@@ -902,7 +908,7 @@
   // Same squad, same answer: the advisor scores many overlapping squads, so remember each one
   let metricsMemo = { key: "", map: new Map() };
   function memoMetrics(players, state) {
-    const ctx = [state.projSource, state.round, JSON.stringify(state.court.lockedBenchIds || {})].join("|");
+    const ctx = [state.projSource, state.round, state.computeGen || 0, JSON.stringify(state.court.lockedBenchIds || {})].join("|");
     if (metricsMemo.key !== ctx) metricsMemo = { key: ctx, map: new Map() };
     const k = players.map((p) => p.id).sort().join(",");
     let m = metricsMemo.map.get(k);
@@ -915,7 +921,7 @@
   // traded players' own points, so bench-for-bench swaps looked like big 3-round gains (Gemini audit).
   let aheadMemo = { key: "", map: new Map() };
   function aheadScore(players, state) {
-    const ctx = [state.projSource, state.round, JSON.stringify(state.court.lockedBenchIds || {})].join("|");
+    const ctx = [state.projSource, state.round, state.computeGen || 0, JSON.stringify(state.court.lockedBenchIds || {})].join("|");
     if (aheadMemo.key !== ctx) aheadMemo = { key: ctx, map: new Map() };
     const k = players.map((p) => p.id).sort().join(",");
     let v = aheadMemo.map.get(k);
@@ -957,19 +963,20 @@
   function injuryTag(p) {
     const st = String(p.injuryStatus || "").toLowerCase();
     const off = String(p.injuryOfficial || "").toLowerCase();
-    if (st.startsWith("out") || st.startsWith("susp")) return null;
-    // Official NBA 15-min report takes priority when present for his next game
+    // Official NBA 15-min report takes priority when present for his next game (aligned with projection_model.py)
     if (off === "available") return st ? { miss: 0.02, tax: 0 } : null;
     if (off === "probable") return { miss: 0.05, tax: 0.01 };
     if (off === "questionable") return { miss: questionableMiss(p), tax: 0.04 };
     if (off === "doubtful") return { miss: 0.98, tax: 0.08 };
     if (off === "out") return { miss: 1.0, tax: 0.08 };
+    if (st.startsWith("out") || st.startsWith("susp")) return null;
     if (!st) return null;
     // Honors scraper's injury_note_status (aligned with projection_model.py: INJURY_MISS + DTD_MISS=0.62)
     if (p.injuryNote === "clear") return null;
     if (p.injuryNote === "probable") return { miss: 0.05, tax: 0.01 };
     if (p.injuryNote === "questionable") return { miss: questionableMiss(p), tax: 0.04 };
-    if (p.injuryNote === "doubtful" || p.injuryNote === "out") return { miss: 0.98, tax: 0.08 };
+    if (p.injuryNote === "out") return { miss: 1.0, tax: 0.08 };
+    if (p.injuryNote === "doubtful") return { miss: 0.98, tax: 0.08 };
     if (p.injuryNote === "left_game") return { miss: 0.62, tax: 0.05 };
     if (p.injuryNote === "past") return { miss: 0.62, tax: 0.04 };
     const d = `${st} ${String(p.injuryDetail || "").toLowerCase()}`;
@@ -1074,7 +1081,8 @@
     const val = (p) => goalValue(S.get(p.id).pts, S.get(p.id).cash);
     const proxy = (o, i) => goalValue(S.get(i.id).pts - S.get(o.id).pts, S.get(i.id).cash - S.get(o.id).cash) - riskCost(i, state) + riskCost(o, state);
     // "Find who to sell" on a Hot buy (focusIn): how to afford HIM; "Find replacements" (focusOut): fund from that sale
-    const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => S.get(b.id).pts - S.get(a.id).pts).slice(0, 15);
+    const targetScore = (p) => advisor.goal === "cash" ? S.get(p.id).cash : (advisor.goal === "balanced" ? val(p) : S.get(p.id).pts);
+    const premiums = advisor.focusIn ? pool.filter((p) => p.id === advisor.focusIn) : [...pool].sort((a, b) => targetScore(b) - targetScore(a)).slice(0, 15);
     // Every candidate downgrade, best first (not just the top 150: in "Most points" mode those are nearly all
     // mid-pricers and premiums, so the cheap players that free the money were never tried)
     const cheap = [...pool].sort((a, b) => val(b) - val(a));
@@ -1084,7 +1092,7 @@
       squad.forEach((O) => {
         if (lockedNow(O)) return;
         const gap = P.price - O.price - bank;
-        if (gap <= 0 || gap > 12e6) return; // affordable straight up (the normal search has it), or out of reach
+        if (gap <= 0 || gap > 20e6) return; // affordable straight up (the normal search has it), or out of reach
         squad.forEach((O2) => {
           if (O2.id === O.id || lockedNow(O2)) return;
           // "Find replacements" for a player: he can be the one sold for the premium OR the one downgraded
@@ -1117,7 +1125,7 @@
   }
 
   async function runAdvisor(state, squad) {
-    const bank = Math.round((Number(state.tradeLab.bankM) || 0) * 1000) * 1000;
+    const bank = Math.round((Number(state.tradeLab.bankM) || 0) * 1e6);
     const singles = bestSingles(state, squad, bank, new Set(), advisor.n >= 3 ? 36 : 60);
     let results;
     if (advisor.n === 1) {
@@ -1205,11 +1213,17 @@
       r.sdGoal = sim ? sim.gSd : r.sd * perPt;
       r.dCashExactRaw = dCashExactRaw;
       if (advisor.horizon === 3) {
-        // the next two rounds: the traded players' own ranges, a little wider (lineups and news can change)
+        // the next two rounds: player-specific cash slope so floor/frozen players don't inherit global $15.8K/pt variance
         const ahead = rawGoal(goal, r.dPts3 - r.dPts, dCash3ExactRaw - dCashExactRaw);
         const now = sim ? sim.gMean : rawGoal(goal, r.dPts, dCashExactRaw);
         const sdNow = sim ? Math.max(0.05, sim.gSd) : r.sd * perPt;
-        r.pBetter = normCdf((now + ahead) / Math.max(1e-6, Math.hypot(sdNow, r.sd * 1.6 * perPt)));
+        const tradeVar = r.trades.reduce((sum, { o, i }) => {
+          const wOf = (p) => goal === "points" ? 1 : (goal === "cash" ? 0 : 1) + cashSlope(p) / CASH_PER_POINT;
+          const so = sigmaOf(o) * wOf(o), si = sigmaOf(i) * wOf(i);
+          return sum + so * so + si * si;
+        }, 0);
+        const sdAhead = Math.sqrt(Math.max(1e-6, tradeVar)) * 1.6;
+        r.pBetter = normCdf((now + ahead) / Math.max(1e-6, Math.hypot(sdNow, sdAhead)));
       } else r.pBetter = r.p1;
       // Apply what replays of past advice taught us (raw numbers kept for the tooltip).
       r.p1Raw = r.p1; r.pBetterRaw = r.pBetter; r.dPtsRaw = r.dPts; r.dPts3Raw = r.dPts3; r.dCashRaw = r.dCash;
@@ -1254,7 +1268,7 @@
         const res = await runAdvisor(state, squad);
         return res.map((r) => ({
           trades: r.trades.map(({ o, i }) => ({ outId: o.id, inId: i.id, out: o.name, in: i.name })),
-          dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, value: r.value, pBetter: r.pBetter, p1: r.p1,
+          dPts: r.dPts, dCash: r.dCash, dPts3: r.dPts3, dCash3: r.dCash3, dCashDisp: r.dCashDisp, dCash3Disp: r.dCash3Disp, value: r.value, pBetter: r.pBetter, p1: r.p1,
           // before the honesty corrections (what scripts/fit_advisor.py learns from)
           dPtsRaw: r.dPtsRaw, p1Raw: r.p1Raw, dCashRaw: r.dCashRaw,
           p1Pts: r.p1Pts, // chance of more points this round (p1 / pBetter are on the chosen goal)
@@ -1306,7 +1320,7 @@
   }
 
   function advisorKey(state, squad) {
-    return [state.projSource, state.tradeLab.bankM, state.tradeLab.tradesLeft, state.tradeLab.boostsLeft, squad.map((p) => p.id).sort().join(","), advisor.goal, advisor.n, advisor.horizon, advisor.focusOut, advisor.focusIn, state.round].join("|");
+    return [state.projSource, state.tradeLab.bankM, state.tradeLab.tradesLeft, state.tradeLab.boostsLeft, squad.map((p) => p.id).sort().join(","), advisor.goal, advisor.n, advisor.horizon, advisor.focusOut, advisor.focusIn, state.round, state.computeGen || 0, JSON.stringify((state.court && state.court.lockedBenchIds) || {})].join("|");
   }
 
   // Trades and boosts left (typed in by the user, remembered): tells the advisor how picky to be

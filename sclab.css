@@ -174,7 +174,14 @@ html.sclab .lv-card, html.sclab .lv-strip-wrap, html.sclab .hh-league, html.scla
   border: 1px solid var(--line) !important; border-radius: 10px !important; box-shadow: var(--island-shadow) !important;
 }
 html.sclab .inspector.open { margin: 26px 0 0 16px; align-self: stretch; overflow: hidden; }
+@media (min-width: 1681px) {
+  html.sclab .workspace-frame:has(.inspector.open) { max-width: 1880px !important; }
+}
+@media (max-width: 1680px) {
+  html.sclab .inspector.open { margin: 0 !important; }
+}
 html.sclab .insp-inner { background: transparent !important; }
+html.sclab .inspector .sim-box { border: 0 !important; background: transparent !important; padding: 4px 0 0 !important; }
 
 /* ------------------------------------------------------------------ Market */
 html.sclab #marketViewSection { overflow: visible !important; gap: 0; min-height: 0; }
@@ -186,7 +193,7 @@ html.sclab .imp-banner { border-radius: 10px !important; border: 1px solid var(-
 
 /* captain plate (captains.js renders #captainPicks.lab-plate) */
 html.sclab #captainPicks.lab-plate {
-  position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; margin: 0 0 14px; padding: 0 !important; height: 195px; flex-shrink: 0;
+  position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; margin: 0 0 14px; padding: 0 !important; min-height: 195px; height: auto; flex-shrink: 0;
   border-radius: 10px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(255, 255, 255, 0.11) !important;
   background: linear-gradient(118deg, #1C2E57 0%, #151924 45%, #111216 100%) center / 100% 100% no-repeat;
   background-size: 100% 100%;
@@ -446,8 +453,8 @@ html.sclab .lc-fin { gap: 0 !important; }
 html.sclab .lc-fin-chg { margin-left: 8px; }
 html.sclab .lc-bench-panel { padding: 13px 16px 14px !important; border-style: solid !important; }
 html.sclab .lc-drop-strip {
-  background: transparent !important; border: 0 !important; color: var(--ink-3) !important; font: 500 11px/1 var(--ui) !important; letter-spacing: 0.04em;
-  top: 10px !important; left: auto !important; right: 58px !important; transform: none !important; padding: 0 !important; text-transform: uppercase;
+  position: static !important; background: transparent !important; border: 0 !important; color: var(--ink-3) !important; font: 500 11px/1 var(--ui) !important; letter-spacing: 0.04em;
+  padding: 0 !important; margin-bottom: 4px !important; text-transform: uppercase;
 }
 html.sclab .lc-act-btn { width: 24px; height: 24px; display: grid; place-items: center; }
 html.sclab .lc-act-btn.on-c, html.sclab .lc-act-btn.on-vc { border: 0 !important; background: transparent !important; color: var(--brand-ink) !important; font: 600 12px/1 var(--ui) !important; letter-spacing: 0.06em; padding: 0 !important; width: auto !important; }
@@ -954,3 +961,20 @@ html.sclab .ta-alts { gap: 14px !important; }
 }
 /* the day name stays readable when the games strip is scrolled to tonight's games */
 html.sclab .lv-day-label { position: sticky; left: 0; align-self: flex-start; }
+
+/* Restore tabular numerals across all numeric surfaces after font: shorthands */
+html.sclab td.num, html.sclab .num, html.sclab .mono, html.sclab .lp-fig, html.sclab .lp-pct,
+html.sclab .lc-hero-big, html.sclab .lc-hv, html.sclab .lc-pts, html.sclab .lc-foot,
+html.sclab .ta-v, html.sclab .hh-pct, html.sclab .hh-sc, html.sclab .lv-sum-v,
+html.sclab .lv-pts, html.sclab .sc-tile b, html.sclab .m-num, html.sclab .prop-val,
+html.sclab .insp-tile-v {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Hide redundant desktop On court / Bench pill when THIS GAME tile already shows status */
+html.sclab .lv-row:has(.sc-tile) .lv-st-tag { display: none !important; }
+
+@media (max-width: 760px) {
+  html.sclab .hh-av { display: none !important; }
+  html.sclab .ta-pri-why { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}

@@ -29,7 +29,12 @@
   const S = () => window.SCHOOPS;
   const esc = (t) => (S() ? S().escapeHtml(t) : String(t));
 
-  const readMeta = () => { try { return JSON.parse(localStorage.getItem(META) || "{}"); } catch (e) { return {}; } };
+  const readMeta = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(META) || "{}");
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+  };
   const writeMeta = (m) => { try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) {} };
   function localData() {
     const d = {};
@@ -140,7 +145,12 @@
   function applyRemote(row) {
     const rData = (row && row.data) || {};
     const rTs = (rData._ts && typeof rData._ts === "object") ? rData._ts : {};
-    SYNC_KEYS.forEach((k) => { if (typeof rData[k] === "string") { try { localStorage.setItem(k, rData[k]); } catch (e) {} } });
+    SYNC_KEYS.forEach((k) => {
+      try {
+        if (typeof rData[k] === "string") localStorage.setItem(k, rData[k]);
+        else localStorage.removeItem(k);
+      } catch (e) {}
+    });
     const fresh = localData();
     const keyAt = {};
     SYNC_KEYS.forEach((k) => { if (fresh[k] !== undefined) keyAt[k] = rTs[k] || row.updated_at; });
@@ -148,6 +158,7 @@
     location.reload();
   }
   async function firstSync() {
+    busy = true;
     try {
       const row = await pull();
       const meta = readMeta(), local = localData();
@@ -165,6 +176,7 @@
       choice = row;
       openPanel();
     } catch (e) { status = syncError(e); renderButton(); }
+    finally { busy = false; }
   }
   const syncError = (e) => (/permission|42501|401/i.test(String((e && (e.code || e.message)) || e)) ? "Sync isn't set up yet (account storage permission)" : "Couldn't sync just now");
   // Upload local changes a few seconds after they happen (cheap check every 5 s; nothing is sent when nothing changed)

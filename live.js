@@ -418,7 +418,7 @@
           const [ftm, fta] = madeAtt(rec.FT);
           // ESPN flags real no-shows with didNotPlay. An all-zero line only counts as "didn't play" for a bench
           // player ESPN doesn't list as active: at tip-off the starters are on court with nothing yet.
-          const zeroLine = n("MIN") === 0 && fga === 0 && n("PTS") === 0 && n("REB") === 0;
+          const zeroLine = n("MIN") === 0 && fga === 0 && fta === 0 && n("PTS") === 0 && n("REB") === 0 && n("AST") === 0 && n("STL") === 0 && n("BLK") === 0 && n("TO") === 0;
           const dnp = !!a.didNotPlay || !stats.length || (zeroLine && !a.starter && !a.active);
           const s = { pts: n("PTS"), reb: n("REB"), ast: n("AST"), stl: n("STL"), blk: n("BLK"), to: n("TO") };
           const sc = s.pts + s.reb + s.ast + 2 * s.stl + 2 * s.blk - s.to - (fga - fgm) - (fta - ftm);
@@ -461,10 +461,16 @@
     return out;
   }
 
-  async function getJson(url) {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`ESPN ${res.status}`);
-    return res.json();
+  async function getJson(url, timeoutMs = 12000) {
+    const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ac ? setTimeout(() => ac.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, ac ? { cache: "no-store", signal: ac.signal } : { cache: "no-store" });
+      if (!res.ok) throw new Error(`ESPN ${res.status}`);
+      return await res.json();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   async function loadFixtures() {
@@ -490,7 +496,7 @@
     // ESPN only takes one date per request: ask for each round day, and skip days whose games are all final
     const days = [...new Set(live.fixtures.map((f) => ymd(f.ms)))];
     live.days = live.days || {};
-    await Promise.all(days.map(async (d) => {
+    await Promise.allSettled(days.map(async (d) => {
       const prev = live.days[d];
       if (prev && prev.length && prev.every((ev) => ((ev.competitions || [])[0] || {}).status?.type?.completed)) return;
       const board = await getJson(`${ESPN}/scoreboard?dates=${d}`);
@@ -514,7 +520,7 @@
     });
     live.games = live.fixtures.map((f, i) => {
       const teams = new Set([f.home, f.away]);
-      const ev = events.find((e) => Math.abs(e.ms - f.ms) < 4 * 3600000 && (teams.has(e.home) || teams.has(e.away)));
+      const ev = events.find((e) => Math.abs(e.ms - f.ms) < 4 * 3600000 && teams.has(e.home) && teams.has(e.away));
       return { key: ev ? ev.id : `f${i}`, eventId: ev ? ev.id : null, t: f.t, ms: f.ms, home: f.home, away: f.away,
         state: ev ? ev.state : "pre", detail: ev ? ev.detail : "", period: ev ? ev.period : 0, clock: ev ? ev.clock : "",
         homeScore: ev ? ev.homeScore : null, awayScore: ev ? ev.awayScore : null, homeLogo: ev ? ev.homeLogo : "", awayLogo: ev ? ev.awayLogo : "",
@@ -595,8 +601,18 @@
 
   /* ---------- Joining ESPN players to SuperCoach players ---------- */
 
-  const normName = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-    .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
+  const NAME_ALIASES = {
+    alexandresarr: "alexsarr",
+    christophercenac: "chriscenac",
+    ejharkless: "elijahharkless",
+    gregoryjackson: "ggjackson",
+    hansenyang: "yanghansen",
+  };
+  const normName = (s) => {
+    const k = String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
+    return NAME_ALIASES[k] || k;
+  };
 
   function playerIndex(state, listOverride) {
     const byEspn = {}, byName = {};
@@ -636,13 +652,16 @@
     // of 23, Wembanyama, Cissoko, Acuff). Until a later sync, those games keep the ESPN box-score total.
     // When SuperCoach was last READ (ESPN-only refreshes move lastUpdated but not scUpdated)
     // or when the ESPN-only refresh last filled this round's scores from NBA.com's box scores (state.scoresUpdated)
-    const savedMs = Math.max(Date.parse(state.scUpdated || state.lastUpdated || "") || 0, Date.parse(state.scoresUpdated || "") || 0);
+    const scSavedMs = Date.parse(state.scUpdated || state.lastUpdated || "") || 0;
+    const globalScoresMs = Date.parse(state.scoresUpdated || "") || 0;
     Object.entries(perPlayer).forEach(([id, e]) => {
       const p = byId[id];
       if (!p || !p.scRoundGames) return;
       const done = e.lines.filter((l) => l.game.state === "post" && !l.row.dnp);
       const inPlay = e.lines.filter((l) => l.game.state !== "post" && !l.row.dnp);
       const lastTip = Math.max(0, ...done.map((l) => l.game.ms || 0));
+      const playerSavedMs = p.scoreUpdatedAt ? (Date.parse(p.scoreUpdatedAt) || 0) : (p.scoreSrc && p.scoreSrc !== "sc" ? globalScoresMs : 0);
+      const savedMs = Math.max(scSavedMs, playerSavedMs);
       const savedAfterFinal = savedMs > 0 && lastTip > 0 && savedMs >= lastTip + OFFICIAL_AFTER_TIP_MS;
       if (done.length && p.scRoundGames === done.length && savedAfterFinal) {
         e.ourSc = e.sc;

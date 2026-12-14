@@ -107,10 +107,20 @@ def _allowed_numbers(sig):
     return ok
 
 
-def _nba_minutes(nba, name, team, now, unique=False):
-    nk = ps.norm(name)
-    rows = sorted((r for r in nba["rows"] if ps.norm(r["name"]) == nk and (unique or r["team"] == team) and r["t"] <= now), key=lambda r: r["t"])
-    return [ps.iso_min(r["min"]) for r in rows if r.get("played") and (ps.iso_min(r["min"]) or 0) > 0]
+def _merged_minutes(nba, espn, p, now, season_start, unique=False):
+    by_day = {}
+    for r in _espn_rows(espn, p, now, season_start):
+        by_day[ps.game_day(r["t"])] = float(r["min"])
+    nk = ps.norm(p["name"])
+    for r in nba["rows"]:
+        if ps.norm(r["name"]) == nk and (unique or r["team"] == p["team"]) and r["t"] <= now:
+            mins = ps.iso_min(r.get("min")) or 0.0
+            day = ps.game_day(r["t"])
+            if r.get("played") and mins > 0:
+                by_day[day] = mins
+            else:
+                by_day.pop(day, None)
+    return [by_day[d] for d in sorted(by_day)]
 
 
 def _espn_rows(espn, p, now, season_start):
@@ -152,8 +162,8 @@ def test_real_signals_match_the_raw_data():
         for s in sigs:
             k, n = s["k"], s["n"]
             if k in ("min_up", "min_down"):
-                mins = _nba_minutes(nba, p["name"], p["team"], now, unique=name_counts.get(ps.norm(p["name"])) == 1)
-                if len(mins) >= ps.LAST + ps.PRIOR:   # NBA.com has every game he played: compare straight from it
+                mins = _merged_minutes(nba, espn, p, now, season_start, unique=name_counts.get(ps.norm(p["name"])) == 1)
+                if len(mins) >= ps.LAST + ps.PRIOR:
                     last = sum(mins[-3:]) / 3
                     prior = sum(mins[-10:-3]) / 7
                     assert round(last) == n["last"] and round(prior) == n["prior"], (p["name"], n, last, prior)

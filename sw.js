@@ -5,8 +5,17 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "sclab-v25";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "grain.js?v=2", "sclab.css?v=13", "sclab.js?v=4"];
+const VERSION = "sclab-v26";
+const SHELL = [
+  "./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
+  "grain.js?v=2", "sclab.css?v=14", "sclab.js?v=4", "pricing.js?v=9",
+  "court.js?v=52", "tradelab.js?v=70", "planner.js?v=10", "account.js?v=9",
+  "briefing.js?v=9", "captains.js?v=14", "live.js?v=48", "schedule.js?v=4",
+  "playerctx.js?v=2", "week.js?v=4", "trackrecord.js?v=1", "notify.js?v=12",
+  "importmatch.js?v=18", "importer.js?v=25", "share.js?v=6", "rivals.js?v=21",
+  "h2h.js?v=31", "edge.js?v=6", "season.js?v=16", "compare.js?v=3",
+  "recap.js?v=7", "mobile.js?v=16"
+];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

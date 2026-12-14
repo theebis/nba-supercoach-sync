@@ -18,8 +18,13 @@ import json
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+    _NY_TZ = ZoneInfo("America/New_York")
+except Exception:
+    _NY_TZ = None
 
-US_EASTERN = -5   # hours from UTC (NBA game days are US Eastern dates; the report's times are ET)
+US_EASTERN = -5   # fallback offset if tzdata is unavailable
 STATUSES = ("Available", "Probable", "Questionable", "Doubtful", "Out")
 PDF_URL = "https://ak-static.cms.nba.com/referee/injury/Injury-Report_{date}_{hh}_{mm}{ap}.pdf"
 INDEX_URL = "https://official.nba.com/nba-injury-report-{season}-season/"
@@ -210,6 +215,8 @@ def parse_pdf(data):
 
 # ---------- finding and downloading the newest report ----------
 def _et(now):
+    if _NY_TZ is not None:
+        return now.astimezone(_NY_TZ)
     return now.astimezone(timezone.utc) + timedelta(hours=US_EASTERN)
 
 

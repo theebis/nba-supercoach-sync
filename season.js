@@ -555,7 +555,12 @@
       t.value = "";
       return;
     }
-    const num = (v) => { const s = String(v).replace(/[^0-9.\-]/g, ""); return s === "" ? null : Number(s); };
+    const num = (v) => {
+      const s = String(v).replace(/[^0-9.\-]/g, "");
+      if (s === "") return null;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    };
     if (t.matches("[data-se-bank]")) {
       const r = Number(t.dataset.seBank), v = num(t.value);
       if (data.rounds[r]) { if (v === null) delete data.rounds[r].bank; else data.rounds[r].bank = Math.round(v * 1e6); save(); S().render(); }

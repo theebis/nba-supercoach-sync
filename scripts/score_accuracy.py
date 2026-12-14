@@ -19,7 +19,11 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESPN_TO_SC = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
-SYD = timezone(timedelta(hours=11))  # AEDT all season
+try:
+    from zoneinfo import ZoneInfo
+    SYD = ZoneInfo("Australia/Sydney")
+except Exception:
+    SYD = timezone(timedelta(hours=11))
 
 
 # SuperCoach name -> ESPN box-score name, for the few players whose ESPN photo id we don't have (outside audit, 2 Dec)
@@ -35,7 +39,11 @@ def ghost_rows(rows):
     days = {}
     for r in rows:
         if not r.get("dnp"):
-            days.setdefault((str(r.get("id")), r["t"][:10]), []).append(r)
+            try:
+                day_et = (datetime.fromisoformat(str(r["t"]).replace("Z", "+00:00")).astimezone(timezone.utc) - timedelta(hours=5)).strftime("%Y-%m-%d")
+            except Exception:
+                day_et = str(r["t"])[:10]
+            days.setdefault((str(r.get("id")), day_et), []).append(r)
     return {id(r) for v in days.values() if len(v) > 1 for r in v if empty(r)}
 
 
@@ -89,6 +97,52 @@ def round_starts(root=ROOT):
     return starts
 
 
+def round_fixtures(root=ROOT):
+    """{round_num: [(tip_dt, team_a, team_b), ...]} from saved fixtures."""
+    out = {}
+    files = [os.path.join(root, "supercoach_data.json")]
+    hist_dir = os.path.join(root, "history")
+    if os.path.isdir(hist_dir):
+        for fname in sorted(os.listdir(hist_dir)):
+            if fname.startswith("round_") and fname.endswith(".json"):
+                files.append(os.path.join(hist_dir, fname))
+    for path in files:
+        if not os.path.exists(path):
+            continue
+        try:
+            doc = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            continue
+        for r_key, games in (doc.get("fixtures") or {}).items():
+            try:
+                rn = int(r_key)
+            except (TypeError, ValueError):
+                continue
+            if rn in out or not games:
+                continue
+            parsed = []
+            for g in games:
+                if not g.get("t"):
+                    continue
+                dt = datetime.fromisoformat(str(g["t"]).replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                parsed.append((dt, g.get("home") or g.get("h"), g.get("away") or g.get("a")))
+            if parsed:
+                out[rn] = parsed
+    return out
+
+
+def _matches_fixture(t, team, fixtures):
+    dt = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    for fdt, h, a in fixtures:
+        if team in (h, a) and abs((dt - fdt).total_seconds()) <= 18 * 3600:
+            return True
+    return False
+
+
 def round_of(t, starts):
     """Round number for a tip-off time using Sydney dates from round_starts()."""
     day = _syd_date(t)
@@ -99,22 +153,28 @@ def round_of(t, starts):
     return rnd
 
 
-def nba_scores(starts, live):
-    """(round, team, normname) -> [points, games] from NBA.com's box scores (data/nba_games.json), or None"""
+def nba_scores(starts, live, fixtures_by_round=None):
+    """(round, team, normname) and (round, "name", normname) -> [points, games] from NBA.com's box scores."""
     path = os.path.join(ROOT, "data", "nba_games.json")
     if not os.path.exists(path):
         return None
     box = json.load(open(path, encoding="utf-8"))
     out = defaultdict(lambda: [0, 0])
+    fixtures_by_round = fixtures_by_round or {}
     for r in box.get("rows", []):
         if not r.get("played"):
             continue
         rnd = round_of(r["t"], starts)
         if not rnd or rnd >= live:
             continue
-        k = (rnd, r["team"], norm(r["name"]))
-        out[k][0] += int(r.get("sc") or 0)
-        out[k][1] += 1
+        fx = fixtures_by_round.get(rnd)
+        if fx and not _matches_fixture(r["t"], r["team"], fx):
+            continue
+        nk = norm(r["name"])
+        pts = int(r.get("sc") or 0)
+        for k in ((rnd, r["team"], nk), (rnd, "name", nk)):
+            out[k][0] += pts
+            out[k][1] += 1
     return out
 
 
@@ -124,9 +184,10 @@ def compute(source="espn"):
     live = int(data["round"])
     games = json.load(open(os.path.join(ROOT, "data", "games.json"), encoding="utf-8"))
     starts = round_starts(ROOT)
+    fixtures_by_round = round_fixtures(ROOT)
     ours = defaultdict(lambda: [0, 0])  # (round, team, normname) -> [points, games]
     if source == "nba":
-        ours = nba_scores(starts, live)
+        ours = nba_scores(starts, live, fixtures_by_round)
         if ours is None:
             return None
     ghosts = ghost_rows(games["rows"])
@@ -136,7 +197,11 @@ def compute(source="espn"):
         rnd = round_of(r["t"], starts)
         if not rnd or rnd >= live:
             continue
-        for key in ((rnd, ESPN_TO_SC.get(r["team"], r["team"]), norm(r["name"])), (rnd, "id", str(r.get("id")))):
+        team = ESPN_TO_SC.get(r["team"], r["team"])
+        fx = fixtures_by_round.get(rnd)
+        if fx and not _matches_fixture(r["t"], team, fx):
+            continue
+        for key in ((rnd, team, norm(r["name"])), (rnd, "id", str(r.get("id")))):
             ours[key][0] += sc_score(r)
             ours[key][1] += 1
     out = {"rounds": {}, "worst": []}
@@ -155,7 +220,8 @@ def compute(source="espn"):
             if sc is None:
                 continue
             m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")  # ESPN athlete id from his photo link
-            mine = (ours.get((rnd, "id", m.group(1))) if m else None) or ours.get((rnd, p["team"], norm(p["name"])))
+            nk = norm(p["name"])
+            mine = (ours.get((rnd, "id", m.group(1))) if m else None) or ours.get((rnd, p["team"], nk)) or (ours.get((rnd, "name", nk)) if source == "nba" else None)
             st["players"] += 1
             if not mine:
                 st["unmatched"] += 1

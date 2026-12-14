@@ -54,10 +54,11 @@
     return { pts: Number(p.r_minus_1 || 0), games: prevRoundGames(p) }; // no history: last round only
   }
   function step1Price(p, roundScore, games) {
+    if (!p || !Number.isFinite(Number(p.price))) return NaN;
     const gCur = Number(games) || 0;
     const w = priorWindow(p, gCur);
     const G = w.games + gCur, P = w.pts + (Number(roundScore) || 0);
-    return r10k(Math.max(RAW_FLOOR, p.price * (1 - G / SMOOTHING_GAMES) + (BASE_MAGIC / SMOOTHING_GAMES) * P));
+    return r10k(Math.max(RAW_FLOOR, Number(p.price) * (1 - G / SMOOTHING_GAMES) + (BASE_MAGIC / SMOOTHING_GAMES) * P));
   }
   // The round's real scale once its scores are known: every moving player's old prices over their step1 prices
   function estimateRoundScale(players, getScore = (p) => p.roundPts ?? 0, getGames = (p) => p.roundGames ?? 0) {
@@ -74,8 +75,9 @@
 
   // Projected price after this round if the player scores `roundScore` in total over `games` games
   function projectPrice(p, roundScore, games, _magic = DEFAULT_MAGIC_NUMBER, scale = BASE_SCALE) {
+    if (!p || !Number.isFinite(Number(p.price))) return null;
     const g = Number(games) || 0;
-    if (g <= 0 || priceFrozen(p, g)) return p.price;
+    if (g <= 0 || priceFrozen(p, g)) return Number(p.price);
     return Math.max(0, r10k(step1Price(p, roundScore, g) * scale));
   }
 
@@ -165,10 +167,10 @@
   // Breakeven: round total (over this round's games) that leaves the price unchanged
   function calcBreakeven(p, _magic = DEFAULT_MAGIC_NUMBER, games = p.games, scale = BASE_SCALE) {
     const g = Number(games) || 0;
-    if (g <= 0 || priceFrozen(p, g)) return null;
+    if (!p || !Number.isFinite(Number(p.price)) || g <= 0 || priceFrozen(p, g)) return null;
     const w = priorWindow(p, g);
     const G = w.games + g;
-    return Math.round((p.price * (G / SMOOTHING_GAMES - (1 - 1 / scale))) / (BASE_MAGIC / SMOOTHING_GAMES) - w.pts);
+    return Math.round((Number(p.price) * (G / SMOOTHING_GAMES - (1 - 1 / scale))) / (BASE_MAGIC / SMOOTHING_GAMES) - w.pts);
   }
 
   // Price Weather (6 Dec 2026): which completed round(s) drop out of the 6-game price window next round, and what the
@@ -198,7 +200,9 @@
     const curIn = gCur > 0 ? windowRounds(hist, gCur) : [];
     const nextPrice = gCur > 0 ? expectedPrice(p, proj, eg, gCur, DEFAULT_MAGIC_NUMBER, scale) : p.price;
     const projGamesThis = gCur > 0 ? Math.max(0, Math.round(eg)) : 0;
-    const nextHist = projGamesThis > 0 ? hist.concat([[Number(round) || 0, Math.round(Number(proj) || 0), projGamesThis, nextPrice]]) : hist;
+    const ppgThis = eg > 0 ? (Number(proj) || 0) / eg : (gCur > 0 ? (Number(proj) || 0) / gCur : 0);
+    const histPtsThis = Math.round(ppgThis * projGamesThis);
+    const nextHist = projGamesThis > 0 ? hist.concat([[Number(round) || 0, histPtsThis, projGamesThis, nextPrice]]) : hist;
     const sb = seasonGamesBefore(p);
     const pNext = {
       ...p,

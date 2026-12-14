@@ -45,7 +45,8 @@ def test_supercoach_read_only_at_the_weekly_rollover():
     for c in ("30 7 * * *", "30 11 * * *", "0 4-12 * * 1"):
         assert c in crons
     text = open(path, encoding="utf-8").read()
-    assert '"0 15 * * 1"|"") echo "args="' in text
+    assert '"0 15 * * 1")' in text
+    assert "python scripts/rollover_due.py --not-in-progress" in text
     assert "python scripts/rollover_due.py" in text
     assert 'github.event_name }}" = "push" ]; then echo "args=--espn-only"' in text  # code pushes never read SuperCoach
     assert '"30 7 * * *"|' not in text  # the evening syncs no longer read SuperCoach

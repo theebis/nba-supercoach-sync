@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def due(data, now):
+def _times(data):
     games = (data.get("fixtures") or {}).get(str(data.get("round"))) or []
     times = []
     for g in games:
@@ -22,14 +22,31 @@ def due(data, now):
             times.append(t if t.tzinfo else t.replace(tzinfo=timezone.utc))
         except Exception:
             pass
+    return times
+
+
+def due(data, now):
+    times = _times(data)
     if not times:
         return True
     return now >= max(times) + timedelta(hours=3)
 
 
+def in_progress(data, now):
+    times = _times(data)
+    if not times:
+        return False
+    return min(times) <= now < max(times) + timedelta(hours=3.5)
+
+
 if __name__ == "__main__":
     with open(os.path.join(ROOT, "supercoach_data.json"), encoding="utf-8") as f:
         d = json.load(f)
-    is_due = due(d, datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    if "--not-in-progress" in sys.argv:
+        ok = not in_progress(d, now)
+        print(f"Round not in progress: {ok} (saved live round {d.get('round')})")
+        sys.exit(0 if ok else 1)
+    is_due = due(d, now)
     print(f"Rollover due: {is_due} (saved live round {d.get('round')})")
     sys.exit(0 if is_due else 1)

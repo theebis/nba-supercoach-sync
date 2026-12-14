@@ -531,7 +531,7 @@ def fetch_team_game_counts(base_url, round_num, fixture_cache):
                 tid = fx.get(id_key)
                 if tid is not None:
                     counts[str(tid)] = counts.get(str(tid), 0) + 1
-        games.sort(key=lambda g: g["t"])
+        games.sort(key=lambda g: _iso_ts(g["t"]))
         fixture_cache.setdefault("_games", {})[round_num] = games
         print(f"Fetched Round {round_num} fixture game counts ({len(fixtures)} games).")
     except Exception as err:
@@ -642,21 +642,25 @@ def parse_player(
     round_after_games = resolve_future_games(team, team_id, team_games_after)
 
     # Injury: ESPN report first (SuperCoach leaves its own fields empty), SuperCoach fields as fallback
-    inj_entry = (injury_map or {}).get(normalize_name_key(full_name)) or (compact_injury_map or {}).get(
-        normalize_compact_key(full_name)
+    inj_entry = (
+        (injury_map or {}).get(normalize_name_key(full_name))
+        or (compact_injury_map or {}).get(normalize_compact_key(full_name))
+        or (compact_injury_map or {}).get(alias_key(full_name))
     )
     injury = short_injury_label(inj_entry) or extract_injury(p)
 
     saved_status = existing_status_map.get(full_name.lower())
     status = saved_status if saved_status == "squad" else "watchlist"
 
-    # Resolve headshot: SuperCoach direct field -> ESPN exact normalized -> ESPN compact -> cached existing
+    # Resolve headshot: SuperCoach direct field -> ESPN exact normalized -> ESPN compact/alias -> cached existing
     nkey = normalize_name_key(full_name)
     ckey = normalize_compact_key(full_name)
+    akey = alias_key(full_name)
     photo = (
         extract_supercoach_photo(p)
         or headshot_map.get(nkey)
         or compact_headshot_map.get(ckey)
+        or compact_headshot_map.get(akey)
         or existing_photo_map.get(pid)
         or existing_photo_map.get(full_name.lower())
         or None
@@ -979,7 +983,7 @@ def attach_projections(live_data, target_round, official=None, previous=None):
         round_end = max(d for days in game_days.values() for d in days)
         round_end_syd = max(d for days in round_game_days(live_data, target_round, sydney=True).values() for d in days)
     else:
-        now_syd = datetime.now(timezone.utc) + timedelta(hours=11)
+        now_syd = datetime.now(_SYD_TZ) if _SYD_TZ is not None else datetime.now(timezone.utc) + timedelta(hours=11)
         end_syd = now_syd + timedelta(days=(0 - now_syd.weekday()) % 7)
         round_end_syd = end_syd.strftime("%Y-%m-%d")
         round_end = (end_syd - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -1221,7 +1225,11 @@ def refresh_from_espn(data, injury_map, compact_injury_map, now=None, official=N
     matched = 0
     for p in data.get("players", []):
         name = p.get("name", "")
-        inj = (injury_map or {}).get(normalize_name_key(name)) or (compact_injury_map or {}).get(normalize_compact_key(name))
+        inj = (
+            (injury_map or {}).get(normalize_name_key(name))
+            or (compact_injury_map or {}).get(normalize_compact_key(name))
+            or (compact_injury_map or {}).get(alias_key(name))
+        )
         if inj:
             matched += 1
         p["injury"] = short_injury_label(inj)
@@ -1284,7 +1292,11 @@ def espn_round_scores(data, rnd, games_path=None):
     seen = {}
     for r in box.get("rows") or []:
         if not r.get("dnp"):
-            seen.setdefault((str(r.get("id")), str(r.get("t", ""))[:10]), []).append(r)
+            try:
+                day_et = (datetime.fromisoformat(str(r.get("t", "")).replace("Z", "+00:00")).astimezone(timezone.utc) - timedelta(hours=5)).strftime("%Y-%m-%d")
+            except Exception:
+                day_et = str(r.get("t", ""))[:10]
+            seen.setdefault((str(r.get("id")), day_et), []).append(r)
     ghosts = {id(r) for v in seen.values() if len(v) > 1 for r in v
               if not r.get("min") and not any(r.get(k) for k in ("pts", "reb", "ast", "stl", "blk", "to", "fga", "fta"))}
     for r in box.get("rows") or []:
@@ -1368,8 +1380,10 @@ def espn_round_scores(data, rnd, games_path=None):
             and src_rank.get(src, 0) >= src_rank.get(cur_src, 0)
             and (best[0] != int(p.get("actual_points") or 0) or src != cur_src)
         )
+        now_iso = datetime.now(timezone.utc).isoformat()
         if newer_games or same_games_upgrade:
             p["actual_points"], p["games_played"], p["score_src"] = best[0], best[1], src
+            p["score_updated_at"] = now_iso
             changed += 1
     if changed:
         data["scoresUpdated"] = datetime.now(timezone.utc).isoformat()
@@ -1381,9 +1395,18 @@ def _iso_ts(t):
     return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp()
 
 
+try:
+    from zoneinfo import ZoneInfo as _ZoneInfo
+    _SYD_TZ = _ZoneInfo("Australia/Sydney")
+except Exception:
+    _SYD_TZ = None
+
+
 def _sydney_day(t):
     t = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
     t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    if _SYD_TZ is not None:
+        return t.astimezone(_SYD_TZ).strftime("%Y-%m-%d")
     return (t.astimezone(timezone.utc) + timedelta(hours=11)).strftime("%Y-%m-%d")
 
 

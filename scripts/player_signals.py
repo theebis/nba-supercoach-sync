@@ -151,6 +151,8 @@ def game_logs(sc, nba, espn, now):
             continue
         s = slot(pid, day)
         played = (not r.get("dnp")) and (r.get("min") or 0) > 0
+        if s["played"] and not played:
+            continue
         s["played"], s["min"], s["start"] = played, float(r.get("min") or 0), bool(r.get("start"))
         s["fga"] = int(r.get("fga") or 0) if played else 0
         if r.get("e") in game_margin:

@@ -17,7 +17,17 @@
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) {} };
 
   // items: newest first. snap: what each tracked player looked like last time. sent: one-off keys already used.
-  let store = load() || { items: [], snap: null, round: null, sent: {}, live: true, lastOpen: 0 };
+  const rawStore = load();
+  let store = (rawStore && typeof rawStore === "object" && !Array.isArray(rawStore))
+    ? {
+        items: Array.isArray(rawStore.items) ? rawStore.items : [],
+        snap: rawStore.snap && typeof rawStore.snap === "object" ? rawStore.snap : null,
+        round: rawStore.round ?? null,
+        sent: rawStore.sent && typeof rawStore.sent === "object" && !Array.isArray(rawStore.sent) ? rawStore.sent : {},
+        live: rawStore.live !== undefined ? !!rawStore.live : true,
+        lastOpen: Number.isFinite(rawStore.lastOpen) ? rawStore.lastOpen : 0,
+      }
+    : { items: [], snap: null, round: null, sent: {}, live: true, lastOpen: 0 };
   let open = false;
   let liveRuns = 0;          // first live check of a visit: catch up quietly (panel only, no pop-ups)
   let firstEver = !store.snap; // brand-new visitor: start with a clean slate
