@@ -106,7 +106,34 @@
     fitLock();
   }
   if (mast) {
+    const sportWrap = $("labSportWrap"), sportBtn = $("labSportBtn"), sportMenu = $("labSportMenu");
+    const setSportOpen = (open) => {
+      if (!sportWrap || !sportBtn || !sportMenu) return;
+      sportWrap.classList.toggle("open", open);
+      sportBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      sportMenu.hidden = !open;
+    };
+    if (sportBtn && sportMenu) {
+      document.addEventListener("click", (e) => {
+        if (sportWrap && !sportWrap.contains(e.target)) setSportOpen(false);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setSportOpen(false); });
+    }
     mast.addEventListener("click", (e) => {
+      if (e.target.closest("#labSportBtn")) {
+        e.preventDefault();
+        setSportOpen(sportMenu ? sportMenu.hidden : false);
+        return;
+      }
+      const curSport = e.target.closest("[data-sport-current]");
+      if (curSport) {
+        e.preventDefault();
+        setSportOpen(false);
+        const st = S.getState();
+        st.activeView = "all";
+        S.setActiveNav("market");
+        return;
+      }
       const t = e.target.closest("[data-lab-nav]");
       if (t) {
         e.preventDefault();

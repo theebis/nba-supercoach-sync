@@ -2243,7 +2243,7 @@
     @media (max-width: 760px) { .open-radar { padding: 8px 10px; gap: 8px; } }
 </style>
   <!-- SC Lab design system: masthead, islands, plate, type (after the app styles so it wins ties) -->
-  <link rel="stylesheet" href="sclab.css?v=14" />
+  <link rel="stylesheet" href="sclab.css?v=15" />
   <script src="grain.js?v=2"></script>
 </head>
 <body>
@@ -2257,7 +2257,13 @@
     <header class="lab-mast" id="labMast">
       <div class="lab-mast-in">
         <button type="button" class="lab-icon-btn lab-menu" id="labMenuBtn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
-        <a class="lab-lockup" href="#" data-lab-nav="market" aria-label="SC Lab NBA, Market"><svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></svg><span class="wm">SC Lab</span><span class="ed">NBA</span></a>
+        <div class="lab-sport-wrap" id="labSportWrap">
+          <button type="button" class="lab-lockup" id="labSportBtn" aria-haspopup="menu" aria-expanded="false" aria-label="SC Lab NBA, switch sport"><svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></svg><span class="wm">SC Lab</span><span class="ed">NBA</span><svg class="lab-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg></button>
+          <div class="lab-sport-menu" id="labSportMenu" role="menu" hidden>
+            <a class="lab-sport-item active" role="menuitem" aria-current="page" href="#market" data-sport-current="nba"><span><b>NBA</b><small>2026–27 season</small></span><span class="lab-sport-check" aria-hidden="true">✓</span></a>
+            <a class="lab-sport-item" role="menuitem" href="https://theebis.github.io/sclab-bbl/"><span><b>BBL|16</b><small>Big Bash League</small></span></a>
+          </div>
+        </div>
         <nav class="lab-nav" aria-label="Main">
         <button type="button" class="lab-tab active" data-lab-nav="market"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg><span>Market</span><span class="cnt" id="labCntMarket"></span></button>
         <button type="button" class="lab-tab" data-lab-nav="court"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>My squad</span><span class="cnt" id="labCntSquad"></span></button>
@@ -5691,7 +5697,7 @@
   <script src="compare.js?v=3"></script>
   <script src="recap.js?v=7"></script>
   <script src="mobile.js?v=16"></script>
-  <script src="sclab.js?v=4"></script>
+  <script src="sclab.js?v=5"></script>
   <script>
     // Offline layer. Not on localhost (the checks intercept network requests), unless ?sw=1.
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {
