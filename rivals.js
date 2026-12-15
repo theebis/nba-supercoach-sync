@@ -157,7 +157,7 @@
     });
     return {
       players, frozen, byId, ev, assumed, live, started,
-      proj: ev.totalProj, soFar: started ? total("sc") : null, finish: started ? total("finish") : null,
+      proj: ev.totalProj, soFar: started ? total("sc") : 0, finish: started ? total("finish") : ev.totalProj,
       cash: started ? cashLive : cashProj, cashProj, cashLocked: started ? cashLocked : 0, value: players.reduce((t, p) => t + p.price, 0),
       starterIds: new Set(ev.starters.map((p) => p.id)), captain: ev.captain, vice: ev.viceCaptain, subs, benchNote
     };
