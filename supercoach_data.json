@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-15T20:12:38.506673+00:00",
+  "lastUpdated": "2026-12-15T20:59:52.935479+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -8221,9 +8221,9 @@
       "owned": 0.67,
       "injury": "Day-To-Day \u00b7 Personal",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Pritchard (personal) has been ruled out for Monday's game against the Wizards, Jack Simone of CelticsBlog reports.",
+      "injury_detail": "Pritchard (personal) is listed as probable for Wednesday's game against Washington, per Zack Cox of the Boston Herald.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-15T03:39Z",
+      "injury_updated": "2026-12-15T20:10Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png",
       "status": "watchlist",
       "sc_stats": {
@@ -13332,9 +13332,9 @@
       "owned": 0.13,
       "injury": "Out \u00b7 Illness",
       "injury_status": "Out",
-      "injury_detail": "Miller (illness) has been ruled out for Monday's game against the Heat.",
+      "injury_detail": "Miller (illness) is questionable for Wednesday's game against the Jazz.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T21:58Z",
+      "injury_updated": "2026-12-15T20:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5044385.png",
       "status": "watchlist",
       "sc_stats": {
@@ -61939,9 +61939,9 @@
       "owned": 0.61,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Lillard (calf) is listed as doubtful for Tuesday's game versus Denver.",
-      "injury_return": "2026-12-15",
-      "injury_updated": "2026-12-15T01:06Z",
+      "injury_detail": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN.",
+      "injury_return": "2027-01-02",
+      "injury_updated": "2026-12-15T20:08Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6606.png",
       "status": "watchlist",
       "sc_stats": {
@@ -87331,14 +87331,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_00PM.pdf",
-    "published": "2026-12-15T15:00",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_03_45PM.pdf",
+    "published": "2026-12-15T15:45",
     "rows": 18,
     "matched": 18,
     "used": 18
   },
   "propsInfo": {
-    "at": "2026-12-15T20:12:38.696203+00:00",
+    "at": "2026-12-15T20:59:53.132203+00:00",
     "games": 2,
     "players": 25,
     "w": 0.45
