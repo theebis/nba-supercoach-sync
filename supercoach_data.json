@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-14T23:00:59.709143+00:00",
+  "lastUpdated": "2026-12-15T00:23:50.809328+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -3006,9 +3006,9 @@
       "owned": 3.84,
       "injury": "Out \u00b7 Ankle",
       "injury_status": "Out",
-      "injury_detail": "Johnson (ankle) won't play in Monday's game against the Suns.",
-      "injury_return": "2026-12-17",
-      "injury_updated": "2026-12-14T00:06Z",
+      "injury_detail": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports.",
+      "injury_return": "2026-12-26",
+      "injury_updated": "2026-12-14T23:24Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
       "status": "watchlist",
       "sc_stats": {
@@ -3071,13 +3071,13 @@
       "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 66,
-      "proj_lo": 27,
-      "proj_hi": 98,
-      "exp_games": 2.7,
+      "proj_v2": 0,
+      "proj_lo": 0,
+      "proj_hi": 0,
+      "exp_games": 0.0,
       "exp_ppg": 24.8,
-      "ppg_lo": 17,
-      "ppg_hi": 34,
+      "ppg_lo": 7,
+      "ppg_hi": 35,
       "avail": 0.9222,
       "game_odds": [
         [
@@ -3086,15 +3086,15 @@
         ],
         [
           "2026-12-18T13:00:00+11:00",
-          0.83
+          0.0
         ],
         [
           "2026-12-20T11:00:00+11:00",
-          0.922
+          0.0
         ],
         [
           "2026-12-21T11:00:00+11:00",
-          0.922
+          0.0
         ]
       ],
       "progress": {
@@ -4333,6 +4333,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.2,
+        "exp_ppg": 3.5,
+        "ppg_lo": 0,
+        "ppg_hi": 7,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -4423,9 +4442,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 43,
-      "proj_lo": 18,
-      "proj_hi": 63,
+      "proj_v2": 42,
+      "proj_lo": 17,
+      "proj_hi": 62,
       "exp_games": 3.7,
       "exp_ppg": 11.3,
       "ppg_lo": 6,
@@ -4456,13 +4475,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.6
-        ]
-      ],
-      "props_adj": 0.5
+      "lock": {
+        "proj": 43,
+        "lo": 18,
+        "hi": 63,
+        "exp_games": 3.7,
+        "exp_ppg": 11.3,
+        "ppg_lo": 6,
+        "ppg_hi": 19,
+        "sc_proj": 39,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.5,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "22",
@@ -4585,13 +4616,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          11.9
-        ]
-      ],
-      "props_adj": 0.3
+      "lock": {
+        "proj": 43,
+        "lo": 17,
+        "hi": 63,
+        "exp_games": 3.8,
+        "exp_ppg": 11.3,
+        "ppg_lo": 5,
+        "ppg_hi": 20,
+        "sc_proj": 39,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "23",
@@ -4714,13 +4757,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          9.4
-        ]
-      ],
-      "props_adj": -0.1
+      "lock": {
+        "proj": 35,
+        "lo": 0,
+        "hi": 75,
+        "exp_games": 3.7,
+        "exp_ppg": 9.6,
+        "ppg_lo": 5,
+        "ppg_hi": 16,
+        "sc_proj": 32,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.1,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "24",
@@ -4842,6 +4897,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 25,
+        "lo": 0,
+        "hi": 53,
+        "exp_games": 3.8,
+        "exp_ppg": 6.6,
+        "ppg_lo": 3,
+        "ppg_hi": 13,
+        "sc_proj": 18,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -4964,6 +5038,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.8,
+        "exp_ppg": 2.3,
+        "ppg_lo": 0,
+        "ppg_hi": 4,
+        "sc_proj": -4,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -5086,6 +5179,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 12,
+        "lo": 0,
+        "hi": 25,
+        "exp_games": 2.0,
+        "exp_ppg": 5.8,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 6,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -5330,6 +5442,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 15,
+        "exp_games": 2.1,
+        "exp_ppg": 3.3,
+        "ppg_lo": 0,
+        "ppg_hi": 7,
+        "sc_proj": 3,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -5452,6 +5583,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 42,
+        "exp_games": 2.7,
+        "exp_ppg": 7.3,
+        "ppg_lo": 4,
+        "ppg_hi": 13,
+        "sc_proj": 23,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -5703,6 +5853,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 0.9,
+        "exp_ppg": 3.5,
+        "ppg_lo": 1,
+        "ppg_hi": 6,
+        "sc_proj": 3,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -5793,9 +5962,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 85,
-      "proj_lo": 47,
-      "proj_hi": 106,
+      "proj_v2": 86,
+      "proj_lo": 48,
+      "proj_hi": 107,
       "exp_games": 3.8,
       "exp_ppg": 22.6,
       "ppg_lo": 16,
@@ -5826,13 +5995,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.9
-        ]
-      ],
-      "props_adj": -1.2
+      "lock": {
+        "proj": 85,
+        "lo": 47,
+        "hi": 106,
+        "exp_games": 3.8,
+        "exp_ppg": 22.6,
+        "ppg_lo": 16,
+        "ppg_hi": 29,
+        "sc_proj": 84,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -1.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "33",
@@ -5954,6 +6135,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 1.0,
+        "exp_ppg": 6.7,
+        "ppg_lo": 1,
+        "ppg_hi": 12,
+        "sc_proj": 5,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -6077,13 +6277,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.7
-        ]
-      ],
-      "props_adj": 0.0
+      "lock": {
+        "proj": 82,
+        "lo": 46,
+        "hi": 102,
+        "exp_games": 3.8,
+        "exp_ppg": 21.6,
+        "ppg_lo": 15,
+        "ppg_hi": 29,
+        "sc_proj": 78,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.0,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "35",
@@ -6205,6 +6417,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 13.6,
+        "ppg_lo": 2,
+        "ppg_hi": 23,
+        "sc_proj": 42,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",
+        "injury_return": "2027-01-27",
+        "official": "Out",
+        "missed_streak": 9,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -6327,6 +6558,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 10,
+        "lo": 0,
+        "hi": 22,
+        "exp_games": 0.9,
+        "exp_ppg": 11.2,
+        "ppg_lo": 2,
+        "ppg_hi": 19,
+        "sc_proj": 27,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Wagner (knee) has been ruled out for Thursday's game against the Pelicans.",
+        "injury_return": "2026-12-18",
+        "official": "Out",
+        "missed_streak": 7,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -6417,9 +6667,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 43,
-      "proj_lo": 18,
-      "proj_hi": 63,
+      "proj_v2": 42,
+      "proj_lo": 17,
+      "proj_hi": 62,
       "exp_games": 3.7,
       "exp_ppg": 11.2,
       "ppg_lo": 6,
@@ -6450,13 +6700,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.6
-        ]
-      ],
-      "props_adj": 1.0
+      "lock": {
+        "proj": 43,
+        "lo": 18,
+        "hi": 63,
+        "exp_games": 3.7,
+        "exp_ppg": 11.2,
+        "ppg_lo": 6,
+        "ppg_hi": 20,
+        "sc_proj": 33,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 1.0,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "38",
@@ -7195,7 +7457,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          7.8
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "44",
@@ -7780,9 +8049,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 56,
-      "proj_lo": 23,
-      "proj_hi": 82,
+      "proj_v2": 57,
+      "proj_lo": 24,
+      "proj_hi": 83,
       "exp_games": 3.2,
       "exp_ppg": 17.5,
       "ppg_lo": 12,
@@ -7816,10 +8085,10 @@
       "props": [
         [
           "2026-12-15T00:30Z",
-          18.4
+          19.0
         ]
       ],
-      "props_adj": 0.3
+      "props_adj": 0.5
     },
     {
       "id": "49",
@@ -8031,9 +8300,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 36,
-      "proj_lo": 1,
-      "proj_hi": 75,
+      "proj_v2": 37,
+      "proj_lo": 2,
+      "proj_hi": 76,
       "exp_games": 3.8,
       "exp_ppg": 9.1,
       "ppg_lo": 4,
@@ -8067,10 +8336,10 @@
       "props": [
         [
           "2026-12-15T00:30Z",
-          12.1
+          13.1
         ]
       ],
-      "props_adj": 1.3
+      "props_adj": 1.7
     },
     {
       "id": "51",
@@ -8809,6 +9078,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -8932,13 +9220,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.5
-        ]
-      ],
-      "props_adj": 0.1
+      "lock": {
+        "proj": 43,
+        "lo": 17,
+        "hi": 64,
+        "exp_games": 3.0,
+        "exp_ppg": 14.3,
+        "ppg_lo": 7,
+        "ppg_hi": 24,
+        "sc_proj": 36,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.1,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "58",
@@ -9060,6 +9360,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 36,
+        "lo": 0,
+        "hi": 78,
+        "exp_games": 3.8,
+        "exp_ppg": 9.7,
+        "ppg_lo": 4,
+        "ppg_hi": 21,
+        "sc_proj": 35,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -9182,6 +9501,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -9304,6 +9642,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 0.8,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -9394,9 +9751,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 77,
-      "proj_lo": 30,
-      "proj_hi": 114,
+      "proj_v2": 78,
+      "proj_lo": 31,
+      "proj_hi": 115,
       "exp_games": 3.4,
       "exp_ppg": 22.7,
       "ppg_lo": 16,
@@ -9427,13 +9784,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          20.6
-        ]
-      ],
-      "props_adj": -0.8
+      "lock": {
+        "proj": 77,
+        "lo": 30,
+        "hi": 114,
+        "exp_games": 3.4,
+        "exp_ppg": 22.7,
+        "ppg_lo": 16,
+        "ppg_hi": 29,
+        "sc_proj": 59,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.8,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "62",
@@ -9677,6 +10046,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.9,
+        "exp_ppg": 4.9,
+        "ppg_lo": 0,
+        "ppg_hi": 9,
+        "sc_proj": 2,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -9799,6 +10187,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 62,
+        "exp_games": 3.8,
+        "exp_ppg": 7.6,
+        "ppg_lo": 3,
+        "ppg_hi": 15,
+        "sc_proj": 17,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -9921,6 +10328,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 42,
+        "lo": 17,
+        "hi": 62,
+        "exp_games": 3.5,
+        "exp_ppg": 11.9,
+        "ppg_lo": 6,
+        "ppg_hi": 20,
+        "sc_proj": 25,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -10043,6 +10469,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 0.4,
+        "exp_ppg": 11.8,
+        "ppg_lo": 1,
+        "ppg_hi": 23,
+        "sc_proj": 0,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports.",
+        "injury_return": "2026-12-18",
+        "official": "Out",
+        "missed_streak": 14,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -10165,6 +10610,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 1.6,
+        "exp_ppg": 2.5,
+        "ppg_lo": 0,
+        "ppg_hi": 5,
+        "sc_proj": 4,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -10255,9 +10719,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 56,
-      "proj_lo": 22,
-      "proj_hi": 82,
+      "proj_v2": 57,
+      "proj_lo": 23,
+      "proj_hi": 83,
       "exp_games": 3.7,
       "exp_ppg": 15.4,
       "ppg_lo": 9,
@@ -10288,13 +10752,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.1
-        ]
-      ],
-      "props_adj": -0.5
+      "lock": {
+        "proj": 56,
+        "lo": 22,
+        "hi": 82,
+        "exp_games": 3.7,
+        "exp_ppg": 15.4,
+        "ppg_lo": 9,
+        "ppg_hi": 24,
+        "sc_proj": 45,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.5,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "69",
@@ -10416,6 +10892,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 31,
+        "exp_games": 2.2,
+        "exp_ppg": 6.5,
+        "ppg_lo": 1,
+        "ppg_hi": 12,
+        "sc_proj": 16,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -10506,9 +11001,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 62,
-      "proj_lo": 24,
-      "proj_hi": 92,
+      "proj_v2": 63,
+      "proj_lo": 25,
+      "proj_hi": 93,
       "exp_games": 3.8,
       "exp_ppg": 16.6,
       "ppg_lo": 12,
@@ -10539,13 +11034,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.2
-        ]
-      ],
-      "props_adj": -0.6
+      "lock": {
+        "proj": 62,
+        "lo": 24,
+        "hi": 92,
+        "exp_games": 3.8,
+        "exp_ppg": 16.6,
+        "ppg_lo": 12,
+        "ppg_hi": 22,
+        "sc_proj": 45,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.6,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "71",
@@ -10667,6 +11174,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 43,
+        "exp_games": 3.0,
+        "exp_ppg": 6.7,
+        "ppg_lo": 3,
+        "ppg_hi": 12,
+        "sc_proj": 11,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -10757,9 +11283,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 15,
+      "proj_v2": 16,
       "proj_lo": 0,
-      "proj_hi": 32,
+      "proj_hi": 33,
       "exp_games": 1.5,
       "exp_ppg": 10.4,
       "ppg_lo": 2,
@@ -10790,13 +11316,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.2
-        ]
-      ],
-      "props_adj": -0.7
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 32,
+        "exp_games": 1.5,
+        "exp_ppg": 10.4,
+        "ppg_lo": 2,
+        "ppg_hi": 17,
+        "sc_proj": 20,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.7,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "73",
@@ -10918,6 +11456,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 13,
+        "lo": 0,
+        "hi": 29,
+        "exp_games": 1.8,
+        "exp_ppg": 7.7,
+        "ppg_lo": 1,
+        "ppg_hi": 14,
+        "sc_proj": 17,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -11041,13 +11598,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.5
-        ]
-      ],
-      "props_adj": 0.5
+      "lock": {
+        "proj": 61,
+        "lo": 24,
+        "hi": 89,
+        "exp_games": 3.7,
+        "exp_ppg": 16.3,
+        "ppg_lo": 9,
+        "ppg_hi": 25,
+        "sc_proj": 56,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.5,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "75",
@@ -11137,9 +11706,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 26,
+      "proj_v2": 27,
       "proj_lo": 0,
-      "proj_hi": 57,
+      "proj_hi": 58,
       "exp_games": 3.2,
       "exp_ppg": 8.6,
       "ppg_lo": 4,
@@ -11170,13 +11739,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          6.6
-        ]
-      ],
-      "props_adj": -0.7
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 57,
+        "exp_games": 3.2,
+        "exp_ppg": 8.6,
+        "ppg_lo": 4,
+        "ppg_hi": 16,
+        "sc_proj": 15,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.7,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "76",
@@ -12177,10 +12758,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          14.7
+          14.8
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": -0.1
     },
     {
       "id": "84",
@@ -15640,11 +16221,11 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 0.05,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Cisse (shoulder) has been upgraded to probable for Monday's game against the Bucks.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T22:05Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701208.png",
       "status": "watchlist",
       "sc_stats": {
@@ -15701,8 +16282,8 @@
           3790000
         ]
       ],
-      "injury_note": "probable",
-      "injury_official": "Probable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Right Shoulder Sprain",
       "injury_source": "nba",
@@ -15718,7 +16299,7 @@
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.553
+          0.582
         ],
         [
           "2026-12-17T11:30:00+11:00",
@@ -16264,11 +16845,11 @@
       "next_round_games": 3,
       "round_after_games": 3,
       "owned": 3.16,
-      "injury": "Day-To-Day \u00b7 Thumb",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Irving (thumb) is doubtful for Monday's game against the Bucks.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T23:28Z",
+      "injury": "Out \u00b7 Thumb",
+      "injury_status": "Out",
+      "injury_detail": "Irving (thumb) has been ruled out for Monday's game against Milwaukee.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-14T23:04Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6442.png",
       "status": "watchlist",
       "sc_stats": {
@@ -16325,28 +16906,28 @@
           14250000
         ]
       ],
-      "injury_note": "doubtful",
-      "injury_official": "Doubtful",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Thumb Splint",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 51,
+      "proj_v2": 49,
       "proj_lo": 20,
-      "proj_hi": 75,
-      "exp_games": 2.5,
+      "proj_hi": 72,
+      "exp_games": 2.4,
       "exp_ppg": 20.2,
-      "ppg_lo": 14,
+      "ppg_lo": 9,
       "ppg_hi": 27,
       "avail": 0.8339,
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.017
+          0.0
         ],
         [
           "2026-12-17T11:30:00+11:00",
-          0.834
+          0.751
         ],
         [
           "2026-12-18T11:00:00+11:00",
@@ -17360,14 +17941,7 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      },
-      "props": [
-        [
-          "2026-12-15T01:00Z",
-          12.8
-        ]
-      ],
-      "props_adj": 0.2
+      }
     },
     {
       "id": "126",
@@ -19629,13 +20203,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.1
-        ]
-      ],
-      "props_adj": 0.0
+      "lock": {
+        "proj": 61,
+        "lo": 24,
+        "hi": 89,
+        "exp_games": 3.8,
+        "exp_ppg": 16.0,
+        "ppg_lo": 10,
+        "ppg_hi": 23,
+        "sc_proj": 58,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.0,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "145",
@@ -19757,6 +20343,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 28.0,
+        "ppg_lo": 11,
+        "ppg_hi": 37,
+        "sc_proj": 90,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.",
+        "injury_return": "2026-12-27",
+        "official": "Out",
+        "missed_streak": 8,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -19879,6 +20484,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 24,
+        "lo": 0,
+        "hi": 51,
+        "exp_games": 2.4,
+        "exp_ppg": 9.9,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 36,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Green (adductor) has been ruled out for Monday's game against the Nets.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 2,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20001,6 +20625,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 22,
+        "lo": 0,
+        "hi": 47,
+        "exp_games": 3.3,
+        "exp_ppg": 6.6,
+        "ppg_lo": 3,
+        "ppg_hi": 12,
+        "sc_proj": 20,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20123,6 +20766,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 0.8,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20245,6 +20907,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 31,
+        "lo": 0,
+        "hi": 67,
+        "exp_games": 3.4,
+        "exp_ppg": 9.1,
+        "ppg_lo": 5,
+        "ppg_hi": 15,
+        "sc_proj": 22,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20368,13 +21049,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.2
-        ]
-      ],
-      "props_adj": 0.4
+      "lock": {
+        "proj": 40,
+        "lo": 16,
+        "hi": 59,
+        "exp_games": 3.3,
+        "exp_ppg": 12.1,
+        "ppg_lo": 6,
+        "ppg_hi": 20,
+        "sc_proj": 32,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.4,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "151",
@@ -20464,9 +21157,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 59,
-      "proj_lo": 24,
-      "proj_hi": 87,
+      "proj_v2": 58,
+      "proj_lo": 23,
+      "proj_hi": 86,
       "exp_games": 3.8,
       "exp_ppg": 15.3,
       "ppg_lo": 11,
@@ -20497,13 +21190,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": 0.6
+      "lock": {
+        "proj": 59,
+        "lo": 24,
+        "hi": 87,
+        "exp_games": 3.8,
+        "exp_ppg": 15.3,
+        "ppg_lo": 11,
+        "ppg_hi": 20,
+        "sc_proj": 50,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.6,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "152",
@@ -20593,9 +21298,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 53,
-      "proj_lo": 22,
-      "proj_hi": 78,
+      "proj_v2": 52,
+      "proj_lo": 21,
+      "proj_hi": 77,
       "exp_games": 3.4,
       "exp_ppg": 15.5,
       "ppg_lo": 9,
@@ -20626,13 +21331,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": 0.9
+      "lock": {
+        "proj": 53,
+        "lo": 22,
+        "hi": 78,
+        "exp_games": 3.4,
+        "exp_ppg": 15.5,
+        "ppg_lo": 9,
+        "ppg_hi": 24,
+        "sc_proj": 52,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.9,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "153",
@@ -20754,6 +21471,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 3,
+        "lo": 0,
+        "hi": 7,
+        "exp_games": 1.6,
+        "exp_ppg": 2.1,
+        "ppg_lo": 0,
+        "ppg_hi": 4,
+        "sc_proj": 1,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20876,6 +21612,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 11,
+        "lo": 0,
+        "hi": 23,
+        "exp_games": 2.7,
+        "exp_ppg": 3.9,
+        "ppg_lo": 2,
+        "ppg_hi": 6,
+        "sc_proj": 9,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -20998,6 +21753,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 15,
+        "exp_games": 1.4,
+        "exp_ppg": 5.2,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 7,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -21120,6 +21894,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -21242,6 +22035,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 5.2,
+        "ppg_lo": 0,
+        "ppg_hi": 10,
+        "sc_proj": 4,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.",
+        "injury_return": "2026-12-27",
+        "official": "Out",
+        "missed_streak": 12,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -21364,6 +22176,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 40,
+        "lo": 16,
+        "hi": 59,
+        "exp_games": 2.1,
+        "exp_ppg": 19.6,
+        "ppg_lo": 9,
+        "ppg_hi": 26,
+        "sc_proj": 57,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Reed (ankle) has been ruled out for Monday's game against the Nets.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 2,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -21487,13 +22318,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          14.8
-        ]
-      ],
-      "props_adj": 0.3
+      "lock": {
+        "proj": 35,
+        "lo": 0,
+        "hi": 76,
+        "exp_games": 2.6,
+        "exp_ppg": 13.7,
+        "ppg_lo": 7,
+        "ppg_hi": 23,
+        "sc_proj": 42,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "160",
@@ -21583,9 +22426,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 88,
-      "proj_lo": 50,
-      "proj_hi": 109,
+      "proj_v2": 87,
+      "proj_lo": 49,
+      "proj_hi": 108,
       "exp_games": 3.8,
       "exp_ppg": 22.9,
       "ppg_lo": 17,
@@ -21616,13 +22459,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.6
-        ]
-      ],
-      "props_adj": 1.2
+      "lock": {
+        "proj": 88,
+        "lo": 50,
+        "hi": 109,
+        "exp_games": 3.8,
+        "exp_ppg": 22.9,
+        "ppg_lo": 17,
+        "ppg_hi": 30,
+        "sc_proj": 82,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 1.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "161",
@@ -22147,11 +23002,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.74,
-      "injury": "Day-To-Day \u00b7 Shoulder",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Green (shoulder) is listed as questionable for Monday's game against the Grizzlies.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T22:26Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png",
       "status": "watchlist",
       "sc_stats": {
@@ -23144,11 +23999,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.27,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Payton is questionable for Monday's game against the Grizzlies due to left knee swelling.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T22:35Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3134903.png",
       "status": "watchlist",
       "sc_stats": {
@@ -23205,16 +24060,16 @@
           5820000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Knee Effusion /",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 22,
+      "proj_v2": 25,
       "proj_lo": 0,
-      "proj_hi": 47,
-      "exp_games": 3.2,
+      "proj_hi": 54,
+      "exp_games": 3.6,
       "exp_ppg": 6.9,
       "ppg_lo": 3,
       "ppg_hi": 14,
@@ -23222,7 +24077,7 @@
       "game_odds": [
         [
           "2026-12-15T12:00:00+11:00",
-          0.455
+          0.91
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -23742,10 +24597,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          12.0
+          12.5
         ]
       ],
-      "props_adj": 0.7
+      "props_adj": 1.0
     },
     {
       "id": "178",
@@ -30718,6 +31573,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -34813,10 +35687,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          11.8
+          13.1
         ]
       ],
-      "props_adj": 0.8
+      "props_adj": 1.4
     },
     {
       "id": "269",
@@ -36050,10 +36924,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          11.2
+          11.4
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -0.5
     },
     {
       "id": "279",
@@ -38298,7 +39172,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T01:00Z",
+          10.3
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "297",
@@ -40035,13 +40916,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.5
-        ]
-      ],
-      "props_adj": 0.3
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 61,
+        "exp_games": 1.9,
+        "exp_ppg": 15.2,
+        "ppg_lo": 5,
+        "ppg_hi": 22,
+        "sc_proj": 15,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "311",
@@ -40167,10 +41060,10 @@
       "props": [
         [
           "2026-12-15T01:00Z",
-          13.3
+          14.0
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": 0.1
     },
     {
       "id": "312",
@@ -44682,6 +45575,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 39,
+        "lo": 0,
+        "hi": 82,
+        "exp_games": 2.0,
+        "exp_ppg": 19.6,
+        "ppg_lo": 8,
+        "ppg_hi": 27,
+        "sc_proj": 41,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Murphy (knees) has been ruled out for Monday's game against the Pistons.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 0,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -45055,6 +45967,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 46,
+        "lo": 19,
+        "hi": 68,
+        "exp_games": 3.7,
+        "exp_ppg": 12.6,
+        "ppg_lo": 5,
+        "ppg_hi": 26,
+        "sc_proj": 47,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -45675,10 +46606,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          18.4
+          16.8
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -1.1
     },
     {
       "id": "357",
@@ -45800,10 +46731,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          14.6
+          15.2
         ]
       ],
-      "props_adj": 0.1
+      "props_adj": 0.3
     },
     {
       "id": "358",
@@ -45826,11 +46757,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 7.67,
-      "injury": "Day-To-Day \u00b7 Wrist",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Brunson is questionable for Monday's game against the Rockets due to left wrist soreness.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T02:54Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
       "status": "watchlist",
       "sc_stats": {
@@ -45887,24 +46818,24 @@
           15140000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Wrist Soreness",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 49,
-      "proj_lo": 20,
-      "proj_hi": 72,
-      "exp_games": 2.4,
+      "proj_v2": 59,
+      "proj_lo": 24,
+      "proj_hi": 86,
+      "exp_games": 2.9,
       "exp_ppg": 20.6,
-      "ppg_lo": 9,
+      "ppg_lo": 14,
       "ppg_hi": 28,
       "avail": 0.952,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
-          0.476
+          0.952
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -45925,10 +46856,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          20.8
+          20.1
         ]
       ],
-      "props_adj": 0.1
+      "props_adj": -0.2
     },
     {
       "id": "359",
@@ -46305,11 +47236,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.12,
-      "injury": "Day-To-Day \u00b7 Illness",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Drummond (illness) has been downgraded to questionable for Monday's game against the Rockets.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T16:32Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6585.png",
       "status": "watchlist",
       "sc_stats": {
@@ -46366,24 +47297,24 @@
           8010000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Illness",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 15,
+      "proj_v2": 18,
       "proj_lo": 0,
-      "proj_hi": 32,
-      "exp_games": 1.5,
+      "proj_hi": 39,
+      "exp_games": 1.8,
       "exp_ppg": 10.2,
-      "ppg_lo": 2,
+      "ppg_lo": 3,
       "ppg_hi": 16,
       "avail": 0.5917,
       "game_odds": [
         [
           "2026-12-15T12:30:00+11:00",
-          0.296
+          0.592
         ],
         [
           "2026-12-17T12:00:00+11:00",
@@ -46490,9 +47421,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 33,
-      "proj_lo": 0,
-      "proj_hi": 71,
+      "proj_v2": 34,
+      "proj_lo": 1,
+      "proj_hi": 72,
       "exp_games": 2.2,
       "exp_ppg": 14.9,
       "ppg_lo": 4,
@@ -46522,10 +47453,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          16.3
+          16.8
         ]
       ],
-      "props_adj": 0.5
+      "props_adj": 0.6
     },
     {
       "id": "364",
@@ -47244,10 +48175,10 @@
       "props": [
         [
           "2026-12-15T01:30Z",
-          29.3
+          27.7
         ]
       ],
-      "props_adj": -0.7
+      "props_adj": -1.3
     },
     {
       "id": "370",
@@ -49375,6 +50306,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 37,
+        "exp_games": 0.7,
+        "exp_ppg": 26.4,
+        "ppg_lo": 10,
+        "ppg_hi": 35,
+        "sc_proj": 60,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Banchero (ankle) is \"progressing well\" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orlando Sentinel reports.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 21,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -49498,13 +50448,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.2
-        ]
-      ],
-      "props_adj": 0.2
+      "lock": {
+        "proj": 70,
+        "lo": 28,
+        "hi": 103,
+        "exp_games": 3.7,
+        "exp_ppg": 18.8,
+        "ppg_lo": 13,
+        "ppg_hi": 25,
+        "sc_proj": 61,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "389",
@@ -49594,9 +50556,9 @@
       "injury_official_reason": "Injury/Illness - Face mask",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 45,
-      "proj_lo": 19,
-      "proj_hi": 65,
+      "proj_v2": 44,
+      "proj_lo": 18,
+      "proj_hi": 64,
       "exp_games": 3.7,
       "exp_ppg": 11.7,
       "ppg_lo": 6,
@@ -49627,13 +50589,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.0
-        ]
-      ],
-      "props_adj": 1.4
+      "lock": {
+        "proj": 45,
+        "lo": 19,
+        "hi": 65,
+        "exp_games": 3.7,
+        "exp_ppg": 11.7,
+        "ppg_lo": 6,
+        "ppg_hi": 21,
+        "sc_proj": 40,
+        "injury": null,
+        "injury_note": "clear",
+        "injury_detail": null,
+        "injury_return": null,
+        "official": "Available",
+        "missed_streak": 0,
+        "props_adj": 1.4,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "390",
@@ -49756,13 +50730,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          16.8
-        ]
-      ],
-      "props_adj": -0.3
+      "lock": {
+        "proj": 60,
+        "lo": 24,
+        "hi": 89,
+        "exp_games": 3.4,
+        "exp_ppg": 17.5,
+        "ppg_lo": 10,
+        "ppg_hi": 27,
+        "sc_proj": 39,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "391",
@@ -49884,6 +50870,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 11,
+        "lo": 0,
+        "hi": 23,
+        "exp_games": 2.7,
+        "exp_ppg": 4.0,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 1,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50006,6 +51011,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 23,
+        "lo": 0,
+        "hi": 49,
+        "exp_games": 3.2,
+        "exp_ppg": 7.2,
+        "ppg_lo": 3,
+        "ppg_hi": 12,
+        "sc_proj": 22,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50129,13 +51153,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          20.1
-        ]
-      ],
-      "props_adj": 0.2
+      "lock": {
+        "proj": 74,
+        "lo": 30,
+        "hi": 109,
+        "exp_games": 3.8,
+        "exp_ppg": 19.6,
+        "ppg_lo": 14,
+        "ppg_hi": 26,
+        "sc_proj": 55,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "394",
@@ -50257,6 +51293,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 1.0,
+        "exp_ppg": 3.6,
+        "ppg_lo": 0,
+        "ppg_hi": 7,
+        "sc_proj": 1,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50347,9 +51402,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 55,
-      "proj_lo": 21,
-      "proj_hi": 81,
+      "proj_v2": 56,
+      "proj_lo": 22,
+      "proj_hi": 82,
       "exp_games": 3.6,
       "exp_ppg": 15.4,
       "ppg_lo": 10,
@@ -50380,13 +51435,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": -0.6
+      "lock": {
+        "proj": 55,
+        "lo": 21,
+        "hi": 81,
+        "exp_games": 3.6,
+        "exp_ppg": 15.4,
+        "ppg_lo": 10,
+        "ppg_hi": 21,
+        "sc_proj": 50,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.6,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "396",
@@ -50508,6 +51575,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 0.6,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Isaac (knee) has been ruled out for Sunday's game against the Cavaliers.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50630,6 +51716,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 14,
+        "exp_games": 1.9,
+        "exp_ppg": 3.4,
+        "ppg_lo": 0,
+        "ppg_hi": 7,
+        "sc_proj": 7,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50752,6 +51857,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports.",
+        "injury_return": "2027-01-01",
+        "official": "Out",
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50874,6 +51998,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.6,
+        "exp_ppg": 6.4,
+        "ppg_lo": 1,
+        "ppg_hi": 12,
+        "sc_proj": 0,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Penda (hamstring) has been ruled out for Sunday's game at Cleveland.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 23,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -50996,6 +52139,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 13,
+        "lo": 0,
+        "hi": 27,
+        "exp_games": 2.5,
+        "exp_ppg": 5.2,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 2,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -51119,13 +52281,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          13.9
-        ]
-      ],
-      "props_adj": 0.1
+      "lock": {
+        "proj": 47,
+        "lo": 19,
+        "hi": 70,
+        "exp_games": 3.5,
+        "exp_ppg": 13.6,
+        "ppg_lo": 7,
+        "ppg_hi": 22,
+        "sc_proj": 43,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.1,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "402",
@@ -51247,6 +52421,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 25,
+        "lo": 0,
+        "hi": 54,
+        "exp_games": 3.2,
+        "exp_ppg": 7.8,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 21,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -51369,6 +52562,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 27.4,
+        "ppg_lo": 11,
+        "ppg_hi": 36,
+        "sc_proj": 82,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports.",
+        "injury_return": "2026-12-23",
+        "official": "Out",
+        "missed_streak": 0,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -51392,11 +52604,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.19,
-      "injury": "Day-To-Day \u00b7 Knee",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Barlow (knee) is listed as probable for Monday's game against the Magic.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T22:16Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
       "status": "watchlist",
       "sc_stats": {
@@ -51453,16 +52665,16 @@
           9190000
         ]
       ],
-      "injury_note": "probable",
-      "injury_official": "Probable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Right Knee Sprain",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 20,
       "proj_lo": 0,
-      "proj_hi": 42,
-      "exp_games": 1.2,
+      "proj_hi": 43,
+      "exp_games": 1.3,
       "exp_ppg": 16.0,
       "ppg_lo": 6,
       "ppg_hi": 22,
@@ -51470,7 +52682,7 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.596
+          0.627
         ],
         [
           "2026-12-18T11:00:00+11:00",
@@ -51484,13 +52696,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          15.3
-        ]
-      ],
-      "props_adj": -0.2
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 42,
+        "exp_games": 1.2,
+        "exp_ppg": 16.0,
+        "ppg_lo": 6,
+        "ppg_hi": 22,
+        "sc_proj": 34,
+        "injury": "Day-To-Day",
+        "injury_note": "probable",
+        "injury_detail": "Barlow (knee) is listed as probable for Monday's game against the Magic.",
+        "injury_return": "2026-12-14",
+        "official": "Probable",
+        "missed_streak": 0,
+        "props_adj": -0.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "405",
@@ -51604,6 +52828,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 15,
+        "lo": 0,
+        "hi": 33,
+        "exp_games": 1.6,
+        "exp_ppg": 9.6,
+        "ppg_lo": 2,
+        "ppg_hi": 16,
+        "sc_proj": 30,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -51718,6 +52961,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 8,
+        "lo": 0,
+        "hi": 18,
+        "exp_games": 0.4,
+        "exp_ppg": 22.1,
+        "ppg_lo": 6,
+        "ppg_hi": 32,
+        "sc_proj": 40,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Brown (hamstring) is targeting Thursday's game against Dallas for his return to game action, Shams Charania of ESPN reports.",
+        "injury_return": "2026-12-17",
+        "official": "Out",
+        "missed_streak": 7,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -51833,13 +53095,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          9.3
-        ]
-      ],
-      "props_adj": -0.4
+      "lock": {
+        "proj": 19,
+        "lo": 0,
+        "hi": 41,
+        "exp_games": 1.9,
+        "exp_ppg": 10.2,
+        "ppg_lo": 3,
+        "ppg_hi": 16,
+        "sc_proj": 36,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.4,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "408",
@@ -51929,9 +53203,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 39,
+      "proj_v2": 40,
       "proj_lo": 0,
-      "proj_hi": 84,
+      "proj_hi": 85,
       "exp_games": 1.9,
       "exp_ppg": 20.9,
       "ppg_lo": 10,
@@ -51954,13 +53228,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          17.9
-        ]
-      ],
-      "props_adj": -1.3
+      "lock": {
+        "proj": 39,
+        "lo": 0,
+        "hi": 84,
+        "exp_games": 1.9,
+        "exp_ppg": 20.9,
+        "ppg_lo": 10,
+        "ppg_hi": 27,
+        "sc_proj": 74,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -1.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "409",
@@ -52074,6 +53360,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.4,
+        "exp_ppg": 3.2,
+        "ppg_lo": 0,
+        "ppg_hi": 6,
+        "sc_proj": 8,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -52097,11 +53402,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.19,
-      "injury": "Day-To-Day \u00b7 Hip",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Embiid (hip) has been downgraded to probable for Monday's game against the Magic, Austin Krell of Vertical 76 reports.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-14T17:18Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png",
       "status": "watchlist",
       "sc_stats": {
@@ -52158,16 +53463,16 @@
           17880000
         ]
       ],
-      "injury_note": "probable",
-      "injury_official": "Probable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Hip Soreness / Tightness",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 31,
       "proj_lo": 0,
-      "proj_hi": 65,
-      "exp_games": 1.2,
+      "proj_hi": 67,
+      "exp_games": 1.3,
       "exp_ppg": 24.5,
       "ppg_lo": 7,
       "ppg_hi": 35,
@@ -52175,7 +53480,7 @@
       "game_odds": [
         [
           "2026-12-15T11:00:00+11:00",
-          0.608
+          0.64
         ],
         [
           "2026-12-18T11:00:00+11:00",
@@ -52189,13 +53494,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          25.3
-        ]
-      ],
-      "props_adj": 0.2
+      "lock": {
+        "proj": 31,
+        "lo": 0,
+        "hi": 65,
+        "exp_games": 1.2,
+        "exp_ppg": 24.5,
+        "ppg_lo": 7,
+        "ppg_hi": 35,
+        "sc_proj": 60,
+        "injury": "Day-To-Day",
+        "injury_note": "probable",
+        "injury_detail": "Embiid (hip) has been downgraded to probable for Monday's game against the Magic, Austin Krell of Vertical 76 reports.",
+        "injury_return": "2026-12-14",
+        "official": "Probable",
+        "missed_streak": 0,
+        "props_adj": 0.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "411",
@@ -52309,6 +53626,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 7,
+        "lo": 0,
+        "hi": 15,
+        "exp_games": 1.3,
+        "exp_ppg": 5.4,
+        "ppg_lo": 0,
+        "ppg_hi": 11,
+        "sc_proj": 13,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -52423,6 +53759,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",
+        "injury_return": "2027-10-01",
+        "official": "Out",
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -52513,9 +53868,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 35,
+      "proj_v2": 36,
       "proj_lo": 0,
-      "proj_hi": 76,
+      "proj_hi": 77,
       "exp_games": 1.5,
       "exp_ppg": 24.8,
       "ppg_lo": 9,
@@ -52538,13 +53893,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          21.2
-        ]
-      ],
-      "props_adj": -1.2
+      "lock": {
+        "proj": 35,
+        "lo": 0,
+        "hi": 76,
+        "exp_games": 1.5,
+        "exp_ppg": 24.8,
+        "ppg_lo": 9,
+        "ppg_hi": 33,
+        "sc_proj": 65,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -1.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "414",
@@ -52658,6 +54025,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 1,
+        "lo": 0,
+        "hi": 3,
+        "exp_games": 0.8,
+        "exp_ppg": 1.5,
+        "ppg_lo": 0,
+        "ppg_hi": 3,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -52748,9 +54134,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 46,
-      "proj_lo": 18,
-      "proj_hi": 68,
+      "proj_v2": 47,
+      "proj_lo": 19,
+      "proj_hi": 69,
       "exp_games": 1.8,
       "exp_ppg": 25.2,
       "ppg_lo": 13,
@@ -52773,13 +54159,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          23.8
-        ]
-      ],
-      "props_adj": -0.6
+      "lock": {
+        "proj": 46,
+        "lo": 18,
+        "hi": 68,
+        "exp_games": 1.8,
+        "exp_ppg": 25.2,
+        "ppg_lo": 13,
+        "ppg_hi": 32,
+        "sc_proj": 69,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.6,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "416",
@@ -52893,6 +54291,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.4,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53007,6 +54424,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.4,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53121,6 +54557,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 6,
+        "lo": 0,
+        "hi": 12,
+        "exp_games": 1.7,
+        "exp_ppg": 3.2,
+        "ppg_lo": 1,
+        "ppg_hi": 5,
+        "sc_proj": 11,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53235,6 +54690,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 4.9,
+        "ppg_lo": 1,
+        "ppg_hi": 9,
+        "sc_proj": 5,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53350,13 +54824,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          8.0
-        ]
-      ],
-      "props_adj": -0.1
+      "lock": {
+        "proj": 16,
+        "lo": 0,
+        "hi": 34,
+        "exp_games": 1.9,
+        "exp_ppg": 8.3,
+        "ppg_lo": 1,
+        "ppg_hi": 18,
+        "sc_proj": 25,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.1,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "421",
@@ -53470,6 +54956,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.4,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53584,6 +55089,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.4,
+        "exp_ppg": 10.6,
+        "ppg_lo": 1,
+        "ppg_hi": 20,
+        "sc_proj": 26,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Wade (hamstring) won't play in Monday's game against Orlando.",
+        "injury_return": "2026-12-17",
+        "official": "Out",
+        "missed_streak": 7,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -53698,6 +55222,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 17,
+        "lo": 0,
+        "hi": 36,
+        "exp_games": 1.9,
+        "exp_ppg": 9.0,
+        "ppg_lo": 2,
+        "ppg_hi": 16,
+        "sc_proj": 32,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -55353,7 +56896,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-14T22:36Z",
+      "injury_updated": "2026-12-15T00:07Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -55600,11 +57143,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.74,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Peat is questionable for Monday's game against the Hawks due to left ankle soreness.",
+      "injury_return": "2026-12-14",
+      "injury_updated": "2026-12-15T00:03Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041953.png",
       "status": "watchlist",
       "sc_stats": {
@@ -55661,16 +57204,16 @@
           3790000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 8,
+      "injury_note": "questionable",
+      "injury_official": "Questionable",
+      "injury_official_game": "2026-12-14",
+      "injury_official_reason": "Injury/Illness - Left Ankle Soreness",
+      "injury_source": "nba",
+      "missed_streak": 0,
+      "proj_v2": 7,
       "proj_lo": 0,
-      "proj_hi": 18,
-      "exp_games": 2.3,
+      "proj_hi": 16,
+      "exp_games": 2.0,
       "exp_ppg": 3.7,
       "ppg_lo": 1,
       "ppg_hi": 7,
@@ -55678,7 +57221,7 @@
       "game_odds": [
         [
           "2026-12-15T13:00:00+11:00",
-          0.57
+          0.285
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -62151,6 +63694,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 8,
+        "lo": 0,
+        "hi": 16,
+        "exp_games": 1.7,
+        "exp_ppg": 4.4,
+        "ppg_lo": 1,
+        "ppg_hi": 7,
+        "sc_proj": 7,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -62274,13 +63836,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          29.8
-        ]
-      ],
-      "props_adj": -0.5
+      "lock": {
+        "proj": 93,
+        "lo": 52,
+        "hi": 115,
+        "exp_games": 3.0,
+        "exp_ppg": 31.2,
+        "ppg_lo": 22,
+        "ppg_hi": 41,
+        "sc_proj": 80,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.5,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "495",
@@ -62402,6 +63976,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 26,
+        "lo": 0,
+        "hi": 55,
+        "exp_games": 1.3,
+        "exp_ppg": 19.4,
+        "ppg_lo": 7,
+        "ppg_hi": 26,
+        "sc_proj": 38,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Barrett (hamstring injury management) has been ruled out for Monday's game against the Hornets, Josh Lewenberg of TSN.ca reports.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 0,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -62524,6 +64117,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 33,
+        "lo": 0,
+        "hi": 70,
+        "exp_games": 3.8,
+        "exp_ppg": 8.6,
+        "ppg_lo": 4,
+        "ppg_hi": 15,
+        "sc_proj": 27,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -62646,6 +64258,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 8,
+        "exp_games": 1.8,
+        "exp_ppg": 2.1,
+        "ppg_lo": 0,
+        "ppg_hi": 4,
+        "sc_proj": -2,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -62768,6 +64399,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 1.5,
+        "exp_ppg": 2.9,
+        "ppg_lo": 0,
+        "ppg_hi": 5,
+        "sc_proj": 3,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -62891,13 +64541,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          11.5
-        ]
-      ],
-      "props_adj": 0.3
+      "lock": {
+        "proj": 41,
+        "lo": 16,
+        "hi": 60,
+        "exp_games": 3.8,
+        "exp_ppg": 10.8,
+        "ppg_lo": 4,
+        "ppg_hi": 24,
+        "sc_proj": 44,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 0.3,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "500",
@@ -63019,6 +64681,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63141,6 +64822,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 0.8,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63263,6 +64963,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 0,
+        "lo": 0,
+        "hi": 0,
+        "exp_games": 0.0,
+        "exp_ppg": 7.7,
+        "ppg_lo": 1,
+        "ppg_hi": 14,
+        "sc_proj": 16,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports.",
+        "injury_return": "2026-12-22",
+        "official": "Out",
+        "missed_streak": 3,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63385,6 +65104,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.5,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63507,6 +65245,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 43,
+        "exp_games": 0.8,
+        "exp_ppg": 24.8,
+        "ppg_lo": 6,
+        "ppg_hi": 38,
+        "sc_proj": 44,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63629,6 +65386,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 20,
+        "lo": 0,
+        "hi": 42,
+        "exp_games": 3.3,
+        "exp_ppg": 6.0,
+        "ppg_lo": 2,
+        "ppg_hi": 14,
+        "sc_proj": 10,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63751,6 +65527,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 29,
+        "lo": 0,
+        "hi": 63,
+        "exp_games": 1.9,
+        "exp_ppg": 15.4,
+        "ppg_lo": 6,
+        "ppg_hi": 22,
+        "sc_proj": 31,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Murray-Boyles (leg) has been ruled out for Monday's game against the Hornets, Sam Perley of the Hornets' official site reports.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 1,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -63874,13 +65669,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          18.7
-        ]
-      ],
-      "props_adj": -0.2
+      "lock": {
+        "proj": 72,
+        "lo": 29,
+        "hi": 106,
+        "exp_games": 3.8,
+        "exp_ppg": 19.2,
+        "ppg_lo": 12,
+        "ppg_hi": 27,
+        "sc_proj": 64,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "508",
@@ -64003,13 +65810,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          19.1
-        ]
-      ],
-      "props_adj": -0.4
+      "lock": {
+        "proj": 65,
+        "lo": 26,
+        "hi": 95,
+        "exp_games": 3.2,
+        "exp_ppg": 20.2,
+        "ppg_lo": 14,
+        "ppg_hi": 26,
+        "sc_proj": 56,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.4,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "509",
@@ -64131,6 +65950,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 46,
+        "lo": 18,
+        "hi": 67,
+        "exp_games": 3.8,
+        "exp_ppg": 12.0,
+        "ppg_lo": 6,
+        "ppg_hi": 21,
+        "sc_proj": 33,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -64253,6 +66091,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 8,
+        "lo": 0,
+        "hi": 17,
+        "exp_games": 1.7,
+        "exp_ppg": 4.9,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 5,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -64376,13 +66233,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          12.7
-        ]
-      ],
-      "props_adj": -0.1
+      "lock": {
+        "proj": 49,
+        "lo": 20,
+        "hi": 72,
+        "exp_games": 3.8,
+        "exp_ppg": 12.9,
+        "ppg_lo": 7,
+        "ppg_hi": 22,
+        "sc_proj": 44,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": -0.1,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "512",
@@ -65864,7 +67733,7 @@
       "props": [
         [
           "2026-12-15T02:00Z",
-          16.1
+          15.6
         ]
       ],
       "props_adj": -0.1
@@ -65993,10 +67862,10 @@
       "props": [
         [
           "2026-12-15T02:00Z",
-          17.1
+          16.8
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": -0.0
     },
     {
       "id": "525",
@@ -67403,11 +69272,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 0.55,
-      "injury": "Day-To-Day \u00b7 Wrist",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "George (wrist) is listed as questionable for Monday's game against the Celtics.",
-      "injury_return": "2026-12-14",
-      "injury_updated": "2026-12-13T21:58Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png",
       "status": "watchlist",
       "sc_stats": {
@@ -67464,24 +69333,24 @@
           13540000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-14",
       "injury_official_reason": "Injury/Illness - Left Wrist Contusion",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 67,
-      "proj_lo": 26,
-      "proj_hi": 99,
-      "exp_games": 3.3,
+      "proj_v2": 77,
+      "proj_lo": 30,
+      "proj_hi": 114,
+      "exp_games": 3.8,
       "exp_ppg": 20.5,
       "ppg_lo": 14,
-      "ppg_hi": 28,
+      "ppg_hi": 27,
       "avail": 0.9493,
       "game_odds": [
         [
           "2026-12-15T11:30:00+11:00",
-          0.475
+          0.949
         ],
         [
           "2026-12-17T11:00:00+11:00",
@@ -67509,7 +69378,7 @@
           17.8
         ]
       ],
-      "props_adj": -1.0
+      "props_adj": -1.2
     },
     {
       "id": "537",
@@ -67631,7 +69500,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          5.8
+        ]
+      ],
+      "props_adj": -0.4
     },
     {
       "id": "538",
@@ -68119,7 +69995,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-15T00:30Z",
+          4.5
+        ]
+      ],
+      "props_adj": 0.4
     },
     {
       "id": "542",
@@ -68979,6 +70862,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 14,
+        "lo": 0,
+        "hi": 29,
+        "exp_games": 0.6,
+        "exp_ppg": 23.7,
+        "ppg_lo": 5,
+        "ppg_hi": 36,
+        "sc_proj": 43,
+        "injury": "Out",
+        "injury_note": "out",
+        "injury_detail": "Duren (hamstring/ankle) is listed as out for Monday's game versus Brooklyn.",
+        "injury_return": "2026-12-16",
+        "official": "Out",
+        "missed_streak": 22,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -70305,6 +72207,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 0.9,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -70789,6 +72710,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -71399,6 +73339,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -71643,6 +73602,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 11,
+        "exp_games": 0.9,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -72005,6 +73983,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -72725,6 +74722,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -73087,6 +75103,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -73323,6 +75358,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 2,
+        "lo": 0,
+        "hi": 4,
+        "exp_games": 0.4,
+        "exp_ppg": 5.5,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -73807,6 +75861,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -73929,6 +76002,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 0.9,
+        "exp_ppg": 5.5,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -75129,6 +77221,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 5,
+        "lo": 0,
+        "hi": 10,
+        "exp_games": 0.8,
+        "exp_ppg": 6.0,
+        "ppg_lo": 1,
+        "ppg_hi": 11,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -77155,9 +79266,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 15,
-      "proj_lo": 1,
-      "proj_hi": 32,
+      "proj_v2": 14,
+      "proj_lo": 0,
+      "proj_hi": 31,
       "exp_games": 2.3,
       "exp_ppg": 6.2,
       "ppg_lo": 1,
@@ -77188,13 +79299,25 @@
         "gp": 0,
         "src": ""
       },
-      "props": [
-        [
-          "2026-12-15T00:00Z",
-          10.8
-        ]
-      ],
-      "props_adj": 1.2
+      "lock": {
+        "proj": 15,
+        "lo": 1,
+        "hi": 32,
+        "exp_games": 2.3,
+        "exp_ppg": 6.2,
+        "ppg_lo": 1,
+        "ppg_hi": 13,
+        "sc_proj": 13,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": 1.2,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
+      }
     },
     {
       "id": "617",
@@ -78158,6 +80281,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -79488,6 +81630,25 @@
         "pts": 0,
         "gp": 0,
         "src": ""
+      },
+      "lock": {
+        "proj": 4,
+        "lo": 0,
+        "hi": 9,
+        "exp_games": 0.8,
+        "exp_ppg": 5.3,
+        "ppg_lo": 1,
+        "ppg_hi": 10,
+        "sc_proj": 0,
+        "injury": null,
+        "injury_note": null,
+        "injury_detail": null,
+        "injury_return": null,
+        "official": null,
+        "missed_streak": null,
+        "props_adj": null,
+        "at": "2026-12-14T23:00:59.709143+00:00",
+        "tip": "2026-12-15T00:00:00+00:00"
       }
     },
     {
@@ -80633,16 +82794,16 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_05_45PM.pdf",
-    "published": "2026-12-14T17:45",
-    "rows": 88,
-    "matched": 88,
-    "used": 88
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_15PM.pdf",
+    "published": "2026-12-14T19:15",
+    "rows": 89,
+    "matched": 89,
+    "used": 89
   },
   "propsInfo": {
-    "at": "2026-12-14T23:00:59.875013+00:00",
-    "games": 11,
-    "players": 145,
+    "at": "2026-12-15T00:23:51.031013+00:00",
+    "games": 8,
+    "players": 109,
     "w": 0.45
   },
   "projectionModel": {
