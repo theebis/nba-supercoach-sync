@@ -4303,7 +4303,7 @@
         if (!byTime.has(key)) byTime.set(key, { ms, teams: [] });
         byTime.get(key).teams.push(tm);
       });
-      const myTeams = new Set(getSquadPlayers().map((p) => p.team));
+      const myTeams = new Set(S.getSquadPlayers().map((p) => p.team));
       const openCount = state.computed.filter((p) => !S.roundLock.isLocked(p) && !p.isInactive && !p.isFringeDnp).length;
       const groups = [...byTime.values()].slice(0, 6).map(({ ms, teams }) => {
         const btns = teams.sort().map((tm) => {
