@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-15T10:33:02.881705+00:00",
+  "lastUpdated": "2026-12-15T12:59:45.332445+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -19399,10 +19399,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          16.9
+          16.6
         ]
       ],
-      "props_adj": -0.8
+      "props_adj": -0.9
     },
     {
       "id": "130",
@@ -20246,10 +20246,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          13.3
+          11.8
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -1.2
     },
     {
       "id": "137",
@@ -20700,9 +20700,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 73,
-      "proj_lo": 29,
-      "proj_hi": 108,
+      "proj_v2": 74,
+      "proj_lo": 30,
+      "proj_hi": 109,
       "exp_games": 2.5,
       "exp_ppg": 29.9,
       "ppg_lo": 16,
@@ -20732,10 +20732,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          28.3
+          28.6
         ]
       ],
-      "props_adj": -0.6
+      "props_adj": -0.5
     },
     {
       "id": "141",
@@ -60157,7 +60157,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-15T10:01Z",
+      "injury_updated": "2026-12-15T12:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -60939,10 +60939,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          26.7
+          27.3
         ]
       ],
-      "props_adj": -0.4
+      "props_adj": -0.2
     },
     {
       "id": "443",
@@ -61064,10 +61064,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          15.2
+          15.4
         ]
       ],
-      "props_adj": 0.0
+      "props_adj": 0.1
     },
     {
       "id": "444",
@@ -61307,10 +61307,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          10.9
+          10.6
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": -0.3
     },
     {
       "id": "446",
@@ -61432,10 +61432,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          24.8
+          25.3
         ]
       ],
-      "props_adj": -0.1
+      "props_adj": 0.1
     },
     {
       "id": "447",
@@ -61557,10 +61557,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          10.7
+          11.0
         ]
       ],
-      "props_adj": -0.2
+      "props_adj": -0.1
     },
     {
       "id": "448",
@@ -62122,9 +62122,9 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 28,
-      "proj_lo": 0,
-      "proj_hi": 61,
+      "proj_v2": 29,
+      "proj_lo": 1,
+      "proj_hi": 62,
       "exp_games": 1.8,
       "exp_ppg": 16.0,
       "ppg_lo": 6,
@@ -62154,10 +62154,10 @@
       "props": [
         [
           "2026-12-16T04:00Z",
-          17.4
+          20.2
         ]
       ],
-      "props_adj": 0.4
+      "props_adj": 1.1
     },
     {
       "id": "453",
@@ -87331,14 +87331,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05_30AM.pdf",
-    "published": "2026-12-15T05:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_07_45AM.pdf",
+    "published": "2026-12-15T07:45",
     "rows": 13,
     "matched": 13,
     "used": 13
   },
   "propsInfo": {
-    "at": "2026-12-15T10:33:02.996590+00:00",
+    "at": "2026-12-15T12:59:45.534260+00:00",
     "games": 2,
     "players": 25,
     "w": 0.45
