@@ -123,12 +123,29 @@ def _merged_minutes(nba, espn, p, now, season_start, unique=False):
     return [by_day[d] for d in sorted(by_day)]
 
 
-def _espn_rows(espn, p, now, season_start):
+def _espn_rows(espn, p, now, season_start, nba=None, unique=False):
     m = re.search(r"/full/(\d+)\.png", p.get("photo") or "")
     if not m:
         return []
-    return sorted((r for r in espn["rows"] if str(r["id"]) == m.group(1) and season_start <= r["t"] <= now and not r["dnp"] and r["min"] > 0),
-                  key=lambda r: r["t"])
+    all_espn = {}
+    by_day = {}
+    for r in espn["rows"]:
+        if str(r["id"]) == m.group(1) and season_start <= r["t"] <= now:
+            day = ps.game_day(r["t"])
+            all_espn[day] = r
+            if not r["dnp"] and r["min"] > 0:
+                by_day[day] = r
+    if nba:
+        nk = ps.norm(p["name"])
+        for r in nba["rows"]:
+            if ps.norm(r["name"]) == nk and (unique or r["team"] == p["team"]) and r["t"] <= now:
+                day = ps.game_day(r["t"])
+                if r.get("played") and (ps.iso_min(r.get("min")) or 0) > 0:
+                    if day in all_espn and day not in by_day:
+                        by_day[day] = all_espn[day]
+                else:
+                    by_day.pop(day, None)
+    return [by_day[d] for d in sorted(by_day)]
 
 
 def test_real_signals_quote_only_real_numbers():
@@ -171,7 +188,7 @@ def test_real_signals_match_the_raw_data():
                     assert abs(last - prior) >= ps.MIN_DELTA
                     checked[k] = checked.get(k, 0) + 1
             elif k in ("fga_up", "fga_down", "starter_in", "starter_out"):
-                rows = _espn_rows(espn, p, now, season_start)
+                rows = _espn_rows(espn, p, now, season_start, nba=nba, unique=name_counts.get(ps.norm(p["name"])) == 1)
                 if len(rows) >= ps.LAST + ps.PRIOR:
                     last, prior = rows[-3:], rows[-10:-3]
                     if k.startswith("fga"):
