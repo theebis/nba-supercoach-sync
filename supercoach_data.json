@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-16T22:21:58.725029+00:00",
+  "lastUpdated": "2026-12-16T23:04:39.682679+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -22762,16 +22762,16 @@
           8680000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-16",
       "injury_official_reason": "Injury/Illness - Illness",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 55,
+      "proj_v2": 48,
       "proj_lo": 22,
-      "proj_hi": 92,
-      "exp_games": 3.1,
+      "proj_hi": 78,
+      "exp_games": 2.7,
       "exp_ppg": 15.5,
       "ppg_lo": 9,
       "ppg_hi": 24,
@@ -22779,7 +22779,7 @@
       "game_odds": [
         [
           "2026-12-17T11:00:00+11:00",
-          0.42
+          0.0
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -29406,9 +29406,9 @@
       "owned": 14.95,
       "injury": "Day-To-Day \u00b7 Calf",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Haliburton (calf) is questionable for Wednesday's game against the Warriors.",
+      "injury_detail": "Head coach Rick Carlisle said he expects Haliburton (calf) to play in Wednesday's game against the Warriors, Tony East of Forbes.com reports.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-15T22:21Z",
+      "injury_updated": "2026-12-16T22:27Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "sc_stats": {
@@ -29864,10 +29864,10 @@
       "props": [
         [
           "2026-12-17T00:00Z",
-          12.3
+          12.7
         ]
       ],
-      "props_adj": -0.1
+      "props_adj": -0.0
     },
     {
       "id": "205",
@@ -41005,7 +41005,7 @@
       "injury_note": "clear",
       "injury_official": "Available",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Injury/Illness - Left Elbow Inflammation / Soreness",
+      "injury_official_reason": "Injury/Illness - Left Elbow",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 29,
@@ -46089,7 +46089,7 @@
       "injury_note": "questionable",
       "injury_official": "Questionable",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Injury/Illness - Right Shin / Tibia Contusion",
+      "injury_official_reason": "Injury/Illness - Right Shin / Tibia",
       "injury_source": "nba",
       "missed_streak": 0,
       "proj_v2": 46,
@@ -60829,9 +60829,9 @@
       "owned": 0.32,
       "injury": "Out \u00b7 Back",
       "injury_status": "Out",
-      "injury_detail": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T22:16Z",
+      "injury_detail": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-16T22:51Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -60888,28 +60888,28 @@
           6090000
         ]
       ],
-      "injury_note": "doubtful",
-      "injury_official": "Doubtful",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-16",
       "injury_official_reason": "Injury/Illness - Cervical Thoracic Sprain",
       "injury_source": "nba",
       "missed_streak": 3,
-      "proj_v2": 13,
+      "proj_v2": 12,
       "proj_lo": 0,
-      "proj_hi": 28,
-      "exp_games": 1.7,
+      "proj_hi": 26,
+      "exp_games": 1.6,
       "exp_ppg": 7.7,
-      "ppg_lo": 4,
-      "ppg_hi": 13,
+      "ppg_lo": 2,
+      "ppg_hi": 12,
       "avail": 0.8353,
       "game_odds": [
         [
           "2026-12-17T11:00:00+11:00",
-          0.017
+          0.0
         ],
         [
           "2026-12-19T12:00:00+11:00",
-          0.835
+          0.752
         ],
         [
           "2026-12-21T08:00:00+11:00",
@@ -70013,11 +70013,11 @@
       "next_round_games": 3,
       "round_after_games": 4,
       "owned": 1.71,
-      "injury": "Day-To-Day \u00b7 Lower Leg",
-      "injury_status": "Day-To-Day",
+      "injury": "Out \u00b7 Lower Leg",
+      "injury_status": "Out",
       "injury_detail": "Murray-Boyles (leg) is questionable for Wednesday against the Spurs, per Vivek Jacob of the Raptors' official site.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-15T21:20Z",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-16T22:50Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png",
       "status": "watchlist",
       "sc_stats": {
@@ -75874,16 +75874,16 @@
           18440000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "clear",
+      "injury_official": "Available",
       "injury_official_game": "2026-12-16",
       "injury_official_reason": "Injury/Illness - Right Hamstring Strain, Left Ankle Sprain",
       "injury_source": "nba",
       "missed_streak": 23,
-      "proj_v2": 13,
+      "proj_v2": 14,
       "proj_lo": 0,
-      "proj_hi": 28,
-      "exp_games": 0.5,
+      "proj_hi": 30,
+      "exp_games": 0.6,
       "exp_ppg": 23.7,
       "ppg_lo": 5,
       "ppg_hi": 36,
@@ -75891,7 +75891,7 @@
       "game_odds": [
         [
           "2026-12-17T11:00:00+11:00",
-          0.147
+          0.195
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -88788,14 +88788,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_15PM.pdf",
-    "published": "2026-12-16T17:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_00PM.pdf",
+    "published": "2026-12-16T18:00",
     "rows": 104,
     "matched": 104,
     "used": 104
   },
   "propsInfo": {
-    "at": "2026-12-16T22:21:58.891970+00:00",
+    "at": "2026-12-16T23:04:39.847372+00:00",
     "games": 13,
     "players": 39,
     "w": 0.45
