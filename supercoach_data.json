@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-16T19:30:48.100118+00:00",
+  "lastUpdated": "2026-12-16T20:31:00.627269+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -29860,7 +29860,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:00Z",
+          12.3
+        ]
+      ],
+      "props_adj": -0.1
     },
     {
       "id": "205",
@@ -30950,7 +30957,14 @@
         "pts": 0,
         "gp": 0,
         "src": ""
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:00Z",
+          11.3
+        ]
+      ],
+      "props_adj": -0.0
     },
     {
       "id": "214",
@@ -46011,11 +46025,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 2.48,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Lower Leg",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-16T19:20Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png",
       "status": "watchlist",
       "sc_stats": {
@@ -46819,11 +46833,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.99,
-      "injury": "Day-To-Day \u00b7 Wrist",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-15T23:12Z",
+      "injury": "Out \u00b7 Wrist",
+      "injury_status": "Out",
+      "injury_detail": "Shannon (wrist) has been ruled out for Wednesday's game against the Lakers.",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-16T19:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png",
       "status": "watchlist",
       "sc_stats": {
@@ -46886,12 +46900,12 @@
       "injury_official_reason": "Injury/Illness - Left Wrist Contusion",
       "injury_source": "nba",
       "missed_streak": 2,
-      "proj_v2": 11,
+      "proj_v2": 10,
       "proj_lo": 0,
-      "proj_hi": 24,
-      "exp_games": 0.8,
+      "proj_hi": 22,
+      "exp_games": 0.7,
       "exp_ppg": 13.9,
-      "ppg_lo": 3,
+      "ppg_lo": 2,
       "ppg_hi": 23,
       "avail": 0.8169,
       "game_odds": [
@@ -46901,7 +46915,7 @@
         ],
         [
           "2026-12-19T12:00:00+11:00",
-          0.817
+          0.735
         ]
       ],
       "progress": {
@@ -60817,7 +60831,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T19:01Z",
+      "injury_updated": "2026-12-16T20:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -88774,16 +88788,16 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_15PM.pdf",
-    "published": "2026-12-16T14:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_15PM.pdf",
+    "published": "2026-12-16T15:15",
     "rows": 94,
     "matched": 94,
     "used": 94
   },
   "propsInfo": {
-    "at": "2026-12-16T19:30:48.271283+00:00",
+    "at": "2026-12-16T20:31:00.795842+00:00",
     "games": 13,
-    "players": 37,
+    "players": 39,
     "w": 0.45
   },
   "projectionModel": {
