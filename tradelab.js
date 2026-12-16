@@ -1129,17 +1129,19 @@
     const singles = bestSingles(state, squad, bank, new Set(), advisor.n >= 3 ? 36 : 60);
     let results;
     if (advisor.n === 1) {
-      // Variety: at most two ideas per player going out, so one obvious sell doesn't fill the list
+      // Variety: at most two ideas per player going out, so one obvious sell doesn't fill the list.
+      // Never suggest negative-value trades in the general list (focused player lookups still show the best option).
       const perOut = {};
-      results = singles.filter((r) => !(tradeBudget(state).hurdle > 0 && r.value <= 0)).filter((r) => {
+      const focused = !!(advisor.focusOut || advisor.focusIn);
+      results = singles.filter((r) => focused ? !(tradeBudget(state).hurdle > 0 && r.value <= 0) : r.value > 0).filter((r) => {
         const id = r.trades[0].o.id;
         perOut[id] = (perOut[id] || 0) + 1;
-        return advisor.focusOut || advisor.focusIn || perOut[id] <= 2;
+        return focused || perOut[id] <= 2;
       }).slice(0, 10);
     } else {
-      // 2-4 trades: start from each of the best singles, then keep adding the best follow-up
+      // 2-4 trades: start from each of the best positive singles, then keep adding the best follow-up
       // with the updated squad and bank (each step scored with the exact lineup solver)
-      const starts = singles.slice(0, advisor.n >= 3 ? 5 : 8);
+      const starts = singles.filter((r) => r.value > 0).slice(0, advisor.n >= 3 ? 5 : 8);
       const follow = advisor.n >= 3 ? 8 : 12;
       const seen = new Set();
       results = [];
@@ -1393,7 +1395,7 @@
     }, 30);
   }
 
-  const confOf = (p) => (p >= 0.75 ? ["strong", "Strong"] : p >= 0.6 ? ["lean", "Lean"] : ["flip", "Coin flip"]);
+  const confOf = (p) => (p >= 0.75 ? ["strong", "Strong"] : p >= 0.6 ? ["lean", "Lean"] : p >= 0.45 ? ["flip", "Coin flip"] : ["flip", "Unlikely"]);
 
   // How to make a trade legal on SuperCoach's trade screen when the player coming in doesn't fit the empty slot:
   // which dual-position players to press S on, in order (court.js planSwings, from your My Squad board).

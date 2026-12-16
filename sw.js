@@ -5,11 +5,11 @@
    - Scripts/styles with a ?v=N version and icons: saved copy first (a new version has a new address).
    - Live scores (ESPN), analytics and everything else: straight to the network, never saved.
    Bump VERSION to clear old saved copies. */
-const VERSION = "sclab-v28";
+const VERSION = "sclab-v29";
 const SHELL = [
   "./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "grain.js?v=2", "sclab.css?v=15", "sclab.js?v=5", "pricing.js?v=9",
-  "court.js?v=52", "tradelab.js?v=70", "planner.js?v=10", "account.js?v=9",
+  "court.js?v=52", "tradelab.js?v=71", "planner.js?v=10", "account.js?v=9",
   "briefing.js?v=9", "captains.js?v=14", "live.js?v=48", "schedule.js?v=4",
   "playerctx.js?v=2", "week.js?v=4", "trackrecord.js?v=1", "notify.js?v=12",
   "importmatch.js?v=18", "importer.js?v=25", "share.js?v=6", "rivals.js?v=22",
