@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-16T04:06:19.506833+00:00",
+  "lastUpdated": "2026-12-16T08:18:43.519462+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -3601,7 +3601,7 @@
           11150000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
@@ -3670,8 +3670,8 @@
       "avg5": 7.4,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 8,
       "actual_price_change": 0,
       "price_after": 5330000,
       "next_round_games": 4,
@@ -3744,19 +3744,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 12,
-      "proj_lo": 0,
-      "proj_hi": 25,
-      "exp_games": 2.1,
+      "proj_v2": 16,
+      "proj_lo": 8,
+      "proj_hi": 24,
+      "exp_games": 2.4,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 9,
       "avail": 0.6973,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.697
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.697
@@ -3767,11 +3763,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 8,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 12,
@@ -3791,7 +3787,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.609718+00:00"
     },
     {
       "id": "15",
@@ -8352,7 +8350,14 @@
         "props_adj": null,
         "at": "2026-12-15T00:23:50.809328+00:00",
         "tip": "2026-12-15T00:30:00+00:00"
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:00Z",
+          14.8
+        ]
+      ],
+      "props_adj": 0.6
     },
     {
       "id": "48",
@@ -8628,7 +8633,14 @@
         "props_adj": null,
         "at": "2026-12-15T00:23:50.809328+00:00",
         "tip": "2026-12-15T00:30:00+00:00"
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:00Z",
+          11.9
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "50",
@@ -8904,7 +8916,14 @@
         "props_adj": null,
         "at": "2026-12-15T00:23:50.809328+00:00",
         "tip": "2026-12-15T00:30:00+00:00"
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:00Z",
+          28.2
+        ]
+      ],
+      "props_adj": 0.5
     },
     {
       "id": "52",
@@ -14380,7 +14399,7 @@
       "injury_note": "out",
       "injury_official": "Out",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Injury/Illness - Right Metacarpal Fracture",
+      "injury_official_reason": "Injury/Illness - Right Metacarpal",
       "injury_source": "nba",
       "missed_streak": 15,
       "proj_v2": 0,
@@ -14446,8 +14465,8 @@
       "avg5": 56.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 24,
       "actual_price_change": 0,
       "price_after": 15520000,
       "next_round_games": 3,
@@ -14520,19 +14539,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 79,
-      "proj_lo": 32,
-      "proj_hi": 116,
-      "exp_games": 3.7,
+      "proj_v2": 83,
+      "proj_lo": 48,
+      "proj_hi": 111,
+      "exp_games": 3.8,
       "exp_ppg": 21.4,
       "ppg_lo": 14,
       "ppg_hi": 30,
       "avail": 0.9203,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.92
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.92
@@ -14547,11 +14562,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 24,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 78,
@@ -14571,7 +14586,9 @@
         "props_adj": -1.0,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610237+00:00"
     },
     {
       "id": "93",
@@ -14661,19 +14678,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 31,
+      "proj_v2": 23,
       "proj_lo": 0,
-      "proj_hi": 67,
-      "exp_games": 3.2,
+      "proj_hi": 50,
+      "exp_games": 2.4,
       "exp_ppg": 9.8,
       "ppg_lo": 5,
       "ppg_hi": 17,
       "avail": 0.7977,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.798
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.798
@@ -14688,8 +14701,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -14802,19 +14815,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 10,
-      "exp_games": 1.3,
+      "proj_hi": 7,
+      "exp_games": 1.0,
       "exp_ppg": 3.6,
       "ppg_lo": 0,
       "ppg_hi": 7,
       "avail": 0.3188,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.319
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.319
@@ -14829,8 +14838,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -14945,17 +14954,13 @@
       "missed_streak": null,
       "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.9,
+      "proj_hi": 5,
+      "exp_games": 0.6,
       "exp_ppg": 3.9,
       "ppg_lo": 1,
       "ppg_hi": 7,
       "avail": 0.2153,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.215
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.215
@@ -14970,8 +14975,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -15010,8 +15015,8 @@
       "avg5": 67.2,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 28,
       "actual_price_change": 0,
       "price_after": 16390000,
       "next_round_games": 3,
@@ -15084,19 +15089,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 71,
-      "proj_lo": 29,
-      "proj_hi": 105,
-      "exp_games": 3.3,
+      "proj_v2": 81,
+      "proj_lo": 49,
+      "proj_hi": 107,
+      "exp_games": 3.4,
       "exp_ppg": 21.9,
       "ppg_lo": 15,
       "ppg_hi": 29,
       "avail": 0.813,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.813
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.813
@@ -15111,11 +15112,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 28,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 70,
@@ -15135,7 +15136,9 @@
         "props_adj": -0.9,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610264+00:00"
     },
     {
       "id": "97",
@@ -15225,19 +15228,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 31,
+      "proj_v2": 23,
       "proj_lo": 0,
-      "proj_hi": 66,
-      "exp_games": 2.8,
+      "proj_hi": 50,
+      "exp_games": 2.1,
       "exp_ppg": 11.0,
       "ppg_lo": 5,
       "ppg_hi": 21,
       "avail": 0.7057,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.706
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.706
@@ -15252,8 +15251,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -15292,8 +15291,8 @@
       "avg5": 35.2,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 13,
       "actual_price_change": 0,
       "price_after": 8030000,
       "next_round_games": 3,
@@ -15366,19 +15365,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 42,
-      "proj_lo": 17,
-      "proj_hi": 61,
-      "exp_games": 3.4,
+      "proj_v2": 44,
+      "proj_lo": 13,
+      "proj_hi": 80,
+      "exp_games": 3.6,
       "exp_ppg": 12.2,
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.8513,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.851
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.851
@@ -15393,11 +15388,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 13,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 41,
@@ -15417,7 +15412,9 @@
         "props_adj": -0.7,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610277+00:00"
     },
     {
       "id": "99",
@@ -15507,19 +15504,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 6,
-      "exp_games": 1.0,
+      "proj_hi": 5,
+      "exp_games": 0.7,
       "exp_ppg": 3.0,
       "ppg_lo": 0,
       "ppg_hi": 6,
       "avail": 0.2383,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.238
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.238
@@ -15534,8 +15527,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -15574,8 +15567,8 @@
       "avg5": 83.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 27,
       "actual_price_change": 0,
       "price_after": 18200000,
       "next_round_games": 3,
@@ -15648,19 +15641,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 97,
-      "proj_lo": 54,
-      "proj_hi": 120,
-      "exp_games": 3.7,
+      "proj_v2": 99,
+      "proj_lo": 56,
+      "proj_hi": 134,
+      "exp_games": 3.8,
       "exp_ppg": 25.8,
       "ppg_lo": 20,
       "ppg_hi": 32,
       "avail": 0.9356,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.936
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.936
@@ -15675,11 +15664,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 27,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 96,
@@ -15699,7 +15688,9 @@
         "props_adj": -0.6,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610290+00:00"
     },
     {
       "id": "101",
@@ -15715,8 +15706,8 @@
       "avg5": 61.6,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 20,
       "actual_price_change": 0,
       "price_after": 16560000,
       "next_round_games": 3,
@@ -15789,19 +15780,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 38,
-      "proj_lo": 0,
+      "proj_v2": 48,
+      "proj_lo": 20,
       "proj_hi": 80,
-      "exp_games": 1.6,
+      "exp_games": 2.2,
       "exp_ppg": 23.5,
       "ppg_lo": 10,
       "ppg_hi": 32,
       "avail": 0.3992,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.399
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.399
@@ -15816,11 +15803,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 20,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 38,
@@ -15840,7 +15827,9 @@
         "props_adj": -0.3,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610296+00:00"
     },
     {
       "id": "102",
@@ -15930,19 +15919,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 13,
+      "proj_v2": 10,
       "proj_lo": 0,
-      "proj_hi": 29,
-      "exp_games": 2.4,
+      "proj_hi": 22,
+      "exp_games": 1.8,
       "exp_ppg": 5.7,
       "ppg_lo": 1,
       "ppg_hi": 12,
       "avail": 0.5908,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.591
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.591
@@ -15957,8 +15942,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -15997,8 +15982,8 @@
       "avg5": 32.6,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 1,
       "actual_price_change": 0,
       "price_after": 5800000,
       "next_round_games": 3,
@@ -16071,19 +16056,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 31,
-      "proj_lo": 0,
-      "proj_hi": 66,
+      "proj_v2": 24,
+      "proj_lo": 1,
+      "proj_hi": 51,
       "exp_games": 3.8,
       "exp_ppg": 8.2,
       "ppg_lo": 3,
       "ppg_hi": 17,
       "avail": 0.9471,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.947
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.947
@@ -16098,11 +16079,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 1,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 31,
@@ -16122,7 +16103,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610310+00:00"
     },
     {
       "id": "104",
@@ -16138,8 +16121,8 @@
       "avg5": 43.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 12,
       "actual_price_change": 0,
       "price_after": 6990000,
       "next_round_games": 3,
@@ -16212,19 +16195,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 46,
-      "proj_lo": 19,
-      "proj_hi": 68,
+      "proj_v2": 47,
+      "proj_lo": 12,
+      "proj_hi": 86,
       "exp_games": 3.8,
       "exp_ppg": 12.3,
       "ppg_lo": 6,
       "ppg_hi": 21,
       "avail": 0.9433,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.943
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.943
@@ -16239,11 +16218,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 12,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 45,
@@ -16263,7 +16242,9 @@
         "props_adj": -0.6,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610316+00:00"
     },
     {
       "id": "105",
@@ -16347,7 +16328,7 @@
           5730000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
@@ -16363,10 +16344,6 @@
       "avail": 0.1962,
       "game_odds": [
         [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-17T11:00:00+11:00",
           0.0
         ],
@@ -16380,8 +16357,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -16420,8 +16397,8 @@
       "avg5": 24.2,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": -3,
       "actual_price_change": 0,
       "price_after": 8610000,
       "next_round_games": 3,
@@ -16494,19 +16471,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 26,
-      "proj_lo": 0,
-      "proj_hi": 55,
-      "exp_games": 2.7,
+      "proj_v2": 16,
+      "proj_lo": -3,
+      "proj_hi": 38,
+      "exp_games": 3.1,
       "exp_ppg": 9.4,
       "ppg_lo": 5,
       "ppg_hi": 15,
       "avail": 0.6866,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.687
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.687
@@ -16521,11 +16494,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": -3,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 26,
@@ -16545,7 +16518,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610330+00:00"
     },
     {
       "id": "107",
@@ -16635,19 +16610,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.8,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1962,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.196
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.196
@@ -16662,8 +16633,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -16702,8 +16673,8 @@
       "avg5": 37.2,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 6,
       "actual_price_change": 0,
       "price_after": 10620000,
       "next_round_games": 3,
@@ -16776,19 +16747,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 52,
-      "proj_lo": 21,
-      "proj_hi": 77,
-      "exp_games": 3.6,
+      "proj_v2": 45,
+      "proj_lo": 6,
+      "proj_hi": 89,
+      "exp_games": 3.7,
       "exp_ppg": 14.6,
       "ppg_lo": 8,
       "ppg_hi": 25,
       "avail": 0.8897,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.89
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.89
@@ -16803,11 +16770,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 6,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 52,
@@ -16827,7 +16794,9 @@
         "props_adj": -0.3,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610344+00:00"
     },
     {
       "id": "109",
@@ -18070,7 +18039,14 @@
         "props_adj": null,
         "at": "2026-12-15T00:23:50.809328+00:00",
         "tip": "2026-12-15T01:00:00+00:00"
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:30Z",
+          20.6
+        ]
+      ],
+      "props_adj": 0.1
     },
     {
       "id": "118",
@@ -19468,8 +19444,8 @@
       "avg5": 26.6,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 17,
       "actual_price_change": 0,
       "price_after": 7680000,
       "next_round_games": 4,
@@ -19542,8 +19518,8 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 24,
-      "proj_lo": 0,
+      "proj_v2": 33,
+      "proj_lo": 17,
       "proj_hi": 52,
       "exp_games": 2.9,
       "exp_ppg": 8.5,
@@ -19551,10 +19527,6 @@
       "ppg_hi": 14,
       "avail": 0.9511,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.951
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.951
@@ -19565,11 +19537,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 17,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 24,
@@ -19589,7 +19561,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610475+00:00"
     },
     {
       "id": "129",
@@ -19605,8 +19579,8 @@
       "avg5": 56.6,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 13,
       "actual_price_change": 0,
       "price_after": 12710000,
       "next_round_games": 4,
@@ -19679,19 +19653,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 47,
-      "proj_lo": 19,
-      "proj_hi": 69,
-      "exp_games": 2.5,
+      "proj_v2": 45,
+      "proj_lo": 13,
+      "proj_hi": 80,
+      "exp_games": 2.7,
       "exp_ppg": 19.0,
       "ppg_lo": 8,
       "ppg_hi": 25,
       "avail": 0.829,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.829
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.829
@@ -19702,11 +19672,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 13,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 46,
@@ -19726,7 +19696,9 @@
         "props_adj": -0.9,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610481+00:00"
     },
     {
       "id": "130",
@@ -19742,8 +19714,8 @@
       "avg5": 28.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 6,
       "actual_price_change": 0,
       "price_after": 5220000,
       "next_round_games": 4,
@@ -19816,19 +19788,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 27,
-      "proj_lo": 0,
-      "proj_hi": 58,
+      "proj_v2": 24,
+      "proj_lo": 6,
+      "proj_hi": 45,
       "exp_games": 2.9,
       "exp_ppg": 9.5,
       "ppg_lo": 4,
       "ppg_hi": 18,
       "avail": 0.9511,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.951
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.951
@@ -19839,11 +19807,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 6,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 27,
@@ -19863,7 +19831,9 @@
         "props_adj": 0.2,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610487+00:00"
     },
     {
       "id": "131",
@@ -19879,8 +19849,8 @@
       "avg5": 21.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 18,
       "actual_price_change": 0,
       "price_after": 8280000,
       "next_round_games": 4,
@@ -19953,19 +19923,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 21,
-      "proj_lo": 0,
-      "proj_hi": 44,
-      "exp_games": 2.5,
+      "proj_v2": 32,
+      "proj_lo": 18,
+      "proj_hi": 48,
+      "exp_games": 2.6,
       "exp_ppg": 8.4,
       "ppg_lo": 2,
       "ppg_hi": 13,
       "avail": 0.8214,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.821
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.821
@@ -19976,11 +19942,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 18,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 21,
@@ -20000,7 +19966,9 @@
         "props_adj": 0.2,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610493+00:00"
     },
     {
       "id": "132",
@@ -20090,19 +20058,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 10,
-      "exp_games": 2.0,
+      "proj_hi": 6,
+      "exp_games": 1.3,
       "exp_ppg": 2.3,
       "ppg_lo": 0,
       "ppg_hi": 4,
       "avail": 0.6553,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.655
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.655
@@ -20113,8 +20077,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -20153,8 +20117,8 @@
       "avg5": 37.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 18,
       "actual_price_change": 0,
       "price_after": 10560000,
       "next_round_games": 4,
@@ -20227,19 +20191,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 33,
-      "proj_lo": 0,
-      "proj_hi": 70,
-      "exp_games": 2.5,
+      "proj_v2": 40,
+      "proj_lo": 18,
+      "proj_hi": 64,
+      "exp_games": 2.7,
       "exp_ppg": 13.1,
       "ppg_lo": 4,
       "ppg_hi": 21,
       "avail": 0.829,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.829
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.829
@@ -20250,11 +20210,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 18,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 33,
@@ -20274,7 +20234,9 @@
         "props_adj": 0.0,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610505+00:00"
     },
     {
       "id": "134",
@@ -20364,19 +20326,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 2,
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 5,
-      "exp_games": 1.2,
+      "proj_hi": 3,
+      "exp_games": 0.8,
       "exp_ppg": 1.8,
       "ppg_lo": 0,
       "ppg_hi": 3,
       "avail": 0.4073,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.407
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.407
@@ -20387,8 +20345,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -20501,19 +20459,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 11,
-      "exp_games": 1.2,
+      "proj_hi": 7,
+      "exp_games": 0.8,
       "exp_ppg": 4.2,
       "ppg_lo": 0,
       "ppg_hi": 9,
       "avail": 0.3901,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.39
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.39
@@ -20524,8 +20478,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -20564,8 +20518,8 @@
       "avg5": 47.6,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 16,
       "actual_price_change": 0,
       "price_after": 10030000,
       "next_round_games": 4,
@@ -20638,19 +20592,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 42,
-      "proj_lo": 17,
-      "proj_hi": 61,
-      "exp_games": 2.8,
+      "proj_v2": 44,
+      "proj_lo": 16,
+      "proj_hi": 75,
+      "exp_games": 2.9,
       "exp_ppg": 14.7,
       "ppg_lo": 8,
       "ppg_hi": 24,
       "avail": 0.9416,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.942
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.942
@@ -20661,11 +20611,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 16,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 41,
@@ -20685,7 +20635,9 @@
         "props_adj": -1.2,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610526+00:00"
     },
     {
       "id": "137",
@@ -20701,8 +20653,8 @@
       "avg5": 120.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 25,
       "actual_price_change": 0,
       "price_after": 26770000,
       "next_round_games": 4,
@@ -20775,19 +20727,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 104,
-      "proj_lo": 58,
-      "proj_hi": 129,
+      "proj_v2": 94,
+      "proj_lo": 53,
+      "proj_hi": 127,
       "exp_games": 2.9,
       "exp_ppg": 36.4,
       "ppg_lo": 28,
       "ppg_hi": 45,
       "avail": 0.9511,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.951
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.951
@@ -20798,11 +20746,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 25,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 105,
@@ -20822,7 +20770,9 @@
         "props_adj": 0.6,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610532+00:00"
     },
     {
       "id": "138",
@@ -20906,12 +20856,12 @@
           5150000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Left Thumb Sprain",
-      "injury_source": "nba",
-      "missed_streak": 5,
+      "injury_note": null,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
+      "missed_streak": 6,
       "proj_v2": 6,
       "proj_lo": 0,
       "proj_hi": 12,
@@ -20922,10 +20872,6 @@
       "avail": 0.5542,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T13:00:00+11:00",
           0.499
         ],
@@ -20935,8 +20881,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -21049,19 +20995,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 7,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 2.1,
+      "proj_hi": 10,
+      "exp_games": 1.4,
       "exp_ppg": 3.4,
       "ppg_lo": 1,
       "ppg_hi": 6,
       "avail": 0.7069,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.707
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.707
@@ -21072,8 +21014,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -21112,8 +21054,8 @@
       "avg5": 91.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 19,
       "actual_price_change": 0,
       "price_after": 19850000,
       "next_round_games": 4,
@@ -21186,19 +21128,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 74,
-      "proj_lo": 30,
-      "proj_hi": 109,
-      "exp_games": 2.5,
+      "proj_v2": 69,
+      "proj_lo": 39,
+      "proj_hi": 92,
+      "exp_games": 2.7,
       "exp_ppg": 29.9,
       "ppg_lo": 16,
       "ppg_hi": 38,
       "avail": 0.829,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.829
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.829
@@ -21209,11 +21147,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 19,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 74,
@@ -21233,7 +21171,9 @@
         "props_adj": -0.5,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610551+00:00"
     },
     {
       "id": "141",
@@ -21323,19 +21263,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 6,
+      "proj_v2": 4,
       "proj_lo": 0,
-      "proj_hi": 13,
-      "exp_games": 1.9,
+      "proj_hi": 9,
+      "exp_games": 1.3,
       "exp_ppg": 3.2,
       "ppg_lo": 1,
       "ppg_hi": 5,
       "avail": 0.6344,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.634
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.634
@@ -21346,8 +21282,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -21460,19 +21396,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.6,
+      "proj_hi": 5,
+      "exp_games": 0.4,
       "exp_ppg": 6.0,
       "ppg_lo": 1,
       "ppg_hi": 11,
       "avail": 0.1954,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.195
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.195
@@ -21483,8 +21415,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -21523,8 +21455,8 @@
       "avg5": 25.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 13,
       "actual_price_change": 0,
       "price_after": 5180000,
       "next_round_games": 4,
@@ -21597,19 +21529,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 19,
-      "proj_lo": 0,
-      "proj_hi": 41,
-      "exp_games": 2.1,
+      "proj_v2": 26,
+      "proj_lo": 13,
+      "proj_hi": 40,
+      "exp_games": 2.4,
       "exp_ppg": 9.3,
       "ppg_lo": 2,
       "ppg_hi": 16,
       "avail": 0.684,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.684
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.684
@@ -21620,11 +21548,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 13,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 19,
@@ -21644,7 +21572,9 @@
         "props_adj": -0.0,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.610571+00:00"
     },
     {
       "id": "144",
@@ -29406,7 +29336,7 @@
       "injury_note": "out",
       "injury_official": "Out",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Return to Competition",
+      "injury_official_reason": "Return to Competition Reconditioning",
       "injury_source": "nba",
       "missed_streak": null,
       "proj_v2": 3,
@@ -33179,9 +33109,9 @@
       "owned": 0.22,
       "injury": "Out \u00b7 Toe",
       "injury_status": "Out",
-      "injury_detail": "Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports.",
+      "injury_detail": "Niederhauser (toe) has been ruled out for Wednesday's game against the Hornets.",
       "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-15T21:59Z",
+      "injury_updated": "2026-12-15T22:05Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5108024.png",
       "status": "watchlist",
       "sc_stats": {
@@ -45541,7 +45471,7 @@
       "injury_note": "out",
       "injury_official": "Out",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Injury/Illness - Right Knee Arthroscopy",
+      "injury_official_reason": "Injury/Illness - Right Knee",
       "injury_source": "nba",
       "missed_streak": 23,
       "proj_v2": 0,
@@ -49123,7 +49053,14 @@
         "props_adj": null,
         "at": "2026-12-14T23:00:59.709143+00:00",
         "tip": "2026-12-15T00:00:00+00:00"
-      }
+      },
+      "props": [
+        [
+          "2026-12-17T00:30Z",
+          19.0
+        ]
+      ],
+      "props_adj": -0.2
     },
     {
       "id": "349",
@@ -60761,7 +60698,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T03:35Z",
+      "injury_updated": "2026-12-16T08:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -61437,8 +61374,8 @@
       "avg5": 88.6,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 24,
       "actual_price_change": 0,
       "price_after": 18120000,
       "next_round_games": 4,
@@ -61512,18 +61449,14 @@
       "injury_source": null,
       "missed_streak": null,
       "proj_v2": 74,
-      "proj_lo": 30,
-      "proj_hi": 110,
-      "exp_games": 2.7,
+      "proj_lo": 44,
+      "proj_hi": 97,
+      "exp_games": 2.8,
       "exp_ppg": 27.7,
       "ppg_lo": 20,
       "ppg_hi": 35,
       "avail": 0.8971,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.897
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.897
@@ -61534,11 +61467,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 24,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 74,
@@ -61558,7 +61491,9 @@
         "props_adj": -0.2,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612557+00:00"
     },
     {
       "id": "443",
@@ -61574,8 +61509,8 @@
       "avg5": 50.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 7,
       "actual_price_change": 0,
       "price_after": 9990000,
       "next_round_games": 4,
@@ -61642,25 +61577,21 @@
           9990000
         ]
       ],
-      "injury_note": "clear",
-      "injury_official": "Available",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Illness",
-      "injury_source": "nba",
-      "missed_streak": 0,
-      "proj_v2": 43,
-      "proj_lo": 17,
-      "proj_hi": 63,
+      "injury_note": null,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": null,
+      "missed_streak": null,
+      "proj_v2": 36,
+      "proj_lo": 7,
+      "proj_hi": 69,
       "exp_games": 2.9,
       "exp_ppg": 15.1,
       "ppg_lo": 8,
       "ppg_hi": 23,
       "avail": 0.9543,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.954
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.954
@@ -61671,11 +61602,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 7,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 36,
@@ -61695,7 +61626,9 @@
         "props_adj": 0.1,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612564+00:00"
     },
     {
       "id": "444",
@@ -61711,8 +61644,8 @@
       "avg5": 9.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 3,
       "actual_price_change": 0,
       "price_after": 3790000,
       "next_round_games": 4,
@@ -61785,19 +61718,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 7,
-      "proj_lo": 0,
-      "proj_hi": 14,
-      "exp_games": 1.9,
+      "proj_v2": 8,
+      "proj_lo": 3,
+      "proj_hi": 13,
+      "exp_games": 2.3,
       "exp_ppg": 3.5,
       "ppg_lo": 1,
       "ppg_hi": 6,
       "avail": 0.6471,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.647
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.647
@@ -61808,11 +61737,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 3,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 7,
@@ -61832,7 +61761,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612570+00:00"
     },
     {
       "id": "445",
@@ -61848,8 +61779,8 @@
       "avg5": 42.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 14,
       "actual_price_change": 0,
       "price_after": 6860000,
       "next_round_games": 4,
@@ -61922,19 +61853,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 32,
-      "proj_lo": 0,
-      "proj_hi": 69,
+      "proj_v2": 36,
+      "proj_lo": 14,
+      "proj_hi": 60,
       "exp_games": 2.9,
       "exp_ppg": 11.3,
       "ppg_lo": 6,
       "ppg_hi": 19,
       "avail": 0.9543,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.954
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.954
@@ -61945,11 +61872,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 14,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 32,
@@ -61969,7 +61896,9 @@
         "props_adj": -0.1,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612576+00:00"
     },
     {
       "id": "446",
@@ -61985,8 +61914,8 @@
       "avg5": 94.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 23,
       "actual_price_change": 0,
       "price_after": 16980000,
       "next_round_games": 4,
@@ -62060,18 +61989,14 @@
       "injury_source": null,
       "missed_streak": null,
       "proj_v2": 71,
-      "proj_lo": 29,
-      "proj_hi": 105,
+      "proj_lo": 42,
+      "proj_hi": 93,
       "exp_games": 2.9,
       "exp_ppg": 25.0,
       "ppg_lo": 18,
       "ppg_hi": 32,
       "avail": 0.9543,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.954
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.954
@@ -62082,11 +62007,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 23,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 71,
@@ -62106,7 +62031,9 @@
         "props_adj": 0.1,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612582+00:00"
     },
     {
       "id": "447",
@@ -62122,8 +62049,8 @@
       "avg5": 38.8,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 9,
       "actual_price_change": 0,
       "price_after": 7890000,
       "next_round_games": 4,
@@ -62196,19 +62123,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 32,
-      "proj_lo": 0,
-      "proj_hi": 69,
+      "proj_v2": 30,
+      "proj_lo": 9,
+      "proj_hi": 55,
       "exp_games": 2.9,
       "exp_ppg": 11.2,
       "ppg_lo": 4,
       "ppg_hi": 23,
       "avail": 0.9543,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.954
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.954
@@ -62219,11 +62142,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 9,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 32,
@@ -62243,7 +62166,9 @@
         "props_adj": -0.1,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612588+00:00"
     },
     {
       "id": "448",
@@ -62327,12 +62252,12 @@
           12190000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Left Shoulder Strain",
-      "injury_source": "nba",
-      "missed_streak": 3,
+      "injury_note": "past",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
+      "missed_streak": 4,
       "proj_v2": 26,
       "proj_lo": 0,
       "proj_hi": 57,
@@ -62343,10 +62268,6 @@
       "avail": 0.84,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T11:00:00+11:00",
           0.756
         ],
@@ -62356,8 +62277,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -62396,8 +62317,8 @@
       "avg5": 10.6,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 12,
       "actual_price_change": 0,
       "price_after": 3790000,
       "next_round_games": 4,
@@ -62470,19 +62391,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 10,
-      "proj_lo": 0,
-      "proj_hi": 22,
-      "exp_games": 2.2,
+      "proj_v2": 19,
+      "proj_lo": 12,
+      "proj_hi": 26,
+      "exp_games": 2.4,
       "exp_ppg": 4.7,
       "ppg_lo": 1,
       "ppg_hi": 8,
       "avail": 0.7204,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.72
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.72
@@ -62493,11 +62410,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 12,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 10,
@@ -62517,7 +62434,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612601+00:00"
     },
     {
       "id": "450",
@@ -62601,12 +62520,12 @@
           5360000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Left Ankle Fracture",
-      "injury_source": "nba",
-      "missed_streak": 18,
+      "injury_note": "past",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
+      "missed_streak": 19,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -62617,10 +62536,6 @@
       "avail": 0.2114,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T11:00:00+11:00",
           0.0
         ],
@@ -62630,8 +62545,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -62738,12 +62653,12 @@
           13180000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Right Calf Injury Management",
-      "injury_source": "nba",
-      "missed_streak": 7,
+      "injury_note": null,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
+      "missed_streak": 8,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -62754,10 +62669,6 @@
       "avail": 0.4971,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T11:00:00+11:00",
           0.0
         ],
@@ -62767,8 +62678,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -62807,8 +62718,8 @@
       "avg5": 33.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 23,
       "actual_price_change": 0,
       "price_after": 12970000,
       "next_round_games": 4,
@@ -62881,19 +62792,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 28,
-      "proj_lo": 0,
-      "proj_hi": 61,
-      "exp_games": 1.8,
+      "proj_v2": 42,
+      "proj_lo": 23,
+      "proj_hi": 64,
+      "exp_games": 2.2,
       "exp_ppg": 16.0,
       "ppg_lo": 6,
       "ppg_hi": 23,
       "avail": 0.5936,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.594
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.594
@@ -62904,11 +62811,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 23,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 29,
@@ -62928,7 +62835,9 @@
         "props_adj": 1.1,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612620+00:00"
     },
     {
       "id": "453",
@@ -62944,7 +62853,7 @@
       "avg5": 12.4,
       "be": null,
       "games": 3,
-      "games_played": 0,
+      "games_played": 1,
       "actual_points": 0,
       "actual_price_change": 0,
       "price_after": 5920000,
@@ -63018,19 +62927,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 13,
+      "proj_v2": 9,
       "proj_lo": 0,
-      "proj_hi": 28,
-      "exp_games": 2.4,
+      "proj_hi": 19,
+      "exp_games": 2.6,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 12,
       "avail": 0.7918,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.792
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.792
@@ -63041,11 +62946,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
-        "gp": 0,
-        "src": ""
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 13,
@@ -63065,7 +62970,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612626+00:00"
     },
     {
       "id": "454",
@@ -63149,11 +63056,11 @@
           11150000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Right Meniscus Surgery",
-      "injury_source": "nba",
+      "injury_note": null,
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
       "missed_streak": null,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -63165,10 +63072,6 @@
       "avail": 0.1829,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T11:00:00+11:00",
           0.0
         ],
@@ -63178,8 +63081,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -63292,19 +63195,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.5,
+      "proj_hi": 5,
+      "exp_games": 0.4,
       "exp_ppg": 6.0,
       "ppg_lo": 1,
       "ppg_hi": 11,
       "avail": 0.1829,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.183
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.183
@@ -63315,8 +63214,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -63355,8 +63254,8 @@
       "avg5": 5.0,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 4,
       "actual_price_change": 0,
       "price_after": 3790000,
       "next_round_games": 4,
@@ -63429,19 +63328,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
-      "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 1.1,
+      "proj_v2": 7,
+      "proj_lo": 4,
+      "proj_hi": 9,
+      "exp_games": 1.7,
       "exp_ppg": 3.5,
       "ppg_lo": 0,
       "ppg_hi": 6,
       "avail": 0.3579,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.358
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.358
@@ -63452,11 +63347,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 4,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 4,
@@ -63476,7 +63371,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612656+00:00"
     },
     {
       "id": "457",
@@ -63492,8 +63389,8 @@
       "avg5": 35.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 1,
       "actual_price_change": 0,
       "price_after": 10310000,
       "next_round_games": 4,
@@ -63566,19 +63463,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 26,
-      "proj_lo": 0,
-      "proj_hi": 56,
-      "exp_games": 1.9,
+      "proj_v2": 18,
+      "proj_lo": 1,
+      "proj_hi": 38,
+      "exp_games": 2.3,
       "exp_ppg": 13.8,
       "ppg_lo": 4,
       "ppg_hi": 23,
       "avail": 0.6293,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.629
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.629
@@ -63589,11 +63482,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 1,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 26,
@@ -63613,7 +63506,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612663+00:00"
     },
     {
       "id": "458",
@@ -63697,12 +63592,12 @@
           3790000
         ]
       ],
-      "injury_note": "out",
-      "injury_official": "Out",
-      "injury_official_game": "2026-12-15",
-      "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
-      "injury_source": "nba",
-      "missed_streak": 7,
+      "injury_note": "past",
+      "injury_official": null,
+      "injury_official_game": null,
+      "injury_official_reason": null,
+      "injury_source": "espn",
+      "missed_streak": 8,
       "proj_v2": 3,
       "proj_lo": 0,
       "proj_hi": 7,
@@ -63713,10 +63608,6 @@
       "avail": 0.3989,
       "game_odds": [
         [
-          "2026-12-16T15:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-18T11:00:00+11:00",
           0.359
         ],
@@ -63726,8 +63617,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -63766,8 +63657,8 @@
       "avg5": 8.2,
       "be": null,
       "games": 3,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 4,
       "actual_price_change": 0,
       "price_after": 3910000,
       "next_round_games": 4,
@@ -63840,19 +63731,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 5,
-      "proj_lo": 0,
-      "proj_hi": 10,
-      "exp_games": 1.0,
+      "proj_v2": 7,
+      "proj_lo": 4,
+      "proj_hi": 11,
+      "exp_games": 1.7,
       "exp_ppg": 4.5,
       "ppg_lo": 1,
       "ppg_hi": 7,
       "avail": 0.3436,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.344
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.344
@@ -63863,11 +63750,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 2,
+        "pts": 4,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 5,
@@ -63887,7 +63774,9 @@
         "props_adj": null,
         "at": "2026-12-16T03:09:11.969844+00:00",
         "tip": "2026-12-16T04:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612677+00:00"
     },
     {
       "id": "460",
@@ -65791,8 +65680,8 @@
       "avg5": 18.8,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 3,
       "actual_price_change": 0,
       "price_after": 4530000,
       "next_round_games": 4,
@@ -65865,19 +65754,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 18,
-      "proj_lo": 0,
-      "proj_hi": 38,
+      "proj_v2": 16,
+      "proj_lo": 3,
+      "proj_hi": 32,
       "exp_games": 3.8,
       "exp_ppg": 4.7,
       "ppg_lo": 1,
       "ppg_hi": 12,
       "avail": 0.9465,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.947
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.947
@@ -65892,11 +65777,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 3,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 18,
@@ -65916,7 +65801,9 @@
         "props_adj": 0.1,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612791+00:00"
     },
     {
       "id": "477",
@@ -66006,19 +65893,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 6,
-      "exp_games": 1.0,
+      "proj_hi": 4,
+      "exp_games": 0.7,
       "exp_ppg": 2.8,
       "ppg_lo": 0,
       "ppg_hi": 5,
       "avail": 0.2448,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.245
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.245
@@ -66033,8 +65916,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -66073,8 +65956,8 @@
       "avg5": 23.8,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 7,
       "actual_price_change": 0,
       "price_after": 4470000,
       "next_round_games": 4,
@@ -66147,19 +66030,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 25,
-      "proj_lo": 0,
-      "proj_hi": 54,
+      "proj_v2": 26,
+      "proj_lo": 7,
+      "proj_hi": 48,
       "exp_games": 3.8,
       "exp_ppg": 6.7,
       "ppg_lo": 2,
       "ppg_hi": 16,
       "avail": 0.9465,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.947
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.947
@@ -66174,11 +66053,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 7,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 25,
@@ -66198,7 +66077,9 @@
         "props_adj": 0.5,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612804+00:00"
     },
     {
       "id": "479",
@@ -66214,8 +66095,8 @@
       "avg5": 77.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 28,
       "actual_price_change": 0,
       "price_after": 14900000,
       "next_round_games": 4,
@@ -66288,19 +66169,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 74,
-      "proj_lo": 30,
-      "proj_hi": 109,
-      "exp_games": 3.4,
+      "proj_v2": 84,
+      "proj_lo": 50,
+      "proj_hi": 110,
+      "exp_games": 3.5,
       "exp_ppg": 22.2,
       "ppg_lo": 15,
       "ppg_hi": 30,
       "avail": 0.838,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.838
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.838
@@ -66315,11 +66192,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 28,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 74,
@@ -66339,7 +66216,9 @@
         "props_adj": -0.0,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612810+00:00"
     },
     {
       "id": "480",
@@ -66355,8 +66234,8 @@
       "avg5": 45.8,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 7,
       "actual_price_change": 0,
       "price_after": 9770000,
       "next_round_games": 4,
@@ -66429,19 +66308,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 52,
-      "proj_lo": 21,
-      "proj_hi": 76,
-      "exp_games": 3.8,
+      "proj_v2": 46,
+      "proj_lo": 7,
+      "proj_hi": 90,
+      "exp_games": 3.9,
       "exp_ppg": 13.5,
       "ppg_lo": 7,
       "ppg_hi": 23,
       "avail": 0.9537,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.954
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.954
@@ -66456,11 +66331,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 7,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 52,
@@ -66480,7 +66355,9 @@
         "props_adj": 0.3,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612817+00:00"
     },
     {
       "id": "481",
@@ -66569,7 +66446,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -66579,10 +66456,6 @@
       "ppg_hi": 25,
       "avail": 0.7078,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.0
@@ -66597,8 +66470,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -66637,8 +66510,8 @@
       "avg5": 13.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 1,
       "actual_price_change": 0,
       "price_after": 3900000,
       "next_round_games": 4,
@@ -66711,19 +66584,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 16,
-      "proj_lo": 0,
-      "proj_hi": 34,
-      "exp_games": 2.1,
+      "proj_v2": 13,
+      "proj_lo": 1,
+      "proj_hi": 26,
+      "exp_games": 2.6,
       "exp_ppg": 7.4,
       "ppg_lo": 1,
       "ppg_hi": 17,
       "avail": 0.536,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.536
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.536
@@ -66738,11 +66607,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 1,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 16,
@@ -66762,7 +66631,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612831+00:00"
     },
     {
       "id": "483",
@@ -66846,12 +66717,12 @@
           13740000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 1,
+      "missed_streak": 2,
       "proj_v2": 34,
       "proj_lo": 0,
       "proj_hi": 74,
@@ -66861,10 +66732,6 @@
       "ppg_hi": 28,
       "avail": 0.5486,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.494
@@ -66879,8 +66746,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -66919,8 +66786,8 @@
       "avg5": 9.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 17,
       "actual_price_change": 0,
       "price_after": 10970000,
       "next_round_games": 4,
@@ -66993,19 +66860,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 16,
-      "proj_lo": 0,
-      "proj_hi": 34,
-      "exp_games": 1.2,
+      "proj_v2": 29,
+      "proj_lo": 17,
+      "proj_hi": 43,
+      "exp_games": 1.9,
       "exp_ppg": 13.3,
       "ppg_lo": 1,
       "ppg_hi": 25,
       "avail": 0.3009,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.301
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.301
@@ -67020,11 +66883,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 17,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 16,
@@ -67044,7 +66907,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612847+00:00"
     },
     {
       "id": "485",
@@ -67133,7 +66998,7 @@
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 2,
+      "missed_streak": 3,
       "proj_v2": 0,
       "proj_lo": 0,
       "proj_hi": 0,
@@ -67143,10 +67008,6 @@
       "ppg_hi": 18,
       "avail": 0.838,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.0
@@ -67161,8 +67022,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -67275,19 +67136,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 2,
+      "proj_v2": 1,
       "proj_lo": 0,
-      "proj_hi": 4,
-      "exp_games": 1.2,
+      "proj_hi": 3,
+      "exp_games": 0.9,
       "exp_ppg": 1.6,
       "ppg_lo": 0,
       "ppg_hi": 3,
       "avail": 0.3099,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.31
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.31
@@ -67302,8 +67159,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -67410,25 +67267,21 @@
           7510000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
-      "missed_streak": 0,
+      "missed_streak": 1,
       "proj_v2": 24,
       "proj_lo": 0,
-      "proj_hi": 52,
+      "proj_hi": 51,
       "exp_games": 2.8,
       "exp_ppg": 8.7,
       "ppg_lo": 5,
       "ppg_hi": 14,
       "avail": 0.9537,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.858
@@ -67443,8 +67296,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -67483,8 +67336,8 @@
       "avg5": 17.8,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 14,
       "actual_price_change": 0,
       "price_after": 4440000,
       "next_round_games": 4,
@@ -67557,19 +67410,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 18,
-      "proj_lo": 0,
-      "proj_hi": 39,
-      "exp_games": 3.4,
+      "proj_v2": 28,
+      "proj_lo": 14,
+      "proj_hi": 43,
+      "exp_games": 3.5,
       "exp_ppg": 5.4,
       "ppg_lo": 2,
       "ppg_hi": 10,
       "avail": 0.8488,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.849
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.849
@@ -67584,11 +67433,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 14,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 18,
@@ -67608,7 +67457,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612875+00:00"
     },
     {
       "id": "489",
@@ -67692,7 +67543,7 @@
           4300000
         ]
       ],
-      "injury_note": "out",
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
@@ -67708,10 +67559,6 @@
       "avail": 0.1852,
       "game_odds": [
         [
-          "2026-12-16T12:00:00+11:00",
-          0.0
-        ],
-        [
           "2026-12-17T11:30:00+11:00",
           0.0
         ],
@@ -67725,8 +67572,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -67765,8 +67612,8 @@
       "avg5": 10.4,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 15,
       "actual_price_change": 0,
       "price_after": 3790000,
       "next_round_games": 4,
@@ -67839,19 +67686,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 12,
-      "proj_lo": 0,
-      "proj_hi": 25,
-      "exp_games": 2.5,
+      "proj_v2": 24,
+      "proj_lo": 15,
+      "proj_hi": 34,
+      "exp_games": 2.9,
       "exp_ppg": 4.6,
       "ppg_lo": 2,
       "ppg_hi": 9,
       "avail": 0.6336,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.634
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.634
@@ -67866,11 +67709,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 15,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 12,
@@ -67890,7 +67733,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612889+00:00"
     },
     {
       "id": "491",
@@ -67906,8 +67751,8 @@
       "avg5": 53.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 13,
       "actual_price_change": 0,
       "price_after": 10770000,
       "next_round_games": 4,
@@ -67980,19 +67825,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 63,
-      "proj_lo": 25,
-      "proj_hi": 92,
-      "exp_games": 3.7,
+      "proj_v2": 60,
+      "proj_lo": 32,
+      "proj_hi": 82,
+      "exp_games": 3.8,
       "exp_ppg": 16.9,
       "ppg_lo": 11,
       "ppg_hi": 24,
       "avail": 0.9248,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.925
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.925
@@ -68007,11 +67848,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 13,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 63,
@@ -68031,7 +67872,9 @@
         "props_adj": 0.2,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612895+00:00"
     },
     {
       "id": "492",
@@ -68047,8 +67890,8 @@
       "avg5": 149.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 41,
       "actual_price_change": 0,
       "price_after": 29120000,
       "next_round_games": 4,
@@ -68121,19 +67964,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 141,
-      "proj_lo": 79,
-      "proj_hi": 176,
-      "exp_games": 3.1,
+      "proj_v2": 147,
+      "proj_lo": 100,
+      "proj_hi": 173,
+      "exp_games": 3.3,
       "exp_ppg": 45.3,
       "ppg_lo": 32,
       "ppg_hi": 59,
       "avail": 0.7801,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.78
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.78
@@ -68148,11 +67987,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 41,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 141,
@@ -68172,7 +68011,9 @@
         "props_adj": -0.5,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.612901+00:00"
     },
     {
       "id": "493",
@@ -70054,7 +69895,7 @@
       "injury_note": "questionable",
       "injury_official": "Questionable",
       "injury_official_game": "2026-12-16",
-      "injury_official_reason": "Injury/Illness - Left Shin / Tibia Contusion",
+      "injury_official_reason": "Injury/Illness - Left Shin / Tibia",
       "injury_source": "nba",
       "missed_streak": 2,
       "proj_v2": 27,
@@ -75591,19 +75432,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 5,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 11,
-      "exp_games": 0.6,
+      "proj_hi": 7,
+      "exp_games": 0.4,
       "exp_ppg": 8.7,
       "ppg_lo": 1,
       "ppg_hi": 17,
       "avail": 0.1954,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.195
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.195
@@ -75614,8 +75451,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -75728,19 +75565,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 7,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 1.0,
+      "proj_hi": 10,
+      "exp_games": 0.6,
       "exp_ppg": 7.4,
       "ppg_lo": 1,
       "ppg_hi": 13,
       "avail": 0.3233,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.323
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.323
@@ -75751,8 +75584,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -76268,19 +76101,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.8,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1962,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.196
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.196
@@ -76295,8 +76124,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -76679,19 +76508,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 7,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 15,
-      "exp_games": 1.8,
+      "proj_hi": 11,
+      "exp_games": 1.3,
       "exp_ppg": 3.9,
       "ppg_lo": 1,
       "ppg_hi": 8,
       "avail": 0.4414,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.441
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.441
@@ -76706,8 +76531,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -78717,19 +78542,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 0.7,
+      "proj_hi": 6,
+      "exp_games": 0.6,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1852,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.185
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.185
@@ -78744,8 +78565,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -78995,19 +78816,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.7,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1852,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.185
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.185
@@ -79022,8 +78839,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -79543,19 +79360,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.6,
+      "proj_hi": 4,
+      "exp_games": 0.4,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1954,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.195
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.195
@@ -79566,8 +79379,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -79817,19 +79630,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.6,
+      "proj_hi": 4,
+      "exp_games": 0.4,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1954,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.195
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.195
@@ -79840,8 +79649,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -80601,19 +80410,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.8,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1962,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.196
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.196
@@ -80628,8 +80433,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -82066,19 +81871,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 6,
-      "exp_games": 0.5,
+      "proj_hi": 4,
+      "exp_games": 0.4,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1829,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.183
-        ],
         [
           "2026-12-18T11:00:00+11:00",
           0.183
@@ -82089,8 +81890,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -83120,19 +82921,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 3,
+      "proj_v2": 2,
       "proj_lo": 0,
-      "proj_hi": 7,
-      "exp_games": 0.6,
+      "proj_hi": 5,
+      "exp_games": 0.4,
       "exp_ppg": 5.5,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1954,
       "game_odds": [
-        [
-          "2026-12-16T15:00:00+11:00",
-          0.195
-        ],
         [
           "2026-12-18T13:00:00+11:00",
           0.195
@@ -83143,8 +82940,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 3,
+        "done": 1,
+        "left": 2,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -83301,8 +83098,8 @@
       "avg5": 15.0,
       "be": null,
       "games": 4,
-      "games_played": 0,
-      "actual_points": 0,
+      "games_played": 1,
+      "actual_points": 6,
       "actual_price_change": 0,
       "price_after": 5300000,
       "next_round_games": 3,
@@ -83375,19 +83172,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 18,
-      "proj_lo": 0,
-      "proj_hi": 39,
-      "exp_games": 2.0,
+      "proj_v2": 20,
+      "proj_lo": 6,
+      "proj_hi": 35,
+      "exp_games": 2.5,
       "exp_ppg": 8.9,
       "ppg_lo": 2,
       "ppg_hi": 15,
       "avail": 0.5103,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.51
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.51
@@ -83402,11 +83195,11 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
-        "pts": 0,
-        "gp": 0,
-        "src": ""
+        "done": 1,
+        "left": 3,
+        "pts": 6,
+        "gp": 1,
+        "src": "nba"
       },
       "lock": {
         "proj": 18,
@@ -83426,7 +83219,9 @@
         "props_adj": null,
         "at": "2026-12-16T00:59:25.114368+00:00",
         "tip": "2026-12-16T01:00:00+00:00"
-      }
+      },
+      "score_src": "nba",
+      "score_updated_at": "2026-12-16T08:18:43.613665+00:00"
     },
     {
       "id": "605",
@@ -83634,19 +83429,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.7,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 6.0,
       "ppg_lo": 1,
       "ppg_hi": 11,
       "avail": 0.1852,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.185
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.185
@@ -83661,8 +83452,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -84593,19 +84384,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 6,
+      "proj_v2": 5,
       "proj_lo": 0,
-      "proj_hi": 14,
-      "exp_games": 0.8,
+      "proj_hi": 10,
+      "exp_games": 0.6,
       "exp_ppg": 8.1,
       "ppg_lo": 1,
       "ppg_hi": 15,
       "avail": 0.1962,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.196
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.196
@@ -84620,8 +84407,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -86190,19 +85977,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 8,
-      "exp_games": 0.7,
+      "proj_hi": 6,
+      "exp_games": 0.6,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1852,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.185
-        ],
         [
           "2026-12-17T11:30:00+11:00",
           0.185
@@ -86217,8 +86000,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -88327,19 +88110,15 @@
       "injury_official_reason": null,
       "injury_source": null,
       "missed_streak": null,
-      "proj_v2": 4,
+      "proj_v2": 3,
       "proj_lo": 0,
-      "proj_hi": 9,
-      "exp_games": 0.8,
+      "proj_hi": 7,
+      "exp_games": 0.6,
       "exp_ppg": 5.3,
       "ppg_lo": 1,
       "ppg_hi": 10,
       "avail": 0.1962,
       "game_odds": [
-        [
-          "2026-12-16T12:00:00+11:00",
-          0.196
-        ],
         [
           "2026-12-17T11:00:00+11:00",
           0.196
@@ -88354,8 +88133,8 @@
         ]
       ],
       "progress": {
-        "done": 0,
-        "left": 4,
+        "done": 1,
+        "left": 3,
         "pts": 0,
         "gp": 0,
         "src": ""
@@ -88462,7 +88241,7 @@
           3790000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "past",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
@@ -88827,16 +88606,16 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_11_00PM.pdf",
-    "published": "2026-12-15T23:00",
-    "rows": 95,
-    "matched": 95,
-    "used": 88
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_15AM.pdf",
+    "published": "2026-12-16T03:15",
+    "rows": 81,
+    "matched": 81,
+    "used": 81
   },
   "propsInfo": {
-    "at": "2026-12-16T04:06:19.728612+00:00",
-    "games": 1,
-    "players": 8,
+    "at": "2026-12-16T08:18:43.721631+00:00",
+    "games": 7,
+    "players": 13,
     "w": 0.45
   },
   "projectionModel": {
@@ -88847,5 +88626,5 @@
     "rangeCoverage": 0.841,
     "ppgRangeCoverage": 0.767
   },
-  "scoresUpdated": "2026-12-15T09:31:28.759933+00:00"
+  "scoresUpdated": "2026-12-16T08:18:43.613936+00:00"
 }
