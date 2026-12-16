@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-16T20:31:00.627269+00:00",
+  "lastUpdated": "2026-12-16T21:30:37.354573+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -22703,9 +22703,9 @@
       "owned": 0.58,
       "injury": "Day-To-Day \u00b7 Illness",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Joe (illness) is probable for Wednesday's game against the Suns.",
+      "injury_detail": "Joe (illness) is questionable for Wednesday's game versus Phoenix.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T18:05Z",
+      "injury_updated": "2026-12-16T21:21Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png",
       "status": "watchlist",
       "sc_stats": {
@@ -22762,16 +22762,16 @@
           8680000
         ]
       ],
-      "injury_note": "probable",
-      "injury_official": "Probable",
+      "injury_note": "questionable",
+      "injury_official": "Questionable",
       "injury_official_game": "2026-12-16",
       "injury_official_reason": "Injury/Illness - Illness",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 60,
+      "proj_v2": 55,
       "proj_lo": 22,
-      "proj_hi": 104,
-      "exp_games": 3.5,
+      "proj_hi": 92,
+      "exp_games": 3.1,
       "exp_ppg": 15.5,
       "ppg_lo": 9,
       "ppg_hi": 24,
@@ -22779,7 +22779,7 @@
       "game_odds": [
         [
           "2026-12-17T11:00:00+11:00",
-          0.799
+          0.42
         ],
         [
           "2026-12-19T11:30:00+11:00",
@@ -60831,7 +60831,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com.",
       "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T20:01Z",
+      "injury_updated": "2026-12-16T21:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -88788,14 +88788,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_15PM.pdf",
-    "published": "2026-12-16T15:15",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_15PM.pdf",
+    "published": "2026-12-16T16:15",
     "rows": 94,
     "matched": 94,
     "used": 94
   },
   "propsInfo": {
-    "at": "2026-12-16T20:31:00.795842+00:00",
+    "at": "2026-12-16T21:30:37.572800+00:00",
     "games": 13,
     "players": 39,
     "w": 0.45
