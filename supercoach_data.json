@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-17T01:47:09.580384+00:00",
+  "lastUpdated": "2026-12-17T02:31:52.402108+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -29438,11 +29438,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 14.95,
-      "injury": "Day-To-Day \u00b7 Undisclosed",
+      "injury": "Day-To-Day \u00b7 Leg",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Haliburton (calf) is available for Wednesday's game against the Warriors.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-17T01:37Z",
+      "injury_detail": "Haliburton headed straight back to Indiana's locker room due to a leg injury, Scott Agness of FieldhouseFiles.com reports.",
+      "injury_return": "2026-12-17",
+      "injury_updated": "2026-12-17T01:43Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396993.png",
       "status": "watchlist",
       "sc_stats": {
@@ -34756,14 +34756,7 @@
         "props_adj": null,
         "at": "2026-12-15T01:22:35.796185+00:00",
         "tip": "2026-12-15T03:00:00+00:00"
-      },
-      "props": [
-        [
-          "2026-12-17T02:30Z",
-          33.0
-        ]
-      ],
-      "props_adj": -0.6
+      }
     },
     {
       "id": "240",
@@ -46624,11 +46617,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 2.48,
-      "injury": "Day-To-Day \u00b7 Lower Leg",
-      "injury_status": "Day-To-Day",
-      "injury_detail": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
-      "injury_return": "2026-12-16",
-      "injury_updated": "2026-12-16T19:20Z",
+      "injury": "Out \u00b7 Lower Leg",
+      "injury_status": "Out",
+      "injury_detail": "Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-17T01:49Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png",
       "status": "watchlist",
       "sc_stats": {
@@ -46685,28 +46678,28 @@
           8380000
         ]
       ],
-      "injury_note": "questionable",
-      "injury_official": "Questionable",
+      "injury_note": "out",
+      "injury_official": "Out",
       "injury_official_game": "2026-12-16",
       "injury_official_reason": "Injury/Illness - Right Shin / Tibia Contusion",
       "injury_source": "nba",
       "missed_streak": 0,
-      "proj_v2": 46,
+      "proj_v2": 37,
       "proj_lo": 25,
-      "proj_hi": 69,
-      "exp_games": 2.4,
+      "proj_hi": 51,
+      "exp_games": 1.9,
       "exp_ppg": 14.4,
-      "ppg_lo": 3,
+      "ppg_lo": 2,
       "ppg_hi": 26,
       "avail": 0.9539,
       "game_odds": [
         [
           "2026-12-17T13:30:00+11:00",
-          0.477
+          0.0
         ],
         [
           "2026-12-19T12:00:00+11:00",
-          0.954
+          0.859
         ]
       ],
       "progress": {
@@ -52741,11 +52734,11 @@
       "next_round_games": 4,
       "round_after_games": 4,
       "owned": 1.66,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Ankle",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Caruso exited to the locker room in the third quarter of Wednesday's game against the Kings due to an apparent left ankle injury, Justin Martinez of The Oklahoman reports.",
+      "injury_return": "2026-12-16",
+      "injury_updated": "2026-12-17T01:57Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991350.png",
       "status": "watchlist",
       "sc_stats": {
@@ -52802,16 +52795,16 @@
           8650000
         ]
       ],
-      "injury_note": null,
+      "injury_note": "left_game",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
-      "proj_v2": 37,
+      "injury_source": "espn",
+      "missed_streak": 0,
+      "proj_v2": 29,
       "proj_lo": 0,
-      "proj_hi": 79,
-      "exp_games": 2.4,
+      "proj_hi": 63,
+      "exp_games": 1.9,
       "exp_ppg": 15.1,
       "ppg_lo": 4,
       "ppg_hi": 24,
@@ -52819,7 +52812,7 @@
       "game_odds": [
         [
           "2026-12-17T12:00:00+11:00",
-          0.813
+          0.309
         ],
         [
           "2026-12-19T11:00:00+11:00",
@@ -61697,7 +61690,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-17T01:40Z",
+      "injury_updated": "2026-12-17T02:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -90232,16 +90225,16 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_08_30PM.pdf",
-    "published": "2026-12-16T20:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_15PM.pdf",
+    "published": "2026-12-16T21:15",
     "rows": 113,
     "matched": 113,
     "used": 113
   },
   "propsInfo": {
-    "at": "2026-12-17T01:47:09.789918+00:00",
-    "games": 1,
-    "players": 1,
+    "at": "2026-12-17T02:31:52.600569+00:00",
+    "games": 0,
+    "players": 0,
     "w": 0.45
   },
   "projectionModel": {
