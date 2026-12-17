@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-17T19:36:08.834082+00:00",
+  "lastUpdated": "2026-12-17T20:30:07.897286+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -53709,11 +53709,11 @@
           16250000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Right High Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 23,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -53977,12 +53977,12 @@
           8040000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": null,
-      "missed_streak": null,
+      "injury_note": "clear",
+      "injury_official": "Available",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Face mask",
+      "injury_source": "nba",
+      "missed_streak": 0,
       "proj_v2": 63,
       "proj_lo": 41,
       "proj_hi": 88,
@@ -54922,11 +54922,11 @@
           4250000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Left Knee Injury Management",
+      "injury_source": "nba",
       "missed_streak": null,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -55190,11 +55190,11 @@
           3750000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Left Ankle injury recovery",
+      "injury_source": "nba",
       "missed_streak": null,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -55323,11 +55323,11 @@
           4530000
         ]
       ],
-      "injury_note": "past",
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Right Partially torn hamstring",
+      "injury_source": "nba",
       "missed_streak": 25,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -55861,11 +55861,11 @@
           17690000
         ]
       ],
-      "injury_note": null,
-      "injury_official": null,
-      "injury_official_game": null,
-      "injury_official_reason": null,
-      "injury_source": "espn",
+      "injury_note": "out",
+      "injury_official": "Out",
+      "injury_official_game": "2026-12-18",
+      "injury_official_reason": "Injury/Illness - Left Ankle Sprain",
+      "injury_source": "nba",
       "missed_streak": 2,
       "proj_v2": 0,
       "proj_lo": 0,
@@ -60299,7 +60299,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) has been ruled out for Wednesday's game against the Pistons, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-17T19:22Z",
+      "injury_updated": "2026-12-17T20:00Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -67960,9 +67960,9 @@
       "owned": 11.05,
       "injury": "Day-To-Day \u00b7 Knee",
       "injury_status": "Day-To-Day",
-      "injury_detail": "Barnes (knee) was cleared to return but did not re-enter Wednesday's 106-93 loss to San Antonio after suffering a right knee contusion.",
+      "injury_detail": "Barnes (knee) is feeling better Thursday, Josh Lewenberg of TSN.ca reports.",
       "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-17T14:47Z",
+      "injury_updated": "2026-12-17T20:16Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
       "status": "watchlist",
       "sc_stats": {
@@ -68019,16 +68019,16 @@
           20040000
         ]
       ],
-      "injury_note": "clear",
+      "injury_note": null,
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
       "injury_source": "espn",
       "missed_streak": 0,
-      "proj_v2": 92,
-      "proj_lo": 65,
+      "proj_v2": 78,
+      "proj_lo": 46,
       "proj_hi": 114,
-      "exp_games": 3.5,
+      "exp_games": 3.0,
       "exp_ppg": 31.2,
       "ppg_lo": 22,
       "ppg_hi": 41,
@@ -68036,7 +68036,7 @@
       "game_odds": [
         [
           "2026-12-19T11:00:00+11:00",
-          0.742
+          0.282
         ],
         [
           "2026-12-21T07:30:00+11:00",
@@ -69302,9 +69302,9 @@
       "owned": 0.99,
       "injury": "Out \u00b7 Knee",
       "injury_status": "Out",
-      "injury_detail": "Leonard (knee) was recalled from the G League's Raptors 905 on Monday.",
+      "injury_detail": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",
       "injury_return": "2027-02-26",
-      "injury_updated": "2026-12-15T15:07Z",
+      "injury_updated": "2026-12-17T19:26Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
       "status": "watchlist",
       "sc_stats": {
@@ -69361,7 +69361,7 @@
           19720000
         ]
       ],
-      "injury_note": "past",
+      "injury_note": "out",
       "injury_official": null,
       "injury_official_game": null,
       "injury_official_reason": null,
@@ -88164,14 +88164,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_02_30PM.pdf",
-    "published": "2026-12-17T14:30",
-    "rows": 34,
-    "matched": 34,
-    "used": 31
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_03_15PM.pdf",
+    "published": "2026-12-17T15:15",
+    "rows": 40,
+    "matched": 40,
+    "used": 37
   },
   "propsInfo": {
-    "at": "2026-12-17T19:36:09.007989+00:00",
+    "at": "2026-12-17T20:30:08.151389+00:00",
     "games": 3,
     "players": 1,
     "w": 0.45
