@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-18T15:33:21.020549+00:00",
+  "lastUpdated": "2026-12-18T16:52:42.956650+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -4830,11 +4830,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 1.66,
-      "injury": null,
-      "injury_status": null,
-      "injury_detail": null,
-      "injury_return": null,
-      "injury_updated": null,
+      "injury": "Day-To-Day \u00b7 Illness",
+      "injury_status": "Day-To-Day",
+      "injury_detail": "Demin (illness) has been downgraded to questionable for Friday's game against the Magic, Sharif Phillips-Keaton of USA Today reports.",
+      "injury_return": "2026-12-18",
+      "injury_updated": "2026-12-18T15:33Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175643.png",
       "status": "watchlist",
       "sc_stats": {
@@ -6573,11 +6573,11 @@
       "next_round_games": 4,
       "round_after_games": 3,
       "owned": 12.97,
-      "injury": "Out \u00b7 Knee",
-      "injury_status": "Out",
-      "injury_detail": "Wagner (left knee injury management) is probable for Friday's game against the Magic.",
-      "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-17T21:04Z",
+      "injury": null,
+      "injury_status": null,
+      "injury_detail": null,
+      "injury_return": null,
+      "injury_updated": null,
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3150844.png",
       "status": "watchlist",
       "sc_stats": {
@@ -6643,7 +6643,7 @@
       "proj_v2": 11,
       "proj_lo": 0,
       "proj_hi": 23,
-      "exp_games": 0.9,
+      "exp_games": 1.0,
       "exp_ppg": 11.2,
       "ppg_lo": 2,
       "ppg_hi": 19,
@@ -6651,7 +6651,7 @@
       "game_odds": [
         [
           "2026-12-19T11:30:00+11:00",
-          0.466
+          0.476
         ],
         [
           "2026-12-21T07:00:00+11:00",
@@ -49920,9 +49920,9 @@
       "owned": 0.3,
       "injury": "Out \u00b7 Calf",
       "injury_status": "Out",
-      "injury_detail": "Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.",
+      "injury_detail": "Diawara (calf) has been ruled out for Friday's game against the Wizards.",
       "injury_return": "2026-12-21",
-      "injury_updated": "2026-12-18T15:18Z",
+      "injury_updated": "2026-12-18T15:23Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5289900.png",
       "status": "watchlist",
       "sc_stats": {
@@ -50571,9 +50571,9 @@
       "owned": 0.12,
       "injury": "Out \u00b7 Groin",
       "injury_status": "Out",
-      "injury_detail": "McBride (groin) won't play Wednesday in New Orleans.",
+      "injury_detail": "McBride (groin) has been ruled out for Friday's game against the Wizards.",
       "injury_return": "2026-12-21",
-      "injury_updated": "2026-12-15T22:48Z",
+      "injury_updated": "2026-12-18T15:22Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431823.png",
       "status": "watchlist",
       "sc_stats": {
@@ -59929,7 +59929,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) won't play in Friday's game against the Bucks.",
       "injury_return": "2026-12-18",
-      "injury_updated": "2026-12-18T15:20Z",
+      "injury_updated": "2026-12-18T16:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -87657,14 +87657,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_10_30AM.pdf",
-    "published": "2026-12-18T10:30",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_11_45AM.pdf",
+    "published": "2026-12-18T11:45",
     "rows": 83,
     "matched": 83,
     "used": 81
   },
   "propsInfo": {
-    "at": "2026-12-18T15:33:21.201161+00:00",
+    "at": "2026-12-18T16:52:43.134651+00:00",
     "games": 12,
     "players": 3,
     "w": 0.45
