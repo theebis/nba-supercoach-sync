@@ -8,7 +8,7 @@
     "calibratedOn": "2026-27 Rounds 3-5 (1,231 price changes)"
   },
   "totalPlayersScraped": 645,
-  "lastUpdated": "2026-12-19T14:50:41.401011+00:00",
+  "lastUpdated": "2026-12-19T16:00:04.439156+00:00",
   "injurySource": "ESPN",
   "team_schedule": {
     "ATL": {
@@ -58535,7 +58535,7 @@
       "injury_status": "Out",
       "injury_detail": "Kennard (back) won't play in Friday's game against the Bucks, Duane Rankin of The Arizona Republic reports.",
       "injury_return": "2026-12-20",
-      "injury_updated": "2026-12-19T14:01Z",
+      "injury_updated": "2026-12-19T15:01Z",
       "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913174.png",
       "status": "watchlist",
       "sc_stats": {
@@ -85568,14 +85568,14 @@
   ],
   "scUpdated": "2026-12-14T16:27:39.853169+00:00",
   "injuryOfficial": {
-    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_09_45AM.pdf",
-    "published": "2026-12-19T09:45",
+    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_10_45AM.pdf",
+    "published": "2026-12-19T10:45",
     "rows": 22,
     "matched": 22,
     "used": 19
   },
   "propsInfo": {
-    "at": "2026-12-19T14:50:41.650326+00:00",
+    "at": "2026-12-19T16:00:04.668623+00:00",
     "games": 4,
     "players": 1,
     "w": 0.45
